@@ -48,8 +48,15 @@ PHASE 2 — DEVELOPMENT AUTHORIZED. Initial repository and Android feasibility m
 
 ## Commits and remote status
 
-Remote: https://github.com/Hassaan-Ahmad906/SathChalo.git. Initial baseline commit 254408e6c0e5209c1409c565d7d9c333a9c099bd was pushed and both origin/main and origin/develop were read back with that SHA. APP-01a is recorded by the commit titled `feat(app): add approved entry flow and Expo workspace`; use git log for its final SHA. This status is written before that commit/push; remote equality must be verified before the session ends. Main receives reviewed PRs; keep the app-entry PR draft while native setup remains unverified.
+Remote: https://github.com/Hassaan-Ahmad906/SathChalo.git.
+
+- BASE-01: 254408e6c0e5209c1409c565d7d9c333a9c099bd pushed to initial main/develop; both remote SHAs verified.
+- APP-01a: 3f3386386c76cd9c02f629f3e686a57514c9cf4d committed and pushed to develop; remote SHA verified; working tree was clean.
+- Draft PR #1 confirmed open: https://github.com/Hassaan-Ahmad906/SathChalo/pull/1 (develop → main). It is not merged. Keep it draft while native feasibility and remaining integrations are outstanding.
+- This documentation update records those confirmed external results. Its final SHA is available through git log and must also be pushed before handoff.
+
+Local PC preview was started at http://localhost:8081 and returned HTTP 200 during this active session. It is a local development process, not hosted deployment or unattended monitoring. If it is no longer running, use npm.cmd run web from the project root.
 
 ## Next task
 
-ENV-01: configure Android Studio/SDK/JDK and an emulator on this PC for the native feasibility gate. APP-01a validation is complete; its commit/push must be verified at handoff. When HEAD contains the recorded app-entry commit, resume ENV-01 rather than rebuilding the entry screens. A local browser preview is available through npm run web. Actual Supabase authentication is the next feature integration after setup, with credentials configured securely only when that task begins. No Android build, actual authentication or media integration has yet passed.
+ENV-01: configure Android Studio/SDK/JDK and an emulator on this PC for the native feasibility gate. Resume this task rather than rebuilding the completed entry screens. Steps are in SETUP.md. Actual Supabase authentication is the next feature integration after setup, with credentials configured securely only when that task begins. No Android build, actual authentication or media integration has yet passed.

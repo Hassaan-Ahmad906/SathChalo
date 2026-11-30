@@ -12,6 +12,8 @@ If creating the repository yourself, create a private repository on GitHub, keep
 
 ## 2. Install the local Android toolchain
 
+This is the next required user setup step. The entry UI can already be viewed on the PC with npm.cmd run web. To compile the Android app, complete the Android Studio first-run wizard, install the selected SDK platform/tools, then make JDK 17 and adb available. No backend API key is needed for this step.
+
 Node 24.11.1 and npm 11.19.1 are already present. Android Studio, SDK and adb were not found in the inspected standard locations. If installed elsewhere, provide the installation/SDK directory rather than reinstalling.
 
 1. Install [Android Studio](https://developer.android.com/studio) and complete its first-run setup wizard. Include Android SDK, platform-tools and command-line tools. An emulator is useful for UI checks; two physical phones are still needed for the media acceptance test.

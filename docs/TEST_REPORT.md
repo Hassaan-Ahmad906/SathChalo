@@ -72,3 +72,10 @@ Browser scenarios:
 QA fixes: an initial asset-count assertion included a retained inactive navigation screen; it was scoped to the active sign-in screen. The first sandboxed test run needed its own Metro helper stopped after successful cases; the final normal-permission run cleaned up and exited successfully. These are UI-test/tooling observations, not backend authorization results.
 
 Local evidence is under ignored .cache/ui and test-results. No real credentials or identity data were used. The native gate, two-physical-device media measurements and T01–T27 remain outstanding.
+
+## Verified collaboration handoff
+
+- APP-01a commit 3f3386386c76cd9c02f629f3e686a57514c9cf4d was pushed to develop and the remote SHA matched.
+- Draft PR #1 was confirmed open with that implementation SHA and main as its base; no merge was performed.
+- The running localhost PC preview returned HTTP 200. This confirms local serving, not native Android or provider integration.
+- Preview startup in the managed sandbox used the bundled React Native DevTools fallback after an outside-workspace cache write was denied. The application continued serving normally. Normal-permission UI tests passed and cleaned up their own Metro process.
