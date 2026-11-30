@@ -93,3 +93,21 @@ Executed 1 December 2026 on this Windows PC with installed Chrome. TypeScript an
 | Actual Android keyboard / increased system font size | NOT RUN | Browser height reduction is a layout simulation only; Android toolchain/device gate remains open |
 
 The existing preview occupied port 8081. Stopping that owned process returned a PowerShell error, so the successful run used an ignored alternate configuration on port 8082 with the same test suite and app. Initial port-conflict attempts executed no test scenarios; only the subsequent seven-test run is reported as passing. Local screenshots and the temporary configuration remain ignored under .cache.
+
+## ENV-01a: reproducible Android configuration
+
+Executed 1 December 2026. The first prebuild succeeded but reported the missing expo-system-ui module and showed template backup/storage defaults. Configuration was corrected and the compatible module installed at exact version 58.0.7. The final prebuild exits 0 without that warning.
+
+| Check | Result | Actual evidence / limitation |
+| --- | --- | --- |
+| Native generation | PASS | expo prebuild --platform android --no-install completed; generated directory remains ignored |
+| Backup and storage manifest | PASS | Parsed generated XML: allowBackup=false; both legacy storage permissions have tools:node=remove |
+| Compact keyboard configuration | PASS | Generated MainActivity has adjustResize; runtime keyboard behavior remains NOT RUN |
+| Approved light appearance | PASS | Generated expo_system_ui_user_interface_style resource is light; runtime appearance remains NOT RUN |
+| TypeScript / lint | PASS | Both exit 0 after the native configuration/module change; telemetry disabled for the managed environment |
+| Expo Doctor | PASS | 20/20 checks, exit 0 after the dependency change |
+| Exact dependencies / audit | PASS | Compatible module pinned at 58.0.7 with lockfile; install audited 820 packages with zero vulnerabilities |
+| Tool installation | BLOCKED | SDK timeout and stopped partial JDK transfers; no checksum-verified archives or installed SDK/JDK 17 |
+| Android compilation / emulator | NOT RUN | Prebuild generates files only; missing toolchain prevents claiming APK/device success |
+
+The last browser suite passed 7/7 before this native-only configuration change. It was not repeated because no screen source changed afterward. Download cache and generated Android source are ignored; no secrets or real identity data were used.

@@ -59,3 +59,9 @@ Expo's current React lint plugin declares ESLint support through version 9. ESLi
 ## DEC-012: compact screens and purposeful scrolling
 
 On 1 December 2026 the user requested compact layouts without ambiguous scrolling. Keep actions visible, reduce decorative space on short screens and use focused steps for long forms. Enable a visible scroll indicator only for actual overflow; retain scrolling when required for lists, errors, keyboard access or larger text. Maintain readable type and at least 48 px touch targets. The approved 393 × 852 visual baseline remains; responsive composition may adapt to the available space. Record this rule in the Figma review guide and validate each implemented screen at short/narrow sizes. Browser viewport tests do not replace Android keyboard/text-scale testing.
+
+## DEC-013: native configuration before account data
+
+The generated Android template enabled automatic application backup and requested legacy external-storage access. Set android.allowBackup=false and block READ_EXTERNAL_STORAGE/WRITE_EXTERNAL_STORAGE through app.json, preserving reproducible native generation. Document uploads must use scoped picker/camera access when implemented; do not restore broad storage access as a shortcut. This configuration is preparation, not proof of secure session storage or device privacy behavior.
+
+Install the compatible expo-system-ui 58.0.7 selected by Expo's bundled module catalog to apply the approved light appearance. Pin the exact dependency and lockfile. Generated Android files remain ignored; no manual native patch is required. Native generation confirms the intended manifest and resources, while actual build/device acceptance remains outstanding.

@@ -1,6 +1,6 @@
 # Setup and secure configuration
 
-Last checked: 30 November 2026 (Asia/Karachi). The Expo app dependencies are installed and locked. No backend/cloud service project has been created by this setup task; the private GitHub repository is configured.
+Last checked: 1 December 2026 (Asia/Karachi). The Expo app dependencies are installed and locked. No backend/cloud service project has been created by this setup task; the private GitHub repository is configured.
 
 ## 1. Agree the repository
 
@@ -13,6 +13,18 @@ If creating the repository yourself, create a private repository on GitHub, keep
 ## 2. Install the local Android toolchain
 
 This is the next required user setup step. The entry UI can already be viewed on the PC with npm.cmd run web. To compile the Android app, complete the Android Studio first-run wizard, install the selected SDK platform/tools, then make JDK 17 and adb available. No backend API key is needed for this step.
+
+The agent attempted portable JDK/SDK setup on 1 December. Downloads were incomplete: the Google command-line archive timed out at 120 seconds after about 29.5 MB of 155.7 MB; the Temurin and Microsoft JDK attempts were stopped after slow partial transfers. All files remain ignored in .cache/downloads. None passed checksum verification, and none was extracted or executed. No global Java settings or SDK directories were changed. Resume a download only if the server supports ranges, or download again through the official provider; verify the complete archive before installation.
+
+Official download evidence for resuming this setup:
+
+| Archive | Official source | Expected SHA-256 |
+| --- | --- | --- |
+| commandlinetools-win-15859902_latest.zip | [Android tools](https://developer.android.com/studio#command-tools) | 90ae805d20434428bffcb699c290860f19bb5f66a67e6b330067e3de801fb04a |
+| OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip | [Temurin release](https://github.com/adoptium/temurin17-binaries/releases/tag/jdk-17.0.21.1%2B2) | eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87 |
+| microsoft-jdk-17.0.21.1-windows-x64.zip | [Microsoft JDK](https://learn.microsoft.com/en-us/java/openjdk/download) | 364901796b376c427b4a0ff1caebc7ed37c0b055d6a1846b2e2258fc3b166683 |
+
+Install either JDK distribution, not both. The Android command-line tools can install SDK packages [without the full Studio download](https://developer.android.com/tools); Android Studio remains the easier graphical AVD setup path. Use a space-free SDK directory such as the standard LOCALAPPDATA/Android/Sdk. Keep JDK selection session-local for this project.
 
 Node 24.11.1 and npm 11.19.1 are already present. Android Studio, SDK and adb were not found in the inspected standard locations. If installed elsewhere, provide the installation/SDK directory rather than reinstalling.
 
@@ -41,6 +53,8 @@ Official setup references: [Expo local debug builds](https://docs.expo.dev/guide
 
 The workspace is scaffolded with Expo 58.1.0 / React Native 0.88.1 / React 19.3.0, expo-dev-client and exact direct dependencies in package-lock.json. TypeScript, lint, web export and Expo Doctor checks have passed. Native Android compilation remains unverified until the toolchain is available. See TEST_REPORT.md for browser results.
 
+Native prebuild now passes with the compatible expo-system-ui module installed. The generated configuration contains backup disabled, explicit legacy-storage permission removal, adjustResize and light appearance. The installed React Native catalog selects compile SDK 37, build tools 37.0.0 and NDK 27.1.12297006; the generated wrapper selects Gradle 9.4.1. Install matching packages, platform-tools and emulator/system image using the SDK manager. A successful prebuild does not compile an APK or demonstrate an available emulator. Keep generated android files and downloaded tools out of Git.
+
 MapLibre v11 requires the new architecture and [its native setup](https://maplibre.org/maplibre-react-native/docs/setup/expo/). [LiveKit's Expo integration](https://docs.livekit.io/transport/sdk-platforms/expo/) requires native packages, config plugins and WebRTC initialization. Expo Go cannot validate these integrations.
 
 After scaffolding, appropriate checks include TypeScript, lint, Expo dependency validation/doctor and a local native development build using npx expo run:android. Use project scripts when available. Report separately what was checked in Node and what actually ran on Android.
@@ -65,7 +79,7 @@ At each step verify official free terms, eligibility and quotas, keep billing di
 - [x] Node, npm, Git and Java inspected.
 - [x] Private repository created, branch policy recorded and baseline pushed.
 - [ ] Android Studio/SDK/JDK 17 ready and device recognized.
-- [ ] Android package ID recorded before OAuth/Firebase setup.
+- [x] Android package ID recorded: pk.edu.sathchalo.app; OAuth/Firebase are not configured.
 - [x] Dependency versions locked; Node/browser checks available.
 - [ ] Native Android build proven.
 - [ ] Supabase free eligibility, auth and private policies verified.

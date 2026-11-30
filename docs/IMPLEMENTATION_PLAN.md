@@ -8,7 +8,9 @@ Baseline date: 30 November 2026 (Asia/Karachi). UI V1.0 is approved. This is the
 | --- | --- | --- |
 | BASE-01: approved baseline | Approval, source specification, architecture, setup, decisions and test evidence are reviewable; local checks pass; commit is pushed | Complete: 254408e pushed and remote SHA verified |
 | GIT-01: repository | Correct remote and branch agreed; remote history inspected; normal authenticated push succeeds | Complete: private Hassaan-Ahmad906/SathChalo; develop/main baseline |
-| ENV-01: Android toolchain | Compatible JDK, Android Studio/SDK and adb available; at least one device/emulator recognized | Missing in inspected standard locations |
+| ENV-01: Android toolchain | Compatible JDK, Android Studio/SDK and adb available; at least one device/emulator recognized | Prebuild passes; JDK/SDK downloads incomplete; no native build or emulator verified |
+| ENV-01a: native configuration | Backup disabled, legacy storage permissions removed, approved appearance applied through reproducible Expo config | Generated manifest/resources verified; TypeScript/lint and Doctor 20/20 pass |
+| UI-02: compact layouts | Entry screens fit a short phone; necessary scrolling remains accessible with visible actions | Complete: 337ce8e pushed; seven browser checks pass; Figma guidance updated |
 | APP-01: Expo workspace | Compatible versions locked; TypeScript/lint/Expo checks pass; approved welcome screen runs in local Android development build | APP-01a entry UI/Node/browser slice validated; native Android gate remains blocked |
 | SPIKE-01: Auth | Synthetic Google sign-in or provisioned fallback, secure session and sign-out verified | Not started; request Supabase/OAuth configuration at this task |
 | SPIKE-02: Maps | Attributed MapTiler map and manual public pin; readable list fallback; routing entitlement documented | Not started; request restricted MapTiler key at this task |
