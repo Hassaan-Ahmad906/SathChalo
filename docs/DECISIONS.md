@@ -1,0 +1,43 @@
+# Technical decisions
+
+Recorded 30 November 2026 (Asia/Karachi). Decisions apply to the approved V4.0 scope; untested integrations are labelled accordingly.
+
+## DEC-001: approved design is the implementation baseline
+
+The user said `sure design is approved startdvelopemnt`. This unambiguously releases the Phase 1 gate. Implement Figma V1.0 in file `M3vqmrr49Pg6OROno9DWFv`. Material UI, cost, scope and security changes still require user approval. The Figma frame index is in [UI_BASELINE.md](UI_BASELINE.md); the current approval is in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## DEC-002: one Android app with role-specific navigation
+
+Use React Native, TypeScript and Expo Router. Authenticated state, verified student access, approved driver capability and assigned staff roles are separate checks. Server authorization remains authoritative. Staff screens stay in the same app; system administrators use separate privileged accounts.
+
+## DEC-003: local native development builds
+
+MapLibre and LiveKit require native modules. Use Expo development builds compiled locally with Android Studio/Gradle; Expo Go is not a valid acceptance environment. Keep native configuration in app configuration/plugins and generate native projects through Expo where possible. If a native change cannot be expressed reproducibly, record the reason before changing the generated-project policy. No paid build service or store publication is required.
+
+## DEC-004: SDK selection is provisional until an installed build passes
+
+The official [Expo compatibility table](https://docs.expo.dev/versions/latest/) currently lists SDK 58 with React Native 0.88, React 19.3.0, minimum Node 22.13.x and Android compile SDK 37. Node 24.11.1 is present. Start package selection from this stable SDK family, then inspect exact package peer requirements and lock compatible patch versions at APP-01. Do not select beta/canary packages to bypass incompatibility.
+
+[MapLibre's setup guide](https://maplibre.org/maplibre-react-native/docs/setup/getting-started/) requires React Native at least 0.80 and the new architecture for v11. [LiveKit's Expo guide](https://docs.livekit.io/transport/sdk-platforms/expo/) describes native packages/config plugins and local development builds. This evidence establishes the intended setup path; compatibility of the complete package set is not yet proven.
+
+Use a project-compatible JDK 17 for the feasibility build, following [React Native's environment guide](https://reactnative.dev/docs/set-up-your-environment) and the generated Gradle toolchain. Java 26 being installed is not proof of compatibility. Reconcile any SDK guide differences against the chosen version's generated project and official compatibility table.
+
+## DEC-005: repository agreement precedes publishing
+
+The user authorized a new repository. Created private Hassaan-Ahmad906/SathChalo using the existing Windows GitHub sign-in after confirming the name was unused. Use develop with PRs into main. Seed both branches with the same first baseline commit because the repository is empty; there is no existing branch history or protection to bypass. Preserve and inspect remote history before later work. The original handoff remains locally archived and ignored; version the Markdown specification and approved design index under docs.
+
+## DEC-006: images remain separated by purpose
+
+Verification documents, licence evidence and vehicle registration/photo evidence belong in private Supabase Storage with database metadata and constrained access. Never reuse verification images as public avatars. Approved user avatars are initials; user-uploaded profile photos have not been added. Store no real identity images in the academic demo or repository.
+
+## DEC-007: secrets and authority remain server-side
+
+Only public restricted client identifiers may use EXPO_PUBLIC_* variables. LiveKit signing, service-role/database credentials, OAuth client secrets, FCM service-account credentials and identity encryption/HMAC keys stay in backend configuration. CNIC duplicate detection is keyed server-side; mobile bundles cannot contain the key. No RLS bypass to make a demo work.
+
+## DEC-008: simple providers and deterministic logic
+
+Keep auth, maps, messaging, media and notifications behind small feature-focused adapters, allowing future service replacement without a second backend. Ranking and contribution calculation are deterministic TypeScript, not paid inference. Use public waypoint estimates with honest labels when routing is unavailable. Do not introduce a general plugin framework or speculative services.
+
+## DEC-009: no additional spending
+
+Use the documented free pilot plans and verify live terms, account eligibility and quota behavior before provisioning each integration. No billing account, auto-renewing trial, auto-upgrade, paid API or public production deployment is authorized. Current service allowances have not been revalidated in this baseline task because no service has been provisioned.

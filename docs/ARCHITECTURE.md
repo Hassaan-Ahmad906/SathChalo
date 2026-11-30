@@ -1,0 +1,58 @@
+# Architecture baseline
+
+Status: approved stack and planned implementation boundaries; no backend or native application is deployed.
+
+## Client structure
+
+Keep Expo Router route files thin. Proposed folders, to be created during implementation:
+
+```text
+app/                         route composition and layouts
+src/components/              approved reusable UI and status states
+src/theme/                   Figma colors, type, spacing and radii
+src/features/auth/           session, sign-in and provisioned fallback
+src/features/verification/   private forms, documents and review status
+src/features/rides/          vehicles, route search and publication
+src/features/bookings/       requests, decisions and trip state
+src/features/communication/  persisted chat and authorized foreground calls
+src/features/staff/          scoped reviews, moderation, aggregates and audit
+src/lib/                     narrow provider clients and public configuration
+supabase/migrations/         ordered schema, constraints, RPCs and RLS
+supabase/functions/          privileged workflows and provider integrations
+docs/                        current state, decisions, setup and test evidence
+```
+
+Do not implement UI-only authorization. Treat remote data as untrusted and minimize sensitive values retained on the device. Logout clears the session and user-specific state; no private image paths or identity data in analytics/logs. Persistence and token handling must follow current provider guidance at implementation.
+
+## Data and authorization boundaries
+
+- Supabase Auth identifies the account; university review separately establishes student access.
+- PostgreSQL constraints, RLS and authorized RPCs enforce campus scope, ownership and state transitions.
+- Private identities and driver credentials are separate from public profile records.
+- Private Storage holds readable compressed evidence; metadata identifies purpose, owner and request. Review access is short-lived and audited.
+- Student approval, valid licence and approved vehicle are rechecked before driving operations. Material identity/address changes and expiry restrict the affected functions.
+- Staff TOTP MFA and campus scope are checked for privileged work. A reviewer cannot approve their own driver application.
+
+The twenty proposed tables in PROJECT_SPEC.md are the schema starting point, not a claim of migrations already written. preferences is stretch. Operational support structures such as an outbox or idempotency records may be added only where needed to implement the existing behavior; record schema decisions and keep migrations ordered.
+
+## Booking correctness
+
+Pending requests do not reserve seats. Acceptance locks the ride, checks eligibility and capacity, and confirms/decrements in one transaction. Uniqueness prevents duplicate active bookings and self-booking. The chosen pickup must belong to the ride. Release a confirmed seat once on eligible cancellation. Driver cancellation atomically closes active bookings. Dispatch notifications only after commit using a retryable outbox or equivalent.
+
+Never silently edit agreed route/time/contribution terms. Use cancellation/rebooking or explicit reconfirmation. Contribution values use fixed-precision PKR, displayed before requesting; payment is outside the app.
+
+## Communication
+
+Persist messages and synchronize missed messages using booking-scoped authorized private channels and client-generated deduplication IDs. Unread counts and timestamps are required; typing/presence/read receipts are stretch.
+
+LiveKit carries foreground one-to-one media. The backend checks verified participants, eligible booking, block/suspension status and acceptance before issuing short-lived room-scoped tokens. Enforce two participants and a five-minute cap. Blocking, suspension or other revocation must remove active media access server-side and deny future tokens/messages; expiring a UI session alone is insufficient.
+
+Adaptive 720p is a target with audio fallback, not a guarantee. No recording or telephony. Keep call initiation unavailable during active driving and show the pull-over reminder. Completed trips retain read-only history; closed/rejected/cancelled/expired bookings cannot start new communication. Push contains minimal notification metadata, not identity documents or message secrets.
+
+## Privacy and retention
+
+Use public pickup landmarks and coarse discovery areas. Residential addresses, CNICs and licence images never become ride-card, map, push or chat data. Raw verification evidence is normally removed thirty days after final review, subject to an approved appeal/retention need. University policy must define remaining message/call metadata, deletion and backup retention before real deployment.
+
+## Required proof before claiming readiness
+
+Validate migrations/RLS locally or in an authorized disposable development environment before remote application. Exercise concurrent final-seat acceptance, cross-campus denial, document isolation and block/suspension revocation. Measure chat/calls on two physical phones over Wi-Fi/mobile and poor connectivity. Record actual failures and negotiated resolution; simulated checks cannot prove media quality or security enforcement.

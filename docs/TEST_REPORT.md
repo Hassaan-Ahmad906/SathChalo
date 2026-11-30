@@ -1,0 +1,43 @@
+# Test report
+
+Last updated: 30 November 2026 (Asia/Karachi).
+
+## Evidence rules
+
+PASS requires an actual executed check and observed result. NOT RUN means it was not executed. BLOCKED identifies a missing prerequisite. Documentation inspection is not a backend, native-build or media test.
+
+## Baseline evidence
+
+| Check | Result | Evidence / limitation |
+| --- | --- | --- |
+| User UI approval | PASS | Explicit message recorded in PROJECT_STATUS.md; approved Figma V1.0 |
+| Workspace preservation | PASS | Original handoff files retained; no existing root/handoff .git found |
+| Node / npm / Git | PASS | v24.11.1 / 11.19.1 / 2.52.0.windows.1 commands executed |
+| Java availability | PASS | Java 26.0.2.1 available; not an Android compatibility pass |
+| JDK 17 / Android SDK / adb | BLOCKED | Not found in inspected paths/PATH; Java 26 is not assumed compatible |
+| GitHub account and repository creation | PASS | Existing authenticated account Hassaan-Ahmad906 verified; unused name checked; private repository creation confirmed |
+| Git commit / push | NOT RUN | Repository created; local baseline preparation in progress |
+| Scaffold/typecheck/lint/Expo doctor | NOT RUN | App and dependency installation not started |
+| Local Android development build | BLOCKED | Missing toolchain/device evidence |
+| Configuration and documentation review | PASS | 13 baseline files present; 11 local Markdown links resolve; copied spec/master hashes match; four public env values empty; credential-pattern scan has no matches |
+| Ignore policy | PASS | 13 checked paths: secrets, source Word file, generated native/build output and tool cache ignored; source, lockfile and migrations remain trackable |
+| Staged whitespace review | PASS | An extra final blank line in copied UI_BASELINE.md was removed; git diff --cached --check now passes |
+
+## Product acceptance
+
+All application tests T01–T27 are NOT RUN. The Figma design coverage is in UI_BASELINE.md. No application acceptance test has passed merely because a screen exists.
+
+Prioritize meaningful automated checks for:
+
+- Required/duplicate identity, expiry, suspension, campus isolation and private evidence access (T01, T08, T12, T15–20).
+- Publication validation, duplicate requests, concurrent final-seat acceptance, idempotent cancellation and driver cancellation (T02–07).
+- Post-completion rating eligibility and deterministic eligible-ride ranking/contribution calculations (T09–10).
+- Service fallbacks, non-map access and complete synthetic journey (T11, T13–14).
+- Participant authorization, reconnect/deduplication/unread and block/suspension revocation (T21–23, T27).
+- Acceptance/decline/timeout/control/token behavior, camera/mic denial and safe background handling (T24–26).
+
+## Physical-device measurement template
+
+Record date, build SHA, two device models/Android versions, network conditions, trial count, failures and raw timing evidence. Compute p95 chat delivery and accepted-to-connected call setup only from real measurements. Record negotiated video resolution/packet loss and weak-network audio fallback. Five-minute cap, two participants and active revocation require real enforcement tests.
+
+No latency, HD resolution, call success, push delivery, migration, RLS or security metric is currently measured. Signed APK and release acceptance remain NOT RUN.

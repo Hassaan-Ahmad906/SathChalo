@@ -1,0 +1,43 @@
+# Original handoff is retained locally; the authoritative text is versioned in docs.
+/SathChalo_Codex_Handoff/
+*.docx
+
+# Local configuration and credentials
+.env*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+**/*service-account*.json
+**/*service_account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+/credentials/
+/private-data/
+
+# Dependencies, generated native projects and output
+node_modules/
+.expo/
+/android/
+/ios/
+dist/
+build/
+coverage/
+*.apk
+*.aab
+*.log
+*.tsbuildinfo
+
+# Local tooling caches
+.cache/
+.tools/
+.tmp/
+.gradle/
+supabase/.temp/
+supabase/.branches/
+.idea/
+.DS_Store
+Thumbs.db

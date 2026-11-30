@@ -1,0 +1,45 @@
+# Implementation plan
+
+Baseline date: 30 November 2026 (Asia/Karachi). UI V1.0 is approved. This is the 14-day execution roadmap, not a claim of completed implementation. Schedule changes must be recorded rather than silently moving acceptance gates.
+
+## First milestone: repository and native feasibility
+
+| Task | Acceptance criteria | Current state |
+| --- | --- | --- |
+| BASE-01: approved baseline | Approval, source specification, architecture, setup, decisions and test evidence are reviewable; local checks pass; commit is pushed | Prepared locally; review/remote pending |
+| GIT-01: repository | Correct remote and branch agreed; remote history inspected; normal authenticated push succeeds | Awaiting URL or authorization to create private repo |
+| ENV-01: Android toolchain | Compatible JDK, Android Studio/SDK and adb available; at least one device/emulator recognized | Missing in inspected standard locations |
+| APP-01: Expo workspace | Compatible versions locked; TypeScript/lint/Expo checks pass; approved welcome screen runs in local Android development build | Not started |
+| SPIKE-01: Auth | Synthetic Google sign-in or provisioned fallback, secure session and sign-out verified | Not started; request Supabase/OAuth configuration at this task |
+| SPIKE-02: Maps | Attributed MapTiler map and manual public pin; readable list fallback; routing entitlement documented | Not started; request restricted MapTiler key at this task |
+| SPIKE-03: Media | Server-issued room token; two physical devices accept and connect foreground media; results recorded | Not started; request LiveKit configuration when required |
+| SPIKE-04: Notifications | In-app delivery plus FCM token registration and measured delivery, or explicit push blocker | Not started; Firebase configuration requested when required |
+
+Stop after each independently useful completed task to review, validate, update status, commit and immediately push. Do not accumulate multiple finished implementation slices while Git access is unresolved.
+
+## Remaining roadmap
+
+| Window | Required slices | Requirements / acceptance |
+| --- | --- | --- |
+| Days 1–2 | Approved baseline, repo, local Android build and integration feasibility | Native build and two-device call gate; record blockers immediately |
+| Days 3–4 | Ordered migrations, least-privilege RLS, auth/onboarding, private identities/documents, staff review and driver gate | FR-01/02; T01, T08, T12, T15–20 |
+| Days 5–6 | Vehicles, publish/search/map/list, public pickups, request/accept/reject/cancel | FR-03–06/12; T02–07, T14; concurrency and duplicate-booking checks |
+| Days 7–8 | Trip transitions, persisted private chat/reconnect/unread, in-app/FCM, authorized foreground media and revocation | FR-06–08; T21–27; five-minute limit and weak-network fallback |
+| Days 9–10 | Explainable eligible-ride ranking, contribution calculator, ratings/reports and minimum staff screens | AI-01/04; FR-09; T09/10; freeze new features at Day 10 |
+| Days 11–14 | Security/integration/device regression, measured communication, bug fixes, signed local APK, synthetic demo and handoff | T01–27; no critical authorization, privacy or seat-capacity defects |
+
+## Rules for each slice
+
+1. Inspect current branch/status and upstream; preserve existing work.
+2. Identify the requirement, Figma reference and meaningful acceptance checks.
+3. Implement a small complete slice with error and empty states.
+4. Review the diff and security boundaries; run the relevant checks and fix failures.
+5. Record actual outcomes and device/service limitations in status and test report.
+6. Stage only related files; inspect for secrets; commit with a meaningful Conventional Commit.
+7. Push immediately to the agreed remote branch and verify its SHA. Report task, checks, hash, push result and next task.
+
+No artificial commit splitting, fabricated authors/dates, force-pushes or teammate impersonation. Drop optional features before weakening verification or booking correctness.
+
+## Deferred scope
+
+Saved preferences and personalization are stretch. Recurring rides, demand prediction, background/lock-screen calls, live tracking, payments, iOS and separate staff web dashboards are future work. User profile-photo uploads are not part of the approved baseline.
