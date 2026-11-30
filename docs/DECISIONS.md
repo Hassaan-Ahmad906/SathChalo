@@ -41,3 +41,17 @@ Keep auth, maps, messaging, media and notifications behind small feature-focused
 ## DEC-009: no additional spending
 
 Use the documented free pilot plans and verify live terms, account eligibility and quota behavior before provisioning each integration. No billing account, auto-renewing trial, auto-upgrade, paid API or public production deployment is authorized. Current service allowances have not been revalidated in this baseline task because no service has been provisioned.
+
+## DEC-010: installed version family and PC verification
+
+Live official npm metadata confirmed Expo 58.1.0, the official template's React Native 0.88.1/React 19.3.0 and TypeScript 6.0.3. The project's Node 24.11.1 satisfies Expo's declared engine range. Save exact direct dependency versions and retain package-lock.json; use Expo's compatibility selection for native modules.
+
+The user will test on this PC. Include a local-only browser preview for entry UI checks and set up an Android emulator for native functionality. Browser testing does not expand the release scope into a production web app and does not replace required physical-phone media measurements. The development Android identifier is pk.edu.sathchalo.app; record any requested change before OAuth/FCM configuration binds to it.
+
+## DEC-011: scoped fingerprint dependency remediation
+
+The first npm audit reported three moderate entries from one underlying [minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249): Expo 58.1.0 → @expo/fingerprint 0.22.0 → minimatch 10.2.6. npm's suggested forced downgrade to Expo 52 would contradict the selected native stack, so it was not applied.
+
+Override minimatch only underneath @expo/fingerprint to the already available patched version 11.0.9. Other consumers keep their compatible dependency branches. After installation npm reported zero vulnerabilities, the actual Expo Android fingerprint API successfully generated a fingerprint with 31 sources, and Expo Doctor passed 20/20 checks. Reassess this override when upstream updates its declared dependency; do not silently remove it.
+
+Expo's current React lint plugin declares ESLint support through version 9. ESLint 9.39.5 is pinned for that compatibility despite its upstream deprecation notice; do not bypass peer validation to force ESLint 10. This is a documented development-tool maintenance limitation, not a reason to downgrade the application SDK.

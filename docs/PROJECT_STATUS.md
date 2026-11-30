@@ -38,16 +38,18 @@ PHASE 2 — DEVELOPMENT AUTHORIZED. Initial repository and Android feasibility m
 
 ## In progress / inputs needed
 
-- BASE-01: record approved baseline, architecture, setup and test plan.
+- BASE-01: completed and pushed as 254408e6c0e5209c1409c565d7d9c333a9c099bd; baseline documentation, source/configuration review and ignore checks passed.
 - GIT-01: user explicitly authorized a new repository; created https://github.com/Hassaan-Ahmad906/SathChalo and confirmed private visibility. Existing Git Credential Manager authentication succeeded without exposing credentials.
 - Branch policy: use the proposed develop branch with pull requests into main; no different preference was supplied.
-- ENV-01: verify current SDK compatibility and prepare local Android setup instructions.
+- ENV-01: official docs and live npm registry checked; selected Expo 58.1.0, React Native 0.88.1, React 19.3.0 and TypeScript 6.0.3. Android toolchain installation is still outstanding.
+- APP-01a: Expo workspace and approved welcome/sign-in entry UI validated. Exact dependencies locked; six local Figma SVGs and local product fonts; typecheck/lint/web export pass; Expo Doctor 20/20; Chrome UI 5/5. Sign-in stays unavailable until backend integration; no local verified-session shortcut exists.
+- Dependency remediation: scoped patched minimatch override clears the original three moderate audit entries; current npm audit reports zero. Expo's actual Android fingerprint API still succeeds. ESLint 9 is pinned for the Expo React plugin's declared compatibility; its maintenance limitation is documented.
 - User plans to test on this PC. Set up an Android emulator; two-physical-phone media measurements remain unavailable and must not be claimed as passed.
 
 ## Commits and remote status
 
-Local repository initialized on develop. No commit or push has occurred yet. Remote: https://github.com/Hassaan-Ahmad906/SathChalo.git. Seed main/develop from the same initial baseline commit in the new empty repository. Subsequent changes use develop and PRs into main. The baseline passed source, link, configuration and ignore-policy checks; first commit/push is pending.
+Remote: https://github.com/Hassaan-Ahmad906/SathChalo.git. Initial baseline commit 254408e6c0e5209c1409c565d7d9c333a9c099bd was pushed and both origin/main and origin/develop were read back with that SHA. APP-01a is recorded by the commit titled `feat(app): add approved entry flow and Expo workspace`; use git log for its final SHA. This status is written before that commit/push; remote equality must be verified before the session ends. Main receives reviewed PRs; keep the app-entry PR draft while native setup remains unverified.
 
 ## Next task
 
-Finish the reviewable baseline and official compatibility research. Connect the agreed repository safely, validate the baseline, then commit and immediately push it before starting the next logical implementation slice. Native Android feasibility must be established early; no claim of a running app or successful media integration is made.
+ENV-01: configure Android Studio/SDK/JDK and an emulator on this PC for the native feasibility gate. APP-01a validation is complete; its commit/push must be verified at handoff. When HEAD contains the recorded app-entry commit, resume ENV-01 rather than rebuilding the entry screens. A local browser preview is available through npm run web. Actual Supabase authentication is the next feature integration after setup, with credentials configured securely only when that task begins. No Android build, actual authentication or media integration has yet passed.

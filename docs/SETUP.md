@@ -1,6 +1,6 @@
 # Setup and secure configuration
 
-Last checked: 30 November 2026 (Asia/Karachi). No cloud project has been created and no application dependency has been installed by this setup task.
+Last checked: 30 November 2026 (Asia/Karachi). The Expo app dependencies are installed and locked. No backend/cloud service project has been created by this setup task; the private GitHub repository is configured.
 
 ## 1. Agree the repository
 
@@ -37,7 +37,7 @@ Official setup references: [Expo local debug builds](https://docs.expo.dev/guide
 
 ## 3. Scaffold and validate the selected SDK
 
-This step is not yet executed. Select exact compatible stable package versions, use the package lockfile, add expo-dev-client and validate before committing. SDK 58 / React Native 0.88 is the current documentation-based candidate; complete package compatibility is not yet proven.
+The workspace is scaffolded with Expo 58.1.0 / React Native 0.88.1 / React 19.3.0, expo-dev-client and exact direct dependencies in package-lock.json. TypeScript, lint, web export and Expo Doctor checks have passed. Native Android compilation remains unverified until the toolchain is available. See TEST_REPORT.md for browser results.
 
 MapLibre v11 requires the new architecture and [its native setup](https://maplibre.org/maplibre-react-native/docs/setup/expo/). [LiveKit's Expo integration](https://docs.livekit.io/transport/sdk-platforms/expo/) requires native packages, config plugins and WebRTC initialization. Expo Go cannot validate these integrations.
 
@@ -61,10 +61,11 @@ At each step verify official free terms, eligibility and quotas, keep billing di
 
 - [x] UI approval recorded with Figma baseline.
 - [x] Node, npm, Git and Java inspected.
-- [ ] Repository and branch agreed; access verified.
+- [x] Private repository created, branch policy recorded and baseline pushed.
 - [ ] Android Studio/SDK/JDK 17 ready and device recognized.
 - [ ] Android package ID recorded before OAuth/Firebase setup.
-- [ ] Dependency versions locked and native build proven.
+- [x] Dependency versions locked; Node/browser checks available.
+- [ ] Native Android build proven.
 - [ ] Supabase free eligibility, auth and private policies verified.
 - [ ] Restricted MapTiler key, attribution and routing entitlement verified.
 - [ ] LiveKit free eligibility, tokens, limits and two-phone media verified.

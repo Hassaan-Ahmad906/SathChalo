@@ -21,11 +21,14 @@
 # Dependencies, generated native projects and output
 node_modules/
 .expo/
+expo-env.d.ts
 /android/
 /ios/
 dist/
 build/
 coverage/
+test-results/
+playwright-report/
 *.apk
 *.aab
 *.log

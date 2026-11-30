@@ -16,8 +16,8 @@ PASS requires an actual executed check and observed result. NOT RUN means it was
 | Java availability | PASS | Java 26.0.2.1 available; not an Android compatibility pass |
 | JDK 17 / Android SDK / adb | BLOCKED | Not found in inspected paths/PATH; Java 26 is not assumed compatible |
 | GitHub account and repository creation | PASS | Existing authenticated account Hassaan-Ahmad906 verified; unused name checked; private repository creation confirmed |
-| Git commit / push | NOT RUN | Repository created; local baseline preparation in progress |
-| Scaffold/typecheck/lint/Expo doctor | NOT RUN | App and dependency installation not started |
+| Git baseline commit / push | PASS | 254408e pushed to main/develop and both remote SHAs read back |
+| Scaffold/typecheck/lint/Expo doctor | PASS | Expo 58.1.0 entry workspace; tsc and Expo lint pass; Expo Doctor 20/20 |
 | Local Android development build | BLOCKED | Missing toolchain/device evidence |
 | Configuration and documentation review | PASS | 13 baseline files present; 11 local Markdown links resolve; copied spec/master hashes match; four public env values empty; credential-pattern scan has no matches |
 | Ignore policy | PASS | 13 checked paths: secrets, source Word file, generated native/build output and tool cache ignored; source, lockfile and migrations remain trackable |
@@ -41,3 +41,34 @@ Prioritize meaningful automated checks for:
 Record date, build SHA, two device models/Android versions, network conditions, trial count, failures and raw timing evidence. Compute p95 chat delivery and accepted-to-connected call setup only from real measurements. Record negotiated video resolution/packet loss and weak-network audio fallback. Five-minute cap, two participants and active revocation require real enforcement tests.
 
 No latency, HD resolution, call success, push delivery, migration, RLS or security metric is currently measured. Signed APK and release acceptance remain NOT RUN.
+
+## APP-01a: entry UI and browser validation
+
+Executed 30 November 2026 on this Windows PC, installed Chrome, viewport 393 × 852 and a smaller 320 × 640 viewport. This is an independently validated UI/workspace slice of APP-01; the full Android-native acceptance criterion remains blocked.
+
+| Check | Result | Actual evidence |
+| --- | --- | --- |
+| Exact dependency and lockfile consistency | PASS | All direct versions are exact; lockfile root matches package.json |
+| TypeScript | PASS | npm run typecheck exits 0 after explicit Node test-tool typings were added |
+| Lint | PASS | npm run lint exits 0 |
+| Expo Doctor | PASS | 20/20 checks, exit 0; not a native build test |
+| Web export | PASS | Metro export produced welcome/sign-in and framework internal routes; final source export rechecked before commit |
+| Dependency audit | PASS | Initial three moderate entries traced to one minimatch advisory; scoped patched override installed; npm reports zero vulnerabilities |
+| Patched Expo fingerprint integration | PASS | Android fingerprint API completed with 31 sources; Expo stack was not downgraded |
+| Chrome entry flow | PASS | Final run: 5/5 tests passed, 36.7 seconds, exit 0 |
+| Visual review | PASS | Welcome/sign-in screenshots compared with retrieved Figma renders; banner width corrected; no complete-UI raster used |
+| Static assets and typography | PASS | Six nonempty local SVGs; route 345 × 285, sign-in icons 24 × 24, rendered Manrope family asserted; no temporary runtime Figma URLs |
+| Android native build / emulator | BLOCKED | Android Studio/SDK/JDK 17 not yet configured or validated |
+| Real authentication / ride functions | NOT RUN | Backend integration is not implemented; sign-in remains restricted |
+
+Browser scenarios:
+
+1. Welcome and original route asset render; Get started opens sign-in; password is masked; back returns; product font and active-screen asset sizes match.
+2. Empty provisioned login shows email/password requirements and stays on sign-in.
+3. Valid-looking synthetic credentials cannot grant local verified access and make no external HTTP request.
+4. Google entry stays restricted until integration exists.
+5. Narrow viewport keeps entry actions reachable without horizontal document overflow.
+
+QA fixes: an initial asset-count assertion included a retained inactive navigation screen; it was scoped to the active sign-in screen. The first sandboxed test run needed its own Metro helper stopped after successful cases; the final normal-permission run cleaned up and exited successfully. These are UI-test/tooling observations, not backend authorization results.
+
+Local evidence is under ignored .cache/ui and test-results. No real credentials or identity data were used. The native gate, two-physical-device media measurements and T01–T27 remain outstanding.
