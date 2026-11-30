@@ -55,3 +55,7 @@ The first npm audit reported three moderate entries from one underlying [minimat
 Override minimatch only underneath @expo/fingerprint to the already available patched version 11.0.9. Other consumers keep their compatible dependency branches. After installation npm reported zero vulnerabilities, the actual Expo Android fingerprint API successfully generated a fingerprint with 31 sources, and Expo Doctor passed 20/20 checks. Reassess this override when upstream updates its declared dependency; do not silently remove it.
 
 Expo's current React lint plugin declares ESLint support through version 9. ESLint 9.39.5 is pinned for that compatibility despite its upstream deprecation notice; do not bypass peer validation to force ESLint 10. This is a documented development-tool maintenance limitation, not a reason to downgrade the application SDK.
+
+## DEC-012: compact screens and purposeful scrolling
+
+On 1 December 2026 the user requested compact layouts without ambiguous scrolling. Keep actions visible, reduce decorative space on short screens and use focused steps for long forms. Enable a visible scroll indicator only for actual overflow; retain scrolling when required for lists, errors, keyboard access or larger text. Maintain readable type and at least 48 px touch targets. The approved 393 × 852 visual baseline remains; responsive composition may adapt to the available space. Record this rule in the Figma review guide and validate each implemented screen at short/narrow sizes. Browser viewport tests do not replace Android keyboard/text-scale testing.

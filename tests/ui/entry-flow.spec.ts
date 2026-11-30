@@ -74,3 +74,34 @@ test('a smaller viewport keeps the entry actions reachable without horizontal ov
   await page.getByRole('button', { name: 'I have an account', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
 });
+
+test('compact entry screens fit a short phone without unnecessary vertical scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeInViewport({ ratio: 1 });
+  const welcomeContent = page.getByTestId('screen-welcome-content');
+  await expect.poll(() => welcomeContent.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
+  await page.screenshot({ path: '.cache/ui/welcome-320.png' });
+
+  await page.getByRole('button', { name: 'Get started', exact: true }).click();
+  const signInContent = page.getByTestId('screen-sign-in-content');
+  await expect.poll(() => signInContent.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
+  await expect(page.getByRole('button', { name: 'Need account access?', exact: true })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeInViewport({ ratio: 1 });
+  await page.screenshot({ path: '.cache/ui/sign-in-320.png' });
+});
+
+test('a keyboard-sized viewport allows necessary scrolling while keeping the action visible', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/sign-in');
+  await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 420 });
+  const content = page.getByTestId('screen-sign-in-content');
+  await expect.poll(() => content.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeGreaterThan(1);
+  await expect.poll(() => content.evaluate((element) => getComputedStyle(element).overflowY)).not.toBe('hidden');
+  await page.getByLabel('Password', { exact: true }).scrollIntoViewIfNeeded();
+  await expect(page.getByLabel('Password', { exact: true })).toBeInViewport({ ratio: 1 });
+  const action = page.getByRole('button', { name: 'Sign in', exact: true });
+  await expect(action).toBeInViewport({ ratio: 1 });
+  expect((await action.boundingBox())?.height).toBeGreaterThanOrEqual(48);
+});

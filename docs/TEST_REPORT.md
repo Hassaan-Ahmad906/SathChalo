@@ -1,6 +1,6 @@
 # Test report
 
-Last updated: 30 November 2026 (Asia/Karachi).
+Last updated: 1 December 2026 (Asia/Karachi).
 
 ## Evidence rules
 
@@ -79,3 +79,17 @@ Local evidence is under ignored .cache/ui and test-results. No real credentials 
 - Draft PR #1 was confirmed open with that implementation SHA and main as its base; no merge was performed.
 - The running localhost PC preview returned HTTP 200. This confirms local serving, not native Android or provider integration.
 - Preview startup in the managed sandbox used the bundled React Native DevTools fallback after an outside-workspace cache write was denied. The application continued serving normally. Normal-permission UI tests passed and cleaned up their own Metro process.
+
+## UI-02: compact layouts
+
+Executed 1 December 2026 on this Windows PC with installed Chrome. TypeScript and lint exit 0. All seven browser scenarios pass in 33.9 seconds, exit 0. The original five scenarios still pass, including reference-size asset dimensions and restricted authentication behavior.
+
+| Responsive check | Result | Actual evidence / limitation |
+| --- | --- | --- |
+| Compact welcome and sign-in | PASS | At 320 × 640 both content areas have at most 1 px vertical overflow; actions and account-access row are fully in the viewport |
+| Reduced-height sign-in | PASS | At 320 × 420 content can scroll, password can enter the viewport, action stays fully visible and at least 48 px tall |
+| Compact visual review | PASS | Inspected welcome-320.png and sign-in-320.png; readable labels, no overlapping controls, 52 px actions |
+| Figma guidance | PASS | Review guide 22:106 updated and rendered; 128 descendants, including 38 text nodes and 36 component instances; no image fills; edited text retains Inter/Manrope |
+| Actual Android keyboard / increased system font size | NOT RUN | Browser height reduction is a layout simulation only; Android toolchain/device gate remains open |
+
+The existing preview occupied port 8081. Stopping that owned process returned a PowerShell error, so the successful run used an ignored alternate configuration on port 8082 with the same test suite and app. Initial port-conflict attempts executed no test scenarios; only the subsequent seven-test run is reported as passing. Local screenshots and the temporary configuration remain ignored under .cache.

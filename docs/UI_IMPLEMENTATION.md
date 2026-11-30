@@ -30,7 +30,20 @@ The SVG source geometry is preserved and transformed for native rendering using 
 
 Android uses the actual system status area and safe-area insets. The app does not display a fabricated clock or battery state. Browser preview reserves a small top inset and centers the 393 px reference layout on a desktop. The phone's outer Figma frame radius is design-canvas chrome, not an extra rounded Android application window.
 
-Long content scrolls above persistent actions. Buttons are at least 52 px, back/support targets at least 48 px, text inputs have labels and passwords are masked. Keyboard interactions keep fields accessible. App font loading and a startup error state are present.
+Content scrolls above persistent actions only when its measured height exceeds the available space. A scroll indicator is enabled for overflow; unnecessary scrolling and overscroll bounce are disabled. Buttons are at least 52 px, back/support targets at least 48 px, text inputs have labels and passwords are masked. App font loading and a startup error state are present. Browser viewport reduction exercises field access; native keyboard behavior still requires Android validation.
+
+## Compact layout feedback — 1 December 2026
+
+The user requested compact screens without ambiguous scrolling. This rule applies to future screens as they are implemented:
+
+- Keep one clear purpose per screen and primary actions visible; split long forms into focused steps.
+- Use compact spacing and shorter supporting copy on short/narrow windows, while retaining readable text and full touch targets.
+- Scale decorative artwork before sacrificing space for fields and actions. Preserve the original SVG source geometry.
+- Allow indicated scrolling for real overflow, lists, errors, the keyboard and larger system text. Do not clip required content or force every screen into a fixed height.
+
+`useCompactLayout` selects the compact entry composition below 740 px height, below 360 px width or above 1.15 system font scale. Welcome uses a 144 px artwork area; sign-in uses a single-line heading and a shorter verification reminder. At the standard reference size the approved composition remains. The Figma review guide records the same rule: [review guidance](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=22-106).
+
+Welcome and sign-in fit 320 × 640 without vertical content overflow. At 320 × 420, necessary sign-in content scrolls and the 52 px action remains visible. These are Chrome layout checks, not a native keyboard or accessibility certification.
 
 ## Functional boundaries
 
@@ -44,5 +57,7 @@ Long content scrolls above persistent actions. Buttons are at least 52 px, back/
 ## Verification plan
 
 TypeScript, Expo lint, web export, Expo Doctor 20/20 and the five Chrome UI tests passed. Rendered screenshots were compared with Figma; all six local SVG assets and product fonts were checked in their intended slots. A banner text width was tightened to match the reference. Exact evidence and limitations are in TEST_REPORT.md. A browser pass does not prove Android native compatibility or provider functionality.
+
+UI-02 adds two responsive layout scenarios; the updated seven-test Chrome suite, TypeScript and lint pass. Compact screenshots were visually inspected at 320 × 640. The updated Figma review guide was read back and rendered without clipped text.
 
 Android build and emulator/device execution remain blocked until the local Android toolchain is configured. The user's available test environment is this PC; two-physical-phone communication quality remains unverified.

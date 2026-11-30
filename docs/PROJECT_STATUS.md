@@ -1,6 +1,6 @@
 # SathChalo project status
 
-Last updated: 30 November 2026 (Asia/Karachi).
+Last updated: 1 December 2026 (Asia/Karachi).
 
 ## Current phase
 
@@ -43,6 +43,8 @@ PHASE 2 — DEVELOPMENT AUTHORIZED. Initial repository and Android feasibility m
 - Branch policy: use the proposed develop branch with pull requests into main; no different preference was supplied.
 - ENV-01: official docs and live npm registry checked; selected Expo 58.1.0, React Native 0.88.1, React 19.3.0 and TypeScript 6.0.3. Android toolchain installation is still outstanding.
 - APP-01a: Expo workspace and approved welcome/sign-in entry UI validated. Exact dependencies locked; six local Figma SVGs and local product fonts; typecheck/lint/web export pass; Expo Doctor 20/20; Chrome UI 5/5. Sign-in stays unavailable until backend integration; no local verified-session shortcut exists.
+- UI-02: user requested compact screens with purposeful scrolling. Welcome/sign-in now adapt spacing, heading and illustration size for short/narrow windows. Primary actions remain outside the scrolling content. Content scrolls with an indicator only when it overflows. TypeScript/lint and all seven Chrome checks passed, including no vertical overflow at 320 × 640 and accessible fields/actions at a simulated keyboard-sized 320 × 420 viewport. Native keyboard and system text scaling still require Android checks.
+- Compact layout guidance and the approval record were updated in the Figma review guide (`22:106`), with editable Inter/Manrope text, retained component instances and no image fills. The existing 393 × 852 reference frames were retained.
 - Dependency remediation: scoped patched minimatch override clears the original three moderate audit entries; current npm audit reports zero. Expo's actual Android fingerprint API still succeeds. ESLint 9 is pinned for the Expo React plugin's declared compatibility; its maintenance limitation is documented.
 - User plans to test on this PC. Set up an Android emulator; two-physical-phone media measurements remain unavailable and must not be claimed as passed.
 
@@ -54,6 +56,7 @@ Remote: https://github.com/Hassaan-Ahmad906/SathChalo.git.
 - APP-01a: 3f3386386c76cd9c02f629f3e686a57514c9cf4d committed and pushed to develop; remote SHA verified; working tree was clean.
 - Draft PR #1 confirmed open: https://github.com/Hassaan-Ahmad906/SathChalo/pull/1 (develop → main). It is not merged. Keep it draft while native feasibility and remaining integrations are outstanding.
 - This documentation update records those confirmed external results. Its final SHA is available through git log and must also be pushed before handoff.
+- UI-02 compact-layout commit: see `git log` for its final SHA; push and remote verification are required before reporting the task complete.
 
 Local PC preview was started at http://localhost:8081 and returned HTTP 200 during this active session. It is a local development process, not hosted deployment or unattended monitoring. If it is no longer running, use npm.cmd run web from the project root.
 
