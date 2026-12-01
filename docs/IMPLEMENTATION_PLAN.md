@@ -51,3 +51,5 @@ No artificial commit splitting, fabricated authors/dates, force-pushes or teamma
 ## Deferred scope
 
 Saved preferences and personalization are stretch. Recurring rides, demand prediction, background/lock-screen calls, live tracking, payments, iOS and separate staff web dashboards are future work. User profile-photo uploads are not part of the approved baseline.
+
+VER-01b: upload admission and cleanup authorization completed locally; 17 SQL/crypto tests pass. Hosted migration deployment, HTTP upload and onboarding remain open.

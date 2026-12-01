@@ -90,3 +90,7 @@ Browser preview was verified after UI-04 and is currently paused to free memory 
 ## Next task
 
 Verify authorized ADB connection and its ABI before physical phone testing. For university verification, apply and verify both migrations in order through the authorized development Supabase project. Connect the tested encryption helper to an endpoint that verifies user authorization, validates actual file contents, and uploads under a server-owned request identifier before calling the submission transaction. Scoped staff review and mobile onboarding follow.
+
+## VER-01b Upload admission — 1 December 2026
+
+Local migration 20261201000300 adds server-generated upload IDs, account locking, a one-minute cooldown, five attempts/hour and five-minute expiry. Abort/finalize serialize with profile locks; cleanup is denied after submission, including when the HTTP caller did not receive its commit response. All 17 local database/crypto scenarios pass. Not applied to hosted Supabase. Next: authenticated HTTP endpoint, byte validation and safe Storage upload.

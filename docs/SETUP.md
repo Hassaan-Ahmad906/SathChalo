@@ -130,3 +130,7 @@ Use `npm.cmd run test:unit`, `npm.cmd run test:ui` and `npm.cmd run test:auth` f
 ## Synthetic pilot data
 
 Only fictional identities and documents. Document uploads must remain readable after compression to at most 500 KB. Keep identity, vehicle and message data out of source control. Current avatars are initials; adding profile-photo uploads requires an explicit scope/design decision.
+
+### Verification upload admission
+
+Apply migration `20261201000300_verification_upload_admission.sql` after the first two migrations. It replaces the public submission entrypoint with an admission-aware wrapper; the original transaction becomes private. Never deploy an upload endpoint without all three migrations. No client gains Storage access. Hosted migration execution still needs authenticated development-project access.

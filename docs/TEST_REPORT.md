@@ -177,3 +177,7 @@ Body copy, labels and field errors use 15 px text. Sign-in's verification and he
 ## VER-01a Server identity protection
 
 Four local tests exercise consent and input validation, randomized AES-GCM encryption, matching HMAC for equivalent normalized CNIC inputs, different HMAC for different inputs, and authentication failures when decrypting under another account or key version. Invalid or reused keys are rejected. All 14 checks pass when run together with the ten SQL tests. The tests use synthetic identities and dummy keys. The helper is not yet connected to an HTTP endpoint or deployed.
+
+## VER-01b Upload admission
+
+`npm.cmd run test:db`: 17/17 passed, including three new admission scenarios. These exercise API-role denial, foreign-account denial, cross-worker admission via database locks, cooldown/hourly budget, failed/expired attempt rejection, idempotent finalize, and cleanup refusal after commit. PGlite tests are local; live concurrency, JWT and hosted Storage remain unverified.

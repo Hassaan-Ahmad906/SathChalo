@@ -101,3 +101,7 @@ The document bucket and its metadata deny direct mobile access. Staff evidence v
 ## DEC-020 Private identity cryptography
 
 Normalize identifiers and require consent before sealing the payload. Use Web Crypto AES-256-GCM with a random 12-byte nonce and bind the authenticated UUID and encryption key version as additional data. Store the nonce, ciphertext and authentication tag together. Store the consent version and server timestamp inside the encrypted payload. A separate 32-byte key signs the normalized CNIC with a domain-separated HMAC-SHA-256 for server-only duplicate checking. Store keys in the server secret manager. Before rotating the HMAC key, plan to recompute the existing digests so duplicate detection stays consistent.
+
+## DEC-021 Verification upload lifecycle
+
+Admit one upload per account through a private database record before decoding or storing files. Generate its UUID on the server; clients cannot choose another applicant's object prefix. Retain failed attempts for the five/hour budget and enforce a one-minute cooldown. Lock the profile before the attempt in every lifecycle function. Abort must confirm cleanup is safe before deleting any objects; if its response is unavailable, retain files for reconciliation rather than risk deleting submitted evidence. A scheduled orphan/retention worker remains required before pilot release.
