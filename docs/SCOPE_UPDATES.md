@@ -1,0 +1,12 @@
+# Approved scope updates
+
+Recorded 1 December 2026 (Asia/Karachi). These explicit user instructions amend V4 where they differ; the original source documents remain preserved.
+
+- **Universities:** SathChalo targets university students across Pakistan. PUCIT is the project team's institution and a sample context, not a hardcoded eligibility rule. University/campus identity must be represented as data, with separate authorized reviewers and isolation at the correct university/campus boundary. Selecting an institution never grants student or staff approval. Public national targeting is not a claim that every institution is already onboarded or officially endorses the service. The synthetic pilot remains capped at 30 accounts, 50 rides and 100 bookings.
+- **Appearance:** Light, Dark and Use device setting are required. Reuse semantic colors and preserve text/control contrast. Keep theme choice separate from authentication or identity information.
+- **Spacing:** The existing Figma screen spacing is the reference. The user clarified that the implemented app became too compact. Preserve 16 px section gaps, 24 px page margins, readable labels and at least 48 px touch targets. Necessary indicated scrolling is preferable to squeezing components into a fixed viewport.
+- **Calls:** Center caller avatar/photo, name and call status. Support an image when a suitable profile image is supplied and initials when unavailable; never use verification evidence as a caller image. This instruction does not add a profile-photo upload workflow. Calling still requires the server authorization, participant acceptance, revocation and five-minute controls in V4.
+- **Google button:** Use official Google artwork and current button branding. A correct button appearance does not establish configured Google OAuth.
+- **Time:** The user reports roughly one and a half weeks remaining. Use a working ten-day plan; freeze features early enough to reserve the final two days for integration/security regression and APK/demo preparation. Keep all mandatory security and booking safeguards; no paid services or unapproved stretch features.
+
+Working priority order: native feasibility and authentication; database/RLS and private verification; ride lifecycle and atomic seats; maps/list fallback and matching; scoped chat/calls/notifications; ratings and minimum staff flows; regression and APK. Time-box provider setup and record actual blockers rather than marking an untested capability complete.

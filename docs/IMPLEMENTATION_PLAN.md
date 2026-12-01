@@ -2,6 +2,8 @@
 
 Baseline date: 30 November 2026 (Asia/Karachi). UI V1.0 is approved. This is the 14-day execution roadmap, not a claim of completed implementation. Schedule changes must be recorded rather than silently moving acceptance gates.
 
+Update on 1 December: the user has roughly ten days remaining. [SCOPE_UPDATES.md](SCOPE_UPDATES.md) adds Pakistan-wide institution targeting, dark/system appearance and centered caller identity. Use the existing Figma spacing; compact implementation overrides are superseded. Working plan: days 1–2 native/auth; 3–4 verification/schema/RLS; 5–6 rides/maps/atomic seats; 7–8 communication, matching and minimum staff/feedback with feature freeze; 9–10 security/integration regression, APK and synthetic demo. Dependencies and actual results determine readiness; do not claim this schedule is a delivery guarantee.
+
 ## First milestone: repository and native feasibility
 
 | Task | Acceptance criteria | Current state |

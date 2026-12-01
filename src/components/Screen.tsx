@@ -5,7 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import BackIcon from '../../assets/figma/chevron-left.svg';
 import { AppText } from '@/components/AppText';
 import { colors, spacing } from '@/theme/tokens';
-import { useCompactLayout } from '@/theme/useCompactLayout';
+import { useTheme } from '@/theme/ThemeProvider';
+import { AppearanceControl } from '@/components/AppearanceControl';
 
 type ScreenProps = {
   title: string;
@@ -17,14 +18,14 @@ type ScreenProps = {
 };
 
 export function Screen({ title, subtitle, children, footer, onBack, testID }: ScreenProps) {
-  const compact = useCompactLayout();
+  const { colors: palette } = useTheme();
   const [viewportHeight, setViewportHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
   const needsScroll = viewportHeight > 0 && contentHeight > viewportHeight + 1;
 
   return (
-    <SafeAreaView edges={['top', 'bottom']} style={styles.screen} testID={testID}>
-      <View style={[styles.header, compact && styles.compactHeader]}>
+    <SafeAreaView edges={['top', 'bottom']} style={[styles.screen, { backgroundColor: palette.canvas }]} testID={testID}>
+      <View style={styles.header}>
         <View style={[styles.titleRow, onBack && styles.titleRowWithBack]}>
           {onBack && (
             <Pressable
@@ -33,17 +34,18 @@ export function Screen({ title, subtitle, children, footer, onBack, testID }: Sc
               onPress={onBack}
               style={styles.back}
             >
-              <BackIcon />
+              <View style={{ backgroundColor: palette.iconCanvas, borderRadius: 12 }}><BackIcon /></View>
             </Pressable>
           )}
           <AppText variant="heading" style={styles.title}>{title}</AppText>
+          <AppearanceControl />
         </View>
         <AppText variant="caption" tone="muted">{subtitle}</AppText>
       </View>
       <ScrollView
         testID={testID ? `${testID}-content` : undefined}
         style={styles.scroll}
-        contentContainerStyle={[styles.content, compact && styles.compactContent]}
+        contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
         onContentSizeChange={(_width, height) => setContentHeight(height)}
@@ -55,7 +57,7 @@ export function Screen({ title, subtitle, children, footer, onBack, testID }: Sc
       >
         {children}
       </ScrollView>
-      {footer && <View style={[styles.footer, compact && styles.compactFooter]}>{footer}</View>}
+      {footer && <View style={[styles.footer, { backgroundColor: palette.canvas }]}>{footer}</View>}
     </SafeAreaView>
   );
 }
@@ -63,14 +65,11 @@ export function Screen({ title, subtitle, children, footer, onBack, testID }: Sc
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.canvas },
   header: { paddingHorizontal: spacing.lg, paddingBottom: spacing.md, gap: spacing.xs },
-  compactHeader: { paddingBottom: spacing.sm },
   titleRow: { flexDirection: 'row', alignItems: 'center', minHeight: 28, gap: spacing.xs },
   titleRowWithBack: { minHeight: 48 },
-  title: { flexShrink: 1 },
+  title: { flex: 1 },
   back: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   scroll: { flex: 1 },
   content: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.page, gap: spacing.lg },
-  compactContent: { gap: spacing.sm, paddingBottom: spacing.md },
   footer: { paddingHorizontal: spacing.page, paddingTop: spacing.md, paddingBottom: spacing.page, gap: spacing.sm },
-  compactFooter: { paddingTop: spacing.sm, paddingBottom: spacing.lg },
 });

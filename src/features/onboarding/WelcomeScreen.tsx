@@ -8,26 +8,27 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { useCompactLayout } from '@/theme/useCompactLayout';
+import { useTheme } from '@/theme/ThemeProvider';
 
-function WelcomeRoute({ compact }: { compact: boolean }) {
+function WelcomeRoute() {
+  const { colors: palette } = useTheme();
   const [width, setWidth] = useState(345);
-  const height = compact ? 144 : width * 285 / 345;
+  const height = width * 285 / 345;
   const scale = Math.min(width / 345, height / 285);
 
   return (
     <View
       accessible
       accessibilityRole="image"
-      accessibilityLabel="Illustrative route from Johar Town to PUCIT using public pickup points."
+      accessibilityLabel="Illustrative route to a university campus using public pickup points."
       onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
       style={[styles.map, { height }]}
     >
       <View style={[styles.mapCanvas, { left: (width - 345 * scale) / 2, transform: [{ scale }] }]}>
         <RouteIllustration />
       </View>
-      <AppText style={styles.mapLabels}>{'JOHAR TOWN                 PUCIT'}</AppText>
-      <View style={styles.caption}>
+      <AppText style={styles.mapLabels}>{'PICKUP AREA                 CAMPUS'}</AppText>
+      <View style={[styles.caption, { backgroundColor: palette.surface }]}>
         <AppText variant="caption" tone="muted">Illustrative route · public pickup points</AppText>
       </View>
     </View>
@@ -35,7 +36,7 @@ function WelcomeRoute({ compact }: { compact: boolean }) {
 }
 
 export function WelcomeScreen() {
-  const compact = useCompactLayout();
+  const { colors: palette } = useTheme();
   const router = useRouter();
   const openSignIn = () => router.push('/sign-in');
 
@@ -46,14 +47,14 @@ export function WelcomeScreen() {
       subtitle="YOUR CAMPUS. YOUR COMMUNITY."
       footer={<><Button label="Get started" onPress={openSignIn} /><Button label="I have an account" kind="ghost" onPress={openSignIn} /></>}
     >
-      <AppText variant={compact ? 'title' : 'display'}>{'A better way\nto campus.'}</AppText>
+      <AppText variant="display">{'A better way\nto campus.'}</AppText>
       <AppText tone="muted">{'Share the journey.\nMake the most of your commute.'}</AppText>
-      <WelcomeRoute compact={compact} />
+      <WelcomeRoute />
       <View style={styles.trust}>
-        <ShieldIcon />
+        <View style={{ backgroundColor: palette.iconCanvas, borderRadius: 12 }}><ShieldIcon /></View>
         <AppText variant="label" tone="brandDark" style={styles.trustCopy}>Verified students. Shared journeys.</AppText>
       </View>
-      <AppText tone="muted">A university carpooling community built around the journeys you already take.</AppText>
+      <AppText tone="muted">A carpooling community for university students across Pakistan.</AppText>
     </Screen>
   );
 }

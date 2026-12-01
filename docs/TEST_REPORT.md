@@ -111,3 +111,13 @@ Executed 1 December 2026. The first prebuild succeeded but reported the missing 
 | Android compilation / emulator | NOT RUN | Prebuild generates files only; missing toolchain prevents claiming APK/device success |
 
 The last browser suite passed 7/7 before this native-only configuration change. It was not repeated because no screen source changed afterward. Download cache and generated Android source are ignored; no secrets or real identity data were used.
+
+## UI-03: revised spacing, Google branding, themes and call review
+
+Executed 1 December 2026. TypeScript and lint exit 0. Final Chrome run: 11/11 passed, 35.9 seconds, exit 0. It covers original entry restrictions, readable 16 px input text and separated fields, full-size original assets, local Google logo and Google Sans font, visible actions with necessary scrolling, explicit dark/light choice, persisted browser preference, system appearance changes and centered caller/control interaction in the development-only review. Light/dark sign-in screenshots were visually inspected.
+
+An initial appearance test exposed that React Native Web did not emit aria-checked from accessibilityState alone. Explicit aria-checked was added; the full subsequent suite passed. Earlier automatic approval review hit a usage limit and executed no browser checks; after its reset time passed, the review/test command succeeded. No bypass was used.
+
+Figma readback confirms centered avatar x=196.5 in all five 393 px voice frames, preserving 16 px spacing. The active voice screen remains editable (33 descendants, including eight instances) with no image fills. Dark palette has 16 existing semantic values plus a dedicated on-brand token; a contrast defect in the first dark reference was corrected and its final render inspected. No existing light-screen spacing was changed.
+
+Android Studio installation and bundled Java were inspected. emulator -accel-check exits 0 and reports WHPX usable. ADB, android-37 platform and build-tools 37.0.0 are not yet installed; compilation/device execution remain NOT RUN. Browser call-control changes are local preview state and do not test WebRTC, tokens, camera/microphone permissions or media revocation. Native appearance persistence remains NOT RUN.

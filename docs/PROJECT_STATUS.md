@@ -6,6 +6,8 @@ Last updated: 1 December 2026 (Asia/Karachi).
 
 PHASE 2 — DEVELOPMENT AUTHORIZED. Initial repository and Android feasibility milestone is in progress.
 
+Latest approved scope and remaining-time changes are recorded in [SCOPE_UPDATES.md](SCOPE_UPDATES.md). Target universities across Pakistan; PUCIT is a sample/team institution. Dark/system appearance is required. Preserve Figma spacing in code; center caller identity.
+
 ## UI approval record
 
 - User approval: `sure design is approved startdvelopemnt`
@@ -38,6 +40,11 @@ PHASE 2 — DEVELOPMENT AUTHORIZED. Initial repository and Android feasibility m
 
 ## In progress / inputs needed
 
+- UI-03: implemented Figma-based spacing, full-size headings/artwork, official Google artwork/typeface, Light/Dark/System appearance and a centered voice-call design review. TypeScript/lint pass; 11/11 Chrome scenarios pass in 35.9 seconds. Preference persists in browser; native preference persistence and native runtime appearance are unverified. The development-only call review does not connect media or authorize a user.
+- Figma follow-up: five voice-call states now center caller identity; existing 16 px spacing and prototype links retained. Semantic Dark mode added, with a dedicated on-brand contrast token and editable sign-in reference 56:202. Existing light screens retain their spacing.
+- Supabase: user created/configured a project and filled both public values in the ignored .env; only presence was checked. SDK was downloaded in the preceding task, but authenticated sign-in is not yet implemented or verified. A synthetic staff-provisioned test account was requested for manual testing; no password was requested in chat.
+- Android Studio is now installed (2026.2.2 product metadata), with bundled Java 25.0.4.1. Its SDK directory now exists with emulator/licences; emulator acceleration reports WHPX installed and usable. ADB, command-line tools, platform android-37 and build-tools 37.0.0 are still absent at the last check. No APK has compiled or run.
+
 - BASE-01: completed and pushed as 254408e6c0e5209c1409c565d7d9c333a9c099bd; baseline documentation, source/configuration review and ignore checks passed.
 - GIT-01: user explicitly authorized a new repository; created https://github.com/Hassaan-Ahmad906/SathChalo and confirmed private visibility. Existing Git Credential Manager authentication succeeded without exposing credentials.
 - Branch policy: use the proposed develop branch with pull requests into main; no different preference was supplied.
@@ -60,7 +67,7 @@ Remote: https://github.com/Hassaan-Ahmad906/SathChalo.git.
 - UI-02: 337ce8e182028d1e0b11eda5fda08bdde33072b6 pushed to develop; remote SHA verified. Main remains at the stable baseline and PR #1 remains draft.
 - ENV-01a configuration commit: see `git log` for its final SHA; push and remote verification are required before reporting this slice complete.
 
-Local PC preview was started at http://localhost:8081 and returned HTTP 200 during this active session. It is a local development process, not hosted deployment or unattended monitoring. If it is no longer running, use npm.cmd run web from the project root.
+Local PC preview was restarted in watch mode on http://localhost:8083 after the UI-03 changes. Verify its HTTP response before each handoff. It is a local development process, not hosted deployment or unattended monitoring. Use npm.cmd run web -- --port 8083 if it is stopped. The call-layout review path is /design-review/voice-call in development builds only.
 
 ## Next task
 

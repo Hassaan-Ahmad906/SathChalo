@@ -8,24 +8,30 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
 import { colors } from '@/theme/tokens';
+import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Manrope_700Bold });
+  return <ThemeProvider><RootNavigator /></ThemeProvider>;
+}
+
+function RootNavigator() {
+  const { colors: palette, dark } = useTheme();
+  const [loaded, error] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Manrope_700Bold, GoogleSans_500Medium: require('../assets/fonts/GoogleSans-Medium.ttf') });
 
   if (error) {
-    return <View style={styles.loading}><AppText>Unable to load SathChalo. Please restart the app.</AppText></View>;
+    return <View style={[styles.loading, { backgroundColor: palette.canvas }]}><AppText>Unable to load SathChalo. Please restart the app.</AppText></View>;
   }
 
   if (!loaded) {
-    return <View style={styles.loading}><ActivityIndicator accessibilityLabel="Loading SathChalo" color={colors.brand} /></View>;
+    return <View style={[styles.loading, { backgroundColor: palette.canvas }]}><ActivityIndicator accessibilityLabel="Loading SathChalo" color={palette.brand} /></View>;
   }
 
   return (
     <SafeAreaProvider>
-      <View style={styles.page}>
-        <View style={styles.app}>
-          <StatusBar style="dark" />
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.canvas } }} />
+      <View style={[styles.page, { backgroundColor: palette.line }]}>
+        <View style={[styles.app, { backgroundColor: palette.canvas }]}>
+          <StatusBar style={dark ? 'light' : 'dark'} />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.canvas } }} />
         </View>
       </View>
     </SafeAreaProvider>

@@ -1,5 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
+const port = Number(process.env.SATHCHALO_TEST_PORT ?? 8091);
+if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid UI test port.');
+const baseURL = `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: './tests/ui',
   fullyParallel: false,
@@ -7,7 +11,7 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 10_000 },
   use: {
-    baseURL: 'http://127.0.0.1:8081',
+    baseURL,
     viewport: { width: 393, height: 852 },
     browserName: 'chromium',
     channel: 'chrome',
@@ -15,10 +19,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: 'npm run web -- --port 8081',
-    url: 'http://127.0.0.1:8081',
+    command: `npm run web -- --port ${port}`,
+    url: baseURL,
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { CI: '1', EXPO_NO_TELEMETRY: '1' },
+    env: { CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_PUBLIC_SUPABASE_URL: '', EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: '' },
   },
 });

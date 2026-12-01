@@ -8,7 +8,7 @@ test('welcome preserves the approved assets and opens sign-in', async ({ page })
   const productFont = await page.getByText('SathChalo', { exact: true }).evaluate((element) => getComputedStyle(element).fontFamily);
   expect(productFont).toContain('Manrope_700Bold');
 
-  const illustration = page.getByRole('img', { name: 'Illustrative route from Johar Town to PUCIT using public pickup points.' });
+  const illustration = page.getByRole('img', { name: 'Illustrative route to a university campus using public pickup points.' });
   await expect(illustration).toBeVisible();
   const bounds = await illustration.boundingBox();
   expect(bounds?.width).toBeCloseTo(345, 0);
@@ -75,20 +75,66 @@ test('a smaller viewport keeps the entry actions reachable without horizontal ov
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
 });
 
-test('compact entry screens fit a short phone without unnecessary vertical scrolling', async ({ page }) => {
+test('entry screens preserve comfortable spacing and visible actions on a short phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeInViewport({ ratio: 1 });
   const welcomeContent = page.getByTestId('screen-welcome-content');
-  await expect.poll(() => welcomeContent.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
+  expect(await welcomeContent.locator(':scope > div').first().evaluate((element) => Number.parseFloat(getComputedStyle(element).rowGap))).toBeGreaterThanOrEqual(16);
   await page.screenshot({ path: '.cache/ui/welcome-320.png' });
 
   await page.getByRole('button', { name: 'Get started', exact: true }).click();
   const signInContent = page.getByTestId('screen-sign-in-content');
-  await expect.poll(() => signInContent.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
+  const email = page.getByLabel('Account email', { exact: true });
+  const password = page.getByLabel('Password', { exact: true });
+  expect(await email.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(16);
+  const emailBounds = await email.boundingBox();
+  const passwordBounds = await password.boundingBox();
+  expect(passwordBounds!.y - emailBounds!.y - emailBounds!.height).toBeGreaterThanOrEqual(20);
+  await page.getByRole('button', { name: 'Need account access?', exact: true }).scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: 'Need account access?', exact: true })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeInViewport({ ratio: 1 });
   await page.screenshot({ path: '.cache/ui/sign-in-320.png' });
+  expect(await signInContent.evaluate((element) => getComputedStyle(element).overflowY)).not.toBe('hidden');
+});
+
+test('Google sign-in uses local official artwork, Google Sans and a neutral boundary', async ({ page }) => {
+  await page.goto('/sign-in');
+  const google = page.getByRole('button', { name: 'Continue with Google', exact: true });
+  await expect(google).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  await expect(google.locator('img')).toHaveCount(1);
+  const image = google.locator('img');
+  expect(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true);
+  expect((await image.boundingBox())?.width).toBe(20);
+  const label = google.getByText('Continue with Google', { exact: true });
+  expect(await label.evaluate((element) => getComputedStyle(element).fontFamily)).toContain('GoogleSans_500Medium');
+  expect(await google.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe('rgb(255, 255, 255)');
+  expect((await google.boundingBox())?.height).toBeGreaterThanOrEqual(48);
+});
+
+test('appearance supports explicit dark/light choices and remembers the preference', async ({ page }) => {
+  await page.goto('/sign-in');
+  await page.getByRole('button', { name: 'Appearance', exact: true }).click();
+  await page.getByRole('radio', { name: 'Dark', exact: true }).click();
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await page.reload();
+  await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await page.screenshot({ path: '.cache/ui/sign-in-dark.png' });
+  await page.getByRole('button', { name: 'Appearance', exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toHaveAttribute('aria-checked', 'true');
+  await page.getByRole('radio', { name: 'Light', exact: true }).click();
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(244, 247, 245)');
+});
+
+test('system appearance responds to the device setting', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect(page.getByTestId('screen-welcome')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(page.getByTestId('screen-welcome')).toHaveCSS('background-color', 'rgb(244, 247, 245)');
 });
 
 test('a keyboard-sized viewport allows necessary scrolling while keeping the action visible', async ({ page }) => {

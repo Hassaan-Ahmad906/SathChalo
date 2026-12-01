@@ -8,12 +8,13 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Field } from '@/components/Field';
 import { InfoBanner } from '@/components/InfoBanner';
+import { GoogleSignInButton } from '@/components/GoogleSignInButton';
 import { Screen } from '@/components/Screen';
 import { colors, radii, spacing } from '@/theme/tokens';
-import { useCompactLayout } from '@/theme/useCompactLayout';
+import { useTheme } from '@/theme/ThemeProvider';
 
 export function SignInScreen() {
-  const compact = useCompactLayout();
+  const { colors: palette } = useTheme();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -38,19 +39,19 @@ export function SignInScreen() {
       onBack={() => router.canGoBack() ? router.back() : router.replace('/')}
       footer={<Button label="Sign in" onPress={signIn} />}
     >
-      <AppText variant={compact ? 'heading' : 'title'}>{compact ? 'Good journeys start here.' : 'Good journeys\nstart here.'}</AppText>
-      <InfoBanner title="Student access is verified" compact={compact}>{compact ? 'University review is required before rides and messages unlock.' : 'Signing in creates your account. University review is required before rides and messages unlock.'}</InfoBanner>
-      <Button label="Continue with Google" kind="secondary" onPress={() => setNotice('Sign-in is temporarily unavailable. Please try again later.')} />
+      <AppText variant="title">{'Good journeys\nstart here.'}</AppText>
+      <InfoBanner title="Student access is verified">University review is required before rides and messages unlock.</InfoBanner>
+      <GoogleSignInButton onPress={() => setNotice('Sign-in is temporarily unavailable. Please try again later.')} />
       <AppText variant="caption" tone="muted">Or use a staff-provisioned account</AppText>
       <Field label="Account email" placeholder="student.demo@example.edu" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" />
       <Field label="Password" value={password} onChangeText={setPassword} error={passwordError} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" onSubmitEditing={signIn} returnKeyType="go" />
-      <Pressable accessibilityRole="button" accessibilityLabel="Need account access?" onPress={() => setNotice('Contact an authorized university reviewer for account access or recovery.')} style={[styles.support, compact && styles.compactSupport]}>
-        <LockIcon />
+      <Pressable accessibilityRole="button" accessibilityLabel="Need account access?" onPress={() => setNotice('Contact an authorized university reviewer for account access or recovery.')} style={[styles.support, { backgroundColor: palette.surface }]}>
+        <View style={{ backgroundColor: palette.iconCanvas, borderRadius: 12 }}><LockIcon /></View>
         <View style={styles.supportCopy}>
           <AppText variant="label">Need account access?</AppText>
-          {!compact && <AppText variant="caption" tone="muted">Staff-assisted recovery is available.</AppText>}
+          <AppText variant="caption" tone="muted">Staff-assisted recovery is available.</AppText>
         </View>
-        <ArrowIcon />
+        <View style={{ backgroundColor: palette.iconCanvas, borderRadius: 12 }}><ArrowIcon /></View>
       </Pressable>
       {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
     </Screen>
@@ -59,6 +60,5 @@ export function SignInScreen() {
 
 const styles = StyleSheet.create({
   support: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, minHeight: 74, borderRadius: radii.control, backgroundColor: colors.surface },
-  compactSupport: { minHeight: 48, padding: spacing.sm, gap: spacing.sm },
   supportCopy: { flex: 1, gap: spacing.xs },
 });

@@ -2,6 +2,7 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { colors, radii, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/ThemeProvider';
 
 type ButtonProps = {
   label: string;
@@ -11,6 +12,7 @@ type ButtonProps = {
 };
 
 export function Button({ label, onPress, kind = 'primary', disabled = false }: ButtonProps) {
+  const { colors: palette } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -21,12 +23,13 @@ export function Button({ label, onPress, kind = 'primary', disabled = false }: B
         styles.button,
         styles[kind],
         disabled && styles.disabled,
+        { backgroundColor: disabled ? palette.line : kind === 'primary' ? palette.brand : kind === 'secondary' ? palette.tint : palette.surface },
         pressed && !disabled && styles.pressed,
       ]}
     >
       <AppText
         variant="label"
-        tone={disabled ? 'muted' : kind === 'primary' ? 'surface' : 'brand'}
+        tone={disabled ? 'muted' : kind === 'primary' ? 'onBrand' : 'brandDark'}
         style={styles.label}
       >
         {label}

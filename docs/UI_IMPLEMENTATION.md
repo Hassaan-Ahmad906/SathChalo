@@ -34,6 +34,8 @@ Content scrolls above persistent actions only when its measured height exceeds t
 
 ## Compact layout feedback — 1 December 2026
 
+**Superseded by the user's later clarification:** the Figma screens have correct spacing; the app became too compact. UI-03 restores 16 px content gaps and 24 px page margins, original headings and proportional artwork. Do not reduce normal layouts to force zero scrolling. The following compact-layout record is historical evidence of UI-02, not the current implementation rule.
+
 The user requested compact screens without ambiguous scrolling. This rule applies to future screens as they are implemented:
 
 - Keep one clear purpose per screen and primary actions visible; split long forms into focused steps.
@@ -61,3 +63,11 @@ TypeScript, Expo lint, web export, Expo Doctor 20/20 and the five Chrome UI test
 UI-02 adds two responsive layout scenarios; the updated seven-test Chrome suite, TypeScript and lint pass. Compact screenshots were visually inspected at 320 × 640. The updated Figma review guide was read back and rendered without clipped text.
 
 Android build and emulator/device execution remain blocked until the local Android toolchain is configured. The user's available test environment is this PC; two-physical-phone communication quality remains unverified.
+
+## UI-03: spacing, appearance and caller identity
+
+Light/Dark/Use device setting apply through a shared semantic palette. The Theme control opens accessible appearance choices; the preference is saved separately from credentials (browser storage or native SecureStore). Browser checks verify explicit choices, reload persistence and system changes. Native persistence remains untested. Static original icons retain a light backing when necessary for contrast; their SVG geometry is unchanged.
+
+GoogleSignInButton uses Google's unmodified gradient G and locally bundled Google Sans Medium, with a neutral white button boundary. It is a custom native control conforming to the published Google branding rules; no Google SDK-rendered widget or functioning OAuth is claimed.
+
+VoiceCallView centers avatar/name/status and separates large mute/speaker/end controls. It accepts an HTTPS profile-image URI with initials fallback; no identity-document image is used. /design-review/voice-call provides an explicitly labelled development-only layout preview with local control states, not a connected call. Original call icons are exported from Figma at 24 × 24. Figma's five voice states were centered and a semantic Dark mode plus editable sign-in reference was added at [56:202](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=56-202).
