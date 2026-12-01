@@ -150,3 +150,16 @@ The updated x86_64 debug APK is at `.cache/android/SathChalo-debug-x86_64.apk` a
 Test sequence: sign in → Student verification → save profile/Continue → enter fictitious private details → choose synthetic evidence photos → confirm address → review photos and tick accuracy/consent → submit → expect Review in progress. Rides remain locked. Refresh after an uncertain result; do not repeatedly submit. The native full flow is still pending the user's local sign-in. For a phone, enable USB debugging, connect/authorize it and run `npm.cmd run android:check`; detect its ABI before building a matching APK. The current APK is for the x86_64 emulator.
 
 Run native builds and browser suites sequentially on this PC. The first concurrent run exhausted available RAM. Generated native code, tools, APKs, temporary photos and test traces remain ignored. Staff review, large-image performance, local crash cleanup and server retention/reconciliation still need validation before pilot release.
+
+## Hosted migration record
+
+| Order | Migration | Deployment evidence |
+| --- | --- | --- |
+| 1 | 20261201000100_university_profile_foundation.sql | User-reported setup; catalog/RLS/grants verified 2 December. |
+| 2 | 20261201000200_private_student_verification.sql | User-reported setup; private bucket/schema and server RPC grants verified 2 December. |
+| 3 | 20261201000300_verification_upload_admission.sql | User-reported setup; admission/abort functions and restrictive Storage policies verified 2 December. |
+| 4 | 20261202000100_scoped_student_review.sql | Applied by authenticated CLI db query on 2 December; five review security flags passed. |
+
+These SQL Editor/query deployments do not establish CLI migration-history synchronization. Do not rerun successful CREATE migrations or run db push over this existing schema without reconciling deployment history first. No student decision or staff assignment was created by migration 4. Repeat its configuration-only check with `supabase db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/staff-review-security.sql --output json` using the pinned CLI command format above.
+
+Staff API/UI are the next step. A separate confirmed synthetic reviewer account and approved campus scope will be needed for live tests; its password and TOTP seed stay in local app/provider setup. Do not assign the student's account to review itself or grant authenticated EXECUTE on the review function to bypass the pending staff endpoint. The endpoint must verify JWT AAL2 before passing the trusted MFA result.

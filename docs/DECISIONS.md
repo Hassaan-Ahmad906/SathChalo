@@ -131,3 +131,9 @@ Require fresh accuracy/consent after edits and fresh address confirmation after 
 ## DEC-026 Serialized checks on the development PC
 
 This 16 GB Windows machine reached 243 MB free RAM when Studio sync, native compilation, emulator, Metro and browser tests ran together. Build first, then browser checks, then reopen the emulator/Studio for native integration. Pause only verified project processes, preserve app data and reopen the requested preview. Keep native builds for dependency/configuration changes; ordinary JS changes use Metro. No cloud build or paid hardware/service was introduced.
+
+## DEC-027 Scoped atomic review
+
+Expose no client review RPC. A trusted endpoint must verify the reviewer and AAL2, then invoke the restricted transaction with that derived identity/assurance result. The transaction rechecks the active campus-specific university-admin assignment and catalog, denies self-review and cross-campus access, locks authorization rows during the decision and atomically updates profile/request/decision/audit. A system-admin assignment manages authority rather than automatically reading private identities across campuses. Use fixed actionable rejection codes, mapped to student-facing text, and log only codes. Confirm identity consistency, enrollment, email, address evidence, current card and readability explicitly; do not imply a paid/official identity-registry check. Set expiry from authorized enrollment/card records, not a hardcoded promise of permanent approval.
+
+Record a 30-day raw-evidence deletion deadline and an appeal-hold field. This records retention eligibility only; a separately authorized cleanup worker must perform and audit deletion before pilot release. Idempotent operation IDs cannot override a completed decision, and role revocation still applies to retries.
