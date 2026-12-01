@@ -19,6 +19,7 @@
     "test:ui": "playwright test",
     "test:auth": "playwright test --config playwright.auth.config.ts",
     "test:unit": "node --test tests/unit/auth-boundaries.test.cjs",
+    "test:db": "node --test supabase/tests/profile-policies.test.mjs",
     "check:supabase": "node --env-file-if-exists=.env scripts/check-supabase.mjs"
   },
   "dependencies": {
@@ -50,6 +51,7 @@
     }
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
     "@playwright/test": "1.65.1",
     "@types/node": "24.19.4",
     "@types/react": "19.3.0",

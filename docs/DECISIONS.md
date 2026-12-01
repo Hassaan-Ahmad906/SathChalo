@@ -85,3 +85,9 @@ The latest user review requests hidden scrollbars, fewer repeated instructions a
 ## DEC-017: project-local Windows Android toolchain
 
 Use a checksum-verified, ignored Microsoft JDK 17 for React Native's jvmToolchain(17). Studio's JBR 25 can run Gradle 9.4.1 but does not satisfy that compiler requirement. Keep global Java/PATH unchanged. The Windows runner selects local tool paths, supplies Studio's local Java configuration and aligns generated daemon criteria to installed Java 17; criteria override JAVA_HOME. Keep generated Android files, SDK/JDK downloads and binaries out of Git. Use native Metro port 8084 separately from browser 8083. Serialize IDE sync and terminal builds to avoid build-logic locks; on this 16 GB PC pause idle project services when needed for emulator memory. This is local Android setup, with no cloud build subscription or paid service.
+
+## DEC-018 University profile access
+
+Treat university and campus as a linked data pair. Owners can edit only draft or rejected profiles. Authenticated clients can write profile fields but have no write grants for approval, staff assignments or audit records. The verified roll-number index applies at approval within a campus. Drafts can share an unverified number so one account cannot reserve a number or discover an existing applicant through a uniqueness error. Staff review, document handling and server-side CNIC deduplication remain separate work.
+
+Run policy tests against a fresh in-memory PostgreSQL instance with [PGlite](https://pglite.dev/docs/about), pinned as a development dependency. The fixture recreates the API roles and trusted auth claims for SQL tests. Validate JWT and API behavior against Supabase separately before pilot use.

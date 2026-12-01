@@ -33,6 +33,7 @@ npm.cmd run lint
 npm.cmd run test:ui
 npm.cmd run test:auth
 npm.cmd run test:unit
+npm.cmd run test:db
 npm.cmd run check:supabase
 npm.cmd run export:web
 ```
