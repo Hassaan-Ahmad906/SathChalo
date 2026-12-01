@@ -4,7 +4,7 @@ Last updated: 1 December 2026 (Asia/Karachi).
 
 ## Current phase
 
-PHASE 2 — DEVELOPMENT AUTHORIZED. Initial repository and Android feasibility milestone is in progress.
+PHASE 2 — DEVELOPMENT AUTHORIZED. Native entry/authentication is working; private verification backend and onboarding are the active milestone.
 
 Latest approved scope and remaining-time changes are recorded in [SCOPE_UPDATES.md](SCOPE_UPDATES.md). Target universities across Pakistan; PUCIT is a sample/team institution. Dark/system appearance is required. Preserve Figma spacing in code; center caller identity.
 
@@ -89,8 +89,14 @@ Browser preview was verified after UI-04 and is currently paused to free memory 
 
 ## Next task
 
-Verify authorized ADB connection and its ABI before physical phone testing. For university verification, apply and verify both migrations in order through the authorized development Supabase project. Connect the tested encryption helper to an endpoint that verifies user authorization, validates actual file contents, and uploads under a server-owned request identifier before calling the submission transaction. Scoped staff review and mobile onboarding follow.
+Follow [Supabase verification setup](SUPABASE_VERIFICATION_SETUP.md) to apply all three migrations in order and deploy the endpoint through local provider authentication. The user requested setup guidance. No hosted migration or endpoint deployment has occurred. Complete mobile profile/evidence onboarding and scoped MFA staff review next; an authenticated account still has no ride privileges. Verify authorized ADB connection and ABI before physical phone testing. Metro and the emulator were restarted for this handoff; app launch returned Status: ok.
 
 ## VER-01b Upload admission — 1 December 2026
 
 Local migration 20261201000300 adds server-generated upload IDs, account locking, a one-minute cooldown, five attempts/hour and five-minute expiry. Abort/finalize serialize with profile locks; cleanup is denied after submission, including when the HTTP caller did not receive its commit response. All 17 local database/crypto scenarios pass. Not applied to hosted Supabase. Next: authenticated HTTP endpoint, byte validation and safe Storage upload.
+
+## VER-01c Authenticated evidence endpoint — 1 December 2026
+
+The Edge endpoint verifies bearer tokens online with getUser, derives the account ID on the server, accepts bounded multipart input, requires consent and all applicable document sides, encrypts identity, admits a server-owned upload, validates real JPEG/PNG contents, removes metadata and uploads only to the private bucket. Safe abort authorization precedes cleanup; ambiguous commits retain evidence. Errors expose no duplicate-identity detail. Exact function dependencies have an isolated Deno configuration and integrity lock. A key preparation script writes only to ignored local storage, never prints values and preserves existing keys.
+
+Local validation: 27 database/crypto/image/HTTP scenarios passed under Node; the ten image/HTTP scenarios also passed under Deno 2.9.6. Edge entrypoint type check and server lint passed after correcting an inferred origin-list type and moving imports into the function configuration. App TypeScript/lint and four auth boundary tests passed. Dependency audit: zero vulnerabilities. Hosted performance, live policies/Storage, reconciliation/30-day retention, staff review and mobile onboarding remain open. VER-01b was pushed as 406323c12f13bb12f44c1682e31360257f88275d.

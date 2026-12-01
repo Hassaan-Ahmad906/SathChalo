@@ -1,0 +1,6 @@
+project_id = "sathchalo"
+
+# JWTs are validated online with auth.getUser by this endpoint. This also supports
+# projects using asymmetric JWT signing keys; no request is trusted via decoding.
+[functions.submit-student-verification]
+verify_jwt = false

@@ -4,6 +4,7 @@ const uuidFormat = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 
 function addressText(value, maxLength, optional = false) {
   if (optional && (value == null || value === '')) return undefined;
+  // deno-lint-ignore no-control-regex -- Deliberately reject control characters in an address.
   if (typeof value !== 'string' || /[\x00-\x1f\x7f]/.test(value)) throw new TypeError('Enter a valid residential address.');
   const clean = value.trim();
   if (clean.length < 2 || clean.length > maxLength) throw new TypeError('Enter a valid residential address.');

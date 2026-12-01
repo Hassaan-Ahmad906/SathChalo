@@ -117,10 +117,10 @@ Use `npm.cmd run test:unit`, `npm.cmd run test:ui` and `npm.cmd run test:auth` f
 - [x] UI approval recorded with Figma baseline.
 - [x] Node, npm, Git and Java inspected.
 - [x] Private repository created, branch policy recorded and baseline pushed.
-- [ ] Android Studio/SDK/JDK 17 ready and device recognized.
+- [x] Android Studio/SDK/JDK 17 ready and emulator testing performed; USB phone authorization remains pending.
 - [x] Android package ID recorded: pk.edu.sathchalo.app; OAuth/Firebase are not configured.
 - [x] Dependency versions locked; Node/browser checks available.
-- [ ] Native Android build proven.
+- [x] Native x86_64 debug Android build installed and tested on emulator.
 - [ ] Supabase free eligibility, auth and private policies verified.
 - [ ] Restricted MapTiler key, attribution and routing entitlement verified.
 - [ ] LiveKit free eligibility, tokens, limits and two-phone media verified.
@@ -134,3 +134,7 @@ Only fictional identities and documents. Document uploads must remain readable a
 ### Verification upload admission
 
 Apply migration `20261201000300_verification_upload_admission.sql` after the first two migrations. It replaces the public submission entrypoint with an admission-aware wrapper; the original transaction becomes private. Never deploy an upload endpoint without all three migrations. No client gains Storage access. Hosted migration execution still needs authenticated development-project access.
+
+Use the [step-by-step verification setup guide](SUPABASE_VERIFICATION_SETUP.md) for SQL Editor, CLI login, ignored server key preparation and Edge deployment. Local key preparation has already created the ignored file without printing values; rerunning safely retains it. The guide uses exact CLI versions checked against the npm registry. No hosted deployment has been performed by this session.
+
+At the VER-01c handoff, Metro was restarted on port 8084, the configured Android 37 AVD booted, ADB forwarding was restored and the installed app launch returned Status: ok. No authorized USB phone was connected. The backend changes do not add a mobile upload screen yet; the installed preview continues to show the existing entry/authentication UI.

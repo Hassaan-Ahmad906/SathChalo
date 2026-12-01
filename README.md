@@ -53,3 +53,5 @@ Use the approved no-cost services and verify current eligibility before setup. N
 Use `develop` with pull requests into `main`. The initial documentation baseline seeds both branches in the new empty repository; subsequent changes go through develop and PR review. Each completed logical task must be reviewed, validated, documented, committed and immediately pushed before the next task is marked complete.
 
 Never put secrets or actual student documents in Git, chat, screenshots or logs. `.env.example` contains only empty public-client configuration fields. Configure server-only secrets in the provider's secret manager when that integration is reached.
+
+Student verification backend setup: [Supabase development setup guide](docs/SUPABASE_VERIFICATION_SETUP.md). Three local migrations and an authenticated upload endpoint are implemented and locally tested; hosted deployment, onboarding and staff review remain open.

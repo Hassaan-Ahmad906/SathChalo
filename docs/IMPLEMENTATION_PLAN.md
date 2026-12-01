@@ -53,3 +53,5 @@ No artificial commit splitting, fabricated authors/dates, force-pushes or teamma
 Saved preferences and personalization are stretch. Recurring rides, demand prediction, background/lock-screen calls, live tracking, payments, iOS and separate staff web dashboards are future work. User profile-photo uploads are not part of the approved baseline.
 
 VER-01b: upload admission and cleanup authorization completed locally; 17 SQL/crypto tests pass. Hosted migration deployment, HTTP upload and onboarding remain open.
+
+VER-01c: authenticated evidence HTTP endpoint completed locally with bounded image validation, encrypted identity and safe Storage cleanup. Node 27/27; Deno image/HTTP 10/10; app/server static checks pass. Development Supabase setup guide prepared at the user's request. Next: hosted deployment/validation, mobile profile/evidence onboarding, scoped MFA staff review and retention/reconciliation before pilot use.
