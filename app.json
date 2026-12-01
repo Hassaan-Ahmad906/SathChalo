@@ -21,7 +21,9 @@
       },
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE"
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
       ],
       "softwareKeyboardLayoutMode": "resize"
     },
@@ -35,6 +37,7 @@
       "expo-font",
       "expo-secure-store",
       "expo-status-bar",
+      ["expo-image-picker", { "photosPermission": "Choose verification photos to submit privately to your university.", "cameraPermission": "Take verification photos for your university review.", "microphonePermission": false }],
       "./plugins/withWindowsNativeBuild.cjs"
     ],
     "experiments": {

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -32,21 +32,25 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
   const [loading, setLoading] = useState(true), [campusLoading, setCampusLoading] = useState(false);
   const [loadError, setLoadError] = useState(false), [campusError, setCampusError] = useState(false);
   const [busy, setBusy] = useState(false), [attempted, setAttempted] = useState(false), [notice, setNotice] = useState('');
-  const [reload, setReload] = useState(0);
   const [campusReload, setCampusReload] = useState(0);
+  const requestGeneration = useRef(0);
   const pending = useRef(false), mounted = useRef(true);
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
-  useEffect(() => {
-    let active = true;
+  const refreshProfile = useCallback(() => {
+    const generation = ++requestGeneration.current;
+    const current = () => mounted.current && requestGeneration.current === generation;
+    setLoading(true); setLoadError(false);
     void loadProfile(client, accountId).then((data) => {
-      if (!active) return;
+      if (!current()) return;
       setUniversities(data.universities); setProfile(data.profile);
       setFullName(data.profile?.full_name ?? ''); setRoll(data.profile?.student_no ?? '');
       setCampusLoading(!!data.profile?.university_id);
+      setCampuses([]); setCampusError(false); setCampusReload((value) => value + 1);
       setUniversity(data.profile?.university_id ?? ''); setCampus(data.profile?.campus_id ?? '');
-    }).catch(() => { if (active) setLoadError(true); }).finally(() => { if (active) setLoading(false); });
-    return () => { active = false; };
-  }, [client, accountId, reload]);
+    }).catch(() => { if (current()) setLoadError(true); }).finally(() => { if (current()) setLoading(false); });
+    return () => { requestGeneration.current += 1; };
+  }, [client, accountId]);
+  useFocusEffect(refreshProfile);
   useEffect(() => {
     let active = true;
     if (!university) return;
@@ -56,6 +60,7 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
   }, [client, university, campusReload]);
   const editable = !profile || ['draft', 'rejected'].includes(profile.verification_status);
   const draft = { full_name: fullName, student_no: roll, university_id: university, campus_id: campus };
+  const saved = !!profile && profile.full_name === fullName.trim() && profile.student_no === roll.trim() && profile.university_id === university && profile.campus_id === campus;
   const errors = validateProfile(draft);
   async function save() {
     if (pending.current || loading || loadError || !editable) return;
@@ -69,13 +74,14 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
       if (mounted.current) setNotice('Your profile could not be saved. Reload and try again, or contact your university reviewer.');
     } finally { pending.current = false; if (mounted.current) setBusy(false); }
   }
-  return <Screen testID="screen-student-profile" title="Your student profile" subtitle="STUDENT VERIFICATION · PROFILE" onBack={() => router.replace('/account-support')} footer={
+  return <Screen testID="screen-student-profile" title="Your student profile" subtitle="STUDENT VERIFICATION · 1 OF 5" onBack={() => router.dismissTo('/account-support')} footer={
     loadError || campusError ? <Button label="Try again" onPress={() => {
       setNotice('');
-      if (loadError) { setLoading(true); setLoadError(false); setReload((value) => value + 1); }
+      if (loadError) refreshProfile();
       else { setCampusLoading(true); setCampusError(false); setCampusReload((value) => value + 1); }
     }} />
-      : editable && <Button label={busy ? 'Saving…' : 'Save profile'} disabled={loading || busy || campusLoading || !universities.length || !campuses.some((row) => row.id === campus && row.university_id === university)} onPress={() => void save()} />
+      : !editable ? <Button label="View verification status" onPress={() => router.push('/verification/complete')} />
+      : <Button label={busy ? 'Saving…' : saved ? 'Continue' : 'Save profile'} disabled={loading || busy || campusLoading || !universities.length || !campuses.some((row) => row.id === campus && row.university_id === university)} onPress={() => saved ? router.push('/verification/complete') : void save()} />
   }>
     {loading ? <ActivityIndicator accessibilityLabel="Loading student profile" color={colors.brand} /> : loadError ?
       <InfoBanner title="Profile unavailable">{unavailableMessage}</InfoBanner> : <>
@@ -91,8 +97,8 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
       <SelectionField label="Campus" options={campuses.map((row) => ({ id: row.id, label: `${row.name} · ${row.city}` }))} value={campus} onChange={(value) => { setCampus(value); setNotice(''); }} disabled={!editable || busy || campusLoading || !campuses.length} error={attempted ? errors.campus : undefined} />
       {campusLoading && <ActivityIndicator accessibilityLabel="Loading campuses" color={colors.brand} />}
       {campusError && <AppText accessibilityRole="alert" tone="red">Campuses could not be loaded. Please try again.</AppText>}
-      {university && !campusLoading && !campusError && !campuses.length && <AppText tone="muted">No active campus is available for this university yet.</AppText>}
-      {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
+      {!!university && !campusLoading && !campusError && !campuses.length && <AppText tone="muted">No active campus is available for this university yet.</AppText>}
+      {!!notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
     </>}
   </Screen>;
 }

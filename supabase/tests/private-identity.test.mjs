@@ -5,7 +5,7 @@ import { normalizePrivateIdentity, sealPrivateIdentity } from '../functions/_sha
 const userId = '00000000-0000-4000-8000-000000000001';
 const otherUser = '00000000-0000-4000-8000-000000000002';
 const input = {
-  cnic: '00000-0000000-0', phone: '0300 0000000', consentAccepted: true, addressConfirmed: true, detailsAccurate: true,
+  cnic: '00000-0000000-0', phone: '0300 0000000', consentAccepted: true, addressConfirmed: true, detailsAccurate: true, studentCardHasBack: true,
   address: { line1: 'Demo Residence', area: 'Demo Area', city: 'Lahore' },
 };
 const encryptionKey = Buffer.alloc(32, 17);
@@ -51,6 +51,7 @@ test('ciphertext is bound to the authenticated account and the key version', asy
   assert.ok(Number.isFinite(Date.parse(payload.consentAcceptedAt)));
   assert.equal(payload.addressConfirmed, true);
   assert.equal(payload.detailsAccurate, true);
+  assert.equal(payload.studentCardHasBack, true);
   await assert.rejects(decrypt(otherUser, 1), { name: 'OperationError' });
   await assert.rejects(decrypt(userId, 2), { name: 'OperationError' });
 });

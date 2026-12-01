@@ -26,7 +26,7 @@ Expected: one private bucket (`public = false`), limit `500000`, JPEG/PNG only; 
 
 For this **synthetic development demo only**, run [demo-directory.sql](../supabase/development/demo-directory.sql) in a new SQL query after the migrations. It adds two explicitly fictional institutions/campuses so you can test the profile form without claiming a real university is onboarded. It preserves existing records when rerun and grants no roles or approvals. Actual institutions and scoped staff setup remain separate work.
 
-In the Android app, sign in, choose **Student verification**, enter a fictional full name/roll number, select a demo university and its campus, and tap **Save profile**. This saves a draft only. The account email is read-only. Phone/CNIC/address are reserved for the private verification step, which is not yet connected to the mobile form.
+In the updated Android app, sign in, choose **Student verification**, enter a fictional full name/roll number, select a demo university/campus and tap **Save profile**, then **Continue**. The remaining steps collect private details, both CNIC sides, all applicable student-card sides, address evidence/declaration and final accuracy/consent. Photos can be chosen or captured, previewed, replaced or removed. A university-authorized address confirmation can be used when an appropriate bill is unavailable. Submission remains pending until an authorized reviewer decides. Use only synthetic data for this development pilot. The current provisioned account supplies the read-only university email.
 
 ## 2. Authenticate the CLI locally
 
@@ -61,7 +61,13 @@ The function accepts multipart fields `identity` (JSON including `consentAccepte
 
 ## 5. Verify before connecting real data
 
-Run `npm.cmd run test:db` for local SQL, cryptographic, image and HTTP contract tests. Then verify hosted behavior using synthetic accounts: unauthenticated POST must return 401, missing/invalid evidence must not submit, successful submission must remain `pending`, foreign-account reads and direct Storage access must be denied. Do not weaken RLS to make a test pass. Hosted checks and mobile upload are not yet recorded as passed.
+Run `npm.cmd run test:db` for local SQL, cryptographic, image and HTTP contract tests. `npm.cmd run check:verification` repeats the five public hosted checks. To inspect only security configuration through your existing CLI login:
+
+```powershell
+npx.cmd --yes supabase@3.5.0 db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/verification-security.sql --output json
+```
+
+All twelve metadata flags passed on 2 December, and the four required server secret names are configured; values and digests were not printed. These results do not prove authenticated uploads or cross-account policy behavior. Verify the remaining hosted behavior through the app using synthetic accounts: missing/invalid evidence must not submit, successful submission must remain `pending`, and foreign-account/direct Storage reads must be denied. Do not weaken RLS to make a test pass. Live native submission is awaiting the user's local synthetic-account sign-in.
 
 For server runtime checks, independently of the mobile TypeScript project:
 

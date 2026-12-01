@@ -265,3 +265,5 @@ APP-02a implements the basic profile portion of A05 (4:277): shared 24px page ma
 | Q07-4 | [Q07-4 · Rating selected · 4 of 5](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=17-4357) | 17:4357 |
 | Q07-5 | [Q07-5 · Rating selected · 5 of 5](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=17-4375) | 17:4375 |
 | M09C | [M09C · Video call · speaker on](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=17-4393) | 17:4393 |
+
+APP-02b reads and implements A06 4:317, A07 4:363, A08 4:411, A11 4:543 and A12 4:586 from the approved file. The private mobile number moved from the basic profile slice into private identity collection, preserving the public/private data boundary. Review cards use the Figma row proportions with centered icons and readable shared typography. Preview images use contain without cropping or rotation. Necessary form scrolling remains enabled with indicators hidden. Consent/pending and narrow private-preview renders were inspected; no Figma frames were changed.

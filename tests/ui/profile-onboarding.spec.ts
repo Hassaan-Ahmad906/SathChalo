@@ -93,7 +93,7 @@ test('rejected draft can be edited; server write denial is readable and private'
   await page.getByLabel('Full legal name', { exact: true }).fill('');
   await page.getByRole('button', { name: 'Save profile', exact: true }).click();
   await expect(page.getByText('Enter your full legal name.', { exact: true })).toBeVisible(); expect(writes).toHaveLength(0);
-  await page.getByLabel('Full legal name', { exact: true }).fill('Ayaan Demo');
+  await page.getByLabel('Full legal name', { exact: true }).fill('Ayaan Demo Updated');
   await page.getByRole('button', { name: 'Save profile', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Your profile could not be saved.');
   await expect(page.getByText('PRIVATE POLICY ERROR')).toHaveCount(0); expect(writes).toHaveLength(1);

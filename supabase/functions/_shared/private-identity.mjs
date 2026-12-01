@@ -40,6 +40,7 @@ export function normalizePrivateIdentity(input) {
     consentVersion: 'sathchalo-verification-v4',
     addressConfirmed: true,
     detailsAccurate: true,
+    studentCardHasBack: typeof input.studentCardHasBack === 'boolean' ? input.studentCardHasBack : undefined,
   };
 }
 

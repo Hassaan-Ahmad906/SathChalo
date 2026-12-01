@@ -142,3 +142,11 @@ At the VER-01c handoff, Metro was restarted on port 8084, the configured Android
 ## Hosted verification check
 
 The user completed the development setup on 2 December 2026. Run `node --env-file=.env scripts/check-verification.mjs` to repeat public reachability and denial checks without exposing keys or reading identity data. Five checks passed; authenticated evidence/policy checks remain separate. The endpoint now also requires `addressConfirmed: true` and `detailsAccurate: true` inside identity JSON. CLI 3.5 uses `--remote=YOUR_PROJECT_REF`; deployment can use `--use-api --yes` with the existing local login rather than Docker. No server secrets were retrieved during the successful deployment.
+
+## Private verification preview
+
+The updated x86_64 debug APK is at `.cache/android/SathChalo-debug-x86_64.apk` and requires local Metro on port 8084. Build and signature verification passed; it is installed and renders the updated app in the emulator. The user must enter the prepared synthetic test account directly into the sign-in form for live submission testing. Keep its password out of chat, scripts and traces. Android Studio and the emulator were reopened after browser validation. Android 37 may show a nearby-devices prompt for ACCESS_LOCAL_NETWORK used by development connectivity. Image capture's camera permission is requested only when choosing Take photo; gallery selection uses the system picker without broad storage access.
+
+Test sequence: sign in → Student verification → save profile/Continue → enter fictitious private details → choose synthetic evidence photos → confirm address → review photos and tick accuracy/consent → submit → expect Review in progress. Rides remain locked. Refresh after an uncertain result; do not repeatedly submit. The native full flow is still pending the user's local sign-in. For a phone, enable USB debugging, connect/authorize it and run `npm.cmd run android:check`; detect its ABI before building a matching APK. The current APK is for the x86_64 emulator.
+
+Run native builds and browser suites sequentially on this PC. The first concurrent run exhausted available RAM. Generated native code, tools, APKs, temporary photos and test traces remain ignored. Staff review, large-image performance, local crash cleanup and server retention/reconciliation still need validation before pilot release.

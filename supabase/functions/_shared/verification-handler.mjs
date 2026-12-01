@@ -72,7 +72,7 @@ export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins
       }
       // Validation errors may be shown to the applicant; configuration failures may not.
       let sealed;
-      try { sealed = await sealPrivateIdentity({ userId, input: identity, ...secrets }); }
+      try { sealed = await sealPrivateIdentity({ userId, input: { ...identity, studentCardHasBack: form.get('studentCardHasBack') === 'true' }, ...secrets }); }
       catch (error) { if (error instanceof TypeError) throw new HttpError(400, error.message); throw error; }
       const admission = await admin.rpc('begin_student_verification_upload', { p_user_id: userId });
       if (admission.error) throw new HttpError(admission.error.code === 'P0001' ? 429 : 409, 'Verification is unavailable. Check your profile or try again later.');
