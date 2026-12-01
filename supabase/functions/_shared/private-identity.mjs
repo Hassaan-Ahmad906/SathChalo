@@ -15,6 +15,9 @@ export function normalizePrivateIdentity(input) {
   if (input == null || typeof input !== 'object' || input.consentAccepted !== true) {
     throw new TypeError('Accept the verification consent to continue.');
   }
+  if (input.addressConfirmed !== true || input.detailsAccurate !== true) {
+    throw new TypeError('Confirm your current address and the accuracy of your details.');
+  }
   const cnic = typeof input.cnic === 'string' ? input.cnic.trim() : '';
   if (!cnicFormat.test(cnic)) throw new TypeError('Enter a valid 13-digit CNIC number.');
 
@@ -35,6 +38,8 @@ export function normalizePrivateIdentity(input) {
       postalCode: addressText(address.postalCode, 20, true),
     },
     consentVersion: 'sathchalo-verification-v4',
+    addressConfirmed: true,
+    detailsAccurate: true,
   };
 }
 

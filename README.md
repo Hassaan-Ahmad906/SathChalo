@@ -54,4 +54,4 @@ Use `develop` with pull requests into `main`. The initial documentation baseline
 
 Never put secrets or actual student documents in Git, chat, screenshots or logs. `.env.example` contains only empty public-client configuration fields. Configure server-only secrets in the provider's secret manager when that integration is reached.
 
-Student verification setup: [Supabase development guide](docs/SUPABASE_VERIFICATION_SETUP.md). Three local migrations, an authenticated upload endpoint and student profile drafts are implemented and locally tested. In the app, sign in → Student verification. Hosted deployment, private identity/document onboarding and staff review remain open.
+Student verification setup: [Supabase development guide](docs/SUPABASE_VERIFICATION_SETUP.md). The user completed hosted setup; public catalog/denial checks pass and the upload handler is deployed. In the app, sign in → Student verification. Authenticated upload validation, private identity/document onboarding and staff review remain open.

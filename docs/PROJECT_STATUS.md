@@ -1,6 +1,6 @@
 # SathChalo project status
 
-Last updated: 1 December 2026 (Asia/Karachi).
+Last updated: 2 December 2026 (Asia/Karachi).
 
 ## Current phase
 
@@ -89,7 +89,7 @@ Browser preview was verified after UI-04 and is currently paused to free memory 
 
 ## Next task
 
-Follow [Supabase verification setup](SUPABASE_VERIFICATION_SETUP.md) to apply all three migrations in order and deploy the endpoint through local provider authentication. The user requested setup guidance and was given the first SQL Editor step; confirmation is pending. No hosted migration or endpoint deployment has occurred. Basic mobile profile drafts are implemented. Private identity/evidence onboarding and scoped MFA staff review are next; an authenticated account still has no ride privileges. Verify authorized ADB connection and ABI before physical phone testing. Metro, the emulator and Android Studio were reopened for this handoff; app launch returned Status: ok.
+The user reported Supabase setup complete on 2 December. Live public checks confirm populated university/campus catalogs, anonymous profile denial and the expected deployed verification handler. Local CLI login is authenticated. The function was updated through that login to require address/accuracy declarations; no API keys were retrieved. Authenticated upload/private-policy integration still needs the app's normal synthetic sign-in flow. Basic mobile profile drafts are implemented; private identity/evidence onboarding is active, with scoped MFA staff review next. An authenticated account still has no ride privileges. Verify current emulator/Metro and authorized phone connection before native testing.
 
 ## VER-01b Upload admission — 1 December 2026
 
@@ -108,3 +108,9 @@ Added the Student verification entry point and authenticated profile screen base
 Nine distinct auth/profile browser scenarios passed across the main run and focused corrections. The main run passed seven and identified an enabled Save button after university switching; its handler already rejected the missing campus, and the button condition was fixed. The save/update rerun passed. A narrow dark-mode selector was corrected to target the existing theme radio; that rerun passed. Light profile and 320px dark selection screenshots were reviewed. TypeScript/lint passed; local demo directory SQL applied twice without duplicates. The user still needs to apply the hosted migrations before real profile persistence can be tested. Native app launch is verified, but the new profile screen's Android interaction remains unverified.
 
 VER-01c was committed and pushed as eb502c5fa9df713e8b28e35cfb02a135ca234867; remote develop SHA verified. The profile task will be committed/pushed after review; its final SHA is available through git log.
+
+## VER-01d Hosted setup and declarations — 2 December 2026
+
+Added a repeatable public verification check. All five hosted checks passed: populated university/campus APIs (200), anonymous profiles denied (401), expected handler method response (405), and missing-auth submission denied (401). OPTIONS also returned 204 with the configured trusted preview origin. The authenticated CLI saw the configured project and deployed the tested address/accuracy declaration checks using the Management API, without Docker or API key retrieval. Both confirmations are required server-side and stored inside encrypted identity alongside consent/version/time. Local backend tests passed 27/27; Edge type check/lint and six affected handler scenarios passed in Deno.
+
+Automatic approval review rejected an attempted --reveal metadata check as unnecessary secret access. No credentials were returned. Do not retry or indirectly retrieve secrets for this check. Deployment used the existing CLI login instead; authenticated evidence testing should use the application's normal synthetic sign-in flow. The public checks do not establish hosted upload performance, identity secret correctness, owner/cross-user policies or staff authorization. APP-02a was pushed as f6ad9a2f420d4a42bc09b3b1a467333c4da1bbe0.

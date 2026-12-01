@@ -138,3 +138,7 @@ Apply migration `20261201000300_verification_upload_admission.sql` after the fir
 Use the [step-by-step verification setup guide](SUPABASE_VERIFICATION_SETUP.md) for SQL Editor, CLI login, ignored server key preparation and Edge deployment. Local key preparation has already created the ignored file without printing values; rerunning safely retains it. The guide uses exact CLI versions checked against the npm registry. No hosted deployment has been performed by this session.
 
 At the VER-01c handoff, Metro was restarted on port 8084, the configured Android 37 AVD booted, ADB forwarding was restored and the installed app launch returned Status: ok. No authorized USB phone was connected. The backend changes do not add a mobile upload screen yet; the installed preview continues to show the existing entry/authentication UI.
+
+## Hosted verification check
+
+The user completed the development setup on 2 December 2026. Run `node --env-file=.env scripts/check-verification.mjs` to repeat public reachability and denial checks without exposing keys or reading identity data. Five checks passed; authenticated evidence/policy checks remain separate. The endpoint now also requires `addressConfirmed: true` and `detailsAccurate: true` inside identity JSON. CLI 3.5 uses `--remote=YOUR_PROJECT_REF`; deployment can use `--use-api --yes` with the existing local login rather than Docker. No server secrets were retrieved during the successful deployment.

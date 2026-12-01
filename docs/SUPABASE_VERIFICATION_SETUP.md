@@ -42,7 +42,7 @@ Complete the provider login locally. Never send its access token here. Obtain th
 
 ```powershell
 node scripts/prepare-verification-secrets.mjs
-npx.cmd --yes supabase@3.5.0 secrets set --env-file .cache/supabase/verification-secrets.env --project-ref YOUR_PROJECT_REF
+npx.cmd --yes supabase@3.5.0 secrets set --env-file .cache/supabase/verification-secrets.env --remote=YOUR_PROJECT_REF
 ```
 
 The script creates two independent random 32-byte keys in an ignored local file and prints only its location. It refuses to overwrite an existing file. Keep these values out of `.env`, `EXPO_PUBLIC_*`, Git, screenshots and chat. Supabase supplies the server's service-role key automatically; do not copy it into the app. Store a secure backup of the encryption/HMAC keys before collecting data; losing the encryption key loses access to the encrypted identity. Follow DEC-020 before any key rotation.
@@ -52,12 +52,12 @@ The script creates two independent random 32-byte keys in an ignored local file 
 ## 4. Deploy the endpoint
 
 ```powershell
-npx.cmd --yes supabase@3.5.0 functions deploy submit-student-verification --project-ref YOUR_PROJECT_REF
+npx.cmd --yes supabase@3.5.0 functions deploy submit-student-verification --remote=YOUR_PROJECT_REF --use-api --yes
 ```
 
 The repository disables the gateway's legacy JWT check for this function because the handler verifies every POST bearer token with `auth.getUser`. This supports asymmetric signing keys. Do not remove that server authentication check. Server secrets are read only by the Edge runtime. See [Supabase JWT authentication](https://supabase.com/docs/guides/functions/auth-legacy-jwt) and [function secrets](https://supabase.com/docs/guides/functions/secrets).
 
-The function accepts multipart fields `identity` (JSON), `studentCardHasBack` (`true`/`false`), `cnic_front`, `cnic_back`, `student_card_front`, `address_proof`, and `student_card_back` when applicable. It derives the account ID from the verified token and chooses its own request ID. Files are JPEG or supported non-interlaced 8-bit PNG, at most 500,000 bytes each, 200–2000 pixels on each side and at most two megapixels. JPEG pixels are decoded and re-encoded; PNG checks CRCs and bounded decompressed scanlines. Metadata is removed. Readability, document validity and whether a card has a reverse side still require staff review; format validation cannot establish identity.
+The function accepts multipart fields `identity` (JSON including `consentAccepted`, `addressConfirmed` and `detailsAccurate`, all explicitly true), `studentCardHasBack` (`true`/`false`), `cnic_front`, `cnic_back`, `student_card_front`, `address_proof`, and `student_card_back` when applicable. It derives the account ID from the verified token and chooses its own request ID. Files are JPEG or supported non-interlaced 8-bit PNG, at most 500,000 bytes each, 200–2000 pixels on each side and at most two megapixels. JPEG pixels are decoded and re-encoded; PNG checks CRCs and bounded decompressed scanlines. Metadata is removed. Readability, document validity and whether a card has a reverse side still require staff review; format validation cannot establish identity.
 
 ## 5. Verify before connecting real data
 

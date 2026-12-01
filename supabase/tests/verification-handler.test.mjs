@@ -8,7 +8,7 @@ import { png } from './evidence-fixture.mjs';
 const userId = '00000000-0000-4000-8000-000000000001';
 const requestId = '00000000-0000-4000-8000-000000000031';
 const kinds = ['cnic_front', 'cnic_back', 'student_card_front', 'address_proof'];
-const identity = { cnic: '00000-0000000-0', phone: '03000000000', address: { line1: 'Synthetic street', area: 'Demo area', city: 'Lahore' }, consentAccepted: true };
+const identity = { cnic: '00000-0000000-0', phone: '03000000000', address: { line1: 'Synthetic street', area: 'Demo area', city: 'Lahore' }, consentAccepted: true, addressConfirmed: true, detailsAccurate: true };
 const secrets = { encryptionKeyBase64: Buffer.alloc(32, 1).toString('base64'), digestKeyBase64: Buffer.alloc(32, 2).toString('base64'), keyVersion: 1 };
 function fixture({ authError = false, userOverrides = {}, admissionCode, uploadError = false, submitError = false, committed = false, abortError = false } = {}) {
   const calls = [], uploads = [], removed = [];
@@ -76,6 +76,8 @@ test('valid submission stores canonical private paths and sends only ciphertext 
 test('consent, required documents, reverse-side declaration and duplicate fields are enforced', async () => {
   for (const mutate of [
     (form) => form.set('identity', JSON.stringify({ ...identity, consentAccepted: false })),
+    (form) => form.set('identity', JSON.stringify({ ...identity, addressConfirmed: false })),
+    (form) => form.set('identity', JSON.stringify({ ...identity, detailsAccurate: false })),
     (form) => form.delete('address_proof'),
     (form) => form.set('studentCardHasBack', 'true'),
     (form) => form.delete('studentCardHasBack'),
