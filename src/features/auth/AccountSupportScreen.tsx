@@ -57,6 +57,7 @@ export function AccountSupportScreen() {
     >
       {account ? 'Your account is authenticated. Student and driver access still require separate university approval.' : 'Staff confirm your identity before provisioning an account or helping with recovery.'}
     </InfoBanner>
+    {account && <Button label="Student verification" kind="secondary" onPress={() => router.push('/verification/profile')} disabled={busy || !ready} />}
     {account && <FormCard>
       <AppText variant="heading">Change password</AppText>
       <Field label="Current password" value={currentPassword} onChangeText={setCurrentPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" editable={!busy} error={submitted && !currentPassword ? 'Enter your current password.' : undefined} />

@@ -6,6 +6,7 @@ import { createAppAuthClient } from '@/lib/supabase/client';
 type Account = { id: string; email?: string };
 type Result = { ok: true } | { ok: false; message: string };
 type Auth = {
+  client: ReturnType<typeof createAppAuthClient>;
   account: Account | null;
   ready: boolean;
   signIn: (email: string, password: string) => Promise<Result>;
@@ -81,7 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch { return { ok: false, message: 'Unable to finish signing out. Please try again.' }; }
   }
 
-  return <AuthContext.Provider value={{ account, ready, signIn, changePassword, signOut }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ client, account, ready, signIn, changePassword, signOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

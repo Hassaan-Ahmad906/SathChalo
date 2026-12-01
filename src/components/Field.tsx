@@ -10,9 +10,9 @@ import { AppText } from '@/components/AppText';
 import { radii, spacing, typography } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 
-type FieldProps = TextInputProps & { label: string; error?: string };
+type FieldProps = TextInputProps & { label: string; error?: string; surface?: boolean };
 
-export function Field({ label, error, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
+export function Field({ label, error, surface = false, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
   const id = useId();
   const { colors: palette } = useTheme();
   const [revealed, setRevealed] = useState(false);
@@ -22,7 +22,7 @@ export function Field({ label, error, style, secureTextEntry, onFocus, onBlur, .
   return (
     <View style={styles.field}>
       <AppText nativeID={`${id}-label`} variant="label">{label}</AppText>
-      <View style={[styles.control, { backgroundColor: palette.canvas, borderColor: error ? palette.red : focused ? palette.brand : palette.line }]}>
+      <View style={[styles.control, { backgroundColor: surface ? palette.surface : palette.canvas, borderColor: error ? palette.red : focused ? palette.brand : palette.line }]}>
       {LeadingIcon && <View style={styles.leading}><LeadingIcon size={20} strokeWidth={1.8} color={palette.muted} aria-hidden /></View>}
       <TextInput
         {...props}

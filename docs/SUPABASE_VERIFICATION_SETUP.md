@@ -24,6 +24,10 @@ where schemaname = 'public' and tablename in
 
 Expected: one private bucket (`public = false`), limit `500000`, JPEG/PNG only; all six public tables have `rowsecurity = true`. The directory starts empty: approved university/campus records must be added through the controlled staff setup before a profile can be submitted. Do not grant clients additional table or Storage privileges to work around an empty directory.
 
+For this **synthetic development demo only**, run [demo-directory.sql](../supabase/development/demo-directory.sql) in a new SQL query after the migrations. It adds two explicitly fictional institutions/campuses so you can test the profile form without claiming a real university is onboarded. It preserves existing records when rerun and grants no roles or approvals. Actual institutions and scoped staff setup remain separate work.
+
+In the Android app, sign in, choose **Student verification**, enter a fictional full name/roll number, select a demo university and its campus, and tap **Save profile**. This saves a draft only. The account email is read-only. Phone/CNIC/address are reserved for the private verification step, which is not yet connected to the mobile form.
+
 ## 2. Authenticate the CLI locally
 
 In PowerShell, inside this project folder:

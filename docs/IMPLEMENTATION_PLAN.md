@@ -55,3 +55,5 @@ Saved preferences and personalization are stretch. Recurring rides, demand predi
 VER-01b: upload admission and cleanup authorization completed locally; 17 SQL/crypto tests pass. Hosted migration deployment, HTTP upload and onboarding remain open.
 
 VER-01c: authenticated evidence HTTP endpoint completed locally with bounded image validation, encrypted identity and safe Storage cleanup. Node 27/27; Deno image/HTTP 10/10; app/server static checks pass. Development Supabase setup guide prepared at the user's request. Next: hosted deployment/validation, mobile profile/evidence onboarding, scoped MFA staff review and retention/reconciliation before pilot use.
+
+APP-02a: basic mobile student profile drafts implemented with scoped university/campus selection and read-only review states. Nine distinct auth/profile scenarios pass across main/focused runs; see TEST_REPORT for corrections and evidence. Hosted persistence and Android profile interaction remain unverified. Next: private identity/address/evidence steps, then authorized staff review; retain the existing security/ride gates.

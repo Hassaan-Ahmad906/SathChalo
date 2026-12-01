@@ -114,6 +114,8 @@ After explicit UI approval, follow MASTER_PROMPT.md: record approval and the app
 
 Resume Phase 2 from PROJECT_STATUS.md using the approved stack and just-in-time secure setup workflow. Apply future requested UI changes to the same Figma file and validate affected frames. Approval was explicit; do not infer additional scope such as profile-photo uploads.
 
+APP-02a implements the basic profile portion of A05 (4:277): shared 24px page margins, 16px section gaps, 20px heading and readable inputs. University selection is added for the approved Pakistan-wide scope. The currently supported provisioned account supplies the read-only university email. Mobile number belongs to the forthcoming private step; it is not stored in the basic profile table. The current slice uses Save profile instead of implying that the unfinished document flow can continue. Existing Figma frames were read and retained without edits.
+
 ## Frame index
 
 | Key | Editable frame | Node ID |
