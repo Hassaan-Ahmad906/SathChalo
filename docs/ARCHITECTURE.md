@@ -1,6 +1,6 @@
 # Architecture baseline
 
-Status: approved stack and planned implementation boundaries; no backend or native application is deployed.
+Status: entry UI and provisioned authentication client implemented; most backend boundaries remain planned. No verified native application or database schema is deployed by this work. The configured Supabase Auth endpoint responds, but positive real-account/device validation is pending.
 
 ## Client structure
 
@@ -25,6 +25,10 @@ docs/                        current state, decisions, setup and test evidence
 Do not implement UI-only authorization. Treat remote data as untrusted and minimize sensitive values retained on the device. Logout clears the session and user-specific state; no private image paths or identity data in analytics/logs. Persistence and token handling must follow current provider guidance at implementation.
 
 ## Data and authorization boundaries
+
+Target universities across Pakistan using data-driven university/campus associations and authorized reviewer scopes. PUCIT is the team's sample context, not a hardcoded login or enrollment condition. Preserve tenant isolation when extending the original single-campus pilot model; do not interpret a university selection as approval.
+
+Current authentication: Supabase password sign-in; native SecureStore persistence; browser-only in-memory session storage; server validation on restore and refresh tied to app lifecycle. Public configuration accepts an HTTPS origin and a current publishable key; app config rejects secret/service-role keys before bundling. No token is written to browser local/session storage. Theme choice is nonsensitive and stored separately. Local sign-out clears this device's session; server-side refresh-token revocation is attempted, and already issued JWTs retain their normal expiry. University and staff privileges still require the upcoming database/RLS checks.
 
 - Supabase Auth identifies the account; university review separately establishes student access.
 - PostgreSQL constraints, RLS and authorized RPCs enforce campus scope, ownership and state transitions.

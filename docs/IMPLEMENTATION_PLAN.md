@@ -14,7 +14,7 @@ Update on 1 December: the user has roughly ten days remaining. [SCOPE_UPDATES.md
 | ENV-01a: native configuration | Backup disabled, legacy storage permissions removed, approved appearance applied through reproducible Expo config | Generated manifest/resources verified; TypeScript/lint and Doctor 20/20 pass |
 | UI-02: compact layouts | Entry screens fit a short phone; necessary scrolling remains accessible with visible actions | Complete: 337ce8e pushed; seven browser checks pass; Figma guidance updated |
 | APP-01: Expo workspace | Compatible versions locked; TypeScript/lint/Expo checks pass; approved welcome screen runs in local Android development build | APP-01a entry UI/Node/browser slice validated; native Android gate remains blocked |
-| SPIKE-01: Auth | Synthetic Google sign-in or provisioned fallback, secure session and sign-out verified | Not started; request Supabase/OAuth configuration at this task |
+| SPIKE-01: Auth | Synthetic Google sign-in or provisioned fallback, secure session and sign-out verified | AUTH-01a provisioned flow implemented; contract/browser checks pass; live password account/device checks pending; Google provider disabled |
 | SPIKE-02: Maps | Attributed MapTiler map and manual public pin; readable list fallback; routing entitlement documented | Not started; request restricted MapTiler key at this task |
 | SPIKE-03: Media | Server-issued room token; two physical devices accept and connect foreground media; results recorded | Not started; request LiveKit configuration when required |
 | SPIKE-04: Notifications | In-app delivery plus FCM token registration and measured delivery, or explicit push blocker | Not started; Firebase configuration requested when required |

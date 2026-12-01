@@ -69,3 +69,9 @@ Install the compatible expo-system-ui 58.0.7 selected by Expo's bundled module c
 ## DEC-014: user-approved scope and appearance revision
 
 Follow SCOPE_UPDATES.md. Pakistan-wide university targeting replaces the single-institution product assumption; retain data-driven university/campus scopes and server verification. Dark/system appearance is now mandatory. Light Figma spacing remains the code reference. UI-03 restores it instead of squeezing small screens. app.json uses automatic system appearance, with explicit application theme choices and readable on-brand text. Voice caller identity is centered; initials remain the fallback when no suitable profile image is available. The labelled development call review grants no session, permissions or media access.
+
+## DEC-015: provisioned authentication foundation
+
+Use exact Supabase JS 2.120.0 with a current publishable key. Reject private keys in the build configuration as well as the runtime client. Native tokens use SecureStore; browser preview tokens remain in memory and disappear on reload. Validate restored accounts with getUser; retain only account id/email in the UI context. Never derive verified student, driver or staff authority from editable user metadata. The client has no account-provisioning/admin API or direct verification bypass.
+
+Change password through the authenticated user's updateUser operation, supplying current_password; use a 12–128-character new-password policy and confirmation, and reject unchanged passwords. The matching minimum and current-password rule must also be enabled in provider settings; this client validation alone does not enforce server policy. No paid leaked-password feature, SMS or SMTP dependency was introduced. Google remains unavailable until its provider/redirect integration is configured and tested. Staff provisioning/recovery and verified university/driver access remain separate server workflows.

@@ -79,6 +79,19 @@ At each step verify official free terms, eligibility and quotas, keep billing di
 
 ## Configuration checklist
 
+### Provisioned authentication — AUTH-01a
+
+The user configured the ignored .env. `npm.cmd run check:supabase` reports only connectivity/provider booleans; the live check succeeds with password login enabled and Google disabled. The current app requires a publishable key beginning sb_publishable_; never substitute a secret/service-role key. app.config.ts rejects private-key configuration before a bundle is produced.
+
+1. Confirm the project is on Free with billing disabled. No paid leaked-password feature, SMTP or SMS is needed for this slice.
+2. In Supabase's Auth settings, set minimum new-password length to 12 and enable the current-password requirement. The client supplies current_password and rejects new passwords outside 12–128 characters, unchanged passwords and mismatched confirmation. The server settings must enforce the matching rules; they have not been changed or verified by this client task. See [password security](https://supabase.com/docs/guides/auth/password-security).
+3. For the synthetic pilot, use Authentication → Users → Add user → Create new user. Create a fictitious student account and keep its unique temporary password private. Confirm email for that synthetic account so no email delivery is required. This is an auth test account, not university/student verification.
+4. Open http://localhost:8083/sign-in and enter that test account directly in the app. Successful authentication opens Account support, where current/new/confirm password and sign-out use the real Auth API. Rides, student approval and staff privileges are not unlocked.
+5. A browser reload discards its in-memory session. Sign in again with the new password after changing it. Native tokens use SecureStore; actual device persistence/logout remain unverified until a native build runs.
+6. Google provider/redirect integration is a separate pending step. Do not paste OAuth secrets into chat or put them in .env. Public values alone cannot configure privileged database/RLS changes; use local CLI authentication or the authorized development dashboard for that next task.
+
+Use `npm.cmd run test:unit`, `npm.cmd run test:ui` and `npm.cmd run test:auth` for automated checks. Browser suites explicitly disable dotenv loading and use either empty configuration or a synthetic provider whose HTTPS requests are intercepted; they do not use the user's account. Their output directories are separate. Keep real credentials out of traces, fixtures and screenshots.
+
 - [x] UI approval recorded with Figma baseline.
 - [x] Node, npm, Git and Java inspected.
 - [x] Private repository created, branch policy recorded and baseline pushed.

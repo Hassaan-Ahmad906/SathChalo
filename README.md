@@ -1,8 +1,8 @@
 # SathChalo
 
-Verified university carpooling for PUCIT: student and driver review, shared rides, private booking-linked messaging and foreground voice/video calls.
+Verified carpooling for university students across Pakistan. The PUCIT team is building student/driver review, shared rides, private booking-linked messaging and foreground voice/video calling.
 
-The UI was approved on **30 November 2026**. The private repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo). The Expo workspace now contains the approved welcome/sign-in entry UI, shared components and local fonts/vector assets. Backend authentication and ride features are not implemented yet; the entry flow stays restricted.
+The UI was approved on **30 November 2026**. The private repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo). Implemented: welcome/sign-in, account support with Supabase provisioned-password authentication and password change, Light/Dark/System appearance, reusable components and local brand assets. Student/driver verification, ride functions and real communication are still pending; authentication does not grant those permissions. Current scope amendments are in [SCOPE_UPDATES.md](docs/SCOPE_UPDATES.md).
 
 - [Approved Figma design](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=22-106)
 - [Current status and approval record](docs/PROJECT_STATUS.md)
@@ -22,15 +22,18 @@ From this folder in PowerShell:
 
 ```powershell
 npm.cmd ci
-npm.cmd run web
+npm.cmd run web -- --port 8083
 ```
 
-Open the localhost URL printed by Expo. This is a local development preview, not a production website. Both welcome actions open the sign-in UI. Empty credentials show field errors; Google and valid-looking credentials remain unavailable until the backend integration is implemented. Use synthetic inputs only.
+Open http://localhost:8083. This is a local development preview, not a production website. Both welcome actions open sign-in. Configure the public Supabase URL/publishable key in an ignored .env; use a synthetic account created in Supabase Authentication. Account support changes its password and signs out. Google OAuth is not configured yet. A browser reload forgets the in-memory auth session; native sessions use SecureStore but need device validation. Theme is available from the header. The explicitly labelled /design-review/voice-call route previews call layout in development only and connects no media.
 
 ```powershell
 npm.cmd run typecheck
 npm.cmd run lint
 npm.cmd run test:ui
+npm.cmd run test:auth
+npm.cmd run test:unit
+npm.cmd run check:supabase
 npm.cmd run export:web
 ```
 

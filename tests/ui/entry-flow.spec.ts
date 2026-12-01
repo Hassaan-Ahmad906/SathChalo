@@ -61,7 +61,7 @@ test('unconfigured authentication cannot grant a local verified session', async 
 test('Google entry remains restricted until the provider is integrated', async ({ page }) => {
   await page.goto('/sign-in');
   await page.getByRole('button', { name: 'Continue with Google', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText('Sign-in is temporarily unavailable. Please try again later.');
+  await expect(page.getByRole('alert')).toHaveText('Google sign-in is temporarily unavailable. Use your provisioned account or contact your university reviewer.');
   await expect(page).toHaveURL(/\/sign-in$/);
 });
 

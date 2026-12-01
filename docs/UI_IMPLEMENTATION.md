@@ -49,6 +49,8 @@ Welcome and sign-in fit 320 × 640 without vertical content overflow. At 320 × 
 
 ## Functional boundaries
 
+The historical APP-01a restrictions below are superseded for provisioned password accounts by AUTH-01a. Real password sign-in now opens Account support, and authenticated current/new-password changes and local sign-out are wired. Google stays unavailable until configured. Account support preserves the Figma spacing; authenticated account identity replaces the prototype's unused email/roll inputs, while password controls include the current password required for secure provider settings. Enrollment/identity collection belongs to the upcoming private verification flow.
+
 - Both welcome actions navigate to sign-in; back returns to welcome.
 - Empty or malformed provisioned credentials show field errors.
 - Valid-looking credentials and Google entry currently show a temporary-unavailability message and never create a local verified session or navigate into protected features.
@@ -71,3 +73,7 @@ Light/Dark/Use device setting apply through a shared semantic palette. The Theme
 GoogleSignInButton uses Google's unmodified gradient G and locally bundled Google Sans Medium, with a neutral white button boundary. It is a custom native control conforming to the published Google branding rules; no Google SDK-rendered widget or functioning OAuth is claimed.
 
 VoiceCallView centers avatar/name/status and separates large mute/speaker/end controls. It accepts an HTTPS profile-image URI with initials fallback; no identity-document image is used. /design-review/voice-call provides an explicitly labelled development-only layout preview with local control states, not a connected call. Original call icons are exported from Figma at 24 × 24. Figma's five voice states were centered and a semantic Dark mode plus editable sign-in reference was added at [56:202](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=56-202).
+
+## AUTH-01a: account support
+
+Source reference: [A03, 4:188](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=4-188). Existing Screen, Field, InfoBanner and Button components are reused. Signed-out support explains staff-assisted recovery and cannot change a password. A signed-in account can set a different password with confirmation and sign out; password inputs clear after operations. Duplicate submissions are blocked while a request is pending. No account recovery email is falsely promised. Account-support access does not confer university verification or staff authority.

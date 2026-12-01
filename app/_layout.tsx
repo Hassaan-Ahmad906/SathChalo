@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppText } from '@/components/AppText';
 import { colors } from '@/theme/tokens';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
+import { AuthProvider } from '@/features/auth/AuthProvider';
 
 export default function RootLayout() {
   return <ThemeProvider><RootNavigator /></ThemeProvider>;
@@ -27,14 +28,14 @@ function RootNavigator() {
   }
 
   return (
-    <SafeAreaProvider>
+    <SafeAreaProvider><AuthProvider>
       <View style={[styles.page, { backgroundColor: palette.line }]}>
         <View style={[styles.app, { backgroundColor: palette.canvas }]}>
           <StatusBar style={dark ? 'light' : 'dark'} />
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.canvas } }} />
         </View>
       </View>
-    </SafeAreaProvider>
+    </AuthProvider></SafeAreaProvider>
   );
 }
 

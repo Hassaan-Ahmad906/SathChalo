@@ -1,0 +1,20 @@
+import base from './playwright.config';
+
+const server = Array.isArray(base.webServer) ? base.webServer[0] : base.webServer;
+export default {
+  ...base,
+  testMatch: '**/configured-auth.spec.ts',
+  outputDir: './test-results/auth',
+  testIgnore: [],
+  use: { ...base.use, baseURL: 'http://127.0.0.1:8092' },
+  webServer: {
+    ...server,
+    command: 'npm run web -- --port 8092',
+    url: 'http://127.0.0.1:8092',
+    env: {
+      ...server?.env,
+      EXPO_PUBLIC_SUPABASE_URL: 'https://sathchalo-browser-test.supabase.co',
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_synthetic_browser_tests_only',
+    },
+  },
+};
