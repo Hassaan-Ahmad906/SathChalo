@@ -56,15 +56,18 @@ export function SignInScreen() {
       <GoogleSignInButton onPress={() => setNotice('Google sign-in is temporarily unavailable. Use your provisioned account or contact your university reviewer.')} disabled={busy || !ready} />
       <View style={styles.divider}><View style={[styles.line, { backgroundColor: palette.line }]} /><AppText variant="caption" tone="muted">or</AppText><View style={[styles.line, { backgroundColor: palette.line }]} /></View>
       <FormCard>
-      <Field label="Account email" placeholder="student.demo@example.edu" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" editable={!busy} />
-      <Field label="Password" value={password} onChangeText={setPassword} error={passwordError} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" onSubmitEditing={() => void signIn()} returnKeyType="go" editable={!busy} />
+        <Field label="Account email" placeholder="student.demo@example.edu" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" editable={!busy} />
+        <Field label="Password" value={password} onChangeText={setPassword} error={passwordError} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" onSubmitEditing={() => void signIn()} returnKeyType="go" editable={!busy} />
       </FormCard>
-      <Pressable accessibilityRole="button" accessibilityLabel="Need account access?" onPress={() => router.push('/account-support')} disabled={busy} style={styles.support}>
-        <CircleHelp size={22} color={palette.muted} strokeWidth={1.8} aria-hidden />
-        <AppText variant="label" style={styles.supportCopy}>Need account access?</AppText>
+      <Pressable accessibilityRole="button" accessibilityLabel="Need account access?" onPress={() => router.push('/account-support')} disabled={busy} style={[styles.infoRow, styles.support]}>
+        <CircleHelp size={24} color={palette.muted} strokeWidth={1.8} aria-hidden />
+        <AppText variant="label" style={styles.rowCopy}>Need account access?</AppText>
         <ChevronRight size={22} color={palette.muted} strokeWidth={1.8} aria-hidden />
       </Pressable>
-      <View style={styles.verification}><ShieldCheck size={20} color={palette.brandDark} strokeWidth={1.8} aria-hidden /><AppText variant="caption" tone="muted" style={styles.supportCopy}>University verification required.</AppText></View>
+      <View style={styles.infoRow}>
+        <ShieldCheck size={24} color={palette.brandDark} strokeWidth={1.8} aria-hidden />
+        <AppText tone="muted" style={styles.rowCopy}>University verification required.</AppText>
+      </View>
       {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
     </Screen>
   );
@@ -74,7 +77,7 @@ const styles = StyleSheet.create({
   intro: { gap: spacing.sm, paddingBottom: spacing.sm },
   divider: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg },
   line: { flex: 1, height: 1 },
-  support: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.sm, minHeight: 56 },
-  supportCopy: { flex: 1 },
-  verification: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, justifyContent: 'center', paddingHorizontal: spacing.sm },
+  infoRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  support: { minHeight: 56 },
+  rowCopy: { flex: 1, minWidth: 0 },
 });

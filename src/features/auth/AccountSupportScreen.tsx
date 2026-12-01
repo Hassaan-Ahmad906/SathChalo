@@ -51,14 +51,19 @@ export function AccountSupportScreen() {
     {account && <Button label={busy ? 'Please wait…' : 'Change temporary password'} onPress={() => void updatePassword()} disabled={busy || !ready} />}
     <Button label={account ? 'Sign out' : 'Return to sign in'} kind="secondary" onPress={() => void returnToSignIn()} disabled={busy || !ready} />
   </>}>
-    <InfoBanner title={account ? 'Account signed in' : 'Contact your university reviewer'}>{account ? 'Your account is authenticated. Student and driver access still require separate university approval.' : 'Staff confirm your identity before provisioning an account or helping with recovery.'}</InfoBanner>
-    {account?.email && <AppText>Signed in as {account.email}</AppText>}
+    <InfoBanner
+      title={account ? 'Account signed in' : 'Contact your university reviewer'}
+      detail={account ? account.email : 'Use the official university support channel supplied by your project coordinator.'}
+    >
+      {account ? 'Your account is authenticated. Student and driver access still require separate university approval.' : 'Staff confirm your identity before provisioning an account or helping with recovery.'}
+    </InfoBanner>
     {account && <FormCard>
-    <Field label="Current password" value={currentPassword} onChangeText={setCurrentPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" editable={!busy} error={submitted && !currentPassword ? 'Enter your current password.' : undefined} />
-    <Field label="New password" placeholder="Use at least 12 characters" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" maxLength={128} editable={!busy} error={submitted ? errors.passwordError : undefined} />
-    <Field label="Confirm new password" placeholder="Repeat your new password" value={confirmation} onChangeText={setConfirmation} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" maxLength={128} editable={!busy} error={submitted ? errors.confirmationError : undefined} onSubmitEditing={() => void updatePassword()} />
+      <AppText variant="heading">Change password</AppText>
+      <Field label="Current password" value={currentPassword} onChangeText={setCurrentPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" editable={!busy} error={submitted && !currentPassword ? 'Enter your current password.' : undefined} />
+      <Field label="New password" placeholder="Use at least 12 characters" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" maxLength={128} editable={!busy} error={submitted ? errors.passwordError : undefined} />
+      <Field label="Confirm new password" placeholder="Repeat your new password" value={confirmation} onChangeText={setConfirmation} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" maxLength={128} editable={!busy} error={submitted ? errors.confirmationError : undefined} onSubmitEditing={() => void updatePassword()} />
+      {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
     </FormCard>}
-    <AppText variant="caption" tone="muted">Use the official university support channel supplied by your project coordinator.</AppText>
-    {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
+    {!account && notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
   </Screen>;
 }

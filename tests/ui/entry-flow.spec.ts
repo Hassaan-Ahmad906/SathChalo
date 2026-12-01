@@ -94,6 +94,10 @@ test('entry screens preserve comfortable spacing and visible actions on a short 
   const emailBounds = await email.boundingBox();
   const passwordBounds = await password.boundingBox();
   expect(passwordBounds!.y - emailBounds!.y - emailBounds!.height).toBeGreaterThanOrEqual(20);
+  const helpCopy = page.getByText('Need account access?', { exact: true });
+  const verificationCopy = page.getByText('University verification required.', { exact: true });
+  expect((await verificationCopy.boundingBox())!.x).toBeCloseTo((await helpCopy.boundingBox())!.x, 0);
+  expect(await verificationCopy.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(15);
   await page.getByRole('button', { name: 'Need account access?', exact: true }).scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: 'Need account access?', exact: true })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeInViewport({ ratio: 1 });

@@ -41,6 +41,7 @@ Latest approved scope and remaining-time changes are recorded in [SCOPE_UPDATES.
 ## In progress / inputs needed
 
 - UI-04: implemented icon appearance control, centered targets, concise copy, form surfaces, hidden scrollbar indicators and a padded app mark. All 15 distinct UI scenarios passed across the final main run and focused branding/control rerun; auth 4/4, unit 4/4, TypeScript/lint/web export pass. Production dependency audit: zero vulnerabilities. Browser light/dark and 320/393 px screenshots reviewed; installed Android appearance remains unverified. See TEST_REPORT.md for exact runs. This supersedes historical UI-02 visible-indicator guidance.
+- UI-05 aligned the sign-in verification note with its help row and kept account identity, password fields and feedback aligned within their cards. Shared body and label text use 15 px. Targeted entry/support checks passed 11/11, the configured auth suite passed 4/4, and the updated alignment assertions passed in a focused rerun. TypeScript and lint passed.
 - User confirmed the synthetic test account is ready; its password stays private and is entered directly into the preview. Android Studio's initial setup is now complete; the user explicitly requested native testing setup.
 
 - UI-03: implemented Figma-based spacing, full-size headings/artwork, official Google artwork/typeface, Light/Dark/System appearance and a centered voice-call design review. TypeScript/lint pass; 11/11 Chrome scenarios pass in 35.9 seconds. Preference persists in browser; native preference persistence and native runtime appearance are unverified. The development-only call review does not connect media or authorize a user.
@@ -77,6 +78,7 @@ Remote: https://github.com/Hassaan-Ahmad906/SathChalo.git.
 - UI-04: b5361db9032ba90acb46197fe2cc625555446d3b pushed to develop; remote SHA verified. Draft PR #1 title/body were refreshed for the actual current UI/auth scope.
 - ENV-01b: f7f607424a0b0bd077fa68547db92642973a20c6 pushed to develop and remote SHA verified. This commit records the toolchain and emulator boot checks.
 - DB-01: cb464bf2a7b240ab1dc30d97c9cca9e4d81e4665 pushed to develop and remote SHA verified. Six local PostgreSQL policy tests passed.
+- ENV-01c: e37d7b4a2d25a66dc5252508d5ff56330e8dfd02 pushed to develop and remote SHA verified. Installed emulator launch and synthetic sign-in confirmed.
 - ENV-01a configuration commit: see `git log` for its final SHA; push and remote verification are required before reporting this slice complete.
 
 Browser preview was verified after UI-04 and is currently paused to free memory for Android setup. Use npm.cmd run web -- --port 8083 to restart it. Native Metro uses port 8084. These are local development processes, not hosted deployment or unattended monitoring. The call-layout review path is /design-review/voice-call in development builds only.

@@ -55,6 +55,12 @@ test('provisioned sign-in, password change and sign-out use the auth provider wi
   await expect(page).toHaveURL('/account-support');
   await expect(page.getByText('Account signed in', { exact: true })).toBeVisible();
   await expect(page.getByText('Your account is authenticated. Student and driver access still require separate university approval.', { exact: true })).toBeVisible();
+  const accountTitle = page.getByText('Account signed in', { exact: true });
+  const accountEmail = page.getByText(email, { exact: true });
+  await expect(accountEmail).toBeVisible();
+  expect((await accountEmail.boundingBox())!.x).toBeCloseTo((await accountTitle.boundingBox())!.x, 0);
+  expect(await accountEmail.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(15);
+  expect((await page.getByText('Change password', { exact: true }).boundingBox())!.x).toBeCloseTo((await page.getByText('Current password', { exact: true }).boundingBox())!.x, 0);
   await expect(page.getByRole('link', { name: /admin|book a ride|publish ride/i })).toHaveCount(0);
   await page.getByLabel('Current password', { exact: true }).fill(password);
   await page.getByLabel('New password', { exact: true }).fill('short');

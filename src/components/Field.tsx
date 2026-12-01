@@ -35,7 +35,7 @@ export function Field({ label, error, style, secureTextEntry, onFocus, onBlur, .
       />
       {secureTextEntry && <IconButton icon={revealed ? EyeOff : Eye} label={`${revealed ? 'Hide' : 'Show'} ${label.toLowerCase()}`} onPress={() => setRevealed((value) => !value)} disabled={props.editable === false} />}
       </View>
-      {error && <AppText accessibilityLiveRegion="polite" variant="caption" tone="red">{error}</AppText>}
+      {error && <AppText accessibilityLiveRegion="polite" tone="red">{error}</AppText>}
     </View>
   );
 }

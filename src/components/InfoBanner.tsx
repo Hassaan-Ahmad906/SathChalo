@@ -5,7 +5,7 @@ import { AppText } from '@/components/AppText';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 
-export function InfoBanner({ title, children }: { title: string; children: string }) {
+export function InfoBanner({ title, children, detail }: { title: string; children: string; detail?: string }) {
   const { colors: palette } = useTheme();
   return (
     <View style={[styles.banner, { backgroundColor: palette.tint }]}>
@@ -13,6 +13,7 @@ export function InfoBanner({ title, children }: { title: string; children: strin
       <View style={styles.copy}>
         <AppText variant="label" tone="brandDark">{title}</AppText>
         <AppText tone="brandDark">{children}</AppText>
+        {detail && <AppText tone="brandDark" style={styles.detail}>{detail}</AppText>}
       </View>
     </View>
   );
@@ -21,5 +22,6 @@ export function InfoBanner({ title, children }: { title: string; children: strin
 const styles = StyleSheet.create({
   banner: { backgroundColor: colors.tint, borderRadius: radii.control, padding: spacing.lg, flexDirection: 'row', gap: spacing.md },
   icon: { width: 24, height: 24, flexShrink: 0, justifyContent: 'center', alignItems: 'center' },
-  copy: { flex: 1, maxWidth: 265, gap: spacing.xs },
+  copy: { flex: 1, minWidth: 0, gap: spacing.xs },
+  detail: { marginTop: spacing.sm },
 });

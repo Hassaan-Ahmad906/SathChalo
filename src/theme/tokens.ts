@@ -31,7 +31,7 @@ export const typography = {
   display: { fontFamily: 'Manrope_700Bold', fontSize: 38, lineHeight: 44 },
   title: { fontFamily: 'Manrope_700Bold', fontSize: 28, lineHeight: 36 },
   heading: { fontFamily: 'Manrope_700Bold', fontSize: 20, lineHeight: 28 },
-  body: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21 },
-  label: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
-  caption: { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 18 },
+  body: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22 },
+  label: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 22 },
+  caption: { fontFamily: 'Inter_500Medium', fontSize: 13, lineHeight: 19 },
 } as const;
