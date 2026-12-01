@@ -40,7 +40,7 @@ npm.cmd run export:web
 
 UI checks use an installed Chrome browser without downloading a browser or using your personal browser profile. On this managed Windows environment, allow normal process-tree access for the test run so it can stop its own Metro helper. Exports, screenshots, dependency caches and reports are ignored by Git.
 
-For Windows Android testing, use `npm.cmd run android:check`, start the AVD in Android Studio's Device Manager, then run `npm.cmd run android:windows`. Use `npm.cmd run android:studio` to open the generated native project. The runner selects project-local Java/SDK paths and uses native Metro port 8084. Other systems can use `npm run android` with their toolchain configured. See [setup and current build evidence](docs/SETUP.md). Expo Go is not supported. Android native compilation and media quality are still unverified until the native build/device checks are recorded; browser checks do not prove either.
+For Windows Android testing, start the AVD in Android Studio's Device Manager and run `npm.cmd run android:windows`. Use `npm.cmd run android:check` to verify Java, ADB and device readiness, and `npm.cmd run android:studio` to open the generated project. The runner uses native Metro port 8084. The local debug APK has built and run on the Android 37 emulator. See [setup and current build evidence](docs/SETUP.md) for USB phone testing. Physical media quality remains unverified.
 
 ## Stack and operating limits
 

@@ -1,0 +1,22 @@
+if (System.getProperty('os.name').startsWith('Windows')) {
+  def localConfig = new Properties()
+  def localConfigFile = rootProject.file('local.properties')
+  if (localConfigFile.isFile()) {
+    localConfigFile.withInputStream { localConfig.load(it) }
+  }
+  def stagingRoot = localConfig.getProperty('sathchalo.cmakeCache')
+
+  subprojects { androidProject ->
+    ['com.android.application', 'com.android.library'].each { pluginId ->
+      androidProject.pluginManager.withPlugin(pluginId) {
+        androidProject.extensions.getByName('androidComponents').finalizeDsl { androidDsl ->
+          androidDsl.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_OBJECT_PATH_MAX=220')
+          if (stagingRoot && new File(stagingRoot).isDirectory() &&
+              (androidProject.path == ':app' || androidDsl.externalNativeBuild.cmake.path != null)) {
+            androidDsl.externalNativeBuild.cmake.buildStagingDirectory = new File(stagingRoot, androidProject.name)
+          }
+        }
+      }
+    }
+  }
+}

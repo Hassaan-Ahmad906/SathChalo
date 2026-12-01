@@ -1,6 +1,8 @@
 param(
-  [ValidateSet('Check', 'Run', 'Studio')][string]$Mode = 'Run',
+  [ValidateSet('Check', 'Run', 'Studio', 'Build')][string]$Mode = 'Run',
   [ValidateRange(1024, 65535)][int]$Port = 8084,
+  [ValidateSet('x86_64', 'arm64-v8a', 'armeabi-v7a', 'x86')][string]$Architecture = 'x86_64',
+  [string]$Device,
   [switch]$NoBundler
 )
 
@@ -16,6 +18,24 @@ function Find-ToolRoot([string[]]$Candidates, [string]$RelativeTool) {
   return $null
 }
 
+function Get-NativeCacheDrive {
+  $cache = Join-Path $projectRoot '.cache/android/cxx'
+  New-Item -ItemType Directory -Path $cache -Force | Out-Null
+  $cache = (Resolve-Path -LiteralPath $cache).Path
+  foreach ($mapping in (& subst.exe)) {
+    if ($mapping -match '^([A-Z]):\\: => (.+)$' -and $Matches[2] -eq $cache) {
+      return "$($Matches[1]):/"
+    }
+  }
+  $usedDrives = [IO.DriveInfo]::GetDrives().Name
+  foreach ($letter in ('R','Q','T','U','V','W','Y','Z')) {
+    if ($usedDrives -contains "$($letter):\") { continue }
+    & subst.exe "$($letter):" $cache | Out-Null
+    if ($LASTEXITCODE -eq 0) { return "$($letter):/" }
+  }
+  throw 'No free drive letter is available for the temporary Android C++ output cache.'
+}
+
 $sdkRoot = Find-ToolRoot @($env:SATHCHALO_ANDROID_HOME, $env:ANDROID_HOME, (Join-Path $env:LOCALAPPDATA 'Android/Sdk')) 'platform-tools/adb.exe'
 $localJdk = Get-ChildItem -LiteralPath (Join-Path $projectRoot '.tools') -Directory -Filter '*17*' -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 1 -ExpandProperty FullName
 $jdkRoot = Find-ToolRoot @($env:SATHCHALO_JAVA_HOME, $localJdk, (Join-Path $env:ProgramFiles 'Android/Android Studio/jbr'), $env:JAVA_HOME) 'bin/javac.exe'
@@ -28,6 +48,7 @@ $env:ANDROID_SDK_ROOT = $sdkRoot
 $env:JAVA_HOME = $jdkRoot
 $env:PATH = (Join-Path $jdkRoot 'bin') + ';' + (Join-Path $sdkRoot 'platform-tools') + ';' + (Join-Path $sdkRoot 'emulator') + ';' + $env:PATH
 $env:EXPO_NO_TELEMETRY = '1'
+$env:EXPO_NO_DEV_MENU = '1'
 $env:DEBUG = $null
 $env:GRADLE_OPTS = ($env:GRADLE_OPTS + ' -Dorg.gradle.workers.max=2').Trim()
 
@@ -47,7 +68,21 @@ try {
   }
 
   $nativeRoot = Join-Path $projectRoot 'android'
+  $nativeBuild = Join-Path $nativeRoot 'build.gradle'
+  $nativeContents = if (Test-Path -LiteralPath $nativeBuild) { [IO.File]::ReadAllText($nativeBuild) } else { '' }
+  if ($nativeContents -notmatch '(?s)scripts/windows-native-build\.gradle.*apply plugin: ["'']expo-root-project') {
+    & npx.cmd expo prebuild --platform android --no-install
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  }
+
   if (Test-Path -LiteralPath (Join-Path $nativeRoot 'settings.gradle')) {
+    $nativeCache = Get-NativeCacheDrive
+    $localProperties = Join-Path $nativeRoot 'local.properties'
+    $properties = if (Test-Path -LiteralPath $localProperties) { [IO.File]::ReadAllLines($localProperties) } else { @() }
+    $properties = @($properties | Where-Object { $_ -notmatch '^(sdk\.dir|sathchalo\.cmakeCache)\s*=' })
+    $properties += 'sdk.dir=' + $sdkRoot.Replace('\', '/')
+    $properties += 'sathchalo.cmakeCache=' + $nativeCache
+    [IO.File]::WriteAllLines($localProperties, [string[]]$properties, [Text.UTF8Encoding]::new($false))
     # Android Studio's GRADLE_LOCAL_JAVA_HOME macro reads this ignored project setting.
     $gradleDirectory = Join-Path $nativeRoot '.gradle'
     New-Item -ItemType Directory -Path $gradleDirectory -Force | Out-Null
@@ -61,8 +96,6 @@ try {
       $criteriaPath = Join-Path $nativeRoot 'gradle/gradle-daemon-jvm.properties'
       [IO.File]::WriteAllText($criteriaPath, "# Project-local Java 17; generated native configuration only.`ntoolchainVersion=17`n", [Text.UTF8Encoding]::new($false))
     }
-  } elseif ($Mode -eq 'Studio') {
-    throw 'Run npm.cmd run android:windows first to generate the native project.'
   }
 
   if ($Mode -eq 'Studio') {
@@ -72,7 +105,18 @@ try {
     exit 0
   }
 
+  if ($Mode -eq 'Build') {
+    Push-Location -LiteralPath $nativeRoot
+    try {
+      & .\gradlew.bat :app:assembleDebug "-PreactNativeArchitectures=$Architecture" "-PreactNativeDevServerPort=$Port" --max-workers=2 --console plain
+      exit $LASTEXITCODE
+    } finally {
+      Pop-Location
+    }
+  }
+
   $expoArguments = @('expo', 'run:android', '--port', "$Port")
+  if ($Device) { $expoArguments += @('--device', $Device) }
   if ($NoBundler) { $expoArguments += '--no-bundler' }
   & npx.cmd @expoArguments
   exit $LASTEXITCODE
