@@ -147,3 +147,9 @@ An initial icon accessible=false prop produced a browser warning overlay coverin
 Live preview restarted at http://localhost:8083 after app configuration changed. Its sign-in route returns HTTP 200 and the configured public auth hostname matches .env; synthetic login was intercepted before any real provider request. No secret, real identity data or private test password was used. User has prepared a synthetic account for direct manual testing. No real-project successful sign-in or installed Android build is claimed.
 
 Database work remains unfinished and excluded from this UI commit. Docker engine 29.7.2 now runs, but the official Postgres image pull failed at Docker Hub with a TLS handshake timeout; no container, migration or RLS integration tests executed. Existing local SQL drafts need review and execution before any deployment.
+
+## ENV-01b Windows Android toolchain
+
+Verified Android Studio's Android 37 AVD boots with WHPX acceleration and appears as an authorized ADB device. The Windows setup check reported Platform-Tools 37.0.3 and Microsoft JDK 17.0.21.1+2. The JDK archive matched Microsoft's SHA-256 before extraction. Gradle 9.4.1 reported Studio JBR 25 in its version check and compiled the React Native and Expo build plugins with the local JDK 17. SDK Build-Tools 37.0.0 and NDK 27.1.12297006 completed installation. Native prebuild regenerated the ignored project and adaptive launcher resources. The Studio launch command opened the generated project. TypeScript, lint and diff whitespace checks passed.
+
+Studio sync initially collided with the terminal build. The retry aligned the generated Gradle daemon criteria to Java 17 and configured one build at a time. The earlier terminal session disconnected before APK generation. The new build reuses cached dependencies and has a retained local console log. APK compilation, installation and native screen checks have their own acceptance record below when complete.

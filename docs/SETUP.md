@@ -12,6 +12,20 @@ If creating the repository yourself, create a private repository on GitHub, keep
 
 ## 2. Install the local Android toolchain
 
+Android Studio provides Platform-Tools 37.0.3, platform android-37.0 and the Medium_Phone_API_37.0 AVD. Gradle installed the project's Build-Tools 37.0.0 and NDK 27.1.12297006 under the existing Android SDK licence. ADB recognized the booted emulator and sys.boot_completed returned 1. See PROJECT_STATUS.md for the current APK build and launch results.
+
+Use the project-local Windows runner, which selects the local JDK 17 and Android SDK only for that command without changing global Java/PATH:
+
+```powershell
+npm.cmd run android:check
+npm.cmd run android:windows
+npm.cmd run android:studio
+```
+
+The runner uses port 8084 for native Metro, keeping the browser preview on 8083 separate. Start the AVD from Android Studio → Device Manager before running. The Studio command opens the generated android folder and supplies its ignored .gradle/config.properties for the GRADLE_LOCAL_JAVA_HOME selection. If IDE settings have a different JDK explicitly selected, choose GRADLE_LOCAL_JAVA_HOME in Settings → Build, Execution, Deployment → Build Tools → Gradle. Custom installation paths can be provided through session-local SATHCHALO_ANDROID_HOME and SATHCHALO_JAVA_HOME.
+
+Gradle 9.4.1 runs with Studio's JBR 25.0.4.1, but React Native's Gradle plugin explicitly uses jvmToolchain(17). The automatic toolchain download stalled, so Microsoft OpenJDK 17.0.21.1+2 was downloaded from Microsoft's official link, verified against SHA-256 364901796b376c427b4a0ff1caebc7ed37c0b055d6a1846b2e2258fc3b166683 and extracted to the ignored .tools/jdk-17.0.21.1+2 directory. The runner prefers this local JDK, then Studio's runtime as a fallback; a clean checkout must install a compatible JDK 17 or allow Gradle's toolchain download. No Java binary is committed. See [Microsoft OpenJDK](https://learn.microsoft.com/en-us/java/openjdk/download), [Gradle compatibility](https://docs.gradle.org/current/userguide/compatibility.html) and [Android JDK selection](https://developer.android.com/build/jdks).
+
 Update 1 December: Android Studio 2026.2.2 is now installed at Program Files/Android/Android Studio; its bundled runtime is Java 25.0.4.1. The SDK at LOCALAPPDATA/Android/Sdk has an emulator and licences. Its acceleration check passes (WHPX installed and usable). ADB, command-line tools, android-37 platform and build-tools 37.0.0 were still missing at the last inspection. Finish the SDK Manager setup before attempting an emulator-installed build. The older JDK/SDK download attempts below are retained as history; do not reinstall Studio unnecessarily or treat its presence as a successful APK build.
 
 app.json now selects automatic appearance, with an explicit application theme picker; the earlier fixed-light configuration is superseded by the user's dark-mode request. SecureStore's config plugin is included to exclude its preferences from backup/transfer, in addition to allowBackup=false. No session or identity secret belongs in browser preference storage.

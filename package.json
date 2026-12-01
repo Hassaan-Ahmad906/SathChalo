@@ -9,6 +9,9 @@
   "scripts": {
     "start": "expo start --dev-client",
     "android": "expo run:android",
+    "android:windows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/android-windows.ps1",
+    "android:check": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/android-windows.ps1 -Mode Check",
+    "android:studio": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/android-windows.ps1 -Mode Studio",
     "web": "expo start --web --host localhost",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
