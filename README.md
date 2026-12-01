@@ -25,7 +25,7 @@ npm.cmd ci
 npm.cmd run web -- --port 8083
 ```
 
-Open http://localhost:8083. This is a local development preview, not a production website. Both welcome actions open sign-in. Configure the public Supabase URL/publishable key in an ignored .env; use a synthetic account created in Supabase Authentication. Account support changes its password and signs out. Google OAuth is not configured yet. A browser reload forgets the in-memory auth session; native sessions use SecureStore but need device validation. Theme is available from the header. The explicitly labelled /design-review/voice-call route previews call layout in development only and connects no media.
+Open http://localhost:8083. This is a local development preview, not a production website. Both welcome actions open sign-in. Configure the public Supabase URL/publishable key in an ignored .env; use a synthetic account created in Supabase Authentication. Account support changes its password and signs out. Google OAuth is not configured yet. A browser reload forgets the in-memory auth session; native sessions use SecureStore but need device validation. The header's appearance icon opens System/Light/Dark choices. Scrollbar indicators are hidden while necessary content scrolling remains available. The explicitly labelled /design-review/voice-call route previews call layout in development only and connects no media.
 
 ```powershell
 npm.cmd run typecheck

@@ -58,6 +58,8 @@ Expo's current React lint plugin declares ESLint support through version 9. ESLi
 
 ## DEC-012: compact screens and purposeful scrolling
 
+Historical rule: its visible-scrollbar guidance is superseded by DEC-016 below.
+
 On 1 December 2026 the user requested compact layouts without ambiguous scrolling. Keep actions visible, reduce decorative space on short screens and use focused steps for long forms. Enable a visible scroll indicator only for actual overflow; retain scrolling when required for lists, errors, keyboard access or larger text. Maintain readable type and at least 48 px touch targets. The approved 393 × 852 visual baseline remains; responsive composition may adapt to the available space. Record this rule in the Figma review guide and validate each implemented screen at short/narrow sizes. Browser viewport tests do not replace Android keyboard/text-scale testing.
 
 ## DEC-013: native configuration before account data
@@ -75,3 +77,7 @@ Follow SCOPE_UPDATES.md. Pakistan-wide university targeting replaces the single-
 Use exact Supabase JS 2.120.0 with a current publishable key. Reject private keys in the build configuration as well as the runtime client. Native tokens use SecureStore; browser preview tokens remain in memory and disappear on reload. Validate restored accounts with getUser; retain only account id/email in the UI context. Never derive verified student, driver or staff authority from editable user metadata. The client has no account-provisioning/admin API or direct verification bypass.
 
 Change password through the authenticated user's updateUser operation, supplying current_password; use a 12–128-character new-password policy and confirmation, and reject unchanged passwords. The matching minimum and current-password rule must also be enabled in provider settings; this client validation alone does not enforce server policy. No paid leaked-password feature, SMS or SMTP dependency was introduced. Google remains unavailable until its provider/redirect integration is configured and tested. Staff provisioning/recovery and verified university/driver access remain separate server workflows.
+
+## DEC-016: restrained controls and progressive disclosure
+
+The latest user review requests hidden scrollbars, fewer repeated instructions and centered icons. Hide only indicators, preserving necessary scrolling and persistent primary actions. Use shared 48 px icon controls with accessible names, 56 px inputs/actions, consistent stroke icons and soft surface elevation. Keep field labels, navigation captions and critical verification/error information. Show password-change controls only to an authenticated account; server authorization remains unchanged. Use exact Lucide React Native 1.85.0 (ISC) with compatible existing SVG support. Export the original padded SC typography mark from Figma for browser/app branding; keep imagery proportional, upright and uncropped. This supersedes the older compact/visible-indicator guidance without changing the approved product scope.

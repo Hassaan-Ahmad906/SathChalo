@@ -13,7 +13,7 @@ test('welcome preserves the approved assets and opens sign-in', async ({ page })
   const bounds = await illustration.boundingBox();
   expect(bounds?.width).toBeCloseTo(345, 0);
   expect(bounds?.height).toBeCloseTo(285, 0);
-  await expect(page.locator('svg')).toHaveCount(2);
+  await expect(illustration.locator('svg')).toHaveCount(1);
 
   await mkdir('.cache/ui', { recursive: true });
   await page.screenshot({ path: '.cache/ui/welcome-393.png' });
@@ -22,11 +22,14 @@ test('welcome preserves the approved assets and opens sign-in', async ({ page })
   await expect(page.getByLabel('Account email', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'password');
   const activeScreen = page.getByTestId('screen-sign-in');
-  await expect(activeScreen.locator('svg')).toHaveCount(4);
-  const iconSizes = await activeScreen.locator('svg').evaluateAll((elements) => elements.map((element) => ({ width: element.getBoundingClientRect().width, height: element.getBoundingClientRect().height })));
-  for (const icon of iconSizes) {
-    expect(icon.width).toBeCloseTo(24, 0);
-    expect(icon.height).toBeCloseTo(24, 0);
+  for (const label of ['Go back', 'Appearance', 'Show password']) {
+    const button = activeScreen.getByRole('button', { name: label, exact: true });
+    const control = (await button.boundingBox())!;
+    const glyph = (await button.locator('svg').boundingBox())!;
+    expect(control.width).toBeGreaterThanOrEqual(48);
+    expect(control.height).toBeGreaterThanOrEqual(48);
+    expect(Math.abs(control.x + control.width / 2 - glyph.x - glyph.width / 2)).toBeLessThan(1);
+    expect(Math.abs(control.y + control.height / 2 - glyph.y - glyph.height / 2)).toBeLessThan(1);
   }
   await page.screenshot({ path: '.cache/ui/sign-in-393.png' });
 
@@ -117,7 +120,6 @@ test('appearance supports explicit dark/light choices and remembers the preferen
   await page.goto('/sign-in');
   await page.getByRole('button', { name: 'Appearance', exact: true }).click();
   await page.getByRole('radio', { name: 'Dark', exact: true }).click();
-  await page.getByRole('button', { name: 'Done', exact: true }).click();
   await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
   await page.reload();
   await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
@@ -125,7 +127,6 @@ test('appearance supports explicit dark/light choices and remembers the preferen
   await page.getByRole('button', { name: 'Appearance', exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toHaveAttribute('aria-checked', 'true');
   await page.getByRole('radio', { name: 'Light', exact: true }).click();
-  await page.getByRole('button', { name: 'Done', exact: true }).click();
   await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(244, 247, 245)');
 });
 

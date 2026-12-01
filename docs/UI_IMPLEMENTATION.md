@@ -30,7 +30,7 @@ The SVG source geometry is preserved and transformed for native rendering using 
 
 Android uses the actual system status area and safe-area insets. The app does not display a fabricated clock or battery state. Browser preview reserves a small top inset and centers the 393 px reference layout on a desktop. The phone's outer Figma frame radius is design-canvas chrome, not an extra rounded Android application window.
 
-Content scrolls above persistent actions only when its measured height exceeds the available space. A scroll indicator is enabled for overflow; unnecessary scrolling and overscroll bounce are disabled. Buttons are at least 52 px, back/support targets at least 48 px, text inputs have labels and passwords are masked. App font loading and a startup error state are present. Browser viewport reduction exercises field access; native keyboard behavior still requires Android validation.
+Content scrolls above persistent actions only when its measured height exceeds the available space. Scrollbar indicators are hidden per the latest user review; necessary touch/keyboard scrolling remains available. Overscroll bounce is disabled. Primary buttons are at least 56 px, icon targets 48 px, text inputs 56 px with labels and initially masked passwords. App font loading and a startup error state are present. Browser viewport reduction exercises field access; native keyboard behavior still requires Android validation.
 
 ## Compact layout feedback — 1 December 2026
 
@@ -77,3 +77,11 @@ VoiceCallView centers avatar/name/status and separates large mute/speaker/end co
 ## AUTH-01a: account support
 
 Source reference: [A03, 4:188](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=4-188). Existing Screen, Field, InfoBanner and Button components are reused. Signed-out support explains staff-assisted recovery and cannot change a password. A signed-in account can set a different password with confirmation and sign out; password inputs clear after operations. Duplicate submissions are blocked while a request is pending. No account recovery email is falsely promised. Account-support access does not confer university verification or staff authority.
+
+## UI-04: user-requested visual refinement
+
+The supplied Figma UI-principles attachment was read completely. The app now uses a single sign-in heading, a softly elevated form surface, consistent 48 px icon controls, labelled 56 px fields and an icon-only appearance trigger. Appearance choices use a bottom sheet and close after selection. Password reveal requires an explicit tap. Signed-out support no longer displays an unusable password-change form. Welcome retains the original full, proportional route illustration with shorter copy; call controls are centered 64 px circles with captions below.
+
+Lucide React Native 1.85.0 (ISC license, https://lucide.dev/guide/react-native) supplies named SVG icons using the existing react-native-svg dependency. They inherit semantic colors, replacing the previous fixed-color icons and decorative backplates. Google keeps its official, unmodified logo and custom branding-compliant control. Shadows distinguish surfaces, not text. No complete UI screenshot is used as an asset.
+
+The padded SC app mark is an editable instance of existing branded typography at [62:227](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=62-227); full vector/PNG and transparent Android foreground exports are in assets/branding/sathchalo. Browser title is SathChalo. Supplied caller photos use contain with safe insets; no upload flow was added. Figma guide 22:232 records the latest hidden-scrollbar rule; other approved light-screen spacing is preserved. Installed Android icon, native keyboard and native text scaling still require device validation.

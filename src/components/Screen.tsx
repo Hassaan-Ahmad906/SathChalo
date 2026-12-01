@@ -1,8 +1,9 @@
 import { type ReactNode, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import BackIcon from '../../assets/figma/chevron-left.svg';
+import { IconButton } from './IconButton';
 import { AppText } from '@/components/AppText';
 import { colors, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -10,7 +11,7 @@ import { AppearanceControl } from '@/components/AppearanceControl';
 
 type ScreenProps = {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   children: ReactNode;
   footer?: ReactNode;
   onBack?: () => void;
@@ -27,20 +28,11 @@ export function Screen({ title, subtitle, children, footer, onBack, testID }: Sc
     <SafeAreaView edges={['top', 'bottom']} style={[styles.screen, { backgroundColor: palette.canvas }]} testID={testID}>
       <View style={styles.header}>
         <View style={[styles.titleRow, onBack && styles.titleRowWithBack]}>
-          {onBack && (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Go back"
-              onPress={onBack}
-              style={styles.back}
-            >
-              <View style={{ backgroundColor: palette.iconCanvas, borderRadius: 12 }}><BackIcon /></View>
-            </Pressable>
-          )}
+          {onBack && <IconButton label="Go back" icon={ChevronLeft} onPress={onBack} />}
           <AppText variant="heading" style={styles.title}>{title}</AppText>
           <AppearanceControl />
         </View>
-        <AppText variant="caption" tone="muted">{subtitle}</AppText>
+        {subtitle && <AppText variant="caption" tone="muted">{subtitle}</AppText>}
       </View>
       <ScrollView
         testID={testID ? `${testID}-content` : undefined}
@@ -50,8 +42,8 @@ export function Screen({ title, subtitle, children, footer, onBack, testID }: Sc
         onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
         onContentSizeChange={(_width, height) => setContentHeight(height)}
         scrollEnabled={needsScroll}
-        showsVerticalScrollIndicator={needsScroll}
-        persistentScrollbar={needsScroll}
+        showsVerticalScrollIndicator={false}
+        persistentScrollbar={false}
         bounces={false}
         overScrollMode="never"
       >
@@ -64,11 +56,10 @@ export function Screen({ title, subtitle, children, footer, onBack, testID }: Sc
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.canvas },
-  header: { paddingHorizontal: spacing.lg, paddingBottom: spacing.md, gap: spacing.xs },
+  header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg, gap: spacing.xs },
   titleRow: { flexDirection: 'row', alignItems: 'center', minHeight: 28, gap: spacing.xs },
   titleRowWithBack: { minHeight: 48 },
   title: { flex: 1 },
-  back: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   scroll: { flex: 1 },
   content: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.page, gap: spacing.lg },
   footer: { paddingHorizontal: spacing.page, paddingTop: spacing.md, paddingBottom: spacing.page, gap: spacing.sm },

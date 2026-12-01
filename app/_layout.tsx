@@ -29,6 +29,7 @@ function RootNavigator() {
 
   return (
     <SafeAreaProvider><AuthProvider>
+      {Platform.OS === 'web' && <title>SathChalo</title>}
       <View style={[styles.page, { backgroundColor: palette.line }]}>
         <View style={[styles.app, { backgroundColor: palette.canvas }]}>
           <StatusBar style={dark ? 'light' : 'dark'} />

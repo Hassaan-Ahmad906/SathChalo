@@ -3,6 +3,7 @@ import { Pressable, StyleSheet } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { colors, radii, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
+import { elevation } from '@/theme/elevation';
 
 type ButtonProps = {
   label: string;
@@ -22,8 +23,9 @@ export function Button({ label, onPress, kind = 'primary', disabled = false }: B
       style={({ pressed }) => [
         styles.button,
         styles[kind],
+        kind === 'primary' && !disabled && elevation.control,
         disabled && styles.disabled,
-        { backgroundColor: disabled ? palette.line : kind === 'primary' ? palette.brand : kind === 'secondary' ? palette.tint : palette.surface },
+        { backgroundColor: disabled ? palette.line : kind === 'primary' ? palette.brand : kind === 'secondary' ? palette.tint : 'transparent' },
         pressed && !disabled && styles.pressed,
       ]}
     >
@@ -40,7 +42,7 @@ export function Button({ label, onPress, kind = 'primary', disabled = false }: B
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 52,
+    minHeight: 56,
     borderRadius: radii.control,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,

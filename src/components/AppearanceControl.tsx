@@ -1,40 +1,46 @@
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import Check from 'lucide-react-native/icons/check';
+import Monitor from 'lucide-react-native/icons/monitor';
+import Moon from 'lucide-react-native/icons/moon';
+import Sun from 'lucide-react-native/icons/sun';
+import X from 'lucide-react-native/icons/x';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from './AppText';
 import { type AppearanceChoice, useTheme } from '@/theme/ThemeProvider';
 import { radii, spacing } from '@/theme/tokens';
+import { IconButton } from './IconButton';
 
-const choices: { value: AppearanceChoice; label: string; detail: string }[] = [
-  { value: 'system', label: 'Use device setting', detail: 'Match your device appearance' },
-  { value: 'light', label: 'Light', detail: 'Bright surfaces and teal accents' },
-  { value: 'dark', label: 'Dark', detail: 'Softer surfaces for low light' },
+const choices = [
+  { value: 'system' as AppearanceChoice, label: 'System', icon: Monitor },
+  { value: 'light' as AppearanceChoice, label: 'Light', icon: Sun },
+  { value: 'dark' as AppearanceChoice, label: 'Dark', icon: Moon },
 ];
 
 export function AppearanceControl() {
   const [open, setOpen] = useState(false);
   const { colors, choice, setChoice, saveError } = useTheme();
+  const insets = useSafeAreaInsets();
+  const activeIcon = choices.find((item) => item.value === choice)?.icon ?? Monitor;
   return (
     <>
-      <Pressable accessibilityRole="button" accessibilityLabel="Appearance" onPress={() => setOpen(true)} style={styles.trigger}>
-        <AppText variant="label" tone="brandDark">Theme</AppText>
-      </Pressable>
+      <IconButton label="Appearance" icon={activeIcon} raised onPress={() => setOpen(true)} />
       <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
         <View style={styles.overlay}>
           <Pressable accessibilityRole="button" accessibilityLabel="Close appearance settings" onPress={() => setOpen(false)} style={StyleSheet.absoluteFill} />
-          <View accessibilityViewIsModal style={[styles.sheet, { backgroundColor: colors.surface, borderColor: colors.line }]}>
-            <AppText variant="heading">Appearance</AppText>
-            <AppText tone="muted">Choose what feels comfortable.</AppText>
+          <View accessibilityViewIsModal style={[styles.sheet, { backgroundColor: colors.surface, borderColor: colors.line, paddingBottom: Math.max(insets.bottom, 24) }]}>
+            <View style={styles.heading}><AppText variant="heading" style={styles.flex}>Appearance</AppText><IconButton label="Done" icon={X} onPress={() => setOpen(false)} /></View>
             <View accessibilityRole="radiogroup" style={styles.options}>
-              {choices.map((item) => (
-                <Pressable key={item.value} accessibilityRole="radio" accessibilityLabel={item.label} accessibilityState={{ checked: choice === item.value }} aria-checked={choice === item.value} onPress={() => setChoice(item.value)} style={[styles.option, { borderColor: choice === item.value ? colors.brand : colors.line, backgroundColor: choice === item.value ? colors.tint : colors.canvas }]}>
-                  <AppText variant="label">{item.label}</AppText>
-                  <AppText variant="caption" tone="muted">{item.detail}</AppText>
+              {choices.map(({ icon: Icon, ...item }) => (
+                <Pressable key={item.value} accessibilityRole="radio" accessibilityLabel={item.label} accessibilityState={{ checked: choice === item.value }} aria-checked={choice === item.value} onPress={() => { setChoice(item.value); setOpen(false); }} style={[styles.option, { borderColor: choice === item.value ? colors.brand : colors.line, backgroundColor: choice === item.value ? colors.tint : colors.surface }]}>
+                  <Icon size={24} strokeWidth={1.8} color={colors.ink} aria-hidden />
+                  <AppText variant="label" style={styles.flex}>{item.label}</AppText>
+                  {choice === item.value && <Check size={22} color={colors.brandDark} aria-hidden />}
                 </Pressable>
               ))}
             </View>
             {saveError && <AppText accessibilityRole="alert" tone="red">This appearance could not be saved for your next visit.</AppText>}
-            <Pressable accessibilityRole="button" onPress={() => setOpen(false)} style={styles.trigger}><AppText variant="label" tone="brandDark">Done</AppText></Pressable>
           </View>
         </View>
       </Modal>
@@ -43,9 +49,10 @@ export function AppearanceControl() {
 }
 
 const styles = StyleSheet.create({
-  trigger: { minHeight: 48, minWidth: 64, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.md },
-  overlay: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#00000088', padding: spacing.page },
-  sheet: { width: '100%', maxWidth: 393, padding: spacing.page, borderWidth: 1, borderRadius: radii.card, gap: spacing.lg },
+  overlay: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', backgroundColor: '#00000088' },
+  sheet: { width: '100%', maxWidth: 440, padding: spacing.page, borderWidth: 1, borderTopLeftRadius: 28, borderTopRightRadius: 28, gap: spacing.lg },
+  heading: { flexDirection: 'row', alignItems: 'center' },
+  flex: { flex: 1 },
   options: { gap: spacing.md },
-  option: { minHeight: 72, padding: spacing.lg, borderWidth: 1, borderRadius: radii.control, gap: spacing.xs },
+  option: { minHeight: 64, paddingHorizontal: spacing.lg, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, gap: spacing.lg },
 });

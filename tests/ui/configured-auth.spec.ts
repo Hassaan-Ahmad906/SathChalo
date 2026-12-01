@@ -95,8 +95,8 @@ test('a browser reload forgets the in-memory session and blocks password updates
   await expect(page).toHaveURL('/account-support');
   await page.reload();
   await expect(page.getByText('Contact your university reviewer', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Change temporary password', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText('Sign in with your temporary password before changing it.');
+  await expect(page.getByRole('button', { name: 'Change temporary password', exact: true })).toHaveCount(0);
+  await expect(page.getByLabel('New password', { exact: true })).toHaveCount(0);
   expect(requests.passwordChanges).toBe(0);
 });
 

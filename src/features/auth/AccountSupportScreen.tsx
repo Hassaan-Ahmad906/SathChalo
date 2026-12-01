@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Field } from '@/components/Field';
+import { FormCard } from '@/components/FormCard';
 import { InfoBanner } from '@/components/InfoBanner';
 import { Screen } from '@/components/Screen';
 import { useAuth } from './AuthProvider';
@@ -46,16 +47,17 @@ export function AccountSupportScreen() {
     } finally { pending.current = false; setBusy(false); }
   }
 
-  return <Screen testID="screen-account-support" title="Account support" subtitle="Staff-provisioned access & recovery" onBack={() => router.replace(account ? '/' : '/sign-in')} footer={<>
-    <Button label={busy ? 'Please wait…' : 'Change temporary password'} onPress={() => void updatePassword()} disabled={busy || !ready} />
+  return <Screen testID="screen-account-support" title="Account support" onBack={() => router.replace(account ? '/' : '/sign-in')} footer={<>
+    {account && <Button label={busy ? 'Please wait…' : 'Change temporary password'} onPress={() => void updatePassword()} disabled={busy || !ready} />}
     <Button label={account ? 'Sign out' : 'Return to sign in'} kind="secondary" onPress={() => void returnToSignIn()} disabled={busy || !ready} />
   </>}>
     <InfoBanner title={account ? 'Account signed in' : 'Contact your university reviewer'}>{account ? 'Your account is authenticated. Student and driver access still require separate university approval.' : 'Staff confirm your identity before provisioning an account or helping with recovery.'}</InfoBanner>
     {account?.email && <AppText>Signed in as {account.email}</AppText>}
-    <AppText>If issued a temporary password, change it at your first sign-in. Password recovery is staff-assisted during this pilot.</AppText>
+    {account && <FormCard>
     <Field label="Current password" value={currentPassword} onChangeText={setCurrentPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" editable={!busy} error={submitted && !currentPassword ? 'Enter your current password.' : undefined} />
     <Field label="New password" placeholder="Use at least 12 characters" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" maxLength={128} editable={!busy} error={submitted ? errors.passwordError : undefined} />
     <Field label="Confirm new password" placeholder="Repeat your new password" value={confirmation} onChangeText={setConfirmation} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" maxLength={128} editable={!busy} error={submitted ? errors.confirmationError : undefined} onSubmitEditing={() => void updatePassword()} />
+    </FormCard>}
     <AppText variant="caption" tone="muted">Use the official university support channel supplied by your project coordinator.</AppText>
     {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
   </Screen>;
