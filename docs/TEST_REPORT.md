@@ -173,3 +173,7 @@ Body copy, labels and field errors use 15 px text. Sign-in's verification and he
 ## DB-02 Private student verification
 
 `npm.cmd run test:db` passed all ten policy scenarios in the local PostgreSQL engine. New coverage checks denial of direct client submission, owner-only visibility, hidden identity and file paths, private bucket behavior even with permissive override policies, and transactional rejection of incomplete, oversized, mismatched or duplicate identities. Service retries preserve one request and one audit event. The fixture supplies dummy ciphertext and a digest to exercise database boundaries. Encryption, media decoding and hosted Storage API behavior were outside these SQL tests.
+
+## VER-01a Server identity protection
+
+Four local tests exercise consent and input validation, randomized AES-GCM encryption, matching HMAC for equivalent normalized CNIC inputs, different HMAC for different inputs, and authentication failures when decrypting under another account or key version. Invalid or reused keys are rejected. All 14 checks pass when run together with the ten SQL tests. The tests use synthetic identities and dummy keys. The helper is not yet connected to an HTTP endpoint or deployed.
