@@ -85,6 +85,8 @@ After scaffolding, appropriate checks include TypeScript, lint, Expo dependency 
 
 Run `npm.cmd run test:db` to apply the university profile migration in a disposable PostgreSQL instance embedded in Node with PGlite. The test uses synthetic users and mocked Supabase API roles. It does not need Docker, a hosted database or any credentials. The migration belongs under `supabase/migrations`. The auth fixture under `supabase/tests` is for local tests only. Hosted validation still requires a development Supabase project with CLI or dashboard access.
 
+The same command also applies the private student verification migration. To connect the development project once authorized, apply `20261201000100_university_profile_foundation.sql` first and `20261201000200_private_student_verification.sql` second, through the authenticated Supabase CLI or SQL Editor. Apply only the migration files. The SQL fixture simulates provider tables for tests. Confirm the `verification-evidence` bucket is private with a 500,000-byte JPEG/PNG limit. Verify owner-only request visibility and Storage restrictions with synthetic accounts before connecting the mobile form. Obtain server-side secrets through the development project's secret manager at the upload endpoint task. Existing mobile public credentials cannot apply migrations.
+
 All values in .env.example are empty. When needed, create a local ignored .env and configure only the public mobile identifiers. EXPO_PUBLIC_* values are bundled into the app. Never place signing, service-role or encryption keys there.
 
 | Integration | Request when | Safe location and verification |

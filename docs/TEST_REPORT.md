@@ -169,3 +169,7 @@ After handoff to the sign-in screen, the user's synthetic account reached the au
 ## UI-05 Entry and password screen readability
 
 Body copy, labels and field errors use 15 px text. Sign-in's verification and help rows have the same icon width and text column. Account status and identity share the banner text column. Password headings, fields and responses share the form card's inset. Eleven targeted entry and support Chrome scenarios passed, including 320 px alignment and keyboard-height overflow. All four configured auth scenarios passed. A focused repeat of provisioned sign-in and password change passed the updated alignment assertions for account identity and the form heading. TypeScript, lint and diff whitespace checks passed.
+
+## DB-02 Private student verification
+
+`npm.cmd run test:db` passed all ten policy scenarios in the local PostgreSQL engine. New coverage checks denial of direct client submission, owner-only visibility, hidden identity and file paths, private bucket behavior even with permissive override policies, and transactional rejection of incomplete, oversized, mismatched or duplicate identities. Service retries preserve one request and one audit event. The fixture supplies dummy ciphertext and a digest to exercise database boundaries. Encryption, media decoding and hosted Storage API behavior were outside these SQL tests.
