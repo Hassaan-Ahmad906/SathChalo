@@ -13,3 +13,7 @@ verify_jwt = false
 # Online account + cryptographically verified TOTP AAL2 precede every private read.
 [functions.staff-verification]
 verify_jwt = false
+
+# Normal user authentication is verified online; the upload RPC derives scope.
+[functions.submit-driver-verification]
+verify_jwt = false

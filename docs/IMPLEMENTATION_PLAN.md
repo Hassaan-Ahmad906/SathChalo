@@ -82,3 +82,6 @@ VER-03a: server-only private driver-detail normalization and account/vehicle/app
 
 
 DB-06: private driver request/details/documents, bounded admission, immutable metadata snapshot, atomic four-file finalization and safe abort implemented/applied. Backend 85/85; six hosted private-driver flags pass. Next: normal-Auth HTTP multipart handler with byte validation/metadata stripping and encryption; then campus/TOTP driver review and D01-D07 UI. No new provider credential is needed for this layer. Rides/atomic seats and remaining communication still follow verification.
+
+
+VER-03b: authenticated bounded four-document driver upload, admitted snapshot matching, private encryption, real image validation/stripping and safe abort cleanup implemented/deployed. Backend 92/92, Deno 19/19, Edge checks/lint and eleven hosted public checks pass. Student handler regression passes after shared multipart extraction. No native source/dependency changed. Next: campus/TOTP driver review transaction and private viewer/decisions, then D01-D07 UI and live integration; rides and atomic seats still follow.

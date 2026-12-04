@@ -17,7 +17,7 @@ export function normalizeDriverDetails(input) {
   const parsed = new Date(`${expiry}T00:00:00Z`);
   if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0,10) !== expiry) throw new TypeError('Check your licence expiry date.');
   return { licenceNumber: clean(input.licenceNumber,80), licenceClass: clean(input.licenceClass,80), expiresOn: expiry,
-    plate: clean(input.plate,32), registeredOwner: clean(input.registeredOwner,120), consentVersion,
+    plate: clean(input.plate,32), ...(input.registeredOwner == null ? {} : { registeredOwner: clean(input.registeredOwner,120) }), consentVersion,
     detailsAccurate:true, licenceBelongsToMe:true, vehicleUseAuthorized:true };
 }
 function context({ userId, vehicleId, requestId, keyVersion }) {

@@ -197,3 +197,10 @@ Migration 6 is applied; do not rerun CREATE statements or db push before reconci
 ## Private driver upload database
 
 Migration 7 is applied. Metadata-only check: pinned CLI db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/driver-submission-security.sql --output json. All six flags passed; migration-history reconciliation is still required before db push. No new bucket/secret is required. The four canonical files are licence_front, licence_back, vehicle_registration and vehicle_photo, under driver/REQUEST_UUID/KIND.jpg or .png. Never expose those paths publicly or grant authenticated RPC execution. Driver HTTP upload is not deployed yet; do not upload manually or mark metadata approved to bypass that task. Failed-upload cleanup must use abort_driver_verification_upload and must retain files when its result is uncertain/false.
+
+
+## Driver upload endpoint
+
+submit-driver-verification is deployed with the same server AES/key-version/origin configuration as student verification. Deploy using pinned CLI functions deploy submit-driver-verification --remote=YOUR_PROJECT_REF --use-api --yes. JPEG decoder/SDK dependencies have an integrity lock. No extra secret or bucket is needed and no server key should be retrieved. Platform JWT verification is disabled only because the handler verifies bearer identity online before admission.
+
+The multipart contract contains vehicleId, details JSON and exactly licence_front, licence_back, vehicle_registration, vehicle_photo images. Details include licenceNumber, licenceClass, expiresOn (YYYY-MM-DD), plate and explicit consentAccepted/detailsAccurate/licenceBelongsToMe/vehicleUseAuthorized booleans; registeredOwner is optional private metadata. The trusted snapshot must match class/expiry and the database rejects intervening edits. Client code must use Expo File/Blob upload bytes, not legacy URI-only multipart objects, and refresh status after an uncertain result rather than retrying automatically. Driver UI is not connected yet. check:verification now has eleven public checks; live driver upload remains a separate synthetic test.

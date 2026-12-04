@@ -1,34 +1,11 @@
+import { HttpError, boundedForm } from './upload-http.mjs';
 import { sealPrivateIdentity } from './private-identity.mjs';
 import { validateEvidenceImage } from './evidence-image.mjs';
 
-const BODY_LIMIT = 2600000;
 const required = ['cnic_front', 'cnic_back', 'student_card_front', 'address_proof'];
 const allowed = new Set(['identity', 'studentCardHasBack', ...required, 'student_card_back']);
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const hex = (bytes) => `\\x${Array.from(bytes, (v) => v.toString(16).padStart(2, '0')).join('')}`;
-class HttpError extends Error {
-  constructor(status, message) { super(message); this.status = status; }
-}
-async function boundedForm(request) {
-  if (!request.headers.get('content-type')?.startsWith('multipart/form-data;')) throw new HttpError(415, 'Use a photo upload form.');
-  const length = request.headers.get('content-length');
-  if (length && (!/^\d+$/.test(length) || Number(length) > BODY_LIMIT)) throw new HttpError(413, 'The upload is too large.');
-  if (!request.body) throw new HttpError(400, 'Add the required documents.');
-  const reader = request.body.getReader(), parts = [];
-  let size = 0;
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.length;
-      if (size > BODY_LIMIT) throw new HttpError(413, 'The upload is too large.');
-      parts.push(value);
-    }
-  } finally { await reader.cancel().catch(() => {}); }
-  try { return await new Response(new Blob(parts), { headers: { 'content-type': request.headers.get('content-type') } }).formData(); }
-  catch { throw new HttpError(400, 'The upload form is invalid.'); }
-}
-
 /** Server only. Dependencies are injected to test the same handler under Node. */
 export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins = /** @type {string[]} */ ([]), reportFailure = (_failure) => {} }) {
   return async function handle(request) {
