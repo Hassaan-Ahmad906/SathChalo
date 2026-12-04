@@ -8,8 +8,12 @@ const id='00000000-0000-4000-8000-000000000001';
 const checks=[
   {name:'anonymous_rides_denied',path:'/rest/v1/rides?select=id&limit=1'},
   {name:'anonymous_pickups_denied',path:'/rest/v1/pickup_points?select=id&limit=1'},
+  {name:'anonymous_bookings_denied',path:'/rest/v1/bookings?select=id&limit=1'},
+  {name:'anonymous_notifications_denied',path:'/rest/v1/notifications?select=id&limit=1'},
   {name:'anonymous_publication_denied',path:'/rest/v1/rpc/publish_ride',body:{p_operation_id:id,p_vehicle_id:id,p_origin:'Public library',p_destination:'Campus gate',p_departure_at:'2090-01-01T00:00:00Z',p_seats:1,p_contribution:0,p_pickups:[{label:'Public library entrance'}]}},
   {name:'anonymous_discovery_denied',path:'/rest/v1/rpc/search_rides',body:{p_from:'2090-01-01T00:00:00Z',p_until:'2090-01-02T00:00:00Z',p_destination:'',p_limit:1}},
+  {name:'anonymous_booking_request_denied',path:'/rest/v1/rpc/request_booking',body:{p_operation_id:id,p_ride_id:id,p_pickup_id:id}},
+  ...['accept','reject','cancel'].map(action=>({name:`anonymous_booking_${action}_denied`,path:`/rest/v1/rpc/${action}_booking`,body:{p_operation_id:id,p_booking_id:id}})),
 ];
 for(const check of checks){
   try{

@@ -20,6 +20,7 @@
     "test:auth": "playwright test --config playwright.auth.config.ts",
     "test:unit": "node --test tests/unit/*.test.cjs",
     "test:db": "node --test supabase/tests/*.test.mjs",
+    "test:db:race": "node scripts/test-booking-races.mjs",
     "check:supabase": "node --env-file-if-exists=.env scripts/check-supabase.mjs",
     "check:verification": "node --env-file-if-exists=.env scripts/check-verification.mjs",
     "check:rides": "node --env-file-if-exists=.env scripts/check-rides.mjs"

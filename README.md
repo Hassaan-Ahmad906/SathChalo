@@ -2,7 +2,7 @@
 
 Verified carpooling for university students across Pakistan. The PUCIT team is building student/driver review, shared rides, private booking-linked messaging and foreground voice/video calling.
 
-The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo); its owner made it public on 4 December. See the [credential review](docs/SECURITY_REVIEW.md). Implemented: welcome/sign-in, account support with Supabase provisioned-password authentication and password change, Light/Dark/System appearance, reusable components and local brand assets. Student verification onboarding and its private backend have a successful synthetic native submission. Staff student/driver review and private driver applications are implemented; ride publication/discovery has a tested backend foundation. Mobile rides/bookings and real communication remain unfinished; authentication does not grant those permissions. Current scope amendments are in [SCOPE_UPDATES.md](docs/SCOPE_UPDATES.md).
+The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo); its owner made it public on 4 December. See the [credential review](docs/SECURITY_REVIEW.md). Implemented: welcome/sign-in, account support with Supabase provisioned-password authentication and password change, Light/Dark/System appearance, reusable components and local brand assets. Student verification onboarding and its private backend have a successful synthetic native submission. Staff student/driver review and private driver applications are implemented; ride publication/discovery and atomic booking have tested backend foundations. Mobile rides/bookings and real communication remain unfinished; authentication does not grant those permissions. Current scope amendments are in [SCOPE_UPDATES.md](docs/SCOPE_UPDATES.md).
 
 - [Approved Figma design](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=22-106)
 - [Current status and approval record](docs/PROJECT_STATUS.md)
@@ -38,6 +38,7 @@ npm.cmd run test:ui
 npm.cmd run test:auth
 npm.cmd run test:unit
 npm.cmd run test:db
+npm.cmd run test:db:race
 npm.cmd run check:supabase
 npm.cmd run check:rides
 npm.cmd run export:web
@@ -60,3 +61,5 @@ Use `develop` with pull requests into `main`. The initial documentation baseline
 Never put secrets or actual student documents in Git, chat, screenshots or logs. `.env.example` contains only empty public-client configuration fields. Configure server-only secrets in the provider's secret manager when that integration is reached.
 
 Student verification: sign in → Student verification → save your profile → Continue. The private flow collects identity/address details, applicable document sides, address evidence and explicit consent, then submits for manual review. Drafts stay out of browser storage; selected photos are processed locally and sent to the authenticated private endpoint. See the [Supabase development guide](docs/SUPABASE_VERIFICATION_SETUP.md). A synthetic native submission returned 201, persisted pending with five private evidence objects and locked the profile. Successful-draft and startup orphan cleanup were verified while preserving the gallery original. Staff TOTP setup/challenge, pending queue, application/private document viewer and approve/resubmit screens are implemented. Deployed endpoints independently require verified TOTP AAL2 and current campus scope; identity decrypts only on the server and evidence uses a no-store binary proxy. Private client state clears on navigation, background, expiry or denied access. Driver/vehicle metadata, encrypted four-document uploads and signed-MFA private review/decision endpoints are deployed; driver mobile onboarding/review screens remain next. Backend tests pass 115/115. Live reviewer enrollment and private reads are verified. Live decisions, driver integration, hosted reconciliation/retention and ride/communication features remain unfinished.
+
+The backend now protects seat requests, driver acceptance/rejection and cancellation with transactional seat counts, private exact-retry receipts and minimal notification/outbox records. Seven real concurrent PostgreSQL races pass. Mobile ride/booking screens and notification delivery remain unfinished; no booking controls are presented as live yet. See the current report and setup for the local Docker test and remaining work.

@@ -22,3 +22,9 @@ git fetch origin --prune
 ```
 
 Do not add a new ignore entry until its exact finding has been reviewed. If a real credential is ever exposed, revoke/rotate it at its provider first. Deleting a file or making the repository private does not revoke a key already copied. Published history must not be rewritten without explicit authorization.
+
+## DB-10 booking boundary review - 5 December 2026
+
+Reviewed new security-definer RPCs with fixed pg_catalog search_path, server-derived actors, current/departure eligibility after ordered locks, owner-only decisions, composite pickup/driver foreign keys, no self/duplicate active requests and exact-retry conflict rollback. Direct API/service booking/receipt/outbox access and notification writes are denied. Notification reads combine recipient RLS and a minimal column grant; no identity/contact/evidence appears in events. Narrow existing-party cancellation/rejection after expiry only removes access. Backend 146/146, seven real local PostgreSQL races, eight hosted metadata flags and ten anonymous denial checks pass. Hosted test bookings/approvals were not created.
+
+Notification dispatch, participant reconciliation/list UI, trip lifecycle, quota hardening, retention and real-device communication/release checks remain open. This task does not establish release readiness. The concurrency runner uses only synthetic data in a newly created network-isolated tmpfs Docker container and never reads hosted credentials. Staged credential scan results are recorded with the task commit workflow.
