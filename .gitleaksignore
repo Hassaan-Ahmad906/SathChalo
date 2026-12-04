@@ -1,0 +1,9 @@
+# Reviewed 4 December 2026. Exact historical fingerprints only; no path-wide exclusions.
+# Published Git commit hash in the progress log.
+b5361db9032ba90acb46197fe2cc625555446d3b:docs/PROJECT_STATUS.md:generic-api-key:73
+# Browser/native appearance preference storage name, not an authentication key.
+bcecb11f8ba866fddcd16fb7bbf2ddf1db8295ad:src/theme/ThemeProvider.tsx:generic-api-key:8
+# Prose listing server-only secret types; no assigned credential.
+254408e6c0e5209c1409c565d7d9c333a9c099bd:docs/MASTER_PROMPT.md:generic-api-key:39
+# Approved Figma file identifier, not a Figma access token.
+254408e6c0e5209c1409c565d7d9c333a9c099bd:docs/UI_BASELINE.md:generic-api-key:26

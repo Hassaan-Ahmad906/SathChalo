@@ -1,6 +1,6 @@
 # SathChalo project status
 
-Last updated: 2 December 2026 (Asia/Karachi).
+Last updated: 4 December 2026 (Asia/Karachi).
 
 ## Current phase
 
@@ -89,7 +89,7 @@ Browser preview was verified after UI-04 and is currently paused to free memory 
 
 ## Next task
 
-Private onboarding is implemented and passes the full 14-case browser suite. The signed updated x86_64 APK is installed and open on the emulator's sign-in screen, with Metro 8084 and Android Studio reopened. The user has been asked to enter the synthetic account directly in the app; native upload/cleanup integration is pending that input. Hosted public checks, 12 base security metadata checks and five new staff-review configuration checks pass. The four required secret names are configured; values/digests were not retrieved or printed. The final submission handler and scoped review transaction are deployed. Next: finish native verification testing and implement the staff API/UI with verified MFA, then the ride lifecycle. Authentication or a pending submission grants no ride/communication privilege.
+Private onboarding passes the full 14-case browser suite. After the user signed in locally, native gallery selection, private preview and camera-denial handling passed with generated pixels. Live submission returned an uncertain result; an explicit status refresh and read-only aggregate checks showed no recent upload admission, request or evidence object. Diagnose the pre-admission failure before retrying; do not claim native upload/cleanup passed. On 4 December the preview processes were no longer running; Metro and the existing emulator were restarted, and the verified APK was reinstalled after package absence was confirmed. Hosted public checks, 12 base security metadata checks and five staff-review configuration checks pass. Secret values were not retrieved. Next: fix native submission and implement staff API/UI with verified MFA, then the ride lifecycle. Authentication or a pending submission grants no ride/communication privilege.
 
 ## VER-01b Upload admission — 1 December 2026
 
@@ -130,3 +130,7 @@ The first browser run was interrupted at 243 MB free RAM while native compilatio
 Added and applied migration 20261202000100. The server-only function requires a trusted MFA result, an active/unexpired university-admin assignment for the request's campus/university, an active directory, a matching pending profile and a different reviewer/student. Coordinators and global system-admin assignments do not grant private student review. Approval requires six explicit review confirmations, complete evidence including the reverse card where required, and a future verification expiry. Rejection uses actionable reason codes so sensitive free text cannot enter audit logs. Profile, request, private decision and audit update atomically; retries are idempotent and verified-roll conflicts roll back everything.
 
 Ten new SQL scenarios pass, with 37/37 combined backend checks passing. The hosted migration completed through existing CLI login and all five new RLS/grant flags passed. No staff role was assigned and no student decision was created. The SQL MFA flag is accepted only from a trusted service role; the upcoming HTTP endpoint must derive it from a verified AAL2 session, never client JSON. Staff API, MFA enrollment/viewer UI and live staff authorization are not implemented yet. The retention deadline is recorded; the deletion/appeal-hold worker remains open. APP-02b was committed and pushed as 8df68df3887f48dd8ed33063fb26e31bd1e27402.
+
+## SEC-01 Public repository review — 4 December 2026
+
+The owner changed GitHub visibility to public and requested a credential check. Confirmed public visibility, fetched published refs and audited all 20 reachable commits/315 unique blobs. Gitleaks 8.30.1 initially found four non-secret matches; each was reviewed and documented with an exact historical fingerprint. The reviewed scan passed with zero remaining findings. Independent comparisons found neither local private identity key in history; only the non-secret localhost origin matched. Historical credential/private-data paths were absent, and local environment/secrets/APK files remain ignored. See SECURITY_REVIEW.md for scope and limits. No real exposed credential was found, so no provider rotation was triggered. Repository visibility and branch policy were not changed by the agent.
