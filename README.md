@@ -11,6 +11,7 @@ The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906
 - [Architecture and privacy boundaries](docs/ARCHITECTURE.md)
 - [Technical decisions](docs/DECISIONS.md)
 - [Test evidence](docs/TEST_REPORT.md)
+- [Development reviewer and authenticator setup](docs/STAFF_SETUP.md)
 - [Product specification V4.0](docs/PROJECT_SPEC.md)
 - [Execution workflow](docs/MASTER_PROMPT.md)
 - [Design baseline and full frame index](docs/UI_BASELINE.md)

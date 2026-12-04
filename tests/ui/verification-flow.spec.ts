@@ -52,12 +52,13 @@ async function openVerification(page: Page, pending = false) {
   await signIn(page);
   await page.getByRole('button', { name: 'Student verification', exact: true }).click();
   await page.getByRole('button', { name: pending ? 'View verification status' : 'Continue', exact: true }).click();
+  await expect(page.getByTestId(pending ? 'screen-verification-status' : 'screen-private-verification')).toBeVisible();
 }
 async function fillIdentity(page: Page) {
   for (const [label, key] of [['CNIC number','cnic'], ['Mobile number','phone'], ['House / flat','house'], ['Street','street'], ['Area','area'], ['City','city']] as const) {
     await page.getByLabel(label, { exact: true }).fill(identity[key]);
   }
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-private-verification').getByRole('button', { name: 'Continue', exact: true }).click();
 }
 async function addPhoto(page: Page, label: string) {
   await page.getByRole('button', { name: `Add ${label}`, exact: true }).click();
@@ -70,14 +71,14 @@ async function completeEvidence(page: Page, hasBack = true) {
   await addPhoto(page, 'CNIC · front'); await addPhoto(page, 'CNIC · back'); await addPhoto(page, 'Student card · front');
   if (hasBack) await addPhoto(page, 'Student card · back');
   else await page.getByRole('checkbox', { name: 'My student card has a reverse side', exact: true }).uncheck();
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-private-verification').getByRole('button', { name: 'Continue', exact: true }).click();
   await page.getByRole('checkbox', { name: 'I currently live at my declared address.', exact: true }).check();
   await addPhoto(page, 'Supporting address evidence');
   if (!hasBack) {
     await page.getByRole('button', { name: 'No bill in your name?', exact: true }).click();
     await expect(page.getByText(/A signed university-authorized address confirmation/)).toBeVisible();
   }
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-private-verification').getByRole('button', { name: 'Continue', exact: true }).click();
 }
 async function consent(page: Page) {
   await page.getByRole('checkbox', { name: 'I confirm my details are accurate.', exact: true }).check();
@@ -86,21 +87,21 @@ async function consent(page: Page) {
 
 test('private details, all five photos and consent submit exactly once and remain pending', async ({ page }) => {
   const state = await mockVerification(page); await openVerification(page);
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-private-verification').getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByText('Enter your 13-digit CNIC number.', { exact: true })).toBeVisible();
   await fillIdentity(page);
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-private-verification').getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Add both CNIC sides');
   await completeEvidence(page);
   const submit = page.getByRole('button', { name: 'Agree & submit for review', exact: true });
   await expect(submit).toBeDisabled(); await consent(page); await expect(submit).toBeEnabled();
   await page.getByRole('button', { name: 'Edit private details', exact: true }).click();
   await page.getByLabel('Area', { exact: true }).fill('Demo Area Updated');
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-private-verification').getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-private-verification').getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByRole('checkbox', { name: 'I currently live at my declared address.', exact: true })).not.toBeChecked();
   await page.getByRole('checkbox', { name: 'I currently live at my declared address.', exact: true }).check();
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-private-verification').getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(submit).toBeDisabled(); await consent(page);
   await page.screenshot({ path: 'test-results/auth/verification-consent.png' });
   await submit.evaluate((node) => { (node as HTMLElement).click(); (node as HTMLElement).click(); });
@@ -153,7 +154,7 @@ test('photo preview stays contained; removing and leaving clear the unsent draft
   page.once('dialog', (dialog) => dialog.accept());
   await page.getByRole('button', { name: 'Go back', exact: true }).click();
   await expect(page.getByTestId('screen-student-profile')).toBeVisible();
-  await page.getByRole('button', { name: 'Continue', exact: true }).click();
+  await page.getByTestId('screen-student-profile').getByRole('button', { name: 'Continue', exact: true }).click();
   await expect(page.getByLabel('CNIC number', { exact: true })).toHaveValue('');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

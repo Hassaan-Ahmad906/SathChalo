@@ -1,0 +1,28 @@
+# Development reviewer account and authenticator
+
+Use the same Supabase development project as the app, with synthetic accounts and evidence only. Account creation does not assign a staff role or approve a student.
+
+## Create the separate reviewer
+
+1. Open [Supabase Dashboard](https://supabase.com/dashboard) and select the SathChalo development project.
+2. Open **Authentication → Users → Add user → Create new user**.
+3. Use a separate synthetic address, for example `reviewer.demo@example.edu`.
+4. Choose a strong password, save it privately and enable **Auto Confirm User** for this development account.
+5. Create the user, open its details and copy **User UID**.
+6. Give the project owner/agent only that UID and the authorized pilot campus, or explicitly confirm **same campus as the test student**. Do not share the password.
+
+The agreed campus-specific `university_admin` assignment must be provisioned through the trusted development setup. Do not put a role in user metadata, approve the reviewer's own student application, grant normal clients a review RPC, or give a global system-admin role as a shortcut. The owner has not yet supplied the reviewer UID/campus confirmation at this checkpoint.
+
+## Set up TOTP in the app
+
+After the campus assignment exists:
+
+1. Sign out of the student account, then sign in with the separate reviewer account directly in the app.
+2. Open **Staff workspace** from Account support. It appears only for an active assignment in the active directory.
+3. Choose **Set up authenticator**. Scan the QR with your TOTP authenticator, or reveal the setup key and enter it manually. Keep the QR/key private; do not send either in chat or capture it in a shared screenshot.
+4. Type the current six-digit code into the app and choose **Verify & enter workspace**.
+5. The app shows the verified authenticator and your assigned roles. Later sign-ins require a current authenticator code.
+
+Setup material stays in component memory and is cleared on leaving or successful verification. No external QR-generation service is used. If setup was interrupted, **Restart incomplete setup** removes only unverified SathChalo factors; it does not remove verified or unrelated authenticators. Account recovery goes through the authorized administrator rather than bypassing MFA.
+
+The current staff screen confirms the authenticator and lists the account's scoped assignments. The private review queue/viewer and decision UI are the next milestone. Their server endpoints must independently verify signed AAL2 and current campus authorization regardless of what the client displays. Local browser fixtures are synthetic contracts; they do not prove live TOTP setup or a real staff decision.

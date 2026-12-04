@@ -8,7 +8,8 @@ export const user = {
   app_metadata: { provider: 'email', providers: ['email'] },
   user_metadata: { student_verified: true, role: 'system_admin' },
 };
-export const fakeJwt = `${Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')}.${Buffer.from(JSON.stringify({ sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600, role: 'authenticated' })).toString('base64url')}.synthetic-signature-not-valid`;
+// Valid JWT encoding for client parsing; this synthetic signature grants no server access.
+export const fakeJwt = `${Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')}.${Buffer.from(JSON.stringify({ sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600, role: 'authenticated', aal: 'aal1' })).toString('base64url')}.${Buffer.from('synthetic-signature-not-valid').toString('base64url')}`;
 export const corsHeaders = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PUT,PATCH,OPTIONS' };
 export async function mockProvider(page: Page, options: { reject?: boolean; offlineLogout?: boolean } = {}, rest?: (route: Route) => Promise<unknown>) {
   const requests = { passwordChanges: 0, signIns: 0 };

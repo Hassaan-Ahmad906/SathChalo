@@ -151,3 +151,9 @@ Use Expo File objects on native and processed Blob objects on web for verificati
 ## DEC-030 Startup privacy barrier
 
 Private drafts do not survive app-process termination, so clear SDK picker/manipulator cache leftovers before opening application flows. Limit deletion to individual files inside those exact app-cache directories, with ownership checks; do not recurse, access external media or clear auth storage. Fail closed with retry on unexpected entries or I/O errors. Mark the process prepared only after a successful sweep, and do not run it on foreground changes while an in-memory draft may be active. Browser object URLs need no filesystem sweep. Local cleanup does not replace hosted interrupted-upload reconciliation or reviewed-evidence retention.
+
+## DEC-031 Staff TOTP client lifecycle
+
+Use the existing Supabase MFA APIs and installed SVG renderer; introduce no new service or native dependency. Only active owner-readable assignments expose the staff entry; user metadata never supplies authority. Client assurance state controls UI only, while privileged server endpoints independently verify signed AAL2, the current TOTP factor and campus assignment. Keep QR/key/code data in memory, suppress underlying SDK exceptions and clear setup state on navigation, success and account changes. Do not use an external QR service or put setup material in URLs, persisted drafts or logs.
+
+Restart only explicitly selected, unverified SathChalo enrollment factors after checking current factors; do not automatically remove a verified or unrelated factor. Async operations use focus generations/tickets so late results cannot restore discarded setup state. Recovery returns to the existing support route. Browser fixtures use well-formed synthetic JWT encoding for client parsing without pretending those signatures authorize server requests.
