@@ -9,3 +9,7 @@ verify_jwt = false
 # session before invoking the server-only campus-scoped decision transaction.
 [functions.review-student-verification]
 verify_jwt = false
+
+# Online account + cryptographically verified TOTP AAL2 precede every private read.
+[functions.staff-verification]
+verify_jwt = false

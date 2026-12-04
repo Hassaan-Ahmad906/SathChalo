@@ -4,7 +4,7 @@ const fields = new Set(['operationId', 'requestId', 'decision', 'reasonCode', 'c
 const checks = ['identity_matches', 'enrollment_confirmed', 'email_checked', 'address_confirmed', 'student_card_current', 'evidence_readable'];
 const reasons = new Set(['unreadable_evidence', 'identity_mismatch', 'enrollment_unconfirmed', 'university_email_unconfirmed', 'address_evidence_invalid', 'student_card_expired', 'student_card_back_missing', 'contact_reviewer']);
 const bodyLimit = 8192;
-class ReviewError extends Error {
+export class ReviewError extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
 const object = (value) => value != null && typeof value === 'object' && !Array.isArray(value);
@@ -46,7 +46,7 @@ async function readDecision(request, now) {
   };
 }
 
-async function reviewerIdentity(admin, bearer, issuer, now) {
+export async function reviewerContext(admin, bearer, issuer, now) {
   if (!bearer || bearer.length > 8192) throw new ReviewError(401, 'Sign in again to continue.');
   // Online account validation and cryptographic claims validation are both required.
   // Never derive assurance or reviewer identity from request JSON or a decoded JWT.
@@ -67,7 +67,11 @@ async function reviewerIdentity(admin, bearer, issuer, now) {
   const totp = Array.isArray(account.factors) && account.factors.some((factor) => factor.factor_type === 'totp' && factor.status === 'verified');
   const totpSession = Array.isArray(claims.amr) && claims.amr.some((entry) => entry === 'mfa/totp' || (object(entry) && entry.method === 'mfa/totp'));
   if (claims.aal !== 'aal2' || !totp || !totpSession) throw new ReviewError(403, 'Complete staff TOTP verification before reviewing applications.');
-  return account.id;
+  return { reviewerId: account.id, expiresAt: claims.exp * 1000 };
+}
+
+export async function reviewerIdentity(admin, bearer, issuer, now) {
+  return (await reviewerContext(admin, bearer, issuer, now)).reviewerId;
 }
 
 /** Decision-only endpoint. The restricted transaction rechecks active campus authority. */

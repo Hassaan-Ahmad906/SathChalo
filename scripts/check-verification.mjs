@@ -12,6 +12,8 @@ const checks = [
   { name: 'verification_requires_auth', path: '/functions/v1/submit-student-verification', method: 'POST', accepts: [401] },
   { name: 'staff_review_handler', path: '/functions/v1/review-student-verification', accepts: [405], message: 'Use POST to review verification.' },
   { name: 'staff_review_requires_auth', path: '/functions/v1/review-student-verification', method: 'POST', accepts: [401] },
+  { name: 'staff_viewer_handler', path: '/functions/v1/staff-verification', accepts: [405], message: 'Use POST to access staff verification.' },
+  { name: 'staff_viewer_requires_auth', path: '/functions/v1/staff-verification', method: 'POST', accepts: [401] },
 ];
 for (const check of checks) {
   try {

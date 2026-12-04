@@ -81,3 +81,16 @@ export async function sealPrivateIdentity({ userId, input, encryptionKeyBase64, 
   sealedIdentity.set(new Uint8Array(encrypted), nonce.length);
   return { sealedIdentity, cnicDigest: new Uint8Array(digest), keyVersion };
 }
+
+/** Server only, after current reviewer authorization. Never send the key/ciphertext to the app. */
+export async function openPrivateIdentity({ userId, sealedIdentity, encryptionKeyBase64, keyVersion }) {
+  if (typeof userId !== 'string' || !uuidFormat.test(userId) || !Number.isInteger(keyVersion) || keyVersion < 1 || keyVersion > 32767
+    || !(sealedIdentity instanceof Uint8Array) || sealedIdentity.length < 29 || sealedIdentity.length > 8192) throw new Error('Private identity is unavailable.');
+  const key = await crypto.subtle.importKey('raw', readKey(encryptionKeyBase64), 'AES-GCM', false, ['decrypt']);
+  const aad = textEncoder.encode(`sathchalo/private-identity/${keyVersion}/${userId.toLowerCase()}`);
+  const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: sealedIdentity.subarray(0, 12), additionalData: aad }, key, sealedIdentity.subarray(12));
+  const payload = JSON.parse(new TextDecoder().decode(plaintext));
+  if (payload.consentVersion !== 'sathchalo-verification-v4' || typeof payload.consentAcceptedAt !== 'string' || !Number.isFinite(Date.parse(payload.consentAcceptedAt))) throw new Error('Private identity is unavailable.');
+  const normalized = normalizePrivateIdentity({ ...payload, consentAccepted: true });
+  return { ...normalized, consentAcceptedAt: payload.consentAcceptedAt };
+}

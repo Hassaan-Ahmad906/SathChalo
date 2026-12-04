@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { normalizePrivateIdentity, sealPrivateIdentity } from '../functions/_shared/private-identity.mjs';
+import { normalizePrivateIdentity, sealPrivateIdentity, openPrivateIdentity } from '../functions/_shared/private-identity.mjs';
 
 const userId = '00000000-0000-4000-8000-000000000001';
 const otherUser = '00000000-0000-4000-8000-000000000002';
@@ -60,4 +60,28 @@ test('invalid and reused secret configuration is rejected', async () => {
   await assert.rejects(sealPrivateIdentity({ ...config, encryptionKeyBase64: 'invalid' }), /misconfigured/);
   await assert.rejects(sealPrivateIdentity({ ...config, digestKeyBase64: config.encryptionKeyBase64 }), /distinct/);
   await assert.rejects(sealPrivateIdentity({ ...config, keyVersion: 0 }), /version/);
+});
+
+test('server opening returns normalized identity and rejects changed account, key version, key or ciphertext', async () => {
+  const sealed = await sealPrivateIdentity(config);
+  const options = { ...config, ...sealed };
+  const opened = await openPrivateIdentity(options);
+  assert.equal(opened.cnic, '0000000000000');
+  assert.equal(opened.phone, '+923000000000');
+  assert.equal(opened.studentCardHasBack, true);
+  assert.ok(Number.isFinite(Date.parse(opened.consentAcceptedAt)));
+  for (const changed of [
+    { userId: otherUser }, { keyVersion: 2 },
+    { encryptionKeyBase64: Buffer.alloc(32, 42).toString('base64') },
+    { sealedIdentity: Uint8Array.from(sealed.sealedIdentity, (byte, index) => index === 15 ? byte ^ 1 : byte) },
+  ]) await assert.rejects(openPrivateIdentity({ ...options, ...changed }), { name: 'OperationError' });
+});
+
+test('server opening rejects malformed ciphertext configuration before decryption', async () => {
+  const sealed = await sealPrivateIdentity(config);
+  for (const changed of [
+    { userId: 'not-an-account' }, { keyVersion: 0 }, { keyVersion: 32768 },
+    { sealedIdentity: new Uint8Array(28) }, { sealedIdentity: new Uint8Array(8193) },
+    { sealedIdentity: Array.from(sealed.sealedIdentity) },
+  ]) await assert.rejects(openPrivateIdentity({ ...config, ...sealed, ...changed }), /unavailable/);
 });

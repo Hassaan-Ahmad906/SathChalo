@@ -65,3 +65,8 @@ VER-01d: hosted public catalog/auth boundaries verified; address/accuracy declar
 APP-02b: private identity/address/evidence/consent and pending/rejected mobile flows implemented. Full browser regression 14/14, focused return/viewport assertions, backend 27/27, unit 6/6 and static checks pass. Updated native APK compiled, signature verified, installed and launched. Live native upload/cleanup awaits the user's local sign-in. Hosted metadata checks pass without API key retrieval. Next: native integration, then scoped MFA staff verification and the ride lifecycle; retention/reconciliation remain release gates.
 
 DB-03: scoped atomic approval/rejection transaction implemented, tested and applied to development Supabase. Backend 37/37 and five hosted review metadata flags passed. No reviewer role or student decision created. Next: verified-MFA staff endpoint, private viewer and staff screens; keep native synthetic sign-in/upload integration pending until the user enters credentials locally.
+
+
+STAFF-02: separate confirmed synthetic reviewer provisioned with the owner's authorized campus-only university-admin assignment, 14-day expiry and audit. No self-review/global role or student decision. Live TOTP setup remains a private user action in the installed app.
+
+VER-02b: private queue/application/document endpoint implemented and deployed. Online/signed TOTP and audited SQL authorize every read; server-only decryption, canonical no-store binary previews and bounded display leases are enforced. Backend 60/60, focused Deno 20/20, Edge static checks and nine hosted public checks passed. Next: approved queue/private-viewer/decision mobile UI and live reviewer integration, then driver/vehicle verification and rides. Retention/reconciliation remain open.

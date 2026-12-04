@@ -161,3 +161,8 @@ Restart only explicitly selected, unverified SathChalo enrollment factors after 
 ## DEC-032 Audited private review reads
 
 Keep queue, identity material and document metadata behind service-only RPCs. Authorize active university-admin scope against the matching pending application and active catalog, deny self-review, and lock profile/request/assignment in the review transaction's order. Return an explicit denial rather than raising after inserting its audit so the denial record commits. Log fixed action/reason codes only. Queue responses omit identity and file paths; identity ciphertext and canonical paths go only to the trusted Edge endpoint. The endpoint must verify signed TOTP AAL2, decrypt there and proxy each document request under current authorization; no client decryption key or reusable public evidence URL is introduced.
+
+
+## DEC-033 Private review proxy and short display leases
+
+Reuse the decision endpoint's online-account and signed-TOTP verifier, returning a verified JWT expiry alongside the server-derived account ID. Authorize each queue/application/document operation with the audited campus RPCs. Decrypt owner/version-bound AES-GCM only in the server handler and return a normalized whitelist. Reject forged authority fields, arbitrary Storage paths, malformed metadata and oversized bodies. Proxy canonical private documents as bounded binary responses with no-store headers and a generic inline filename; no public/signed URL, client key or ciphertext is returned. Display leases last at most 30 seconds and never outlive the verified token; reject downloads/decryption that finish after expiry. Client navigation/background/expiry clearing and no-disk preview rendering remain required in the upcoming UI task.
