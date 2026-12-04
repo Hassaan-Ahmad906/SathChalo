@@ -73,3 +73,6 @@ VER-02b: private queue/application/document endpoint implemented and deployed. O
 
 
 STAFF-03: implemented approved student queue, private application/document inspection, six-check approval with explicit validity/confirmation, actionable rejection/resubmission, saved/uncertain/empty/denied/expiry states. Signed server authorization remains authoritative; private client data is erased on lifecycle/expiry/denial. Native-compatible memory encoding adds no dependency. Live reviewer MFA/decision integration remains a private user test; proceed next with separate driver/vehicle verification and then ride lifecycle/atomic seats. No driver or ride permission is implied by this UI milestone.
+
+
+DB-05: owner-only driver/vehicle metadata drafts, protected save RPCs, edit invalidation and current eligibility guard implemented/applied. Backend 72/72; six hosted metadata flags passed. No privileged approval path, licence-number/plate exposure or driver UI was added. Next: encrypted private driver/vehicle evidence, upload admission, scoped review and mobile flows, then rides with transaction locks and atomic seats. Live reviewer enrollment remains a private user test alongside independent development.

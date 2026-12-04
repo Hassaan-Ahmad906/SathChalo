@@ -160,6 +160,7 @@ Run native builds and browser suites sequentially on this PC. The first concurre
 | 3 | 20261201000300_verification_upload_admission.sql | User-reported setup; admission/abort functions and restrictive Storage policies verified 2 December. |
 | 4 | 20261202000100_scoped_student_review.sql | Applied by authenticated CLI db query on 2 December; five review security flags passed. |
 | 5 | 20261204000100_staff_review_access.sql | Applied by authenticated CLI db query on 4 December; four staff-access grant/security flags passed. |
+| 6 | 20261204000200_driver_vehicle_foundation.sql | Applied by authenticated CLI db query on 4 December; six driver RLS/grant/security flags passed. |
 
 These SQL Editor/query deployments do not establish CLI migration-history synchronization. Do not rerun successful CREATE migrations or run db push over this existing schema without reconciling deployment history first. No student decision or staff assignment was created by migration 4. Repeat its configuration-only check with `supabase db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/staff-review-security.sql --output json` using the pinned CLI command format above.
 
@@ -185,3 +186,8 @@ POST JSON operations are queue, application with requestId, and document with re
 The installed development client can load this JS-only update from native Metro 8084; no native dependency or APK rebuild is required for these screens. Sign in with the separate reviewer, verify TOTP privately, then open Review student applications. Use STAFF_SETUP.md for the synthetic review sequence. The route is /staff/review; the staff entry remains /staff. Its entry file moved from app/staff/index.tsx to app/staff.tsx to preserve a stable typed /staff path when adding the child review route.
 
 The viewer deployment now includes a server-generated decisionOperationId in authorized application responses. No new secret is required. Older viewer deployments without that field fail closed in the client rather than submitting an untracked operation. Preview rendering uses bounded memory data, not browser btoa, disk files or public URLs. The browser regression provider helper is shared by staff-auth and staff-review fixtures; both suites are excluded from the unconfigured UI run and included in test:auth. Real reviewer passwords/QR/keys/codes never belong in those fixtures or test traces.
+
+
+## Driver/vehicle metadata foundation
+
+Migration 6 is applied; do not rerun CREATE statements or db push before reconciling migration history. Repeat only its read-only checks with the pinned CLI: db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/driver-security.sql --output json. All six flags passed. No extra secret or provider configuration is required for this metadata slice. No hosted driver approval or test vehicle was provisioned. Client driver/vehicle screens and encrypted evidence/review are still next; do not manually mark rows verified to unblock the app. Future ride transactions must lock current eligibility rows and use the private guard under their trusted transaction.
