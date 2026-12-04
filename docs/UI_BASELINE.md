@@ -3,6 +3,8 @@
 Last updated: 30 November 2026 (Asia/Karachi).
 Status: APPROVED BASELINE. The user approved V1.0 on 30 November 2026 with `sure design is approved startdvelopemnt`. Phase 2 is authorized; current progress is in PROJECT_STATUS.md.
 
+User-authorized amendment on 4 December: login opens Home and applications move inside the portal. [Section 09](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=81-4159) adds eight editable 393 x 852 frames: Home new `81:4211`, pending `81:4264`, approved `81:4317`; Requests new `81:4363`, pending `81:4406`, approved `81:4449`; Account `81:4492`; approved Home dark `81:4546`. Reusable Welcome, Commute preview and three navigation components reuse the existing semantic Light/Dark variables, fonts, buttons and icons. Body, action and navigation text is at least 15 px. Rendered light/dark Home, Requests and Account were inspected through MCP. Sign-in prototype actions now enter Home; tabs, application status and Account links are connected. These are development-availability views, not a claim that ride booking or driver onboarding works. New task MCP session: `bc602ea0-8d5f-42e1-bbe2-84cae343a7a0`. No named Figma history version is claimed.
+
 ## Approval gate
 
 The user has released the UI gate with an unambiguous equivalent of **UI APPROVED — START DEVELOPMENT**. Keep material UI, security, cost and scope changes behind the remaining approval gates. The sections below preserve Phase 1 evidence and describe the design as delivered, not application implementation.

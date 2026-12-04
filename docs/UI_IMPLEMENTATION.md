@@ -1,6 +1,12 @@
 # UI implementation record
 
-Slice APP-01a: validated Expo entry UI and browser workspace. UI approval is recorded in PROJECT_STATUS.md. This is a partial application slice; native Android execution, service authentication, verification, rides and media are not implemented or verified.
+Historical slice APP-01a recorded the initial entry UI. Current implementation and evidence are in PROJECT_STATUS.md and CURRENT_REPORT.md; later sections supersede earlier limitations.
+
+## UI-05: home portal amendment - 4 December 2026
+
+The user authorized Home after authentication with self-paced applications inside the portal. Routes /home, /requests and /account use a common screen, semantic Light/Dark surfaces, 24 px page margins, 16 px gaps, 15 px body/navigation text, centered Lucide icons and at least 48 px touch targets. The three-tab navigation stays outside scroll content. Small screens and larger text retain necessary touch scrolling with hidden indicators; content is never squeezed to avoid scrolling.
+
+Home presents a restrained community welcome, one actionable status row or approved badge, a truthful unavailable ride card, and expandable guidance. Requests opens the existing student profile/private submission/status flow. Account keeps profile, request management, password support and sign-out separate. No invented rides, activity counts or provider state are displayed. Staff-only users get the assigned workspace entry without a student-application prompt. Login/root restoration routes to Home; private form validation, draft discard/cleanup and server gates remain intact. Status offers Back to home, with refresh secondary. The Figma amendment/frame IDs are in UI_BASELINE.md.
 
 ## Source frames
 

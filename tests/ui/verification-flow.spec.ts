@@ -13,6 +13,7 @@ async function mockVerification(page: Page, { status = 'draft', loseResponse = f
   await mockProvider(page, {}, async (route) => {
     const request = route.request(), url = new URL(request.url());
     expect(request.headers().authorization).toBe(`Bearer ${fakeJwt}`);
+    if (url.pathname.endsWith('/staff_assignments')) return route.fulfill({ headers: corsHeaders, json: [] });
     if (url.pathname.endsWith('/universities')) return route.fulfill({ headers: corsHeaders, json: [{ id: university, name: 'Demo University' }] });
     if (url.pathname.endsWith('/campuses')) return route.fulfill({ headers: corsHeaders, json: [{ id: campus, university_id: university, name: 'Demo Campus', city: 'Lahore' }] });
     if (url.pathname.endsWith('/profiles')) {
@@ -50,7 +51,8 @@ async function mockVerification(page: Page, { status = 'draft', loseResponse = f
 }
 async function openVerification(page: Page, pending = false) {
   await signIn(page);
-  await page.getByRole('button', { name: 'Student verification', exact: true }).click();
+  await page.getByRole('tab', { name: 'Account', exact: true }).click();
+  await page.getByRole('button', { name: 'My profile', exact: true }).click();
   await page.getByRole('button', { name: pending ? 'View verification status' : 'Continue', exact: true }).click();
   await expect(page.getByTestId(pending ? 'screen-verification-status' : 'screen-private-verification')).toBeVisible();
 }
@@ -112,9 +114,12 @@ test('private details, all five photos and consent submit exactly once and remai
   const stored = await page.evaluate(() => JSON.stringify({ local: { ...localStorage }, session: { ...sessionStorage } }));
   expect(stored).not.toContain(identity.cnic); expect(stored).not.toContain(identity.house);
   await page.screenshot({ path: 'test-results/auth/verification-pending.png' });
-  await page.getByRole('button', { name: 'Go back', exact: true }).click();
-  await expect(page.getByText('Awaiting university review', { exact: true })).toBeVisible();
-  await expect(page.getByLabel('Full legal name', { exact: true })).not.toBeEditable();
+  await page.getByRole('button', { name: 'Back to home', exact: true }).click();
+  await expect(page.getByTestId('screen-portal-home')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Under review', exact: true })).toBeVisible();
+  await page.getByRole('tab', { name: 'Requests', exact: true }).click();
+  await page.getByRole('button', { name: 'View student request', exact: true }).click();
+  await expect(page.getByTestId('screen-verification-status')).toBeVisible();
   expect(state.submissions).toBe(1);
 });
 test('a lost submission response requires refresh and never automatically uploads again', async ({ page }) => {

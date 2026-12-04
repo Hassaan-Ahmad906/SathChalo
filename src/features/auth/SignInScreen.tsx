@@ -28,7 +28,7 @@ export function SignInScreen() {
   const emailError = submitted && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Enter a valid account email.' : undefined;
   const passwordError = submitted && !password ? 'Enter your password.' : undefined;
 
-  useEffect(() => { if (account) router.replace('/account-support'); }, [account, router]);
+  useEffect(() => { if (account) router.replace('/home'); }, [account, router]);
 
   async function signIn() {
     if (pending.current || !ready) return;
@@ -40,8 +40,7 @@ export function SignInScreen() {
     try {
       const result = await signInAccount(email, password);
       setPassword('');
-      if (result.ok) router.replace('/account-support');
-      else setNotice(result.message);
+      if (!result.ok) setNotice(result.message);
     } finally { pending.current = false; setBusy(false); }
   }
 
@@ -66,7 +65,7 @@ export function SignInScreen() {
       </Pressable>
       <View style={styles.infoRow}>
         <ShieldCheck size={24} color={palette.brandDark} strokeWidth={1.8} aria-hidden />
-        <AppText tone="muted" style={styles.rowCopy}>University verification required.</AppText>
+        <AppText tone="muted" style={styles.rowCopy}>Your private details stay protected.</AppText>
       </View>
       {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
     </Screen>

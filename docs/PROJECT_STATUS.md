@@ -1,10 +1,10 @@
 # SathChalo project status
 
-Last updated: 4 December 2026 (Asia/Karachi).
+Last updated: 5 December 2026 (Asia/Karachi).
 
 ## Current phase
 
-PHASE 2 — DEVELOPMENT AUTHORIZED. Native entry/authentication is working; private verification backend and onboarding are the active milestone.
+PHASE 2 — DEVELOPMENT AUTHORIZED. Native authentication/portal and private student verification/review work; driver mobile onboarding/review and core ride features remain next. The 4 December user amendment makes Home the default signed-in destination and moves applications into Requests.
 
 Latest approved scope and remaining-time changes are recorded in [SCOPE_UPDATES.md](SCOPE_UPDATES.md). Target universities across Pakistan; PUCIT is a sample/team institution. Dark/system appearance is required. Preserve Figma spacing in code; center caller identity.
 
@@ -262,3 +262,13 @@ Validation: six new read scenarios plus the existing eight driver-decision scena
 Implemented/deployed driver-staff-verification for queue/application/document/decision operations. It reuses the live-verified online/signed TOTP verifier and strict bounded JSON reader; actor/MFA are derived server-side. SQL independently enforces campus scope/state and no self-review. The service decrypts account/vehicle/request-bound driver details only after audited authorization and verifies class/expiry against the immutable request. Client DTOs omit owner/vehicle binding IDs, keys, ciphertext and paths. Documents use canonical no-store binary proxies and exposed server-date/expiry headers. Private previews are bounded by JWT/30-second leases and expire before late bytes are released.
 
 Approval uses canonical verified status, six explicit checks, reviewed category/capacity and exact operation confirmation; rejection requires allowlisted guidance. Conflicts/unknown results return generic errors without optimistic success or automatic retry. Shared JSON-reader extraction retains the student handler contract. Validation: backend 115/115, unit 20/20, driver/student-handler Deno 16/16, Edge typecheck/lint and thirteen hosted public checks pass. No live driver request or decision was created. DB-08 was pushed as 2da9fd1877e08d5e1e761f70cde3cc896522d0be. Next: approved D01-D07 onboarding and staff driver-review UI, then live integration and ride/atomic-seat work. CURRENT_REPORT.md reflects implemented versus untested work.
+
+## UI-05 Home portal - 4 December; handoff 5 December 2026
+
+The user requested Home immediately after account authentication, with applications inside the portal. Implemented Home, Requests and Account routes, root/session landing, voluntary student requests/status, a simple approved badge, assigned staff entry and secondary password support. Status now offers Back to home, and approved/expired states use current validity without granting privileges. Focus/foreground reads are account-scoped, obsolete responses ignored, loading bounded to ten seconds and snapshots cleared on blur/account change. Portal entry performs no profile/role writes. No backend authorization or signup policy was weakened.
+
+Figma section 81:4159 contains eight editable amendment frames and shared Welcome/Commute/Navigation components, with inspected light/dark compositions and working sign-in/tab/request links. Frame IDs and the explicit scope amendment are recorded in UI_BASELINE.md and SCOPE_UPDATES.md. The original full ride design remains the implementation reference. Do not revert to a compulsory verification or support landing screen.
+
+Final checks: auth/portal/private-verification/staff browser 41/41, entry/visual browser 15/15, unit 20/20, TypeScript/lint and Android JS export pass. Native Requests/Account/Home tabs and approved Home status were checked in the running emulator; 64 dp tab height and full Home layout verified. No live decision/approval was made in this task. Previous backend 115/115 evidence remains unchanged. Existing debug APK retained; physical phone/media/release tests remain open. Native Metro 8084 and web http://localhost:8083 were running at validation; Android Studio is open.
+
+VER-04 is pushed as af6ed41767b4e02226238e5c68a8faa58baa913d. Commit/push this completed UI-05 slice on develop and verify origin; keep the draft PR into main. Preserve the owner's unrelated SUPABASE_VERIFICATION_SETUP.md edits. Next: driver onboarding/review client and live integration, followed by ride lifecycle/atomic seats. Ride booking and driver mobile applications are explicitly unavailable in the portal while unfinished; do not claim feature completion from this UX task. The previous session's final elevated cleanup stopped because automatic approval review hit a usage limit; no operation from that failed call was executed.

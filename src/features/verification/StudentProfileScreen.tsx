@@ -74,7 +74,7 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
       if (mounted.current) setNotice('Your profile could not be saved. Reload and try again, or contact your university reviewer.');
     } finally { pending.current = false; if (mounted.current) setBusy(false); }
   }
-  return <Screen testID="screen-student-profile" title="Your student profile" subtitle="STUDENT VERIFICATION · 1 OF 5" onBack={() => router.dismissTo('/account-support')} footer={
+  return <Screen testID="screen-student-profile" title="Your student profile" subtitle="STUDENT VERIFICATION · 1 OF 5" onBack={() => router.dismissTo('/requests')} footer={
     loadError || campusError ? <Button label="Try again" onPress={() => {
       setNotice('');
       if (loadError) refreshProfile();

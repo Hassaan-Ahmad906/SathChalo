@@ -14,11 +14,12 @@ type ScreenProps = {
   subtitle?: string;
   children: ReactNode;
   footer?: ReactNode;
+  bottomNavigation?: ReactNode;
   onBack?: () => void;
   testID?: string;
 };
 
-export function Screen({ title, subtitle, children, footer, onBack, testID }: ScreenProps) {
+export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID }: ScreenProps) {
   const { colors: palette } = useTheme();
   const [viewportHeight, setViewportHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
@@ -50,6 +51,7 @@ export function Screen({ title, subtitle, children, footer, onBack, testID }: Sc
         {children}
       </ScrollView>
       {footer && <View style={[styles.footer, { backgroundColor: palette.canvas }]}>{footer}</View>}
+      {bottomNavigation}
     </SafeAreaView>
   );
 }

@@ -17,6 +17,7 @@ import { EvidenceTile } from './EvidenceTile';
 import { PhotoPreviewDialog, PhotoSourceDialog } from './PhotoDialogs';
 import { ReviewLinkCard } from './ReviewLinkCard';
 import { getVerificationProfile, privateDraftErrors, SubmissionError, submitVerification, type PrivateDraft, type VerificationProfile } from './verificationRepository';
+import { useApprovalClock } from '@/features/portal/useApprovalClock';
 
 const emptyDraft: PrivateDraft = { cnic: '', phone: '', house: '', street: '', area: '', city: '', postalCode: '' };
 const titles = ['Private identity', 'Verify your documents', 'Confirm your address', 'Review & consent'] as const;
@@ -33,7 +34,6 @@ export function VerificationScreen() {
 
 function VerificationForm({ client, accountId }: { client: SupabaseClient; accountId: string }) {
   const router = useRouter();
-  const { signOut } = useAuth();
   const { colors } = useTheme();
   const [profile, setProfile] = useState<VerificationProfile | null>(null);
   const [loading, setLoading] = useState(true), [loadFailed, setLoadFailed] = useState(false);
@@ -47,6 +47,8 @@ function VerificationForm({ client, accountId }: { client: SupabaseClient; accou
   const photoRef = useRef<EvidenceMap>({}), active = useRef(true), pending = useRef(false), controller = useRef<AbortController | null>(null);
   const errors = privateDraftErrors(draft);
   const status = profile?.verification_status;
+  const now = useApprovalClock(profile?.verification_valid_until);
+  const renewal = status === 'verified' && !(profile?.verification_valid_until && Date.parse(profile.verification_valid_until) > now);
   const statusView = !!status && !['draft', 'rejected'].includes(status);
   const clearPrivate = useCallback(() => {
     for (const photo of Object.values(photoRef.current)) if (photo) disposeEvidence(photo);
@@ -67,7 +69,7 @@ function VerificationForm({ client, accountId }: { client: SupabaseClient; accou
       const discard = () => { clearPrivate(); router.dismissTo('/verification/profile'); };
       if (Platform.OS === 'web') { if (window.confirm('Discard this private verification draft? It is not saved on this device.')) discard(); }
       else Alert.alert('Discard private draft?', 'Your unsent details and photos will be removed from this draft.', [{ text: 'Keep editing', style: 'cancel' }, { text: 'Discard', style: 'destructive', onPress: discard }]);
-    } else router.dismissTo('/verification/profile');
+    } else router.dismissTo(statusView ? '/requests' : '/verification/profile');
   }, [step, statusView, draft.cnic, draft.phone, clearPrivate, router]);
   useEffect(() => {
     if (Platform.OS === 'web') return;
@@ -128,14 +130,6 @@ function VerificationForm({ client, accountId }: { client: SupabaseClient; accou
       if (active.current) { setUncertain(error instanceof SubmissionError ? error.uncertain : true); setNotice(error instanceof SubmissionError ? error.message : 'Submission could not be confirmed. Refresh your status before trying again.'); }
     } finally { clearTimeout(timeout); controller.current = null; pending.current = false; if (active.current) setBusy(false); }
   }
-  async function leaveAccount() {
-    if (pending.current) return;
-    pending.current = true; setBusy(true);
-    const result = await signOut();
-    if (result.ok) { clearPrivate(); router.replace('/sign-in'); }
-    else if (active.current) { setNotice(result.message); setBusy(false); }
-    pending.current = false;
-  }
   const tileProps = { disabled: busy, onAdd: setSourceKind, onPreview: setPreviewKind, onRemove: setPhoto };
   if (loading || loadFailed || !profile) return <Screen title="Student verification" onBack={back} footer={loading ? undefined :
     <Button label={loadFailed ? 'Try again' : 'Complete student profile'} disabled={busy} onPress={() => loadFailed ? void refresh() : router.dismissTo('/verification/profile')} />}>
@@ -145,12 +139,12 @@ function VerificationForm({ client, accountId }: { client: SupabaseClient; accou
   </Screen>;
   if (statusView) return <Screen testID="screen-verification-status" title={status === 'pending' ? 'Review in progress' : status === 'verified' ? 'Student verification' : 'Account access restricted'}
     subtitle={status === 'pending' ? 'Your student application is submitted' : undefined} onBack={back} footer={<>
-      <Button label={busy ? 'Checking…' : 'Refresh status'} disabled={busy} onPress={() => void refresh()} />
-      <Button label="Sign out" kind="secondary" disabled={busy} onPress={() => void leaveAccount()} />
+      <Button label="Back to home" disabled={busy} onPress={() => router.dismissTo('/home')} />
+      <Button label={busy ? 'Checking…' : 'Refresh status'} kind="secondary" disabled={busy} onPress={() => void refresh()} />
     </>}>
-    <AppText variant="title">{status === 'pending' ? 'You’re one review away.' : status === 'verified' ? 'Your student profile is verified.' : 'Contact your university reviewer.'}</AppText>
-    <InfoBanner title={status === 'pending' ? 'Your university reviews each application' : status === 'verified' ? 'Student verification recorded' : 'Review required'}>
-      {status === 'pending' ? 'Rides and communication stay locked until student verification is approved.' : status === 'verified' ? 'Driver approval is separate and requires a valid licence and approved vehicle.' : 'Ride and communication access is unavailable for this account.'}
+    <AppText variant="title">{status === 'pending' ? 'You’re one review away.' : renewal ? 'Time to renew your student access.' : status === 'verified' ? 'Your student profile is verified.' : 'Contact your university reviewer.'}</AppText>
+    <InfoBanner title={status === 'pending' ? 'Your university reviews each application' : renewal ? 'Renewal needed' : status === 'verified' ? 'Student verification recorded' : 'Review required'}>
+      {status === 'pending' ? 'There’s nothing else to do right now. You can return home and check your request here later.' : renewal ? 'Ask your university reviewer to renew your student access. Your home page is still available.' : status === 'verified' ? 'Your university has approved your student profile. You can return to your home page.' : 'Your university support team can help you understand the next step.'}
     </InfoBanner>
     {status === 'pending' && <FormCard><AppText variant="label">Identity & address</AppText><AppText tone="muted">Submitted for review</AppText><AppText variant="label">Student enrollment</AppText><AppText tone="muted">Awaiting reviewer decision</AppText></FormCard>}
     <Button label="Verification support" kind="secondary" disabled={busy} onPress={() => router.push('/account-support')} />

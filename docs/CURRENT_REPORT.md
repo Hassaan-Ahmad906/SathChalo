@@ -1,13 +1,13 @@
 # SathChalo current development report
 
-Updated 4 December 2026 (Asia/Karachi). This is a development snapshot, not a release approval.
+Updated 5 December 2026 (Asia/Karachi). This is a development snapshot, not a release approval.
 
 PC preview: http://localhost:8083 (HTTP 200 verified). Android Studio/emulator uses the installed development client and native Metro 8084. Both are local development processes; restart using SETUP.md if a later session finds them stopped.
 
 | Area | Implemented | Evidence / remaining work |
 | --- | --- | --- |
-| Design / appearance | Approved 145-frame Figma baseline; shared mobile components, readable spacing, centered controls, light/dark/system appearance | Browser visual reviews and installed emulator checks; remaining flows must use the approved baseline. |
-| Account access | Provisioned-password login, SecureStore native sessions, account support, password-change UI, sign-out | Synthetic native login/session restoration tested. Google OAuth and live password-policy verification remain open. |
+| Design / appearance | Approved 145-frame baseline plus eight user-requested Home/Requests/Account Figma amendment frames; shared components, readable spacing, centered controls, light/dark/system appearance | Rendered Figma and browser light/dark reviews; native portal navigation checked. Remaining flows must use the approved baseline. |
+| Account access | Provisioned-password login opens Home; self-paced Requests, Account/password support, sign-out and SecureStore native sessions | New/pending/approved/restricted states, expiry and refresh behavior tested. Native Home/Requests/Account and restored approved status observed. Google OAuth and live password-policy verification remain open. |
 | Student verification | Profile/campus selection, private identity/address, document processing/upload, consent, pending/rejected status | Real synthetic native upload returned 201; five private objects and locked pending profile confirmed. Startup/draft cache cleanup verified. |
 | Staff student review | TOTP setup/challenge, campus queue, private application/document preview, approval/resubmission UI and atomic backend | User completed real TOTP setup. Live emulator queue/application/document access and expiry clearing now pass. No live approval/rejection has been made; decision client-to-handler contract and database behavior are tested. |
 | Driver / vehicle verification | Owner-derived metadata drafts, expiry/scope eligibility guard, bound encrypted details, private four-document upload, atomic review, audited private access and signed-MFA viewer/decision HTTP API | Nine migrations and the driver review endpoint are deployed. Driver mobile onboarding/review screens and live driver integration remain next. |
@@ -21,10 +21,19 @@ PC preview: http://localhost:8083 (HTTP 200 verified). Android Studio/emulator u
 
 - Backend: 115 scenarios pass; latest driver/student decision Edge cases pass 16/16 in Node/Deno.
 - Unit: 20/20 pass, including the real client-to-handler decision contract and clock-safe leases.
-- Browser: full auth/onboarding/staff suite passed 30/30. After the lease correction, nine staff cases passed in the scoped run; the corrected clock-skew case then passed its focused rerun. See TEST_REPORT.md for the fixture correction and exact sequence.
+- Browser: final full auth/portal/onboarding/staff regression passed 41/41 after the Home flow amendment. This includes eleven portal cases and the existing private-upload/review checks. See TEST_REPORT.md for earlier failures and fixes.
+- Entry/visual browser regression: 15/15 passed after the portal change; typecheck and lint passed.
 - Hosted: thirteen public reachability/denial checks pass; migration-specific RLS/grant metadata checks pass.
 - Live Android: real reviewer TOTP setup, authorized queue/application/document preview and private-view expiry clearing verified. Aggregate audit counts confirm access without exposing private fields. No student decision was submitted.
 - Device access: emulator/development client and Android Studio are available. Physical-phone authorization/media tests remain open.
+
+## Home-first UX amendment
+
+Sign-in and restored native accounts now enter Home without a compulsory verification or password form. Requests contains student applications/status; Account contains profile, request management, password support and sign-out. Approved users see a small approval badge; other users get one useful status row and may apply later. Staff-only accounts get their assigned workspace entry. Protected backend rights are unchanged; no account was approved as part of this task.
+
+The existing Android development client navigated all three tabs and displayed the current approved student status. Tab targets measured 318 x 168 physical pixels at density 420 (about 121 x 64 dp). Home and light/dark browser views were inspected; no identity documents or authenticator material were captured. Android production JavaScript export passed: 1,460 modules, 3.7 MB Hermes bundle. No native dependency, new APK, migration, service configuration or cost was introduced.
+
+Ride booking and driver mobile applications are explicitly marked unavailable while unfinished. This portal improvement does not mean the remaining core features are complete.
 
 ## Integration fixes found in this session
 

@@ -37,6 +37,7 @@ export async function mockProvider(page: Page, options: { reject?: boolean; offl
       return route.fulfill({ status: 204, headers });
     }
     if (url.pathname.startsWith('/rest/v1/') && rest) return rest(route);
+    if (request.method() === 'GET' && ['/rest/v1/profiles', '/rest/v1/staff_assignments'].includes(url.pathname)) return route.fulfill({ headers, json: [] });
     return route.abort('blockedbyclient');
   });
   return requests;

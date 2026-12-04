@@ -4,11 +4,11 @@ import { type EvidenceMap, requiredEvidence } from './evidenceTypes';
 import { evidenceUploadBlob } from './evidenceFiles';
 
 export type VerificationProfile = {
-  id: string; full_name: string; student_no: string; verification_status: string; review_reason: string | null;
+  id: string; full_name: string; student_no: string; verification_status: string; review_reason: string | null; verification_valid_until: string | null;
 };
 export type PrivateDraft = { cnic: string; phone: string; house: string; street: string; area: string; city: string; postalCode: string };
 export async function getVerificationProfile(client: SupabaseClient, accountId: string) {
-  const result = await client.from('profiles').select('id,full_name,student_no,verification_status,review_reason').eq('id', accountId).maybeSingle();
+  const result = await client.from('profiles').select('id,full_name,student_no,verification_status,review_reason,verification_valid_until').eq('id', accountId).maybeSingle();
   if (result.error) throw new Error('Verification status could not be loaded. Please try again.');
   return result.data as VerificationProfile | null;
 }

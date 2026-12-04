@@ -9,7 +9,6 @@ import { InfoBanner } from '@/components/InfoBanner';
 import { Screen } from '@/components/Screen';
 import { useAuth } from './AuthProvider';
 import { validateNewPassword } from './passwordPolicy';
-import { StaffEntry } from '@/features/staff/StaffEntry';
 
 export function AccountSupportScreen() {
   const router = useRouter();
@@ -33,7 +32,7 @@ export function AccountSupportScreen() {
     setBusy(true);
     try {
       const result = await changePassword(currentPassword, password);
-      setNotice(result.ok ? 'Password updated. University verification is still required before using rides or messages.' : result.message);
+      setNotice(result.ok ? 'Your password has been updated.' : result.message);
       setCurrentPassword(''); setPassword(''); setConfirmation(''); setSubmitted(false);
     } finally { pending.current = false; setBusy(false); }
   }
@@ -48,7 +47,7 @@ export function AccountSupportScreen() {
     } finally { pending.current = false; setBusy(false); }
   }
 
-  return <Screen testID="screen-account-support" title="Account support" onBack={() => router.replace(account ? '/' : '/sign-in')} footer={<>
+  return <Screen testID="screen-account-support" title={account ? 'Password & sign-in' : 'Account support'} onBack={() => router.replace(account ? '/account' : '/sign-in')} footer={<>
     {account && <Button label={busy ? 'Please wait…' : 'Change temporary password'} onPress={() => void updatePassword()} disabled={busy || !ready} />}
     <Button label={account ? 'Sign out' : 'Return to sign in'} kind="secondary" onPress={() => void returnToSignIn()} disabled={busy || !ready} />
   </>}>
@@ -56,10 +55,8 @@ export function AccountSupportScreen() {
       title={account ? 'Account signed in' : 'Contact your university reviewer'}
       detail={account ? account.email : 'Use the official university support channel supplied by your project coordinator.'}
     >
-      {account ? 'Your account is authenticated. Student and driver access still require separate university approval.' : 'Staff confirm your identity before provisioning an account or helping with recovery.'}
+      {account ? 'Manage your password here.' : 'Your university support team can help you get an account or recover access.'}
     </InfoBanner>
-    {account && <Button label="Student verification" kind="secondary" onPress={() => router.push('/verification/profile')} disabled={busy || !ready} />}
-    {account && <StaffEntry disabled={busy || !ready} />}
     {account && <FormCard>
       <AppText variant="heading">Change password</AppText>
       <Field label="Current password" value={currentPassword} onChangeText={setCurrentPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" editable={!busy} error={submitted && !currentPassword ? 'Enter your current password.' : undefined} />

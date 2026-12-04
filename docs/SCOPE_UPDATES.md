@@ -11,3 +11,11 @@ Recorded 1 December 2026 (Asia/Karachi). These explicit user instructions amend 
 - **Time:** The user reports roughly one and a half weeks remaining. Use a working ten-day plan; freeze features early enough to reserve the final two days for integration/security regression and APK/demo preparation. Keep all mandatory security and booking safeguards; no paid services or unapproved stretch features.
 
 Working priority order: native feasibility and authentication; database/RLS and private verification; ride lifecycle and atomic seats; maps/list fallback and matching; scoped chat/calls/notifications; ratings and minimum staff flows; regression and APK. Time-box provider setup and record actual blockers rather than marking an untested capability complete.
+
+## 4 December: home after sign-in
+
+The user explicitly requested replacing verification-first navigation with a simple signed-in portal. This is an authorized amendment to the approved design: account authentication opens Home for new, pending, approved and restricted accounts. Home, Requests and Account are the primary destinations. Applications and review status belong under Requests; password changes and support belong under Account. Approved students should not be asked to apply again. Use plain language, restrained contrasting surfaces, readable type and comfortable spacing.
+
+Portal access grants no ride, driver, messaging or staff privilege. Retain current verification validity, tenant isolation, private evidence, signed staff MFA and server authorization. Protected actions remain unavailable until eligible and implemented. Do not present unfinished ride/driver interfaces as working, invent activity or automatically approve a test student. This amendment does not enable public signup, configure Google OAuth or change staff-provisioned account creation.
+
+The editable Figma amendment is [section 09](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=81-4159); the existing full ride design remains the future implementation reference.

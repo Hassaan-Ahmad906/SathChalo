@@ -16,6 +16,7 @@ export async function staffProvider(page: Page, options: { assigned?: boolean; v
   await mockProvider(page, {}, async (route) => {
     const request = route.request(), url = new URL(request.url());
     expect(request.method()).toBe('GET');
+    if (url.pathname.endsWith('/profiles')) return route.fulfill({ headers: corsHeaders, json: [] });
     if (url.pathname.endsWith('/staff_assignments')) {
       expect(url.searchParams.get('user_id')).toBe(`eq.${user.id}`);
       return route.fulfill({ headers: corsHeaders, json: state.assigned ? [{ id: 'assignment-demo', role: 'university_admin', university_id: university, campus_id: campus, expires_at: null }] : [] });

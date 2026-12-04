@@ -7,7 +7,7 @@ const secret = 'A'.repeat(32);
 test('metadata role labels cannot expose staff controls or enroll an authenticator without an assignment', async ({ page }) => {
   const state = await provider(page, { assigned: false });
   await signIn(page);
-  await expect(page.getByText('Account signed in', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('screen-portal-home')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Staff workspace', exact: true })).toHaveCount(0);
   await page.goto('/staff');
   await expect(page.getByText('Sign in to continue', { exact: false })).toBeVisible();

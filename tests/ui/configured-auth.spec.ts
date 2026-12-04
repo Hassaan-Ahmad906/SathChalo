@@ -4,11 +4,14 @@ import { email, fakeJwt, mockProvider, password, signIn } from '../support/auth-
 test('provisioned sign-in, password change and sign-out use the auth provider without granting student privileges', async ({ page }) => {
   const requests = await mockProvider(page);
   await signIn(page);
-  await expect(page).toHaveURL('/account-support');
+  await expect(page).toHaveURL('/home');
+  await expect(page.getByTestId('screen-portal-home')).toBeVisible();
+  await page.getByRole('tab', { name: 'Account', exact: true }).click();
+  await page.getByRole('button', { name: 'Password & sign-in', exact: true }).click();
   await expect(page.getByText('Account signed in', { exact: true })).toBeVisible();
-  await expect(page.getByText('Your account is authenticated. Student and driver access still require separate university approval.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Manage your password here.', { exact: true })).toBeVisible();
   const accountTitle = page.getByText('Account signed in', { exact: true });
-  const accountEmail = page.getByText(email, { exact: true });
+  const accountEmail = page.getByTestId('screen-account-support').getByText(email, { exact: true });
   await expect(accountEmail).toBeVisible();
   expect((await accountEmail.boundingBox())!.x).toBeCloseTo((await accountTitle.boundingBox())!.x, 0);
   expect(await accountEmail.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(15);
@@ -23,7 +26,7 @@ test('provisioned sign-in, password change and sign-out use the auth provider wi
   await page.getByLabel('New password', { exact: true }).fill('new-synthetic-long-password');
   await page.getByLabel('Confirm new password', { exact: true }).fill('new-synthetic-long-password');
   await page.getByRole('button', { name: 'Change temporary password', exact: true }).click();
-  await expect(page.getByRole('alert')).toHaveText('Password updated. University verification is still required before using rides or messages.');
+  await expect(page.getByRole('alert')).toHaveText('Your password has been updated.');
   expect(requests.passwordChanges).toBe(1);
   expect(requests.signIns).toBe(1);
   await expect(page.getByLabel('New password', { exact: true })).toHaveValue('');
@@ -31,9 +34,10 @@ test('provisioned sign-in, password change and sign-out use the auth provider wi
   expect(browserStorage).not.toContain(fakeJwt);
   expect(browserStorage).not.toContain(password);
   await page.getByRole('button', { name: 'Go back', exact: true }).click();
-  await expect(page).toHaveURL('/');
-  await page.getByRole('button', { name: 'Get started', exact: true }).click();
-  await expect(page).toHaveURL('/account-support');
+  await expect(page).toHaveURL('/account');
+  await page.getByRole('tab', { name: 'Home', exact: true }).click();
+  await expect(page).toHaveURL('/home');
+  await page.getByRole('tab', { name: 'Account', exact: true }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page).toHaveURL('/sign-in');
   await expect(page.getByLabel('Password', { exact: true })).toHaveValue('');
@@ -50,9 +54,9 @@ test('rejected credentials cannot create an authenticated account', async ({ pag
 test('a browser reload forgets the in-memory session and blocks password updates', async ({ page }) => {
   const requests = await mockProvider(page);
   await signIn(page);
-  await expect(page).toHaveURL('/account-support');
+  await expect(page).toHaveURL('/home');
   await page.reload();
-  await expect(page.getByText('Contact your university reviewer', { exact: true })).toBeVisible();
+  await expect(page).toHaveURL('/sign-in');
   await expect(page.getByRole('button', { name: 'Change temporary password', exact: true })).toHaveCount(0);
   await expect(page.getByLabel('New password', { exact: true })).toHaveCount(0);
   expect(requests.passwordChanges).toBe(0);
@@ -61,7 +65,8 @@ test('a browser reload forgets the in-memory session and blocks password updates
 test('local sign-out clears the account even when the revocation endpoint is offline', async ({ page }) => {
   await mockProvider(page, { offlineLogout: true });
   await signIn(page);
-  await expect(page).toHaveURL('/account-support');
+  await expect(page).toHaveURL('/home');
+  await page.getByRole('tab', { name: 'Account', exact: true }).click();
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page).toHaveURL('/sign-in');
   await page.goto('/account-support');

@@ -12,6 +12,7 @@ async function mockProfile(page: Page, { status, empty = false, failLoad = false
     const request = route.request(), url = new URL(request.url()), table = url.pathname.split('/').at(-1);
     const headers = corsHeaders;
     expect(request.headers().authorization).toBe(`Bearer ${fakeJwt}`);
+    if (table === 'staff_assignments') return route.fulfill({ headers, json: [] });
     if (failLoad) return route.fulfill({ status: 404, headers, json: { message: 'synthetic missing schema' } });
     if (table === 'universities') return route.fulfill({ headers, json: empty ? [] : [{ id: north, name: 'Demo North University' }, { id: south, name: 'Demo South University' }] });
     if (table === 'campuses') {
@@ -37,7 +38,8 @@ async function mockProfile(page: Page, { status, empty = false, failLoad = false
 }
 async function openProfile(page: Page) {
   await signIn(page);
-  await page.getByRole('button', { name: 'Student verification', exact: true }).click();
+  await page.getByRole('tab', { name: 'Account', exact: true }).click();
+  await page.getByRole('button', { name: 'My profile', exact: true }).click();
   await expect(page.getByTestId('screen-student-profile')).toBeVisible();
 }
 async function choose(page: Page, field: 'University' | 'Campus', label: string) {
@@ -83,7 +85,8 @@ test('empty directory and unavailable schema do not invent campuses or verificat
   await expect(page.getByRole('button', { name: 'Save profile', exact: true })).toBeDisabled();
   await mockProfile(page, { failLoad: true });
   await page.getByRole('button', { name: 'Go back', exact: true }).click();
-  await page.getByRole('button', { name: 'Student verification', exact: true }).click();
+  await page.getByRole('tab', { name: 'Account', exact: true }).click();
+  await page.getByRole('button', { name: 'My profile', exact: true }).click();
   await expect(page.getByText('Profile unavailable', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Try again', exact: true })).toBeVisible();
 });
