@@ -1,4 +1,5 @@
 import { openPrivateIdentity } from './private-identity.mjs';
+import { reviewRevision } from './review-revision.mjs';
 import { ReviewError, reviewerContext } from './staff-review-handler.mjs';
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 const validUuid = (value) => typeof value === 'string' && uuid.test(value);
@@ -59,7 +60,10 @@ export function createStaffViewerHandler({ admin, issuer, secrets, allowedOrigin
         const identity = await openPrivateIdentity({ userId:data.studentId,sealedIdentity:bytes,encryptionKeyBase64:secrets.encryptionKeyBase64,keyVersion:data.keyVersion });
         if (now() >= context.expiresAt) throw new ReviewError(401,'Sign in again to continue.');
         if (now() >= expiresAt) throw new ReviewError(410,'This preview expired. Refresh the application.');
-        return reply(200,{ ...summary(data),email:text(data.email,320),identity,documentKinds:data.documentKinds,decisionOperationId:crypto.randomUUID(),expiresAt });
+        const application = { ...summary(data),email:text(data.email,320),identity,documentKinds:[...data.documentKinds].sort() };
+        const reviewVersion = await reviewRevision({ value:application,kind:'student',reviewerId:context.reviewerId,...secrets });
+        if (now() >= expiresAt) throw new ReviewError(410,'This preview expired. Refresh the application.');
+        return reply(200,{ ...application,reviewVersion,decisionOperationId:crypto.randomUUID(),expiresAt });
       }
       const extension = data.mimeType === 'image/jpeg' ? 'jpg' : data.mimeType === 'image/png' ? 'png' : null;
       const path = `${input.requestId}/${input.kind}.${extension}`;

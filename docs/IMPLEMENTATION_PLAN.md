@@ -100,3 +100,5 @@ DB-08: audited private driver queue/application/document RPCs implemented/applie
 
 
 VER-04: signed-TOTP driver queue/private viewer/decision endpoint implemented/deployed. Backend 115/115, unit 20/20, focused Deno 16/16, Edge static checks and thirteen hosted public checks pass. SQL remains authoritative for private scope and atomic eligibility decisions. Next: approved mobile driver onboarding and reviewer screens plus real synthetic driver integration, then rides/transactional seats; remaining maps/media/notifications and release gates stay open.
+
+FIX-06: student/driver preview expiry now pauses inline and preserves non-sensitive review choices, with explicit reauthorization and server-revision reset. Relevant Node/Deno, unit/browser, static, hosted public-boundary and Android export checks pass; live native results are in TEST_REPORT. Next coherent task: protected ride publication/public-landmark pickup points and campus-only eligible discovery, followed by atomic booking/lifecycle and approved mobile ride screens.

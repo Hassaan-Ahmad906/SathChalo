@@ -1,5 +1,6 @@
 import { ReviewError,readReviewJson,reviewerContext } from './staff-review-handler.mjs';
 import { openDriverDetails } from './driver-details.mjs';
+import { reviewRevision } from './review-revision.mjs';
 const uuid=(v)=>typeof v==='string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(v);
 const object=(v)=>v!==null && typeof v==='object' && !Array.isArray(v);
 const kinds=['licence_front','licence_back','vehicle_registration','vehicle_photo'];
@@ -70,8 +71,10 @@ export function createDriverStaffHandler({admin,issuer,secrets,allowedOrigins=/*
      encryptionKeyBase64:secrets.encryptionKeyBase64,sealedDetails:Uint8Array.from(data.sealedDetails.match(/../g),hex=>parseInt(hex,16))});
     if(details.licenceClass!==data.licenceClass || details.expiresOn!==data.expiresOn)throw new Error('Driver snapshot mismatch');
     if(now()>=context.expiresAt || now()>=expiresAt)throw new ReviewError(410,'This driver preview expired. Refresh the application.');
-    return reply(200,{...summary(data),email:text(data.email,320),details,vehicle:{type:data.vehicleType,model:text(data.model,100),color:text(data.color,40),passengerCapacity:data.passengerCapacity},
-     documentKinds:data.documentKinds,decisionOperationId:crypto.randomUUID(),expiresAt});
+    const application={...summary(data),email:text(data.email,320),details,vehicle:{type:data.vehicleType,model:text(data.model,100),color:text(data.color,40),passengerCapacity:data.passengerCapacity},documentKinds:[...data.documentKinds].sort()};
+    const reviewVersion=await reviewRevision({value:application,kind:'driver',reviewerId:context.reviewerId,...secrets});
+    if(now()>=expiresAt)throw new ReviewError(410,'This driver preview expired. Refresh the application.');
+    return reply(200,{...application,reviewVersion,decisionOperationId:crypto.randomUUID(),expiresAt});
    }
    const extension=data.mimeType==='image/jpeg'?'jpg':data.mimeType==='image/png'?'png':null;
    const path=`driver/${input.requestId}/${input.kind}.${extension}`;

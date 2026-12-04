@@ -19,3 +19,7 @@ The user explicitly requested replacing verification-first navigation with a sim
 Portal access grants no ride, driver, messaging or staff privilege. Retain current verification validity, tenant isolation, private evidence, signed staff MFA and server authorization. Protected actions remain unavailable until eligible and implemented. Do not present unfinished ride/driver interfaces as working, invent activity or automatically approve a test student. This amendment does not enable public signup, configure Google OAuth or change staff-provisioned account creation.
 
 The editable Figma amendment is [section 09](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=81-4159); the existing full ride design remains the future implementation reference.
+
+## 5 December: preserve review progress
+
+The owner requests that expiry must not replace student/driver review with a private-review page and discard their work. Preserve the review stage and non-sensitive choices in memory, while clearing private fields/images at the existing boundary. Explicit resume must reauthorize; changed evidence resets checks, and uncertain decisions require reconciliation. This is a behavior fix using existing components, not a security relaxation.

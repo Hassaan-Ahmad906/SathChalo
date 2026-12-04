@@ -7,19 +7,19 @@ const row = { requestId, fullName: 'Synthetic Driver', studentNo: 'DEMO-DRIVER',
 const screen = (page: Page) => page.getByTestId('screen-staff-driver-review');
 async function provider(page: Page, options: { empty?: boolean; denied?: boolean; expired?: boolean; shortLease?: boolean; uncertain?: boolean; changed?: boolean; missing?: boolean } = {}) {
   await staffProvider(page, { verified: true });
-  const state = { reads: [] as string[], decisions: [] as Record<string, unknown>[], done: false, denied: !!options.denied };
+  const state = { reads: [] as string[], decisions: [] as Record<string, unknown>[], done: false, changedSnapshot: false, denied: !!options.denied, operationId };
   await page.route('https://sathchalo-browser-test.supabase.co/functions/v1/driver-staff-verification', async (route) => {
     const request = route.request();
     if (request.method() === 'OPTIONS') return route.fulfill({ headers: corsHeaders, status: 204 });
     const input = request.postDataJSON(); expect(request.method()).toBe('POST'); expect(request.headers().authorization).toMatch(/^Bearer /);
     expect(input).not.toHaveProperty('reviewerId'); expect(input).not.toHaveProperty('mfaVerified'); expect(input).not.toHaveProperty('path');
-    const headers = { ...corsHeaders, 'access-control-expose-headers': 'date, x-preview-expires-at' }, expiresAt = Date.now() + (options.shortLease && input.operation === 'application' ? 1800 : 30000);
+    const headers = { ...corsHeaders, date: new Date().toUTCString(), 'access-control-expose-headers': 'date, x-preview-expires-at' }, expiresAt = Date.now() + (options.shortLease && input.operation === 'application' ? 1800 : 30000);
     if (input.operation === 'decision') {
       state.decisions.push(input);
       if (options.uncertain) return route.abort('internetdisconnected');
       if (options.changed) return route.fulfill({ headers, status: 409, json: { error: 'PRIVATE SQL DETAIL' } });
       state.done = true;
-      return route.fulfill({ headers, json: { operationId, status: input.decision } });
+      return route.fulfill({ headers, json: { operationId: input.operationId, status: input.decision } });
     }
     state.reads.push(input.operation);
     if (state.denied) return route.fulfill({ headers, status: 403, json: { error: 'PRIVATE SCOPE DETAIL' } });
@@ -28,7 +28,7 @@ async function provider(page: Page, options: { empty?: boolean; denied?: boolean
     if (input.operation === 'application') return route.fulfill({ headers, json: { ...row, email: 'driver@example.test',
       details: { licenceNumber: 'SYNTHETIC-LICENCE-ONLY', licenceClass: 'Motor car', expiresOn: options.expired ? '2020-01-01' : '2099-06-30', plate: 'SYNTHETIC-PLATE-ONLY', consentAcceptedAt: '2026-12-05T00:00:00Z' },
       vehicle: { type: 'car', model: 'Demo Car', color: 'White', passengerCapacity: 3 },
-      documentKinds: ['licence_front', 'licence_back', 'vehicle_registration', ...(options.missing ? [] : ['vehicle_photo'])], decisionOperationId: operationId, expiresAt } });
+      documentKinds: ['licence_front', 'licence_back', 'vehicle_registration', ...(options.missing ? [] : ['vehicle_photo'])], decisionOperationId: state.operationId, reviewVersion: (state.changedSnapshot ? 'b' : 'a').repeat(64), expiresAt } });
     expect(input.operation).toBe('document'); expect(input.kind).toBe('licence_front');
     return route.fulfill({ headers: { ...headers, 'content-type': 'image/png', 'x-preview-expires-at': String(expiresAt) }, body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64') });
   });
@@ -131,6 +131,46 @@ test('driver preview expiry clears open private fields', async ({ page }) => {
   const state = await provider(page, { shortLease: true }); await open(page);
   await expect(screen(page).getByText('Private view cleared', { exact: true })).toBeVisible();
   expect(state.decisions).toHaveLength(0);
+});
+
+test('driver review choices survive expiry and only a fresh operation can be confirmed after resuming', async ({ page }) => {
+  test.setTimeout(60000); await page.clock.install();
+  const state = await provider(page); await open(page); await checks(page);
+  await page.clock.fastForward(31000);
+  await expect(screen(page).getByText('Driver review decision', { exact: true })).toBeVisible();
+  await expect(screen(page).getByRole('checkbox').first()).toBeChecked();
+  await expect(screen(page).getByRole('checkbox').first()).toBeDisabled();
+  state.operationId = '00000000-0000-4000-8000-000000000093';
+  await screen(page).getByRole('button', { name: 'Resume review', exact: true }).click();
+  await expect(screen(page).getByRole('checkbox').first()).toBeEnabled();
+  await expect(screen(page).getByRole('checkbox', { name: 'Car permitted by licence', exact: true })).toBeChecked();
+  await expect(screen(page).getByRole('button', { name: 'Approved total occupants: 3 people, including driver', exact: true })).toBeVisible();
+  await screen(page).getByRole('button', { name: 'Approve driver & vehicle', exact: true }).click();
+  await screen(page).getByRole('button', { name: 'Confirm driver approval', exact: true }).click();
+  await expect(screen(page).getByText('Driver and vehicle approved', { exact: true })).toBeVisible();
+  expect(state.decisions).toHaveLength(1); expect(state.decisions[0]!.operationId).toBe(state.operationId);
+});
+
+test('revoked access during driver resume clears the draft and cannot restore old permissions', async ({ page }) => {
+  test.setTimeout(60000); await page.clock.install();
+  const state = await provider(page); await open(page); await checks(page);
+  await page.clock.fastForward(31000); state.denied = true;
+  await screen(page).getByRole('button', { name: 'Resume review', exact: true }).click();
+  await expect(screen(page).getByRole('alert')).toContainText('Refresh staff access');
+  await expect(screen(page).getByRole('button', { name: 'Resume review', exact: true })).toHaveCount(0);
+  await expect(screen(page).getByRole('checkbox')).toHaveCount(0); expect(state.decisions).toHaveLength(0);
+});
+
+test('private driver image can be reauthorized in place after its bytes are cleared', async ({ page }) => {
+  test.setTimeout(60000); await page.clock.install();
+  const state = await provider(page); await open(page);
+  await screen(page).getByRole('button', { name: 'Open Driving licence · front', exact: true }).click();
+  const image = screen(page).getByRole('img', { name: 'Private verification document', exact: true });
+  await expect(image).toBeVisible(); await page.clock.fastForward(31000);
+  await expect(image).toHaveCount(0); await expect(screen(page).getByText('Secure document review', { exact: true })).toBeVisible();
+  await screen(page).getByRole('button', { name: 'Resume review', exact: true }).click(); await expect(image).toBeVisible();
+  expect(state.reads.filter(value => value === 'application')).toHaveLength(2);
+  expect(state.reads.filter(value => value === 'document')).toHaveLength(2); expect(state.decisions).toHaveLength(0);
 });
 
 test('revoked driver review authorization clears revealed fields on the next private read', async ({ page }) => {

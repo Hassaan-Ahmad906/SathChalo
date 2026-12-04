@@ -7,7 +7,7 @@ const cnic = '0000012345678';
 const student = { requestId, fullName: 'Synthetic Applicant', studentNo: 'DEMO-42', campusName: 'Demo Campus', universityName: 'Demo University', submittedAt: '2026-12-04T00:00:00Z' };
 async function reviewProvider(page: Page, options: { empty?: boolean; denied?: boolean; shortLease?: boolean; uncertain?: boolean; changed?: boolean; clockSkewMs?: number } = {}) {
   await staffProvider(page, { verified: true });
-  const state = { reads: [] as string[], decisions: [] as Record<string, unknown>[], done: false, denied: !!options.denied };
+  const state = { reads: [] as string[], decisions: [] as Record<string, unknown>[], done: false, changedSnapshot: false, denied: !!options.denied, operationId };
   await page.route('https://sathchalo-browser-test.supabase.co/functions/v1/**', async (route) => {
     const request = route.request();
     if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: corsHeaders });
@@ -27,7 +27,7 @@ async function reviewProvider(page: Page, options: { empty?: boolean; denied?: b
     const expiresAt = Date.now() + (options.clockSkewMs ?? 0) + (options.shortLease && operation === 'application' ? 1800 : 30000);
     if (operation === 'queue') return route.fulfill({ headers, json: { items: options.empty || state.done ? [] : [student], expiresAt } });
     expect(input.requestId).toBe(requestId);
-    if (operation === 'application') return route.fulfill({ headers, json: { ...student, email: 'applicant@example.edu', decisionOperationId: operationId,
+    if (operation === 'application') return route.fulfill({ headers, json: { ...student, email: 'applicant@example.edu', decisionOperationId: state.operationId, reviewVersion: (state.changedSnapshot ? 'b' : 'a').repeat(64),
       identity: { cnic, phone: '+923000000000', address: { line1: 'Synthetic Residence', area: 'Demo Area', city: 'Lahore' }, studentCardHasBack: true, consentAcceptedAt: '2026-12-04T00:00:00Z' },
       documentKinds: ['cnic_front', 'cnic_back', 'student_card_front', 'student_card_back', 'address_proof'], expiresAt } });
     expect(operation).toBe('document'); expect(input.kind).toBe('cnic_front');
@@ -84,6 +84,35 @@ test('expiry clears application identity and disables stale decisions', async ({
   await expect(screen(page).getByRole('button', { name: 'Record review decision', exact: true })).toHaveCount(0);
   expect(state.decisions).toHaveLength(0);
 });
+
+test('student review expiry keeps the current page and choices, then resumes with freshly authorized data', async ({ page }) => {
+  test.setTimeout(60000); await page.clock.install();
+  const state = await reviewProvider(page, { clockSkewMs: 0 }); await openApplication(page);
+  await screen(page).getByRole('button', { name: 'Record review decision', exact: true }).click();
+  const first = screen(page).getByRole('checkbox').first(); await first.check();
+  const date = screen(page).getByLabel('Verification valid through (YYYY-MM-DD)', { exact: true }); await date.fill('2099-06-30');
+  await page.clock.fastForward(31000);
+  await expect(screen(page).getByText('Student review decision', { exact: true })).toBeVisible();
+  await expect(first).toBeChecked(); await expect(first).toBeDisabled(); await expect(date).toHaveValue('2099-06-30');
+  await expect(page.getByText('applicant@example.edu', { exact: true })).toHaveCount(0);
+  await screen(page).getByRole('button', { name: 'Resume review', exact: true }).click();
+  await expect(first).toBeEnabled(); await expect(first).toBeChecked(); await expect(date).toHaveValue('2099-06-30');
+  expect(state.reads.filter(value => value === 'application')).toHaveLength(2); expect(state.decisions).toHaveLength(0);
+  expect(await page.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))).not.toMatch(/2099-06-30|0000012345678|SYNTHETIC/);
+});
+
+test('changed student evidence resets saved checks after reauthorization rather than approving stale work', async ({ page }) => {
+  test.setTimeout(60000); await page.clock.install();
+  const state = await reviewProvider(page, { clockSkewMs: 0 }); await openApplication(page);
+  await screen(page).getByRole('button', { name: 'Record review decision', exact: true }).click();
+  await screen(page).getByRole('checkbox').first().check();
+  await page.clock.fastForward(31000); state.changedSnapshot = true;
+  await screen(page).getByRole('button', { name: 'Resume review', exact: true }).click();
+  await expect(screen(page).getByRole('alert')).toHaveText('The application changed. Check the evidence again before deciding.');
+  await screen(page).getByRole('button', { name: 'Record review decision', exact: true }).click();
+  await expect(screen(page).getByRole('checkbox').first()).not.toBeChecked();
+  await expect(screen(page).getByRole('button', { name: 'Approve student verification', exact: true })).toBeDisabled(); expect(state.decisions).toHaveLength(0);
+});
 test('a revoked campus authorization clears already-open identity when the next private read is denied', async ({ page }) => {
   const state = await reviewProvider(page); await openApplication(page);
   await screen(page).getByRole('button', { name: 'Inspect private identity', exact: true }).click();
@@ -139,6 +168,21 @@ for (const option of ['uncertain', 'changed'] as const) test(`${option} decision
   await expect(page.getByText('Student verification approved', { exact: true })).toHaveCount(0);
   await expect(page.getByText('applicant@example.edu', { exact: true })).toHaveCount(0);
   expect(state.decisions).toHaveLength(1);
+});
+
+test('repeated background events after an uncertain decision keep reconciliation available', async ({ page }) => {
+  test.setTimeout(60000);
+  const state = await reviewProvider(page, { uncertain: true }); await openApplication(page);
+  await screen(page).getByRole('button', { name: 'Record review decision', exact: true }).click();
+  await screen(page).getByRole('button', { name: 'Request changes / reject', exact: true }).click();
+  await screen(page).getByRole('button', { name: 'Reason shown to student: Choose', exact: true }).click();
+  await page.getByRole('radio', { name: 'Upload clear, readable document photos.', exact: true }).click();
+  await screen(page).getByRole('button', { name: 'Send resubmission request', exact: true }).click();
+  await expect(screen(page).getByText('Private view cleared', { exact: true })).toBeVisible();
+  await page.evaluate(() => { window.dispatchEvent(new Event('pagehide')); window.dispatchEvent(new Event('pagehide')); });
+  await expect(screen(page).getByText('Private view cleared', { exact: true })).toHaveCount(1);
+  await expect(screen(page).getByRole('button', { name: 'Refresh queue', exact: true })).toBeEnabled();
+  await expect(screen(page).getByRole('button', { name: 'Resume review', exact: true })).toHaveCount(0); expect(state.decisions).toHaveLength(1);
 });
 test('narrow dark review keeps readable copy, centered touch targets and no page overflow', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });

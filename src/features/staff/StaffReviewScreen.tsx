@@ -42,23 +42,40 @@ function StaffReviewForm({ client, accountId, kind }: { client: SupabaseClient; 
   const [revealed, setRevealed] = useState(false), [checked, setChecked] = useState<Partial<Record<ReviewCheck | DriverReviewCheck, boolean>>>({});
   const [validDate, setValidDate] = useState(''), [reason, setReason] = useState<RejectionReason | DriverRejectionReason | ''>('');
   const [vehicleTypes, setVehicleTypes] = useState<('car' | 'motorcycle')[]>([]), [capacity, setCapacity] = useState('');
-  const [notice, setNotice] = useState(''), [busy, setBusy] = useState(false), [loaded, setLoaded] = useState(false);
+  const [notice, setNotice] = useState(''), [working, setBusy] = useState(false), [loaded, setLoaded] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [canResume, setCanResume] = useState(false);
+  const busy = working || paused;
   const [result, setResult] = useState<'approved' | 'rejected' | null>(null);
   const active = useRef(false), generation = useRef(0), pending = useRef(false), decisionPending = useRef(false);
   const controller = useRef<AbortController | null>(null), expiry = useRef<ReturnType<typeof setTimeout> | null>(null), leaseEnd = useRef(0);
+  // Keep only opaque request/version handles and non-sensitive reviewer choices.
+  // Never retain application identity or image bytes beyond their display lease.
+  const handle = useRef<{ requestId: string; reviewVersion?: string; documentKind?: EvidenceKind | DriverEvidenceKind } | null>(null);
 
-  const erase = useCallback(() => {
+  const clearPrivate = useCallback(() => {
     generation.current++; controller.current?.abort(); controller.current = null;
     if (expiry.current) clearTimeout(expiry.current); expiry.current = null; leaseEnd.current = 0;
     pending.current = false; setBusy(false); setItems([]); setLoaded(false); setApplication(null); setPreview(null); setRevealed(false);
+    setEnlarged(false);
+  }, []);
+  const clearChoices = useCallback(() => {
     setChecked({}); setValidDate(''); setReason(''); setResult(null); setEnlarged(false); setVehicleTypes([]); setCapacity('');
   }, []);
+  const erase = useCallback(() => {
+    clearPrivate(); clearChoices(); handle.current = null; setCanResume(false); setPaused(false);
+  }, [clearPrivate, clearChoices]);
   const pause = useCallback(() => {
     if (!active.current) return;
     const uncertain = decisionPending.current;
-    erase(); decisionPending.current = false; setStage('expired');
-    setNotice(uncertain ? 'A decision in progress may have completed. Refresh the queue before reviewing again.' : 'Private information was cleared. Refresh the queue to continue.');
-  }, [erase]);
+    if (uncertain) {
+      erase(); decisionPending.current = false; setStage('expired');
+      setNotice('A decision in progress may have completed. Refresh the queue before reviewing again.');
+    } else {
+      clearPrivate(); setPaused(handle.current !== null);
+      if (handle.current) setNotice('');
+    }
+  }, [erase, clearPrivate]);
   const lease = useCallback((expiresAt: number) => {
     const end = leaseEnd.current ? Math.min(leaseEnd.current, expiresAt) : expiresAt;
     if (expiry.current) clearTimeout(expiry.current); leaseEnd.current = end;
@@ -104,11 +121,12 @@ function StaffReviewForm({ client, accountId, kind }: { client: SupabaseClient; 
     erase(); setStage('application');
     void run(async (signal, current) => {
       const data = await (driver ? loadDriverReviewApplication : loadReviewApplication)(client, accountId, requestId, signal);
-      if (current()) { setApplication(data); lease(data.expiresAt); }
+      if (current()) { handle.current = { requestId: data.requestId, reviewVersion: data.reviewVersion }; setCanResume(true); setApplication(data); lease(data.expiresAt); }
     });
   };
   const openDocument = (kind: EvidenceKind | DriverEvidenceKind) => {
     if (!application) return;
+    if (handle.current) handle.current.documentKind = kind;
     setPreview(null); setEnlarged(false); setStage('document');
     void run(async (signal, current) => {
       const data = await (driver ? loadDriverReviewDocument(client, accountId, application.requestId, kind as DriverEvidenceKind, signal)
@@ -116,9 +134,30 @@ function StaffReviewForm({ client, accountId, kind }: { client: SupabaseClient; 
       if (current()) { lease(data.expiresAt); setPreview({ uri: data.uri, kind }); }
     });
   };
+  const resume = () => {
+    const saved = handle.current;
+    if (!saved || pending.current) return;
+    void run(async (signal, current) => {
+      const data = await (driver ? loadDriverReviewApplication : loadReviewApplication)(client, accountId, saved.requestId, signal);
+      if (!current()) return;
+      const unchanged = !!saved.reviewVersion && saved.reviewVersion === data.reviewVersion;
+      let image: { uri: string; expiresAt: number } | null = null;
+      if (unchanged && stage === 'document' && saved.documentKind && (data.documentKinds as string[]).includes(saved.documentKind)) {
+        image = await (driver ? loadDriverReviewDocument(client, accountId, data.requestId, saved.documentKind as DriverEvidenceKind, signal)
+          : loadReviewDocument(client, accountId, data.requestId, saved.documentKind as EvidenceKind, signal));
+      }
+      if (!current()) return;
+      if (!unchanged) { clearChoices(); setStage('application'); setNotice('The application changed. Check the evidence again before deciding.'); }
+      handle.current = { requestId: data.requestId, reviewVersion: data.reviewVersion, ...(unchanged && saved.documentKind ? { documentKind: saved.documentKind } : {}) };
+      setApplication(data); setPaused(false);
+      if (image && saved.documentKind) setPreview({ uri: image.uri, kind: saved.documentKind });
+      lease(image ? Math.min(data.expiresAt, image.expiresAt) : data.expiresAt);
+    });
+  };
   const back = () => {
     if (pending.current) return;
     setNotice(''); setPreview(null); setEnlarged(false); setRevealed(false);
+    if (handle.current) delete handle.current.documentKind;
     if (['approve', 'reject'].includes(stage)) setStage('decision');
     else if (['document', 'decision'].includes(stage)) setStage('application');
     else if (stage === 'application') refreshQueue();
@@ -161,7 +200,8 @@ function StaffReviewForm({ client, accountId, kind }: { client: SupabaseClient; 
     });
   };
   let footer;
-  if (stage === 'queue') footer = <Button label={busy ? 'Loading queue...' : 'Refresh queue'} disabled={busy} onPress={refreshQueue} />;
+  if (paused && canResume) footer = <><Button label={working ? 'Checking access…' : 'Resume review'} disabled={working} onPress={resume} /><Button label="Return to queue" kind="secondary" disabled={working} onPress={refreshQueue} /></>;
+  else if (stage === 'queue') footer = <Button label={working ? 'Loading queue...' : 'Refresh queue'} disabled={working} onPress={refreshQueue} />;
   else if (stage === 'expired' || stage === 'recorded') footer = <Button label="Refresh queue" disabled={busy} onPress={refreshQueue} />;
   else if (stage === 'application') footer = <Button label="Record review decision" disabled={busy || !application} onPress={() => { setRevealed(false); setStage('decision'); }} />;
   else if (stage === 'document') footer = <Button label="Return to review" disabled={busy} onPress={back} />;
@@ -169,7 +209,8 @@ function StaffReviewForm({ client, accountId, kind }: { client: SupabaseClient; 
   else if (stage === 'approve') footer = <><Button label={busy ? 'Saving decision...' : driver ? 'Confirm driver approval' : 'Confirm student approval'} disabled={busy || !canApprove} onPress={() => decide('approved')} /><Button label="Return to review" kind="secondary" disabled={busy} onPress={back} /></>;
   else footer = <><Button label={busy ? 'Saving decision...' : 'Send resubmission request'} disabled={busy || !reason} onPress={() => decide('rejected')} /><Button label="Return to review" kind="secondary" disabled={busy} onPress={back} /></>;
   return <Screen key={`${kind}:${stage}`} testID={driver ? 'screen-staff-driver-review' : 'screen-staff-review'} title={(driver ? driverTitles : titles)[stage]} onBack={back} footer={footer}>
-    {busy && <ActivityIndicator accessibilityLabel="Loading private review" color={colors.brand} />}
+    {working && <ActivityIndicator accessibilityLabel="Loading private review" color={colors.brand} />}
+    {paused && <InfoBanner title="Private view cleared">{canResume ? 'Your review choices are saved for this session. Resume review to refresh private access and continue here.' : 'Refresh the queue to load current applications.'}</InfoBanner>}
     {stage === 'queue' && <>
       <AppText variant="label" tone="brandDark">{driver ? 'Driver applications' : 'Student applications'}</AppText>
       {items.map((item) => <ReviewLinkCard key={item.requestId} kind="identity" label={`Review ${item.fullName}`} title={item.fullName} detail={`${item.campusName} · ${item.studentNo}`} disabled={busy} onPress={() => open(item.requestId)} />)}
@@ -207,9 +248,9 @@ function StaffReviewForm({ client, accountId, kind }: { client: SupabaseClient; 
       </>}
       <InfoBanner title="Authorized access · audited">Private preview access expires. There is no public document link or download action.</InfoBanner>
     </>}
-    {stage === 'decision' && application && <>
+    {stage === 'decision' && (application || (paused && canResume)) && <>
       <AppText variant="title">Choose a documented decision.</AppText>
-      <AppText tone="muted">{application.fullName} · {application.studentNo}</AppText>
+      {application && <AppText tone="muted">{application.fullName} · {application.studentNo}</AppText>}
       <FormCard>{(Object.entries(checks) as [ReviewCheck | DriverReviewCheck, string][]).map(([key, label]) => <Checkbox key={key} label={label} checked={!!checked[key]} disabled={busy} onChange={(value) => setChecked((current) => ({ ...current, [key]: value }))} />)}</FormCard>
       {!driver && <Field surface label="Verification valid through (YYYY-MM-DD)" placeholder="YYYY-MM-DD" value={validDate} onChangeText={setValidDate} maxLength={10} autoCorrect={false} autoCapitalize="none" editable={!busy} error={validDate && !validUntil ? 'Enter a valid future date from the university records.' : undefined} />}
       {driverApplication && <>
@@ -218,7 +259,9 @@ function StaffReviewForm({ client, accountId, kind }: { client: SupabaseClient; 
         <SelectionField label="Approved total occupants" value={capacity} options={Array.from({ length: driverApplication.vehicle.passengerCapacity }, (_, i) => ({ id: String(i + 1), label: `${i + 2} people, including driver` }))} onChange={setCapacity} disabled={busy} />
         {!driverCurrent && <InfoBanner title="Licence expired">Request a current licence before approving driving.</InfoBanner>}
       </>}
-      {!hasRequired && <InfoBanner title="Evidence incomplete">Approval requires every applicable document side. Request corrected evidence.</InfoBanner>}
+      {driver && paused && capacity && <Readout label="Reviewed total occupants" value={`${Number(capacity) + 1}, including driver`} />}
+      {driver && paused && vehicleTypes.length > 0 && <Readout label="Permitted vehicle types" value={vehicleTypes.join(', ')} />}
+      {!paused && !hasRequired && <InfoBanner title="Evidence incomplete">Approval requires every applicable document side. Request corrected evidence.</InfoBanner>}
       <InfoBanner title="Approve only when every check passes">{driver ? 'Approve only the vehicle classes and safe capacity supported by the evidence. Student approval remains separate.' : 'Approval grants student access. Driver eligibility remains a separate review.'}</InfoBanner>
     </>}
     {stage === 'approve' && application && <>

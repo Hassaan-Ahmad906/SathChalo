@@ -6,7 +6,7 @@ import { type EvidenceKind, evidenceLabels } from '@/features/verification/evide
 
 export type ReviewSummary = { requestId: string; fullName: string; studentNo: string; campusName: string; universityName: string; submittedAt: string };
 export type ReviewIdentity = { cnic: string; phone: string; address: { line1: string; line2?: string; area: string; city: string; postalCode?: string }; studentCardHasBack?: boolean; consentAcceptedAt: string };
-export type ReviewApplication = ReviewSummary & { email: string; identity: ReviewIdentity; documentKinds: EvidenceKind[]; decisionOperationId: string; expiresAt: number };
+export type ReviewApplication = ReviewSummary & { email: string; identity: ReviewIdentity; documentKinds: EvidenceKind[]; decisionOperationId: string; expiresAt: number; reviewVersion?: string };
 export const reviewChecks = {
   identity_matches: 'Names, photos and CNIC match', enrollment_confirmed: 'Current enrollment confirmed against university records',
   email_checked: 'University email confirmed against university records', address_confirmed: 'Current address evidence checked',
@@ -64,7 +64,7 @@ export async function loadReviewApplication(client: SupabaseClient, accountId: s
   const response = await postPrivateReview(client, accountId, 'staff-verification', { operation: 'application', requestId }, signal);
   const data = await response.json(); reviewSummary(data);
   const expiresAt = normalizePreviewLease(data.expiresAt, response.headers.get('date'), startedAt);
-  if (data.requestId !== requestId || !uuid(data.decisionOperationId) || !expiresAt || typeof data.email !== 'string'
+  if (data.requestId !== requestId || !uuid(data.decisionOperationId) || !expiresAt || typeof data.email !== 'string' || (data.reviewVersion !== undefined && !/^[0-9a-f]{64}$/.test(data.reviewVersion))
     || !/^\d{13}$/.test(data.identity?.cnic) || typeof data.identity?.phone !== 'string' || typeof data.identity?.address?.line1 !== 'string'
     || !Array.isArray(data.documentKinds) || data.documentKinds.some((kind: string) => !(kind in evidenceLabels))) throw unavailable();
   return { ...data, expiresAt };

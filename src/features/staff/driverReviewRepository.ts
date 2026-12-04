@@ -6,7 +6,7 @@ import { loadPrivateReviewDocument, postPrivateReview, reviewSummary, StaffRevie
 export type DriverReviewApplication = ReviewSummary & {
   email: string; details: { licenceNumber: string; licenceClass: string; expiresOn: string; plate: string; registeredOwner?: string; consentAcceptedAt: string };
   vehicle: { type: 'car' | 'motorcycle'; model: string; color: string; passengerCapacity: number };
-  documentKinds: DriverEvidenceKind[]; decisionOperationId: string; expiresAt: number;
+  documentKinds: DriverEvidenceKind[]; decisionOperationId: string; expiresAt: number; reviewVersion?: string;
 };
 export const driverReviewChecks = {
   licence_identity_matches: 'Licence identity matches the verified student', licence_current: 'Licence is current and valid',
@@ -42,7 +42,7 @@ export async function loadDriverReviewApplication(client: SupabaseClient, accoun
   const data = await response.json(), base = reviewSummary(data), expiresAt = normalizePreviewLease(data.expiresAt, response.headers.get('date'), startedAt);
   const details = data.details, vehicle = data.vehicle;
   const expiry = new Date(`${details?.expiresOn}T00:00:00Z`);
-  if (!expiresAt || data.requestId !== requestId || !uuid(data.decisionOperationId) || !text(data.email, 320)
+  if (!expiresAt || data.requestId !== requestId || !uuid(data.decisionOperationId) || !text(data.email, 320) || (data.reviewVersion !== undefined && !/^[0-9a-f]{64}$/.test(data.reviewVersion))
     || !text(details?.licenceNumber, 80) || !text(details?.licenceClass, 80) || !/^\d{4}-\d{2}-\d{2}$/.test(details?.expiresOn ?? '') || !Number.isFinite(expiry.getTime()) || expiry.toISOString().slice(0, 10) !== details.expiresOn || !text(details?.plate, 32)
     || !Number.isFinite(Date.parse(details?.consentAcceptedAt)) || (details.registeredOwner !== undefined && !text(details.registeredOwner, 120))
     || !['car', 'motorcycle'].includes(vehicle?.type) || !text(vehicle?.model, 100) || !text(vehicle?.color, 40)
@@ -52,7 +52,7 @@ export async function loadDriverReviewApplication(client: SupabaseClient, accoun
   return { ...base, email: data.email, details: { licenceNumber: details.licenceNumber, licenceClass: details.licenceClass, expiresOn: details.expiresOn, plate: details.plate,
     ...(details.registeredOwner === undefined ? {} : { registeredOwner: details.registeredOwner }), consentAcceptedAt: details.consentAcceptedAt },
     vehicle: { type: vehicle.type, model: vehicle.model, color: vehicle.color, passengerCapacity: vehicle.passengerCapacity },
-    documentKinds: data.documentKinds, decisionOperationId: data.decisionOperationId, expiresAt };
+    documentKinds: data.documentKinds, decisionOperationId: data.decisionOperationId, expiresAt, ...(data.reviewVersion === undefined ? {} : { reviewVersion: data.reviewVersion }) };
 }
 export async function loadDriverReviewDocument(client: SupabaseClient, accountId: string, requestId: string, kind: DriverEvidenceKind, signal: AbortSignal) {
   if (!uuid(requestId) || !Object.hasOwn(driverEvidenceLabels, kind)) throw unavailable();

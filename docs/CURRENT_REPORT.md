@@ -50,3 +50,7 @@ No completion percentage is claimed: test counts do not measure feature completi
 3. Retention/reconciliation, security/integration/device regression and signed APK handoff. Complete live driver approval/rejection under manual reviewer control as part of integration; do not provision an approval shortcut for ride testing.
 
 Use develop with immediate pushes and draft PR #1 into main. The owner's local edits to SUPABASE_VERIFICATION_SETUP.md remain preserved and excluded. No paid service or billing change was introduced.
+
+Review progress fix (5 December): private-preview expiry/background now pauses inline and preserves non-sensitive session choices. Resume rechecks access and evidence revision; changed applications reset checks. Private fields/images still clear; uncertain decisions require reconciliation. Relevant backend 18/18, unit 31/31, browser 25/25 plus two added cases, static checks, thirteen hosted public checks and Android JS export pass. See TEST_REPORT for native validation limits. Both viewers deployed; no live decision was made.
+
+Native follow-up: the existing reviewer session opened the authorized driver queue, which returned the explicit caught-up/empty state on refresh. The smoke test therefore stopped before opening any application; a live expiry/resume cycle could not be exercised. No replacement application or approval was fabricated. Browser resume coverage and Android export pass; live native resume remains unverified until a pending application exists. Prior pending counts are historical snapshots, not current state.
