@@ -2,7 +2,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { File, Paths } from 'expo-file-system';
 import { EvidenceInputError, type EvidencePhoto } from './evidenceTypes';
-import { isOwnedCacheFile } from './cacheOwnership';
+import { isOwnedCacheFile } from '@/lib/privacy/cacheOwnership';
 
 function cacheOwned(uri: string) {
   return isOwnedCacheFile(uri, Paths.cache.uri);

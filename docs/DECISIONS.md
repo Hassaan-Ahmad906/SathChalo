@@ -147,3 +147,7 @@ This follows the installed Supabase 2.120.0 SDK implementation and official [get
 ## DEC-029 Expo 58 multipart files
 
 Use Expo File objects on native and processed Blob objects on web for verification multipart uploads. The installed Expo 58 runtime replaces global fetch; its converter rejects legacy URI-only RN FormData parts. Validate native files remain inside owned app cache and exist with the expected bounded size before appending them. Do not switch the whole app to a legacy fetch implementation to accommodate one upload. Keep the separate upload timeout, private evidence policy, no automatic retry and server byte validation unchanged. Regression checks execute the installed Expo serializer rather than assuming browser FormData proves native compatibility.
+
+## DEC-030 Startup privacy barrier
+
+Private drafts do not survive app-process termination, so clear SDK picker/manipulator cache leftovers before opening application flows. Limit deletion to individual files inside those exact app-cache directories, with ownership checks; do not recurse, access external media or clear auth storage. Fail closed with retry on unexpected entries or I/O errors. Mark the process prepared only after a successful sweep, and do not run it on foreground changes while an in-memory draft may be active. Browser object URLs need no filesystem sweep. Local cleanup does not replace hosted interrupted-upload reconciliation or reviewed-evidence retention.

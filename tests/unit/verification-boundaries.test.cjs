@@ -4,7 +4,7 @@ const { resolve } = require('node:path');
 const { test } = require('node:test');
 const ts = require('typescript');
 
-const filename = resolve(__dirname, '../../src/features/verification/cacheOwnership.ts');
+const filename = resolve(__dirname, '../../src/lib/privacy/cacheOwnership.ts');
 const compiled = ts.transpileModule(readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText;
 const exportsForTest = {};
 new Function('exports', 'URL', compiled)(exportsForTest, URL);

@@ -1,4 +1,4 @@
-/** Cleanup is limited to SDK-generated files inside this app's cache. */
+/** Photo cleanup is limited to SDK-generated files inside this app's cache. */
 export function isOwnedCacheFile(uri: string, cacheUri: string) {
   try {
     const target = new URL(uri), cache = new URL(cacheUri);

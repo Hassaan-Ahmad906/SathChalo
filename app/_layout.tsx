@@ -10,6 +10,7 @@ import { AppText } from '@/components/AppText';
 import { colors } from '@/theme/tokens';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 import { AuthProvider } from '@/features/auth/AuthProvider';
+import { StartupPrivacyGate } from '@/components/StartupPrivacyGate';
 
 export default function RootLayout() {
   return <ThemeProvider><RootNavigator /></ThemeProvider>;
@@ -28,7 +29,7 @@ function RootNavigator() {
   }
 
   return (
-    <SafeAreaProvider><AuthProvider>
+    <SafeAreaProvider><StartupPrivacyGate><AuthProvider>
       {Platform.OS === 'web' && <title>SathChalo</title>}
       <View style={[styles.page, { backgroundColor: palette.line }]}>
         <View style={[styles.app, { backgroundColor: palette.canvas }]}>
@@ -36,7 +37,7 @@ function RootNavigator() {
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.canvas } }} />
         </View>
       </View>
-    </AuthProvider></SafeAreaProvider>
+    </AuthProvider></StartupPrivacyGate></SafeAreaProvider>
   );
 }
 
