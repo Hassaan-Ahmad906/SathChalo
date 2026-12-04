@@ -10,7 +10,7 @@ PC preview: http://localhost:8083 (HTTP 200 verified). Android Studio/emulator u
 | Account access | Provisioned-password login opens Home; self-paced Requests, Account/password support, sign-out and SecureStore native sessions | New/pending/approved/restricted states, expiry and refresh behavior tested. Native Home/Requests/Account and restored approved status observed. Google OAuth and live password-policy verification remain open. |
 | Student verification | Profile/campus selection, private identity/address, document processing/upload, consent, pending/rejected status | Real synthetic native upload returned 201; five private objects and locked pending profile confirmed. Startup/draft cache cleanup verified. |
 | Staff student review | TOTP setup/challenge, campus queue, private application/document preview, approval/resubmission UI and atomic backend | User completed real TOTP setup. Live emulator queue/application/document access and expiry clearing now pass. No live approval/rejection has been made; decision client-to-handler contract and database behavior are tested. |
-| Driver / vehicle verification | Owner-derived metadata drafts, expiry/scope eligibility guard, bound encrypted details, private four-document upload, atomic review, audited private access and signed-MFA viewer/decision HTTP API | Nine migrations and the driver review endpoint are deployed. Driver mobile onboarding/review screens and live driver integration remain next. |
+| Driver / vehicle verification | Owner-derived metadata drafts, expiry/scope guard, bound encryption, private four-photo upload, atomic review, audited signed-MFA HTTP API and mobile onboarding/status | Native synthetic application reached pending; aggregate check confirms four private evidence objects. Driver staff-review client and live reviewer decisions remain next. |
 | Rides / trips / booking | Planned only | Publish/search, pickup points, atomic seats, request/accept/reject/cancel/start/complete and trip history remain. |
 | Maps / matching / cost | Planned only | MapLibre/MapTiler rendering, waypoint/list fallback, deterministic ranking and contribution calculator remain. |
 | Communication / notifications | Approved call layout reference only | Private persisted chat, LiveKit tokens/voice/video/revocation and in-app/FCM notifications remain. The call design review does not connect media. |
@@ -21,6 +21,7 @@ PC preview: http://localhost:8083 (HTTP 200 verified). Android Studio/emulator u
 
 - Backend: 115 scenarios pass; latest driver/student decision Edge cases pass 16/16 in Node/Deno.
 - Unit: 20/20 pass, including the real client-to-handler decision contract and clock-safe leases.
+- Driver onboarding update: unit suite now 25/25, including the real driver client-to-real-upload-handler encryption/transport boundary; eight driver browser scenarios pass. Portal 11/11 and student-upload 5/5 passed in the related regression. The 24-case run had one incorrect preview-layer assertion; the final eight-case driver rerun passed after correcting it. TypeScript/lint and Android export pass.
 - Browser: final full auth/portal/onboarding/staff regression passed 41/41 after the Home flow amendment. This includes eleven portal cases and the existing private-upload/review checks. See TEST_REPORT.md for earlier failures and fixes.
 - Entry/visual browser regression: 15/15 passed after the portal change; typecheck and lint passed.
 - Hosted: thirteen public reachability/denial checks pass; migration-specific RLS/grant metadata checks pass.
@@ -33,7 +34,7 @@ Sign-in and restored native accounts now enter Home without a compulsory verific
 
 The existing Android development client navigated all three tabs and displayed the current approved student status. Tab targets measured 318 x 168 physical pixels at density 420 (about 121 x 64 dp). Home and light/dark browser views were inspected; no identity documents or authenticator material were captured. Android production JavaScript export passed: 1,460 modules, 3.7 MB Hermes bundle. No native dependency, new APK, migration, service configuration or cost was introduced.
 
-Ride booking and driver mobile applications are explicitly marked unavailable while unfinished. This portal improvement does not mean the remaining core features are complete.
+Ride booking remains explicitly unavailable while unfinished. Driver applications now open voluntarily from Requests; current student approval and manual driver review remain required. This does not mean the remaining core features are complete.
 
 ## Integration fixes found in this session
 
@@ -43,7 +44,7 @@ No completion percentage is claimed: test counts do not measure feature completi
 
 ## Next execution order
 
-1. Approved driver onboarding/review screens and synthetic live integration.
+1. Approved staff driver-review client and synthetic live reviewer integration; mobile driver submission is now verified.
 2. Ride lifecycle and transactional booking/seats, then maps/list/matching/cost.
 3. Private chat/calls/notifications, ratings/reporting/minimum staff flows.
 4. Retention/reconciliation, security/integration/device regression and signed APK handoff.

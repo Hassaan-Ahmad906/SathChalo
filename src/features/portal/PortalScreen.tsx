@@ -120,7 +120,7 @@ function PortalContent({ tab }: { tab: Tab }) {
     {tab === 'Requests' && <>
       <View style={styles.intro}><AppText variant="title">Everything in one place</AppText><AppText tone="muted">Apply for access and check updates here.</AppText></View>
       {studentRow}
-      <ActionRow title="Become a driver" detail="Driver applications are opening soon." icon={Car} disabled />
+      <ActionRow title="Become a driver" detail="Apply or check your application." icon={Car} onPress={() => router.push('/driver')} />
       {staffRow}
     </>}
     {tab === 'Account' && <>

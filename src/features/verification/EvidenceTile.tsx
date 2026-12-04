@@ -7,11 +7,11 @@ import { IconButton } from '@/components/IconButton';
 import { useTheme } from '@/theme/ThemeProvider';
 import { evidenceLabels, type EvidenceKind, type EvidencePhoto } from './evidenceTypes';
 
-export function EvidenceTile({ kind, photo, onAdd, onPreview, onRemove, disabled }: {
-  kind: EvidenceKind; photo?: EvidencePhoto; onAdd: (kind: EvidenceKind) => void; onPreview: (kind: EvidenceKind) => void; onRemove: (kind: EvidenceKind) => void; disabled: boolean;
+export function EvidenceTile<Kind extends string = EvidenceKind>({ kind, label, photo, onAdd, onPreview, onRemove, disabled }: {
+  kind: Kind; label?: string; photo?: EvidencePhoto; onAdd: (kind: Kind) => void; onPreview: (kind: Kind) => void; onRemove: (kind: Kind) => void; disabled: boolean;
 }) {
   const { colors } = useTheme();
-  const title = evidenceLabels[kind];
+  const title = label ?? evidenceLabels[kind as EvidenceKind];
   return <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
     <Pressable accessibilityRole="button" accessibilityLabel={`${photo ? 'View' : 'Add'} ${title}`} accessibilityState={{ disabled }} disabled={disabled}
       onPress={() => photo ? onPreview(kind) : onAdd(kind)} style={({ pressed }) => [styles.action, { opacity: pressed || disabled ? 0.65 : 1 }]}>

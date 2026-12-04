@@ -36,7 +36,7 @@ for (const [status, label, request] of [
     await expect(page.getByRole('button', { name: 'Find a ride', exact: true })).toBeDisabled();
     await page.getByRole('tab', { name: 'Requests', exact: true }).click();
     await expect(page.getByRole('button', { name: request, exact: true })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Become a driver', exact: true })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Become a driver', exact: true })).toBeEnabled();
     await page.getByRole('tab', { name: 'Home', exact: true }).click();
     await expect(page.getByTestId('screen-portal-home')).toBeVisible();
     expect(state.writes).toBe(0);

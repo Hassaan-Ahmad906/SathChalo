@@ -8,6 +8,14 @@ The user authorized Home after authentication with self-paced applications insid
 
 Home presents a restrained community welcome, one actionable status row or approved badge, a truthful unavailable ride card, and expandable guidance. Requests opens the existing student profile/private submission/status flow. Account keeps profile, request management, password support and sign-out separate. No invented rides, activity counts or provider state are displayed. Staff-only users get the assigned workspace entry without a student-application prompt. Login/root restoration routes to Home; private form validation, draft discard/cleanup and server gates remain intact. Status offers Back to home, with refresh secondary. The Figma amendment/frame IDs are in UI_BASELINE.md.
 
+## DRIVER-01: private driver onboarding - 5 December 2026
+
+Requests now opens /driver, implementing approved D01-D07 as a voluntary overview, licence, vehicle, review/consent and status flow. Non-approved students can read requirements and return Home; current server student approval is required before driver draft/submission RPCs. The existing profile/campus cannot be changed through this form. DD/MM/YYYY input converts strictly to an ISO date with Pakistan end-of-day validity. Total occupants includes the driver; the server receives passenger capacity one less. Cars support up to eight passengers; motorcycles one. Class is entered as printed on the licence and is manually reviewed.
+
+Reuse Field, SelectionField, FormCard, EvidenceTile, source/preview dialogs, checkbox and footer actions. Shared photo components accept a separate label/type without adding driver kinds to the student API allowlist. Native/browser photo processing and disposal remain unchanged. Licence number and plate are private, masked inputs; no identity data is persisted in browser storage. Review uses two editable summary cards and consent rather than repeating all fields/photos. All steps start at the top, with hidden scroll indicators and necessary scrolling retained.
+
+Own metadata/status and latest review guidance are read with account filters. Approved eligibility is checked by the existing server RPC. Only consented submission writes the whitelisted licence class/expiry and vehicle metadata; private number/plate and four processed photos go to the encrypted Edge endpoint. No owner/campus/reviewer/status authority is sent. Unknown outcomes require refresh and never auto-retry; obsolete responses, leaving/backgrounding, discarded drafts and photo replacement clear owned private resources. System-picker return preserves the active draft. Pending/rejected/approved/restricted/error states remain inside the portal. Driver review client is the next task.
+
 ## Source frames
 
 | Screen | Figma reference | Implementation |
