@@ -42,6 +42,7 @@ test('queue strips extra private fields and derives reviewer authority on the se
 test('authorized application decrypts only at the server and omits keys, ciphertext, owner IDs and paths',async()=>{
   const f=await fixture();const response=await f.handle(req({operation:'application',requestId}));assert.equal(response.status,200);
   const data=await response.json();assert.equal(data.identity.cnic,privateInput.cnic);assert.equal(data.identity.phone,'+923000000000');assert.equal(data.identity.address.line1,'Synthetic House');assert.equal(data.identity.studentCardHasBack,true);
+  assert.match(data.decisionOperationId,/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/);
   for(const key of['sealedIdentity','keyVersion','studentId','path'])assert.ok(!(key in data));
   assert.equal(f.downloads.length,0);
   const invalid=await fixture({corrupt:true});const failure=await invalid.handle(req({operation:'application',requestId}));assert.equal(failure.status,503);assert.ok(!(await failure.text()).includes(privateInput.cnic));

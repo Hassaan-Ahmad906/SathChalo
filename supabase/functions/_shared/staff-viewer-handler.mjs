@@ -59,7 +59,7 @@ export function createStaffViewerHandler({ admin, issuer, secrets, allowedOrigin
         const identity = await openPrivateIdentity({ userId:data.studentId,sealedIdentity:bytes,encryptionKeyBase64:secrets.encryptionKeyBase64,keyVersion:data.keyVersion });
         if (now() >= context.expiresAt) throw new ReviewError(401,'Sign in again to continue.');
         if (now() >= expiresAt) throw new ReviewError(410,'This preview expired. Refresh the application.');
-        return reply(200,{ ...summary(data),email:text(data.email,320),identity,documentKinds:data.documentKinds,expiresAt });
+        return reply(200,{ ...summary(data),email:text(data.email,320),identity,documentKinds:data.documentKinds,decisionOperationId:crypto.randomUUID(),expiresAt });
       }
       const extension = data.mimeType === 'image/jpeg' ? 'jpg' : data.mimeType === 'image/png' ? 'png' : null;
       const path = `${input.requestId}/${input.kind}.${extension}`;

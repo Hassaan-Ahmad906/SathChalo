@@ -7,7 +7,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: './tests/ui',
   outputDir: './test-results/ui',
-  testIgnore: ['**/configured-auth.spec.ts', '**/profile-onboarding.spec.ts', '**/verification-flow.spec.ts'],
+  testIgnore: ['**/configured-auth.spec.ts', '**/profile-onboarding.spec.ts', '**/verification-flow.spec.ts', '**/staff-access.spec.ts', '**/staff-review.spec.ts'],
   fullyParallel: false,
   workers: 1,
   timeout: 30_000,

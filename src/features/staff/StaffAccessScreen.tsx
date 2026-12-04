@@ -96,6 +96,7 @@ function StaffAccessForm({ client, accountId }: { client: SupabaseClient; accoun
     </>}
     {confirmed && <>
       <InfoBanner title="Authenticator verified">Your assigned roles determine the actions available to this staff session.</InfoBanner>
+      {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review student applications" onPress={() => router.push('/staff/review')} />}
       <AppText variant="heading">Your staff assignments</AppText>
       {snapshot.assignments.map((assignment) => <FormCard key={assignment.id}>
         <AppText variant="label">{roleLabels[assignment.role]}</AppText>
