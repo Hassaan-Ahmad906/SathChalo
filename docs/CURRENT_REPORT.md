@@ -11,7 +11,7 @@ PC preview: http://localhost:8083 (HTTP 200 verified). Android Studio/emulator u
 | Student verification | Profile/campus selection, private identity/address, document processing/upload, consent, pending/rejected status | Real synthetic native upload returned 201; five private objects and locked pending profile confirmed. Startup/draft cache cleanup verified. |
 | Staff student review | TOTP setup/challenge, campus queue, private application/document preview, approval/resubmission UI and atomic backend | User completed real TOTP setup. Live emulator queue/application/document access and expiry clearing now pass. No live approval/rejection has been made; decision client-to-handler contract and database behavior are tested. |
 | Driver / vehicle verification | Owner-derived metadata drafts, expiry/scope guard, bound encryption, private four-photo upload, atomic review, audited signed-MFA HTTP API, mobile onboarding/status and staff review | Native synthetic request is pending with four private objects. Real reviewer queue/application/document access and expiry clearing pass. Approval/rejection contracts are tested; a live driver decision remains untested. |
-| Rides / trips / booking | Planned only | Publish/search, pickup points, atomic seats, request/accept/reject/cancel/start/complete and trip history remain. |
+| Rides / trips / booking | Protected publication/discovery backend applied, ordered public-landmark points, exact-retry receipts | Backend 130/130; six hosted metadata flags and four anonymous denial checks pass. Mobile ride screens, atomic seats, request/accept/reject/cancel/start/complete and trip history remain. |
 | Maps / matching / cost | Planned only | MapLibre/MapTiler rendering, waypoint/list fallback, deterministic ranking and contribution calculator remain. |
 | Communication / notifications | Approved call layout reference only | Private persisted chat, LiveKit tokens/voice/video/revocation and in-app/FCM notifications remain. The call design review does not connect media. |
 | Feedback / staff operations | Scoped staff assignments and audit foundation | Ratings, report/block, account suspension/revocation handling, coordinator counts and system-admin management UI remain. |
@@ -19,7 +19,7 @@ PC preview: http://localhost:8083 (HTTP 200 verified). Android Studio/emulator u
 
 ## Current validation
 
-- Backend: 115 scenarios pass; latest driver/student decision Edge cases pass 16/16 in Node/Deno.
+- Backend: full suite now 130/130, including review revisions and twelve ride publication/discovery cases. Earlier driver/student Edge evidence remains recorded below.
 - Unit: 20/20 pass, including the real client-to-handler decision contract and clock-safe leases.
 - Driver onboarding update: unit suite now 25/25, including the real driver client-to-real-upload-handler encryption/transport boundary; eight driver browser scenarios pass. Portal 11/11 and student-upload 5/5 passed in the related regression. The 24-case run had one incorrect preview-layer assertion; the final eight-case driver rerun passed after correcting it. TypeScript/lint and Android export pass.
 - Driver staff update: unit suite now 31/31. The 26-case staff/MFA/student-review regression passed; added driver revocation and final expanded Home-navigation cases passed their focused runs. Live driver queue, masked application, private licence image and expiry clearing passed. Audit snapshot: two queue reads, two application reads, one document read; one synthetic pending driver and zero approved. No live decision was attempted.

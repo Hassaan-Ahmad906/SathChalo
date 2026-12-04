@@ -250,3 +250,9 @@ The owner has already completed authenticator enrollment. Do not ask for the QR/
 ## Resume an interrupted staff review
 
 The private preview still clears within thirty seconds or on backgrounding. The app stays on the current review page and retains only non-sensitive review choices for that session. Tap Resume review to check current access and continue. If the application changed, inspect it again and repeat the checks. Leaving the review discards the draft. Unknown decision outcomes require Refresh queue; never blindly repeat an approval. Existing signed-MFA viewers were redeployed; no new configuration is needed.
+
+## Ride foundation development checks
+
+Migration 20261205000100 adds protected publish_ride/search_rides RPCs, rides/public-landmark pickup points and private exact-retry receipts. It was locally tested and applied to the existing development project using the authenticated CLI. There are now ten applied development migrations; CLI migration history has not been reconciled. Do not blindly rerun migrations or db push on this project. For a fresh disposable database, apply the ordered files normally.
+
+Run npm.cmd run check:rides with the existing ignored public Supabase configuration for four anonymous-denial checks. For privileged read-only deployment validation, run supabase/checks/ride-publication.sql through the existing development CLI/SQL Editor; it prints six booleans only. Never enter server keys in the app or chat. The mobile ride screens, transactional bookings and maps are not connected by this migration. No MapTiler/Firebase/LiveKit setup is needed yet.

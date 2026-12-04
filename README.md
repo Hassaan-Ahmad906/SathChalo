@@ -2,7 +2,7 @@
 
 Verified carpooling for university students across Pakistan. The PUCIT team is building student/driver review, shared rides, private booking-linked messaging and foreground voice/video calling.
 
-The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo); its owner made it public on 4 December. See the [credential review](docs/SECURITY_REVIEW.md). Implemented: welcome/sign-in, account support with Supabase provisioned-password authentication and password change, Light/Dark/System appearance, reusable components and local brand assets. Student verification onboarding and its private backend have a successful synthetic native submission. Staff review, driver verification, ride functions and real communication remain unfinished; authentication does not grant those permissions. Current scope amendments are in [SCOPE_UPDATES.md](docs/SCOPE_UPDATES.md).
+The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo); its owner made it public on 4 December. See the [credential review](docs/SECURITY_REVIEW.md). Implemented: welcome/sign-in, account support with Supabase provisioned-password authentication and password change, Light/Dark/System appearance, reusable components and local brand assets. Student verification onboarding and its private backend have a successful synthetic native submission. Staff student/driver review and private driver applications are implemented; ride publication/discovery has a tested backend foundation. Mobile rides/bookings and real communication remain unfinished; authentication does not grant those permissions. Current scope amendments are in [SCOPE_UPDATES.md](docs/SCOPE_UPDATES.md).
 
 - [Approved Figma design](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=22-106)
 - [Current status and approval record](docs/PROJECT_STATUS.md)
@@ -39,6 +39,7 @@ npm.cmd run test:auth
 npm.cmd run test:unit
 npm.cmd run test:db
 npm.cmd run check:supabase
+npm.cmd run check:rides
 npm.cmd run export:web
 ```
 

@@ -60,3 +60,7 @@ Use public pickup landmarks and coarse discovery areas. Residential addresses, C
 ## Required proof before claiming readiness
 
 Validate migrations/RLS locally or in an authorized disposable development environment before remote application. Exercise concurrent final-seat acceptance, cross-campus denial, document isolation and block/suspension revocation. Measure chat/calls on two physical phones over Wi-Fi/mobile and poor connectivity. Record actual failures and negotiated resolution; simulated checks cannot prove media quality or security enforcement.
+
+## Implemented ride publication boundary (DB-09)
+
+The first ride migration now exists: protected publication, immutable terms, ordered public landmarks, private idempotency receipts and same-campus eligible list discovery. API roles have no direct table grants; security-definer RPCs use fixed pg_catalog search_path and derive auth.uid/scope. Publication serializes each driver's retries with the existing profile -> directory -> credential -> vehicle locking order. Search returns a limited display DTO and rechecks current/departure eligibility. No private residential address or evidence source is exposed. Booking/notification/communication tables and their authorization remain planned; no pending seat reservation or fake booking is implied.
