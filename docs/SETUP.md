@@ -159,6 +159,7 @@ Run native builds and browser suites sequentially on this PC. The first concurre
 | 2 | 20261201000200_private_student_verification.sql | User-reported setup; private bucket/schema and server RPC grants verified 2 December. |
 | 3 | 20261201000300_verification_upload_admission.sql | User-reported setup; admission/abort functions and restrictive Storage policies verified 2 December. |
 | 4 | 20261202000100_scoped_student_review.sql | Applied by authenticated CLI db query on 2 December; five review security flags passed. |
+| 5 | 20261204000100_staff_review_access.sql | Applied by authenticated CLI db query on 4 December; four staff-access grant/security flags passed. |
 
 These SQL Editor/query deployments do not establish CLI migration-history synchronization. Do not rerun successful CREATE migrations or run db push over this existing schema without reconciling deployment history first. No student decision or staff assignment was created by migration 4. Repeat its configuration-only check with `supabase db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/staff-review-security.sql --output json` using the pinned CLI command format above.
 
@@ -167,3 +168,5 @@ Staff API/UI are the next step. A separate confirmed synthetic reviewer account 
 If the emulator restores into a repeated System UI ANR, close only the project AVD and cold-boot it with `emulator -avd Medium_Phone_API_37.0 -no-snapshot -no-boot-anim`. This skips snapshot loading/saving without wiping userdata. Reconnect ADB reverse port 8084 and open the app's development link after boot readiness. Keep the emulator visible for user testing. Do not delete the AVD or clear app data as a routine recovery step.
 
 Verification diagnostics contain fixed failure stages and numeric statuses only. Do not add exception objects, headers, tokens, account IDs, identity values or document paths to logs. The pinned Supabase CLI supports log ranges of at most 24 hours per query; use an explicit valid UTC window when inspecting an older retained period. Missing historical logs do not prove an upload succeeded or failed.
+
+Repeat the fifth migration's metadata-only check with `supabase db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/staff-access-security.sql --output json` using the pinned CLI format above. These RPCs are server-only; do not grant them to authenticated users to make a viewer work. Follow STAFF_SETUP.md for the separate reviewer account. Same-campus authorization is confirmed, but the first supplied UID matched the student; await a corrected UID before provisioning.

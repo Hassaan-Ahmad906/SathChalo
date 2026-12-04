@@ -11,7 +11,7 @@ Use the same Supabase development project as the app, with synthetic accounts an
 5. Create the user, open its details and copy **User UID**.
 6. Give the project owner/agent only that UID and the authorized pilot campus, or explicitly confirm **same campus as the test student**. Do not share the password.
 
-The agreed campus-specific `university_admin` assignment must be provisioned through the trusted development setup. Do not put a role in user metadata, approve the reviewer's own student application, grant normal clients a review RPC, or give a global system-admin role as a shortcut. The owner has not yet supplied the reviewer UID/campus confirmation at this checkpoint.
+The agreed campus-specific `university_admin` assignment must be provisioned through the trusted development setup. Do not put a role in user metadata, approve the reviewer's own student application, grant normal clients a review RPC, or give a global system-admin role as a shortcut. The owner confirmed the same pilot campus, but the first supplied UID matched the pending student. A different reviewer account is required; no role has been assigned.
 
 ## Set up TOTP in the app
 
