@@ -1,6 +1,11 @@
 import * as ImagePicker from 'expo-image-picker';
 import { EvidenceInputError, type EvidencePhoto } from './evidenceTypes';
 
+export function evidenceUploadBlob(photo: EvidencePhoto): Blob {
+  if (!photo.blob || photo.blob.size !== photo.size || photo.size < 1 || photo.size > 500000) throw new EvidenceInputError('Choose the document photo again.');
+  return photo.blob;
+}
+
 export function disposeEvidence(photo: EvidencePhoto) {
   for (const uri of photo.ownedUris ?? []) if (uri.startsWith('blob:')) URL.revokeObjectURL(uri);
 }

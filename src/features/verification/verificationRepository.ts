@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { readPublicSupabaseConfig } from '@/lib/supabase/config';
 import { type EvidenceMap, requiredEvidence } from './evidenceTypes';
+import { evidenceUploadBlob } from './evidenceFiles';
 
 export type VerificationProfile = {
   id: string; full_name: string; student_no: string; verification_status: string; review_reason: string | null;
@@ -42,8 +43,8 @@ export async function submitVerification(client: SupabaseClient, accountId: stri
   for (const kind of requiredEvidence(hasBack)) {
     const photo = photos[kind];
     if (!photo || photo.size <= 0 || photo.size > 500000) throw new SubmissionError(false, 'Add every required document photo.');
-    if (photo.blob) form.append(kind, photo.blob, `${kind}.jpg`);
-    else form.append(kind, { uri: photo.uri, type: 'image/jpeg', name: `${kind}.jpg` } as unknown as Blob);
+    try { form.append(kind, evidenceUploadBlob(photo), `${kind}.jpg`); }
+    catch { throw new SubmissionError(false, 'A selected photo is no longer available. Choose it again before submitting.'); }
   }
   let response: Response;
   try {
@@ -51,8 +52,14 @@ export async function submitVerification(client: SupabaseClient, accountId: stri
     response = await fetch(`${config.url}/functions/v1/submit-student-verification`, {
       method: 'POST', headers: { apikey: config.publishableKey, Authorization: `Bearer ${session.data.session.access_token}` }, body: form, signal,
     });
-  } catch {
-    if (__DEV__) console.info('Verification upload: transport incomplete.');
+  } catch (error) {
+    if (__DEV__) {
+      const message = error instanceof Error ? error.message : '';
+      const category = signal.aborted ? 'aborted' : message.includes('Unsupported FormDataPart') ? 'unsupported-part'
+        : message.includes('Unsupported BodyInit') ? 'unsupported-body' : /file|bytes|read/i.test(message) ? 'file-read'
+        : /network|connection|fetch|SSL|host/i.test(message) ? 'network' : 'unknown';
+      console.info('Verification upload transport category:', category);
+    }
     throw new SubmissionError(true, 'Submission could not be confirmed. Refresh your status before trying again.');
   }
   // Development diagnostics contain no session, account, URL, request body or exception.

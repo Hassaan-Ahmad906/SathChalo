@@ -7,6 +7,13 @@ import { isOwnedCacheFile } from './cacheOwnership';
 function cacheOwned(uri: string) {
   return isOwnedCacheFile(uri, Paths.cache.uri);
 }
+export function evidenceUploadBlob(photo: EvidencePhoto): Blob {
+  if (!cacheOwned(photo.uri)) throw new EvidenceInputError('Choose the document photo again.');
+  const file = new File(photo.uri);
+  if (!file.exists || file.size !== photo.size || file.size < 1 || file.size > 500000) throw new EvidenceInputError('Choose the document photo again.');
+  // Expo 58 fetch reads File.bytes(); a URI-only RN FormData part is unsupported.
+  return file;
+}
 export function disposeEvidence(photo: EvidencePhoto) {
   for (const uri of new Set(photo.ownedUris ?? [])) {
     if (cacheOwned(uri)) { try { const file = new File(uri); if (file.exists) file.delete(); } catch { /* App cache expiry remains the fallback. */ } }
