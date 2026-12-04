@@ -85,3 +85,6 @@ DB-06: private driver request/details/documents, bounded admission, immutable me
 
 
 VER-03b: authenticated bounded four-document driver upload, admitted snapshot matching, private encryption, real image validation/stripping and safe abort cleanup implemented/deployed. Backend 92/92, Deno 19/19, Edge checks/lint and eleven hosted public checks pass. Student handler regression passes after shared multipart extraction. No native source/dependency changed. Next: campus/TOTP driver review transaction and private viewer/decisions, then D01-D07 UI and live integration; rides and atomic seats still follow.
+
+
+DB-07: campus/MFA-scoped atomic driver decision transaction implemented/applied. Eight new scenarios, full backend 100/100 and five hosted RLS/grant flags pass. Approval requires all manual checks, complete actual evidence, valid licence and non-inflated reviewed capacity/category; rejection preserves passenger approval. Next: audited driver private reads and signed-MFA HTTP review API, then approved driver screens and synthetic live integration. Keep hosted retention/reconciliation and all remaining ride/communication gates open.

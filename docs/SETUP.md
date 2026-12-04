@@ -162,6 +162,7 @@ Run native builds and browser suites sequentially on this PC. The first concurre
 | 5 | 20261204000100_staff_review_access.sql | Applied by authenticated CLI db query on 4 December; four staff-access grant/security flags passed. |
 | 6 | 20261204000200_driver_vehicle_foundation.sql | Applied by authenticated CLI db query on 4 December; six driver RLS/grant/security flags passed. |
 | 7 | 20261204000300_private_driver_submission.sql | Applied by authenticated CLI db query on 4 December; six private-driver grant/Storage flags passed. |
+| 8 | 20261204000400_scoped_driver_review.sql | Applied by authenticated CLI db query on 4 December; five driver-decision grant/RLS flags passed. |
 
 These SQL Editor/query deployments do not establish CLI migration-history synchronization. Do not rerun successful CREATE migrations or run db push over this existing schema without reconciling deployment history first. No student decision or staff assignment was created by migration 4. Repeat its configuration-only check with `supabase db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/staff-review-security.sql --output json` using the pinned CLI command format above.
 
@@ -204,3 +205,8 @@ Migration 7 is applied. Metadata-only check: pinned CLI db query --remote=YOUR_P
 submit-driver-verification is deployed with the same server AES/key-version/origin configuration as student verification. Deploy using pinned CLI functions deploy submit-driver-verification --remote=YOUR_PROJECT_REF --use-api --yes. JPEG decoder/SDK dependencies have an integrity lock. No extra secret or bucket is needed and no server key should be retrieved. Platform JWT verification is disabled only because the handler verifies bearer identity online before admission.
 
 The multipart contract contains vehicleId, details JSON and exactly licence_front, licence_back, vehicle_registration, vehicle_photo images. Details include licenceNumber, licenceClass, expiresOn (YYYY-MM-DD), plate and explicit consentAccepted/detailsAccurate/licenceBelongsToMe/vehicleUseAuthorized booleans; registeredOwner is optional private metadata. The trusted snapshot must match class/expiry and the database rejects intervening edits. Client code must use Expo File/Blob upload bytes, not legacy URI-only multipart objects, and refresh status after an uncertain result rather than retrying automatically. Driver UI is not connected yet. check:verification now has eleven public checks; live driver upload remains a separate synthetic test.
+
+
+## Driver review transaction
+
+Migration 8 is applied. The pinned CLI metadata-only check uses db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/driver-review-security.sql --output json; all five flags passed. Never grant this function to authenticated clients or invoke it with a user-supplied MFA flag. The upcoming endpoint must use the existing online/signed TOTP verifier and derive reviewer identity. Do not manually approve driver/vehicle rows to bypass its development. No new secret is required. The transaction records the raw-evidence deletion deadline; a retention worker is still required before release.
