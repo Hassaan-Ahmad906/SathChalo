@@ -76,3 +76,6 @@ STAFF-03: implemented approved student queue, private application/document inspe
 
 
 DB-05: owner-only driver/vehicle metadata drafts, protected save RPCs, edit invalidation and current eligibility guard implemented/applied. Backend 72/72; six hosted metadata flags passed. No privileged approval path, licence-number/plate exposure or driver UI was added. Next: encrypted private driver/vehicle evidence, upload admission, scoped review and mobile flows, then rides with transaction locks and atomic seats. Live reviewer enrollment remains a private user test alongside independent development.
+
+
+VER-03a: server-only private driver-detail normalization and account/vehicle/application-bound AES-GCM helper implemented; five Node and five Deno cases pass. Uses existing server encryption configuration, with no new credential/dependency. Next: private driver application/evidence/admission schema, trusted upload handler, scoped reviewer transaction/viewer and approved mobile screens. Do not expose licence numbers/plates in public vehicle metadata or mistake crypto tests for live driver verification.
