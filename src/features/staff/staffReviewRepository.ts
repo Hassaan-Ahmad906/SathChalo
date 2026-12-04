@@ -30,11 +30,11 @@ export class StaffReviewError extends Error {
 const uuid = (value: unknown): value is string => typeof value === 'string' && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value);
 export const liveLease = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > Date.now() && value <= Date.now() + 31000;
 const unavailable = () => new StaffReviewError('Private review could not be loaded. Refresh access and try again.');
-function summary(value: ReviewSummary) {
+export function reviewSummary(value: ReviewSummary) {
   if (!uuid(value?.requestId) || ![value.fullName, value.studentNo, value.campusName, value.universityName, value.submittedAt].every((item) => typeof item === 'string' && item.length <= 320)) throw unavailable();
-  return value;
+  return { requestId: value.requestId, fullName: value.fullName, studentNo: value.studentNo, campusName: value.campusName, universityName: value.universityName, submittedAt: value.submittedAt };
 }
-async function post(client: SupabaseClient, accountId: string, endpoint: string, body: object, signal: AbortSignal, decision = false) {
+export async function postPrivateReview(client: SupabaseClient, accountId: string, endpoint: 'staff-verification' | 'review-student-verification' | 'driver-staff-verification', body: object, signal: AbortSignal, decision = false) {
   const config = readPublicSupabaseConfig(process.env.EXPO_PUBLIC_SUPABASE_URL, process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   const session = await client.auth.getSession();
   if (!config || session.error || session.data.session?.user.id !== accountId || signal.aborted) throw new StaffReviewError('Sign in again to continue.');
@@ -52,17 +52,17 @@ async function post(client: SupabaseClient, accountId: string, endpoint: string,
 }
 export async function loadReviewQueue(client: SupabaseClient, accountId: string, signal: AbortSignal) {
   const startedAt = Date.now();
-  const response = await post(client, accountId, 'staff-verification', { operation: 'queue' }, signal);
+  const response = await postPrivateReview(client, accountId, 'staff-verification', { operation: 'queue' }, signal);
   const data = await response.json();
   const expiresAt = normalizePreviewLease(data.expiresAt, response.headers.get('date'), startedAt);
   if (!expiresAt || !Array.isArray(data.items) || data.items.length > 50) throw unavailable();
-  return { items: data.items.map(summary) as ReviewSummary[], expiresAt };
+  return { items: data.items.map(reviewSummary) as ReviewSummary[], expiresAt };
 }
 export async function loadReviewApplication(client: SupabaseClient, accountId: string, requestId: string, signal: AbortSignal): Promise<ReviewApplication> {
   if (!uuid(requestId)) throw unavailable();
   const startedAt = Date.now();
-  const response = await post(client, accountId, 'staff-verification', { operation: 'application', requestId }, signal);
-  const data = await response.json(); summary(data);
+  const response = await postPrivateReview(client, accountId, 'staff-verification', { operation: 'application', requestId }, signal);
+  const data = await response.json(); reviewSummary(data);
   const expiresAt = normalizePreviewLease(data.expiresAt, response.headers.get('date'), startedAt);
   if (data.requestId !== requestId || !uuid(data.decisionOperationId) || !expiresAt || typeof data.email !== 'string'
     || !/^\d{13}$/.test(data.identity?.cnic) || typeof data.identity?.phone !== 'string' || typeof data.identity?.address?.line1 !== 'string'
@@ -70,8 +70,11 @@ export async function loadReviewApplication(client: SupabaseClient, accountId: s
   return { ...data, expiresAt };
 }
 export async function loadReviewDocument(client: SupabaseClient, accountId: string, requestId: string, kind: EvidenceKind, signal: AbortSignal) {
+  return loadPrivateReviewDocument(client, accountId, 'staff-verification', requestId, kind, signal);
+}
+export async function loadPrivateReviewDocument(client: SupabaseClient, accountId: string, endpoint: 'staff-verification' | 'driver-staff-verification', requestId: string, kind: string, signal: AbortSignal) {
   const startedAt = Date.now();
-  const response = await post(client, accountId, 'staff-verification', { operation: 'document', requestId, kind }, signal);
+  const response = await postPrivateReview(client, accountId, endpoint, { operation: 'document', requestId, kind }, signal);
   const mime = response.headers.get('content-type'), expiresAt = normalizePreviewLease(Number(response.headers.get('x-preview-expires-at')), response.headers.get('date'), startedAt);
   if (!['image/jpeg', 'image/png'].includes(mime ?? '') || !expiresAt) throw unavailable();
   const bytes = new Uint8Array(await response.arrayBuffer());
@@ -95,7 +98,7 @@ export async function recordReviewDecision(client: SupabaseClient, accountId: st
     if (!Number.isFinite(instant)) throw new StaffReviewError('Choose a valid verification expiry date.');
     body = { ...input, decision: expectedStatus, validUntil: new Date(instant).toISOString() };
   } else body = { ...input, checks: {} };
-  const response = await post(client, accountId, 'review-student-verification', body, signal, true);
+  const response = await postPrivateReview(client, accountId, 'review-student-verification', body, signal, true);
   try {
     const result = await response.json();
     if (result.operationId !== input.operationId || result.status !== expectedStatus) throw new Error();

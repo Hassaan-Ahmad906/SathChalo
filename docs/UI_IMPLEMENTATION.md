@@ -16,6 +16,12 @@ Reuse Field, SelectionField, FormCard, EvidenceTile, source/preview dialogs, che
 
 Own metadata/status and latest review guidance are read with account filters. Approved eligibility is checked by the existing server RPC. Only consented submission writes the whitelisted licence class/expiry and vehicle metadata; private number/plate and four processed photos go to the encrypted Edge endpoint. No owner/campus/reviewer/status authority is sent. Unknown outcomes require refresh and never auto-retry; obsolete responses, leaving/backgrounding, discarded drafts and photo replacement clear owned private resources. System-picker return preserves the active draft. Pending/rejected/approved/restricted/error states remain inside the portal. Driver review client is the next task.
 
+## STAFF-03: campus driver review - 5 December 2026
+
+Staff workspace exposes Review driver applications only after the existing assignment/authenticator flow. /staff/driver-review reuses the secure review stages for queue, application, private evidence, manual checks, confirmation, resubmission and cleared/recorded states. Approved U08/U08C and related evidence/reason frames remain the design reference. Licence and plate start masked; private fields are shown only after deliberate inspection. Readable class/expiry, vehicle and total occupants are grouped in shared cards. Six manual checks, permitted licence categories and reviewed total occupants are required to approve. Expired licences/missing evidence block approval while resubmission remains available.
+
+All stages reset scrolling to the top and keep footer actions in reach. Light/dark semantic colors, shared fields/buttons, 15 px body text, centered icons and minimum touch targets are retained. Private images fit without cropping and use the shared enlarge/pan view; no download/public URL action exists. Returning, expiry, backgrounding and authorization denial clear display references. Confirmation/reason text distinguishes driver from student approval. Back from the staff workspace now returns Home, with password recovery secondary. The API/SQL remains the authority for scope, current TOTP, no-self-review, snapshot consistency and atomic updates.
+
 ## Source frames
 
 | Screen | Figma reference | Implementation |

@@ -71,7 +71,7 @@ function StaffAccessForm({ client, accountId }: { client: SupabaseClient; accoun
   const confirmed = !!snapshot?.confirmed;
   const assigned = !!snapshot?.assignments.length;
   const needsCode = assigned && !confirmed && !!(enrollment || snapshot?.factorId);
-  const leave = () => { if (!pending.current) router.dismissTo('/account-support'); };
+  const leave = () => { if (!pending.current) router.dismissTo('/home'); };
   return <Screen testID="screen-staff-access" title={confirmed ? 'Staff workspace' : 'Confirm staff access'} onBack={leave}
     footer={snapshot && (confirmed || !assigned) ? <Button label="Refresh access" disabled={busy} onPress={() => void refresh()} />
       : needsCode ? <Button label={busy ? 'Verifying…' : 'Verify & enter workspace'} disabled={busy || !/^\d{6}$/.test(code)} onPress={() => void verify()} />
@@ -97,6 +97,7 @@ function StaffAccessForm({ client, accountId }: { client: SupabaseClient; accoun
     {confirmed && <>
       <InfoBanner title="Authenticator verified">Your assigned roles determine the actions available to this staff session.</InfoBanner>
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review student applications" onPress={() => router.push('/staff/review')} />}
+      {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review driver applications" onPress={() => router.push('/staff/driver-review')} />}
       <AppText variant="heading">Your staff assignments</AppText>
       {snapshot.assignments.map((assignment) => <FormCard key={assignment.id}>
         <AppText variant="label">{roleLabels[assignment.role]}</AppText>

@@ -29,6 +29,8 @@ npm.cmd run web -- --port 8083
 
 Open http://localhost:8083. This is a local development preview, not a production website. Both welcome actions open sign-in. Configure the public Supabase URL/publishable key in an ignored .env; use a synthetic account created in Supabase Authentication. Sign-in opens Home immediately. Requests contains student and driver applications/status; Account contains profile, password support and sign-out. Approved students see their status without repeated application prompts. Home access does not grant protected privileges. Verified students can apply to drive with licence and vehicle evidence; ride booking remains visibly unavailable while unfinished. Google OAuth is not configured yet. A browser reload forgets the in-memory auth session; native sessions use SecureStore. The header's appearance icon opens System/Light/Dark choices. Scrollbar indicators are hidden while necessary content scrolling remains available. The explicitly labelled /design-review/voice-call route previews call layout in development only and connects no media.
 
+Assigned university reviewers can open student and driver applications from Staff workspace after confirming their authenticator. Private views expire and clear; driver approval requires explicit checks, supported vehicle types and reviewed capacity. See [setup](docs/SETUP.md) and [current validation](docs/CURRENT_REPORT.md) for the live-test limits and remaining work.
+
 ```powershell
 npm.cmd run typecheck
 npm.cmd run lint
