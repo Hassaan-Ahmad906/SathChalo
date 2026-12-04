@@ -51,7 +51,12 @@ export async function submitVerification(client: SupabaseClient, accountId: stri
     response = await fetch(`${config.url}/functions/v1/submit-student-verification`, {
       method: 'POST', headers: { apikey: config.publishableKey, Authorization: `Bearer ${session.data.session.access_token}` }, body: form, signal,
     });
-  } catch { throw new SubmissionError(true, 'Submission could not be confirmed. Refresh your status before trying again.'); }
+  } catch {
+    if (__DEV__) console.info('Verification upload: transport incomplete.');
+    throw new SubmissionError(true, 'Submission could not be confirmed. Refresh your status before trying again.');
+  }
+  // Development diagnostics contain no session, account, URL, request body or exception.
+  if (__DEV__) console.info('Verification upload HTTP status:', response.status);
   if (!response.ok) {
     const messages: Record<number, string> = {
       400: 'Check your details and every required photo. Choose clear JPEG or PNG images.',

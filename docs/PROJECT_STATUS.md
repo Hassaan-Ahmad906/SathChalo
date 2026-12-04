@@ -134,3 +134,9 @@ Ten new SQL scenarios pass, with 37/37 combined backend checks passing. The host
 ## SEC-01 Public repository review — 4 December 2026
 
 The owner changed GitHub visibility to public and requested a credential check. Confirmed public visibility, fetched published refs and audited all 20 reachable commits/315 unique blobs. Gitleaks 8.30.1 initially found four non-secret matches; each was reviewed and documented with an exact historical fingerprint. The reviewed scan passed with zero remaining findings. Independent comparisons found neither local private identity key in history; only the non-secret localhost origin matched. Historical credential/private-data paths were absent, and local environment/secrets/APK files remain ignored. See SECURITY_REVIEW.md for scope and limits. No real exposed credential was found, so no provider rotation was triggered. Repository visibility and branch policy were not changed by the agent.
+
+## VER-01e Safe upload diagnostics — 4 December 2026
+
+Unexpected server failures now report only a fixed processing stage and numeric status; no exception, identity, account, file path, key or request content reaches diagnostics. Development builds distinguish an incomplete transport from the HTTP status, without printing headers or bodies. Failure reporting cannot interfere with abort/cleanup or change the response. Backend 38/38, affected handler 7/7, app TypeScript/lint and Edge type check/lint passed. The function was deployed using existing CLI authentication. This adds diagnosis, not a claimed fix for the unresolved native submission.
+
+The restarted emulator repeatedly showed a System UI ANR. Cold boot with `-no-snapshot` preserved userdata and restored the visible welcome/sign-in UI. Metro is running on 8084. The user was asked to sign in privately again; continue independent staff backend work while waiting. SEC-01 was pushed as 9e48c039b9a6fa8a2d6ea5428a42b9ed15d718e7.

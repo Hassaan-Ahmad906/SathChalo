@@ -16,4 +16,5 @@ Deno.serve(createVerificationHandler({
     keyVersion: Number(Deno.env.get('IDENTITY_KEY_VERSION')),
   },
   allowedOrigins: (Deno.env.get('VERIFICATION_ALLOWED_ORIGINS') ?? '').split(',').map((value) => value.trim()).filter(Boolean),
+  reportFailure: (failure: { stage: string; status: number }) => console.error(JSON.stringify({ event: 'student_verification_failed', ...failure })),
 }));

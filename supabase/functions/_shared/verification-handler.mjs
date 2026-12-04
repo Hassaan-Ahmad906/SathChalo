@@ -30,7 +30,7 @@ async function boundedForm(request) {
 }
 
 /** Server only. Dependencies are injected to test the same handler under Node. */
-export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins = /** @type {string[]} */ ([]) }) {
+export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins = /** @type {string[]} */ ([]), reportFailure = (_failure) => {} }) {
   return async function handle(request) {
     const origin = request.headers.get('origin');
     const cors = origin && allowedOrigins.includes(origin) ? { 'access-control-allow-origin': origin, vary: 'Origin' } : {};
@@ -43,6 +43,7 @@ export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins
     } });
     if (request.method !== 'POST') return reply(405, { error: 'Use POST to submit verification.' });
     let userId, requestId;
+    let stage = 'auth';
     const paths = [];
     try {
       const bearer = request.headers.get('authorization')?.match(/^Bearer ([^\s]+)$/i)?.[1];
@@ -53,6 +54,7 @@ export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins
       if (auth.error || !uuid.test(userId ?? '') || account.is_anonymous === true || !account.email || !account.email_confirmed_at) {
         throw new HttpError(401, 'Sign in with your confirmed account to continue.');
       }
+      stage = 'form';
       const form = await boundedForm(request);
       for (const key of form.keys()) {
         if (!allowed.has(key) || form.getAll(key).length !== 1) throw new HttpError(400, 'The upload form is invalid.');
@@ -71,14 +73,17 @@ export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins
         }
       }
       // Validation errors may be shown to the applicant; configuration failures may not.
+      stage = 'identity';
       let sealed;
       try { sealed = await sealPrivateIdentity({ userId, input: { ...identity, studentCardHasBack: form.get('studentCardHasBack') === 'true' }, ...secrets }); }
       catch (error) { if (error instanceof TypeError) throw new HttpError(400, error.message); throw error; }
+      stage = 'admission';
       const admission = await admin.rpc('begin_student_verification_upload', { p_user_id: userId });
       if (admission.error) throw new HttpError(admission.error.code === 'P0001' ? 429 : 409, 'Verification is unavailable. Check your profile or try again later.');
       requestId = admission.data;
       if (!uuid.test(requestId ?? '')) { requestId = undefined; throw new Error('Invalid admission response'); }
       for (const kind of kinds) {
+        stage = 'image';
         const file = form.get(kind);
         let image;
         try { image = await validateEvidenceImage(new Uint8Array(await file.arrayBuffer()), file.type, jpeg); }
@@ -86,9 +91,11 @@ export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins
         const path = `${requestId}/${kind}.${image.extension}`;
         // Include the path before awaiting: an upload may succeed despite a lost response.
         paths.push(path);
+        stage = 'storage';
         const uploaded = await admin.storage.from('verification-evidence').upload(path, image.bytes, { contentType: image.mime, upsert: false, cacheControl: '0' });
         if (uploaded.error) throw new Error('Storage upload failed');
       }
+      stage = 'submission';
       const submitted = await admin.rpc('submit_student_verification', {
         p_request_id: requestId, p_user_id: userId, p_sealed_identity: hex(sealed.sealedIdentity),
         p_cnic_digest: hex(sealed.cnicDigest), p_key_version: sealed.keyVersion,
@@ -104,7 +111,12 @@ export function createVerificationHandler({ admin, jpeg, secrets, allowedOrigins
           }
         } catch { /* Uncertain state: retain for reconciliation; never log identity or keys. */ }
       }
-      return reply(error instanceof HttpError ? error.status : 503, {
+      const status = error instanceof HttpError ? error.status : 503;
+      if (status >= 500) {
+        // Fixed stage/status only: never forward the exception, account, form or paths.
+        try { reportFailure({ stage, status }); } catch { /* Diagnostics cannot change cleanup or the response. */ }
+      }
+      return reply(status, {
         error: error instanceof HttpError ? error.message : 'Submission could not be confirmed. Check your verification status before trying again.',
       });
     }

@@ -10,8 +10,8 @@ const requestId = '00000000-0000-4000-8000-000000000031';
 const kinds = ['cnic_front', 'cnic_back', 'student_card_front', 'address_proof'];
 const identity = { cnic: '00000-0000000-0', phone: '03000000000', address: { line1: 'Synthetic street', area: 'Demo area', city: 'Lahore' }, consentAccepted: true, addressConfirmed: true, detailsAccurate: true };
 const secrets = { encryptionKeyBase64: Buffer.alloc(32, 1).toString('base64'), digestKeyBase64: Buffer.alloc(32, 2).toString('base64'), keyVersion: 1 };
-function fixture({ authError = false, userOverrides = {}, admissionCode, uploadError = false, submitError = false, committed = false, abortError = false } = {}) {
-  const calls = [], uploads = [], removed = [];
+function fixture({ authError = false, userOverrides = {}, admissionCode, uploadError = false, submitError = false, committed = false, abortError = false, secretOverrides = {}, reportingThrows = false } = {}) {
+  const calls = [], uploads = [], removed = [], failures = [];
   const bucket = {
     upload: async (path, bytes, options) => { uploads.push({ path, bytes, options }); return { error: uploadError ? {} : null }; },
     remove: async (paths) => { removed.push(...paths); return { error: null }; },
@@ -27,7 +27,10 @@ function fixture({ authError = false, userOverrides = {}, admissionCode, uploadE
       throw new Error('Unexpected RPC');
     },
   };
-  return { handle: createVerificationHandler({ admin, jpeg, secrets, allowedOrigins: ['http://localhost:8083'] }), calls, uploads, removed };
+  return { handle: createVerificationHandler({ admin, jpeg, secrets: { ...secrets, ...secretOverrides }, allowedOrigins: ['http://localhost:8083'], reportFailure: (failure) => {
+    failures.push(failure);
+    if (reportingThrows) throw new Error('Private diagnostics backend failure');
+  } }), calls, uploads, removed, failures };
 }
 function request({ mutate, headers = {}, token = true } = {}) {
   const form = new FormData();
@@ -108,6 +111,28 @@ test('uncertain commit or abort never deletes submitted evidence or exposes serv
     assert.ok(!(await response.text()).includes('PRIVATE DATABASE DETAILS'));
     assert.equal(f.removed.length, 0);
   }
+});
+
+test('unexpected failure diagnostics expose fixed stage/status only and cannot break cleanup', async () => {
+  for (const [options, stage] of [
+    [{ secretOverrides: { keyVersion: 0 } }, 'identity'],
+    [{ uploadError: true, reportingThrows: true }, 'storage'],
+    [{ submitError: true, committed: true }, 'submission'],
+  ]) {
+    const f = fixture(options);
+    const response = await f.handle(request());
+    assert.equal(response.status, 503);
+    assert.deepEqual(f.failures, [{ stage, status: 503 }]);
+    const serialized = JSON.stringify(f.failures);
+    for (const sensitive of [userId, requestId, identity.cnic, identity.phone, identity.address.line1, 'PRIVATE', 'keyVersion']) assert.ok(!serialized.includes(sensitive));
+    assert.ok(!(await response.text()).includes('Private diagnostics'));
+    if (stage === 'identity') assert.equal(f.calls.length, 1);
+    if (stage === 'storage') assert.deepEqual(f.removed, [`${requestId}/cnic_front.png`]);
+    if (stage === 'submission') assert.equal(f.removed.length, 0);
+  }
+  const invalid = fixture({ authError: true });
+  assert.equal((await invalid.handle(request())).status, 401);
+  assert.deepEqual(invalid.failures, []);
 });
 test('untrusted origins and oversized bodies fail without Storage access', async () => {
   const f = fixture();
