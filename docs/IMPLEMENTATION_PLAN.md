@@ -94,3 +94,6 @@ INT-01: corrected real student decision serialization, documented TOTP claim han
 
 
 DB-08: audited private driver queue/application/document RPCs implemented/applied, with protected helpers and matching pending scope. Full backend 107/107; four hosted flags passed. Next: signed-TOTP driver viewer/decision endpoints, D01-D07 onboarding and staff driver review UI, then ride/atomic-seat work. Retain the live student decision and physical-phone tests as open items.
+
+
+VER-04: signed-TOTP driver queue/private viewer/decision endpoint implemented/deployed. Backend 115/115, unit 20/20, focused Deno 16/16, Edge static checks and thirteen hosted public checks pass. SQL remains authoritative for private scope and atomic eligibility decisions. Next: approved mobile driver onboarding and reviewer screens plus real synthetic driver integration, then rides/transactional seats; remaining maps/media/notifications and release gates stay open.

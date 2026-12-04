@@ -9,10 +9,10 @@ export class ReviewError extends Error {
 }
 const object = (value) => value != null && typeof value === 'object' && !Array.isArray(value);
 
-async function readDecision(request, now) {
+export async function readReviewJson(request, limit = bodyLimit) {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') ?? '')) throw new ReviewError(415, 'Use a JSON review decision.');
   const length = request.headers.get('content-length');
-  if (length && (!/^\d+$/.test(length) || Number(length) > bodyLimit)) throw new ReviewError(413, 'The review request is too large.');
+  if (length && (!/^\d+$/.test(length) || Number(length) > limit)) throw new ReviewError(413, 'The review request is too large.');
   if (!request.body) throw new ReviewError(400, 'Complete the review decision.');
   const reader = request.body.getReader(), chunks = [];
   let size = 0;
@@ -21,12 +21,17 @@ async function readDecision(request, now) {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.length;
-      if (size > bodyLimit) throw new ReviewError(413, 'The review request is too large.');
+      if (size > limit) throw new ReviewError(413, 'The review request is too large.');
       chunks.push(value);
     }
   } finally { await reader.cancel().catch(() => {}); }
   let input;
   try { input = JSON.parse(await new Blob(chunks).text()); } catch { throw new ReviewError(400, 'Complete the review decision.'); }
+  return input;
+}
+
+async function readDecision(request, now) {
+  const input = await readReviewJson(request);
   if (!object(input) || Object.keys(input).some((key) => !fields.has(key)) || !validUuid(input.operationId) || !validUuid(input.requestId)) {
     throw new ReviewError(400, 'Check the review request.');
   }

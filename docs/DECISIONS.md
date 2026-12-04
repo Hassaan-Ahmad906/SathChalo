@@ -218,3 +218,8 @@ Supabase documents amr.method as totp for authenticator sessions: https://supaba
 ## DEC-041 Audited driver private access
 
 Reuse the student review model with driver-specific state and snapshot checks. Service-only RPCs enforce current student/campus scope, matching pending driver/vehicle/request, no self-review and the trusted MFA result. Keep sealed details/binding IDs and Storage paths behind that boundary; queue DTOs contain summary data only. Denial results commit a fixed audit instead of raising and rolling it back. The upcoming endpoint must independently verify signed TOTP, decrypt bound details server-side and proxy each canonical document without public URLs. Licence expiry blocks approval/driving but does not prevent an authorized reviewer inspecting a still-pending application to reject it.
+
+
+## DEC-042 Unified driver review endpoint
+
+Use one driver staff endpoint with explicit queue/application/document/decision operations, one signed TOTP verifier and one bounded JSON reader. Actor and trusted MFA never come from JSON. Keep read scope/audits and atomic decisions authoritative in SQL. Decrypt driver details only after authorization and match encrypted licence class/expiry to the admitted snapshot; whitelist client DTOs and proxy canonical files with no-store headers and conservative display leases. Sort permitted categories before SQL so exact retries have stable representation. Preserve canonical verified/rejected wire states and require matching operation results before reporting success. Driver UI must reuse the clock-safe memory/lifecycle handling proven in INT-01; no new secret/provider is required.

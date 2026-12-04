@@ -219,3 +219,10 @@ The owner completed TOTP enrollment privately and native authorized queue/applic
 
 
 Driver private access migration 9 is applied. Repeat only its read-only metadata checks with the pinned CLI: db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/driver-access-security.sql --output json. All four flags passed. Its RPCs are service-only and helpers are inaccessible even to direct service-role calls. No extra secret is needed. The HTTP layer must still verify signed TOTP and normalize preview clocks; do not grant authenticated execution or expose sealed details/paths in the app.
+
+
+## Driver staff endpoint
+
+Driver staff HTTP is deployed as driver-staff-verification with platform JWT checking disabled only because online account and signed TOTP AAL2 are verified inside every operation. It reuses the existing server encryption key/version and trusted origins; never retrieve or expose those keys. Deploy with pinned CLI functions deploy driver-staff-verification --remote=YOUR_PROJECT_REF --use-api --yes. check:verification now runs thirteen public checks.
+
+POST JSON operations: queue; application with requestId; document with requestId/kind; decision with operationId/requestId, decision verified or rejected, and checks. Approval requires all six driver checks, approvedVehicleTypes and approvedCapacity; rejection requires an allowlisted reasonCode with empty checks and no approval fields. Actor/MFA/path fields are forbidden. Exact database results confirm a decision; uncertain/conflicting responses require queue reconciliation. Client driver screens are still next. No extra key/provider configuration is needed and no driver approval should be provisioned manually to bypass the flow.

@@ -16,6 +16,8 @@ const checks = [
   { name: 'staff_viewer_requires_auth', path: '/functions/v1/staff-verification', method: 'POST', accepts: [401] },
   { name: 'driver_upload_handler', path: '/functions/v1/submit-driver-verification', accepts: [405], message: 'Use POST to submit driver verification.' },
   { name: 'driver_upload_requires_auth', path: '/functions/v1/submit-driver-verification', method: 'POST', accepts: [401] },
+  { name: 'driver_staff_handler', path: '/functions/v1/driver-staff-verification', accepts: [405], message: 'Use POST to review driver verification.' },
+  { name: 'driver_staff_requires_auth', path: '/functions/v1/driver-staff-verification', method: 'POST', accepts: [401] },
 ];
 for (const check of checks) {
   try {
