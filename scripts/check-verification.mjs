@@ -10,6 +10,8 @@ const checks = [
   { name: 'anonymous_profiles_denied', path: '/rest/v1/profiles?select=id&limit=1', accepts: [401, 403] },
   { name: 'verification_handler', path: '/functions/v1/submit-student-verification', accepts: [405], message: 'Use POST to submit verification.' },
   { name: 'verification_requires_auth', path: '/functions/v1/submit-student-verification', method: 'POST', accepts: [401] },
+  { name: 'staff_review_handler', path: '/functions/v1/review-student-verification', accepts: [405], message: 'Use POST to review verification.' },
+  { name: 'staff_review_requires_auth', path: '/functions/v1/review-student-verification', method: 'POST', accepts: [401] },
 ];
 for (const check of checks) {
   try {

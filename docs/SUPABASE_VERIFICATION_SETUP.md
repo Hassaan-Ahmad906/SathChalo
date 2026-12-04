@@ -61,7 +61,7 @@ The function accepts multipart fields `identity` (JSON including `consentAccepte
 
 ## 5. Verify before connecting real data
 
-Run `npm.cmd run test:db` for local SQL, cryptographic, image and HTTP contract tests. `npm.cmd run check:verification` repeats the five public hosted checks. To inspect only security configuration through your existing CLI login:
+Run `npm.cmd run test:db` for local SQL, cryptographic, image and HTTP contract tests. `npm.cmd run check:verification` repeats seven public hosted checks, including the decision endpoint's exact method response and missing-auth denial. To inspect only security configuration through your existing CLI login:
 
 ```powershell
 npx.cmd --yes supabase@3.5.0 db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/verification-security.sql --output json
@@ -78,3 +78,16 @@ npx.cmd --yes deno@2.9.6 test --config supabase/functions/submit-student-verific
 ```
 
 The Free Edge runtime has [256 MB memory and a two-second CPU budget](https://supabase.com/docs/guides/functions/limits). Measure a complete five-image submission on the hosted project before pilot use. Compression and serialized decoding reduce resource use, but local Node timings do not prove hosted performance. Scheduled cleanup/reconciliation for interrupted uploads and deletion of reviewed raw documents after 30 days remain release requirements.
+
+## Staff decision endpoint
+
+The decision-only `review-student-verification` function is deployed. It uses the platform's existing server environment and trusted preview origins; no new app credential is needed. JWT gateway verification is disabled only because the handler verifies both online account status and signed claims itself, including TOTP AAL2. The service-only SQL transaction still checks campus authority. No roles or student decisions were provisioned during deployment.
+
+Runtime checks:
+
+```powershell
+npx.cmd --yes deno@2.9.6 check --config supabase/functions/review-student-verification/deno.json supabase/functions/review-student-verification/index.ts
+npx.cmd --yes deno@2.9.6 test --allow-env --allow-read --config supabase/functions/review-student-verification/deno.json supabase/tests/staff-review-handler.test.mjs
+```
+
+Live staff testing needs a separate confirmed synthetic reviewer and an explicitly agreed campus assignment, followed by TOTP enrollment/challenge in the upcoming app flow. Keep passwords, QR seeds and recovery material out of chat/Git. The current endpoint does not provide an enrollment UI or private document viewer, and deployment does not authorize a normal student account to approve applications.

@@ -4,3 +4,8 @@ project_id = "sathchalo"
 # projects using asymmetric JWT signing keys; no request is trusted via decoding.
 [functions.submit-student-verification]
 verify_jwt = false
+
+# This endpoint validates getUser AND signed getClaims, requiring a TOTP AAL2
+# session before invoking the server-only campus-scoped decision transaction.
+[functions.review-student-verification]
+verify_jwt = false
