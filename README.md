@@ -6,6 +6,7 @@ The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906
 
 - [Approved Figma design](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=22-106)
 - [Current status and approval record](docs/PROJECT_STATUS.md)
+- [Current development report](docs/CURRENT_REPORT.md)
 - [Development plan](docs/IMPLEMENTATION_PLAN.md)
 - [Windows setup](docs/SETUP.md)
 - [Architecture and privacy boundaries](docs/ARCHITECTURE.md)

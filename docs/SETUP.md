@@ -210,3 +210,8 @@ The multipart contract contains vehicleId, details JSON and exactly licence_fron
 ## Driver review transaction
 
 Migration 8 is applied. The pinned CLI metadata-only check uses db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/driver-review-security.sql --output json; all five flags passed. Never grant this function to authenticated clients or invoke it with a user-supplied MFA flag. The upcoming endpoint must use the existing online/signed TOTP verifier and derive reviewer identity. Do not manually approve driver/vehicle rows to bypass its development. No new secret is required. The transaction records the raw-evidence deletion deadline; a retention worker is still required before release.
+
+
+## Live reviewer integration record
+
+The owner completed TOTP enrollment privately and native authorized queue/application/document access plus expiry clearing were verified on 4 December. Do not ask for its codes/secret. The server verifier uses the documented signed totp AMR object, AAL2/current factor and scope. Trusted web CORS must expose Date alongside x-preview-expires-at so clock-skew-safe display deadlines work in browsers; native uses the same clock translation. The decision client sends verified with UTC expiry and a checks object for both decisions. No live decision has been made; only synthetic contract/SQL decisions and real authorized reads were tested. Current summary: CURRENT_REPORT.md.

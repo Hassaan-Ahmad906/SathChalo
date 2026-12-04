@@ -65,7 +65,8 @@ export async function reviewerContext(admin, bearer, issuer, now) {
     || (claims.nbf != null && (!Number.isSafeInteger(claims.nbf) || claims.nbf * 1000 > now))
     || !validUuid(claims.session_id)) throw new ReviewError(401, 'Sign in again to continue.');
   const totp = Array.isArray(account.factors) && account.factors.some((factor) => factor.factor_type === 'totp' && factor.status === 'verified');
-  const totpSession = Array.isArray(claims.amr) && claims.amr.some((entry) => entry === 'mfa/totp' || (object(entry) && entry.method === 'mfa/totp'));
+  // Supabase's documented signed AMR method is "totp", in an object entry.
+  const totpSession = Array.isArray(claims.amr) && claims.amr.some((entry) => object(entry) && entry.method === 'totp');
   if (claims.aal !== 'aal2' || !totp || !totpSession) throw new ReviewError(403, 'Complete staff TOTP verification before reviewing applications.');
   return { reviewerId: account.id, expiresAt: claims.exp * 1000 };
 }

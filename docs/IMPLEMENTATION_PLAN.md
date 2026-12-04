@@ -88,3 +88,6 @@ VER-03b: authenticated bounded four-document driver upload, admitted snapshot ma
 
 
 DB-07: campus/MFA-scoped atomic driver decision transaction implemented/applied. Eight new scenarios, full backend 100/100 and five hosted RLS/grant flags pass. Approval requires all manual checks, complete actual evidence, valid licence and non-inflated reviewed capacity/category; rejection preserves passenger approval. Next: audited driver private reads and signed-MFA HTTP review API, then approved driver screens and synthetic live integration. Keep hosted retention/reconciliation and all remaining ride/communication gates open.
+
+
+INT-01: corrected real student decision serialization, documented TOTP claim handling and native preview clock skew; added cross-boundary/skew tests and verified live native reviewer reads/expiry without approving a student. Backend 101/101, unit 20/20, server 15/15, hosted eleven checks and browser evidence are in TEST_REPORT. Current status/report now separate live reads from untested live decisions. Resume the driver private-viewer/signed-MFA decision API, then driver UI and ride/booking lifecycle.

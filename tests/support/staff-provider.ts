@@ -47,7 +47,7 @@ export async function staffProvider(page: Page, options: { assigned?: boolean; v
       expect(request.postDataJSON()).toMatchObject({ challenge_id: 'synthetic-challenge', code: '123456' });
       if (options.invalidCode) return route.fulfill({ status: 400, headers: corsHeaders, json: { code: 'mfa_verification_failed', msg: 'Invalid TOTP code' } });
       state.verified = true;
-      const payload = { sub: user.id, role: 'authenticated', aal: 'aal2', exp: Math.floor(Date.now() / 1000) + 3600, amr: [{ method: 'mfa/totp', timestamp: Math.floor(Date.now() / 1000) }] };
+      const payload = { sub: user.id, role: 'authenticated', aal: 'aal2', exp: Math.floor(Date.now() / 1000) + 3600, amr: [{ method: 'totp', timestamp: Math.floor(Date.now() / 1000) }] };
       const jwt = `${Buffer.from('{"alg":"HS256","typ":"JWT"}').toString('base64url')}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}.${Buffer.from('synthetic-ui-signature').toString('base64url')}`;
       return route.fulfill({ headers: corsHeaders, json: { access_token: jwt, refresh_token: 'synthetic-refreshed-session', token_type: 'bearer', expires_in: 3600, user: { ...user, factors: factors() } } });
     }

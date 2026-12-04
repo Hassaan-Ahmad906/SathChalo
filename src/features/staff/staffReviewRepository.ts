@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { readPublicSupabaseConfig } from '@/lib/supabase/config';
 import { privateImageDataUri } from '@/lib/privacy/imageDataUri';
+import { normalizePreviewLease } from '@/lib/privacy/previewLease';
 import { type EvidenceKind, evidenceLabels } from '@/features/verification/evidenceTypes';
 
 export type ReviewSummary = { requestId: string; fullName: string; studentNo: string; campusName: string; universityName: string; submittedAt: string };
@@ -50,24 +51,29 @@ async function post(client: SupabaseClient, accountId: string, endpoint: string,
   return response;
 }
 export async function loadReviewQueue(client: SupabaseClient, accountId: string, signal: AbortSignal) {
+  const startedAt = Date.now();
   const response = await post(client, accountId, 'staff-verification', { operation: 'queue' }, signal);
   const data = await response.json();
-  if (!liveLease(data.expiresAt) || !Array.isArray(data.items) || data.items.length > 50) throw unavailable();
-  return { items: data.items.map(summary) as ReviewSummary[], expiresAt: data.expiresAt as number };
+  const expiresAt = normalizePreviewLease(data.expiresAt, response.headers.get('date'), startedAt);
+  if (!expiresAt || !Array.isArray(data.items) || data.items.length > 50) throw unavailable();
+  return { items: data.items.map(summary) as ReviewSummary[], expiresAt };
 }
 export async function loadReviewApplication(client: SupabaseClient, accountId: string, requestId: string, signal: AbortSignal): Promise<ReviewApplication> {
   if (!uuid(requestId)) throw unavailable();
+  const startedAt = Date.now();
   const response = await post(client, accountId, 'staff-verification', { operation: 'application', requestId }, signal);
   const data = await response.json(); summary(data);
-  if (data.requestId !== requestId || !uuid(data.decisionOperationId) || !liveLease(data.expiresAt) || typeof data.email !== 'string'
+  const expiresAt = normalizePreviewLease(data.expiresAt, response.headers.get('date'), startedAt);
+  if (data.requestId !== requestId || !uuid(data.decisionOperationId) || !expiresAt || typeof data.email !== 'string'
     || !/^\d{13}$/.test(data.identity?.cnic) || typeof data.identity?.phone !== 'string' || typeof data.identity?.address?.line1 !== 'string'
     || !Array.isArray(data.documentKinds) || data.documentKinds.some((kind: string) => !(kind in evidenceLabels))) throw unavailable();
-  return data;
+  return { ...data, expiresAt };
 }
 export async function loadReviewDocument(client: SupabaseClient, accountId: string, requestId: string, kind: EvidenceKind, signal: AbortSignal) {
+  const startedAt = Date.now();
   const response = await post(client, accountId, 'staff-verification', { operation: 'document', requestId, kind }, signal);
-  const mime = response.headers.get('content-type'), expiresAt = Number(response.headers.get('x-preview-expires-at'));
-  if (!['image/jpeg', 'image/png'].includes(mime ?? '') || !liveLease(expiresAt)) throw unavailable();
+  const mime = response.headers.get('content-type'), expiresAt = normalizePreviewLease(Number(response.headers.get('x-preview-expires-at')), response.headers.get('date'), startedAt);
+  if (!['image/jpeg', 'image/png'].includes(mime ?? '') || !expiresAt) throw unavailable();
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (bytes.length < 1 || bytes.length > 500000 || !liveLease(expiresAt)) throw unavailable();
   // Memory-only data URI: no filesystem download or persistent image URL/cache.
@@ -81,9 +87,17 @@ export function reviewValidityDate(value: string): string | null {
   return Date.parse(date) > Date.now() ? date : null;
 }
 export async function recordReviewDecision(client: SupabaseClient, accountId: string, input: DecisionInput, signal: AbortSignal) {
-  const response = await post(client, accountId, 'review-student-verification', input, signal, true);
+  // UI wording differs from the canonical database/API status. Keep conversion at this boundary.
+  const expectedStatus = input.decision === 'approved' ? 'verified' : 'rejected';
+  let body;
+  if (input.decision === 'approved') {
+    const instant = Date.parse(input.validUntil);
+    if (!Number.isFinite(instant)) throw new StaffReviewError('Choose a valid verification expiry date.');
+    body = { ...input, decision: expectedStatus, validUntil: new Date(instant).toISOString() };
+  } else body = { ...input, checks: {} };
+  const response = await post(client, accountId, 'review-student-verification', body, signal, true);
   try {
     const result = await response.json();
-    if (result.operationId !== input.operationId || result.status !== input.decision) throw new Error();
+    if (result.operationId !== input.operationId || result.status !== expectedStatus) throw new Error();
   } catch { throw new StaffReviewError('The decision was not confirmed. Refresh the queue before reviewing again.', true); }
 }

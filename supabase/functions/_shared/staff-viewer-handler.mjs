@@ -29,7 +29,7 @@ function summary(row) {
 export function createStaffViewerHandler({ admin, issuer, secrets, allowedOrigins = /** @type {string[]} */ ([]), now = () => Date.now() }) {
   return async (request) => {
     const origin = request.headers.get('origin');
-    const cors = origin && allowedOrigins.includes(origin) ? { 'access-control-allow-origin': origin, 'access-control-expose-headers':'x-preview-expires-at', vary: 'Origin' } : {};
+    const cors = origin && allowedOrigins.includes(origin) ? { 'access-control-allow-origin': origin, 'access-control-expose-headers':'date, x-preview-expires-at', vary: 'Origin' } : {};
     const headers = { 'cache-control':'no-store, private', pragma:'no-cache', 'x-content-type-options':'nosniff', ...cors };
     const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { ...headers, 'content-type':'application/json' } });
     if (origin && !allowedOrigins.includes(origin)) return reply(403, { error:'Origin is unavailable.' });

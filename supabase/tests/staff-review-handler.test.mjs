@@ -20,7 +20,7 @@ function fixture({ user = {}, claims = {}, userError = false, claimsError = fals
       } } }; },
       getClaims: async (token) => { calls.push(['getClaims', token]); return { error: claimsError ? {} : null, data: { claims: {
         sub: reviewerId, iss: issuer, aud: 'authenticated', role: 'authenticated', aal: 'aal2', session_id: id(51),
-        exp: now / 1000 + 3600, iat: now / 1000 - 60, amr: [{ method: 'mfa/totp', timestamp: now / 1000 - 60 }], ...claims,
+        exp: now / 1000 + 3600, iat: now / 1000 - 60, amr: [{ method: 'totp', timestamp: now / 1000 - 60 }], ...claims,
       } } }; },
     },
     rpc: async (name, args) => {
@@ -64,7 +64,7 @@ test('an AAL1, removed/unverified factor or non-TOTP session cannot approve even
 });
 
 test('verified TOTP sessions derive the reviewer and MFA result; only whitelisted decision fields reach SQL', async () => {
-  for (const claims of [{}, { aud: ['authenticated'], amr: ['password', 'mfa/totp'] }]) {
+  for (const claims of [{}, { aud: ['authenticated'], amr: [{ method: 'password' }, { method: 'totp' }] }]) {
     const f = fixture({ claims }); const response = await f.handle(request());
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { operationId, status: 'verified' });
@@ -78,6 +78,14 @@ test('verified TOTP sessions derive the reviewer and MFA result; only whiteliste
   const rejection = fixture();
   assert.equal((await rejection.handle(request({ input: { operationId, requestId, decision: 'rejected', reasonCode: 'unreadable_evidence', checks: {} } }))).status, 200);
   assert.equal(rpcCalls(rejection)[0][1].p_valid_until, null);
+});
+
+test('only the documented TOTP AMR object is accepted; password, OTP and invented/malformed methods fail', async () => {
+  for (const amr of [[{ method: 'mfa/totp' }], ['totp'], [{ method: 'otp' }], [{ method: 'password' }], [{ method: null }]]) {
+    const f = fixture({ claims: { amr } });
+    assert.equal((await f.handle(request())).status, 403);
+    assert.equal(rpcCalls(f).length, 0);
+  }
 });
 
 test('forged authority fields, invalid decisions/checks, free-text rejection and missing expiry are rejected', async () => {
@@ -132,7 +140,7 @@ test('real SDK verifies an asymmetric signature and rejects an edited assurance 
   const payload = {
     sub: reviewerId, iss: issuer, aud: 'authenticated', role: 'authenticated', aal: 'aal2', session_id: id(51),
     exp: Math.floor(liveNow / 1000) + 3600, iat: Math.floor(liveNow / 1000) - 60,
-    amr: [{ method: 'mfa/totp', timestamp: Math.floor(liveNow / 1000) - 60 }],
+    amr: [{ method: 'totp', timestamp: Math.floor(liveNow / 1000) - 60 }],
   };
   async function sign(claims) {
     const unsigned = `${header}.${encode(claims)}`;

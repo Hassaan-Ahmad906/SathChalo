@@ -14,7 +14,7 @@ async function fixture({claims={},authError=false,denied=false,rpcError=false,co
   const row={requestId,fullName:'Student Demo',studentNo:'ROLL-1',campusName:'Demo Campus',universityName:'Demo University',submittedAt:'2026-12-04T00:00:00Z'};
   const pixels=new Uint8Array([255,216,255,217]);
   const admin={auth:{getUser:async(token)=>{calls.push(['getUser',token]);return{error:authError?{}:null,data:{user:{id:reviewer,email:'reviewer@example.test',email_confirmed_at:'2026-12-01T00:00:00Z',factors:[{factor_type:'totp',status:'verified'}]}}};},
-    getClaims:async(token)=>{calls.push(['getClaims',token]);return{error:null,data:{claims:{sub:reviewer,iss:issuer,aud:'authenticated',role:'authenticated',aal:'aal2',session_id:id(51),exp:start/1000+3600,iat:start/1000-60,amr:[{method:'mfa/totp'}],...claims}}};}},
+    getClaims:async(token)=>{calls.push(['getClaims',token]);return{error:null,data:{claims:{sub:reviewer,iss:issuer,aud:'authenticated',role:'authenticated',aal:'aal2',session_id:id(51),exp:start/1000+3600,iat:start/1000-60,amr:[{method:'totp'}],...claims}}};}},
     rpc:async(name,args)=>{calls.push([name,args]);let data;
       if(denied)data={allowed:false};
       else if(name==='get_student_review_queue')data={allowed:true,items:[{...row,sealedIdentity:'PRIVATE MUST BE STRIPPED',path:'PRIVATE MUST BE STRIPPED'}]};
@@ -50,7 +50,7 @@ test('authorized application decrypts only at the server and omits keys, ciphert
 test('documents use audited canonical metadata and a no-store binary proxy rather than public URLs',async()=>{
   const f=await fixture();const response=await f.handle(req({operation:'document',requestId,kind:'cnic_front'},{origin:'http://localhost:8083'}));
   assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),'image/jpeg');assert.equal(response.headers.get('x-preview-expires-at'),String(start+30000));
-  assert.equal(response.headers.get('access-control-expose-headers'),'x-preview-expires-at');assert.match(response.headers.get('content-disposition'),/^inline;/);
+  assert.equal(response.headers.get('access-control-expose-headers'),'date, x-preview-expires-at');assert.match(response.headers.get('content-disposition'),/^inline;/);
   assert.equal((await response.arrayBuffer()).byteLength,4);assert.deepEqual(f.downloads,[`${requestId}/cnic_front.jpg`]);
 });
 test('scope denial, invalid metadata, missing images and expired leases cannot expose bytes',async()=>{

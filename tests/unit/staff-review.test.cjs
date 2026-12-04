@@ -12,6 +12,7 @@ function repo(fetch) {
   new Function('require', 'exports', 'fetch', 'process', compiled)((name) => {
     if (name.endsWith('/config')) return require('../../src/lib/supabase/config.ts');
     if (name.endsWith('/imageDataUri')) return require('../../src/lib/privacy/imageDataUri.ts');
+    if (name.endsWith('/previewLease')) return require('../../src/lib/privacy/previewLease.ts');
     if (name.endsWith('/evidenceTypes')) return { evidenceLabels: { cnic_front: 'CNIC front' } };
     throw Error('Unexpected test dependency');
   }, result, fetch, { env: { EXPO_PUBLIC_SUPABASE_URL: 'https://synthetic.supabase.co', EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_synthetic_test_only' } });
@@ -53,6 +54,20 @@ test('expired and overlong display leases fail closed', async () => {
     await assert.rejects(api.loadReviewQueue(session, id, signal()), /could not be loaded/);
   }
 });
+
+test('preview leases tolerate server clock differences while staying below thirty seconds from request start', () => {
+  const { normalizePreviewLease } = require('../../src/lib/privacy/previewLease.ts');
+  const now = Date.parse('2026-12-04T12:00:00Z'), started = now - 1500;
+  for (const skew of [-300000, -2000, 0, 2000, 300000]) {
+    const server = now + skew;
+    const deadline = normalizePreviewLease(server + 30000, new Date(server).toUTCString(), started, now);
+    assert.ok(deadline > now); assert.ok(deadline <= started + 30000);
+  }
+  assert.equal(normalizePreviewLease(now + 60000, new Date(now).toUTCString(), started, now), null);
+  assert.equal(normalizePreviewLease(now - 1, null, started, now), null);
+  assert.equal(normalizePreviewLease(now + 30000, null, now - 30000, now), null);
+  assert.equal(normalizePreviewLease('invalid', null, started, now), null);
+});
 test('document retrieval produces only bounded memory data and rejects wrong MIME, size and expiry', async () => {
   const make = (body, type = 'image/png', expires = Date.now() + 30000) => new Response(body, { headers: { 'content-type': type, 'x-preview-expires-at': String(expires) } });
   const api = repo(async () => make(new Uint8Array([1, 2, 3])));
@@ -74,4 +89,26 @@ test('uncertain decisions are never retried automatically and do not expose serv
     await assert.rejects(api.recordReviewDecision(session, id, { requestId: id, operationId: id, decision: 'rejected', reasonCode: 'unreadable_evidence' }, signal()), (error) => error.uncertain === true && !error.message.includes('PRIVATE'));
     assert.equal(calls, 1);
   }
+});
+
+test('real student client and real Edge handler agree on approval, Pakistan expiry and rejection payloads', async () => {
+  const { createStaffReviewHandler } = await import('../../supabase/functions/_shared/staff-review-handler.mjs');
+  const now = Date.now(), issuer = 'https://synthetic.supabase.co/auth/v1', calls = [];
+  const admin = { auth: {
+    getUser: async () => ({ data: { user: { id, email: 'synthetic@example.test', email_confirmed_at: '2026-12-01T00:00:00Z', factors: [{ factor_type: 'totp', status: 'verified' }] } }, error: null }),
+    getClaims: async () => ({ data: { claims: { sub: id, iss: issuer, role: 'authenticated', aud: 'authenticated', aal: 'aal2', amr: [{ method: 'totp' }],
+      session_id: id, iat: Math.floor(now / 1000) - 60, exp: Math.floor(now / 1000) + 3600 } }, error: null }),
+  }, rpc: async (name, args) => { calls.push({ name, args }); return { data: args.p_operation_id, error: null }; } };
+  const handle = createStaffReviewHandler({ admin, issuer });
+  const api = repo(async (url, init) => handle(new Request(url, init)));
+  const approval = { operationId: id, requestId: id, decision: 'approved', checks: Object.fromEntries(Object.keys(api.reviewChecks).map(key => [key, true])), cardBackRequired: true, validUntil: api.reviewValidityDate('2099-06-30') };
+  await api.recordReviewDecision(session, id, approval, signal());
+  await api.recordReviewDecision(session, id, { operationId: id, requestId: id, decision: 'rejected', reasonCode: 'unreadable_evidence' }, signal());
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].name, 'review_student_verification');
+  assert.equal(calls[0].args.p_decision, 'verified');
+  assert.equal(calls[0].args.p_valid_until, '2099-06-30T18:59:59.000Z');
+  assert.equal(calls[1].args.p_decision, 'rejected');
+  assert.deepEqual(calls[1].args.p_checks, {});
+  assert.equal(calls[1].args.p_valid_until, null);
 });

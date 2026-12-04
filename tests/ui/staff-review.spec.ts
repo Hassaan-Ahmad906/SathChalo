@@ -5,7 +5,7 @@ import { staffProvider } from '../support/staff-provider';
 const requestId = '00000000-0000-4000-8000-000000000071', operationId = '00000000-0000-4000-8000-000000000072';
 const cnic = '0000012345678';
 const student = { requestId, fullName: 'Synthetic Applicant', studentNo: 'DEMO-42', campusName: 'Demo Campus', universityName: 'Demo University', submittedAt: '2026-12-04T00:00:00Z' };
-async function reviewProvider(page: Page, options: { empty?: boolean; denied?: boolean; shortLease?: boolean; uncertain?: boolean; changed?: boolean } = {}) {
+async function reviewProvider(page: Page, options: { empty?: boolean; denied?: boolean; shortLease?: boolean; uncertain?: boolean; changed?: boolean; clockSkewMs?: number } = {}) {
   await staffProvider(page, { verified: true });
   const state = { reads: [] as string[], decisions: [] as Record<string, unknown>[], done: false, denied: !!options.denied };
   await page.route('https://sathchalo-browser-test.supabase.co/functions/v1/**', async (route) => {
@@ -22,16 +22,16 @@ async function reviewProvider(page: Page, options: { empty?: boolean; denied?: b
       return route.fulfill({ headers: corsHeaders, json: { status: input.decision, operationId: input.operationId } });
     }
     const { operation } = input; state.reads.push(operation);
-    const headers = { ...corsHeaders, 'cache-control': 'no-store, private' };
+    const headers = { ...corsHeaders, 'cache-control': 'no-store, private', ...(options.clockSkewMs === undefined ? {} : { date: new Date(Date.now() + options.clockSkewMs).toUTCString(), 'access-control-expose-headers': 'date, x-preview-expires-at' }) };
     if (state.denied) return route.fulfill({ status: 403, headers, json: { error: 'PRIVATE DATABASE ERROR' } });
-    const expiresAt = Date.now() + (options.shortLease && operation === 'application' ? 1800 : 30000);
+    const expiresAt = Date.now() + (options.clockSkewMs ?? 0) + (options.shortLease && operation === 'application' ? 1800 : 30000);
     if (operation === 'queue') return route.fulfill({ headers, json: { items: options.empty || state.done ? [] : [student], expiresAt } });
     expect(input.requestId).toBe(requestId);
     if (operation === 'application') return route.fulfill({ headers, json: { ...student, email: 'applicant@example.edu', decisionOperationId: operationId,
       identity: { cnic, phone: '+923000000000', address: { line1: 'Synthetic Residence', area: 'Demo Area', city: 'Lahore' }, studentCardHasBack: true, consentAcceptedAt: '2026-12-04T00:00:00Z' },
       documentKinds: ['cnic_front', 'cnic_back', 'student_card_front', 'student_card_back', 'address_proof'], expiresAt } });
     expect(operation).toBe('document'); expect(input.kind).toBe('cnic_front');
-    return route.fulfill({ headers: { ...headers, 'content-type': 'image/png', 'access-control-expose-headers': 'x-preview-expires-at', 'x-preview-expires-at': String(expiresAt) },
+    return route.fulfill({ headers: { ...headers, 'content-type': 'image/png', 'access-control-expose-headers': 'date, x-preview-expires-at', 'x-preview-expires-at': String(expiresAt) },
       body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=', 'base64') });
   });
   return state;
@@ -61,8 +61,8 @@ test('empty authorized queue shows a useful state', async ({ page }) => {
   await reviewProvider(page, { empty: true }); await workspace(page);
   await expect(screen(page).getByText("You're all caught up", { exact: true })).toBeVisible();
 });
-test('private identity and document use memory-only previews, clear on background, and do not persist', async ({ page }) => {
-  const state = await reviewProvider(page); await openApplication(page);
+test('private identity and document tolerate server clock skew, stay in memory and clear on background', async ({ page }) => {
+  const state = await reviewProvider(page, { clockSkewMs: 5000 }); await openApplication(page);
   await expect(screen(page).getByText('00000-1234567-8', { exact: true })).toHaveCount(0);
   await screen(page).getByRole('button', { name: 'Inspect private identity', exact: true }).click();
   await expect(screen(page).getByText('00000-1234567-8', { exact: true })).toBeVisible();
@@ -113,7 +113,7 @@ test('approval requires all checks, a valid date and explicit confirmation, then
   await screen(page).getByRole('button', { name: 'Confirm student approval', exact: true }).click({ clickCount: 2 });
   await expect(screen(page).getByText('Student verification approved', { exact: true })).toBeVisible();
   expect(state.decisions).toHaveLength(1);
-  expect(state.decisions[0]).toMatchObject({ operationId, requestId, decision: 'approved', cardBackRequired: true, validUntil: '2027-06-30T23:59:59+05:00' });
+  expect(state.decisions[0]).toMatchObject({ operationId, requestId, decision: 'verified', cardBackRequired: true, validUntil: '2027-06-30T18:59:59.000Z' });
   await screen(page).getByRole('button', { name: 'Refresh queue', exact: true }).click();
   await expect(screen(page).getByText("You're all caught up", { exact: true })).toBeVisible();
 });
@@ -126,7 +126,7 @@ test('rejection uses actionable allowlisted guidance without an automatic retry'
   await page.getByRole('radio', { name: 'Upload clear, readable document photos.', exact: true }).click();
   await screen(page).getByRole('button', { name: 'Send resubmission request', exact: true }).click();
   await expect(screen(page).getByText('Resubmission requested', { exact: true })).toBeVisible();
-  expect(state.decisions).toEqual([{ requestId, operationId, decision: 'rejected', reasonCode: 'unreadable_evidence' }]);
+  expect(state.decisions).toEqual([{ requestId, operationId, decision: 'rejected', reasonCode: 'unreadable_evidence', checks: {} }]);
 });
 for (const option of ['uncertain', 'changed'] as const) test(`${option} decision clears private data and requires reconciliation`, async ({ page }) => {
   const state = await reviewProvider(page, { [option]: true }); await openApplication(page);
