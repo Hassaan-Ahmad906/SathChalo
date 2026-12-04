@@ -89,7 +89,7 @@ Browser preview was verified after UI-04 and is currently paused to free memory 
 
 ## Next task
 
-Native student submission and cache cleanup pass. Staff TOTP, student review UI and backend are implemented. The owner completed real reviewer TOTP setup; authorized queue/application/document access and private-view expiry clearing now pass on the emulator. No live student decision has been made. The real client/server decision contract and signed TOTP format were corrected; backend 101/101, unit 20/20 and eleven hosted public checks pass. See CURRENT_REPORT.md and the INT-01 evidence below for browser runs and remaining work. Driver upload and scoped decision SQL are deployed; the driver private-viewer/decision API and screens remain next, followed by rides. Hosted reconciliation/retention remain open. Authentication or a pending submission grants no ride/communication privilege.
+Native student submission and cache cleanup pass. Staff TOTP, student review UI and backend are implemented. The owner completed real reviewer TOTP setup; authorized queue/application/document access and private-view expiry clearing now pass on the emulator. No live student decision has been made. The real client/server decision contract and signed TOTP format were corrected; backend 107/107, unit 20/20 and eleven hosted public checks pass. See CURRENT_REPORT.md and the INT-01 evidence below for browser runs and remaining work. Driver upload and scoped decision SQL are deployed; the driver private-viewer/decision API and screens remain next, followed by rides. Hosted reconciliation/retention remain open. Authentication or a pending submission grants no ride/communication privilege.
 
 ## VER-01b Upload admission — 1 December 2026
 
@@ -248,3 +248,10 @@ Live Android now opens the authorized queue, application and private document pr
 Validation: backend 101/101, unit 20/20, affected server Node/Deno 15/15, typecheck/lint and eleven hosted public checks pass. Full browser suite passed 30/30 before the final clock helper; its scoped staff run then passed nine cases, and the new clock-skew document case passed a focused rerun after correcting the mock's stale CORS exposure header. Both live review endpoints were deployed with the corrected verifier; one failed deployment succeeded on retry. Current report saved to CURRENT_REPORT.md. DB-07 was pushed as fe572c2aab63479d34a56f95a5be568a6065d127. Next: audited driver private reads and signed-MFA driver decision endpoint, then approved driver screens. Preserve unrelated owner setup-guide edits.
 
 INT-01 Android production export also passed: 1,450 modules in 8.1 seconds, 3.6 MB Hermes bytecode under ignored .cache/export-android-review-integration. No native dependency or new signed APK was introduced.
+
+
+## DB-08 Audited private driver reads - 4 December 2026
+
+Implemented/applied migration 20261204000500 with service-only driver queue/application/document RPCs and private authorization/audit helpers. Reads require trusted MFA, current verified student, matching pending driver/vehicle/request metadata, active campus university-admin scope and a different reviewer. Lock order matches driver review. Queue responses expose only six summary fields; ciphertext/binding IDs and canonical paths are returned only to the trusted service. Successful and denied reads persist fixed audit events; denied results contain only allowed=false. Expired pending licences remain inspectable for an actionable rejection while approval stays denied.
+
+Validation: six new read scenarios plus the existing eight driver-decision scenarios pass; full backend 107/107. Four hosted grant/helper flags passed after deployment. No hosted driver material was accessed and no account/decision changed. INT-01 was pushed as efac0ba2a0c4e60278c7b622ba075d94aecc55c1. Next: signed-TOTP driver viewer/decision HTTP endpoints, then the approved mobile driver workflow. Update CURRENT_REPORT.md as the next milestones finish.

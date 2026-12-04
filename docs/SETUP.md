@@ -163,6 +163,7 @@ Run native builds and browser suites sequentially on this PC. The first concurre
 | 6 | 20261204000200_driver_vehicle_foundation.sql | Applied by authenticated CLI db query on 4 December; six driver RLS/grant/security flags passed. |
 | 7 | 20261204000300_private_driver_submission.sql | Applied by authenticated CLI db query on 4 December; six private-driver grant/Storage flags passed. |
 | 8 | 20261204000400_scoped_driver_review.sql | Applied by authenticated CLI db query on 4 December; five driver-decision grant/RLS flags passed. |
+| 9 | 20261204000500_staff_driver_access.sql | Applied by authenticated CLI db query on 4 December; four private-driver access flags passed. |
 
 These SQL Editor/query deployments do not establish CLI migration-history synchronization. Do not rerun successful CREATE migrations or run db push over this existing schema without reconciling deployment history first. No student decision or staff assignment was created by migration 4. Repeat its configuration-only check with `supabase db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/staff-review-security.sql --output json` using the pinned CLI command format above.
 
@@ -215,3 +216,6 @@ Migration 8 is applied. The pinned CLI metadata-only check uses db query --remot
 ## Live reviewer integration record
 
 The owner completed TOTP enrollment privately and native authorized queue/application/document access plus expiry clearing were verified on 4 December. Do not ask for its codes/secret. The server verifier uses the documented signed totp AMR object, AAL2/current factor and scope. Trusted web CORS must expose Date alongside x-preview-expires-at so clock-skew-safe display deadlines work in browsers; native uses the same clock translation. The decision client sends verified with UTC expiry and a checks object for both decisions. No live decision has been made; only synthetic contract/SQL decisions and real authorized reads were tested. Current summary: CURRENT_REPORT.md.
+
+
+Driver private access migration 9 is applied. Repeat only its read-only metadata checks with the pinned CLI: db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/driver-access-security.sql --output json. All four flags passed. Its RPCs are service-only and helpers are inaccessible even to direct service-role calls. No extra secret is needed. The HTTP layer must still verify signed TOTP and normalize preview clocks; do not grant authenticated execution or expose sealed details/paths in the app.

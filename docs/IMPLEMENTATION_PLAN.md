@@ -91,3 +91,6 @@ DB-07: campus/MFA-scoped atomic driver decision transaction implemented/applied.
 
 
 INT-01: corrected real student decision serialization, documented TOTP claim handling and native preview clock skew; added cross-boundary/skew tests and verified live native reviewer reads/expiry without approving a student. Backend 101/101, unit 20/20, server 15/15, hosted eleven checks and browser evidence are in TEST_REPORT. Current status/report now separate live reads from untested live decisions. Resume the driver private-viewer/signed-MFA decision API, then driver UI and ride/booking lifecycle.
+
+
+DB-08: audited private driver queue/application/document RPCs implemented/applied, with protected helpers and matching pending scope. Full backend 107/107; four hosted flags passed. Next: signed-TOTP driver viewer/decision endpoints, D01-D07 onboarding and staff driver review UI, then ride/atomic-seat work. Retain the live student decision and physical-phone tests as open items.

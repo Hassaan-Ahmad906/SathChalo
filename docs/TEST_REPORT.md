@@ -319,3 +319,10 @@ Unit 20/20, full backend 101/101, affected Edge Node/Deno 15/15, TypeScript/lint
 Real Android reviewer setup was performed privately by the owner. After deploying the corrected verifier, safe fixed-label checks confirmed queue/application/document rendering and Enlarge preview; later Private view cleared/Refresh queue confirmed expiry. No screenshots of private content or authenticator material were taken. Aggregate audit counters confirmed authorized reads; zero student decisions were made. One automation selection stopped safely before an offscreen control, and a temporary UI-dump failure did not count as a pass; subsequent checks succeeded. Live approval/rejection and physical-phone testing remain open. Temporary development telemetry printed only booleans/numeric clocks and was removed before commit.
 
 INT-01 Android production export also passed: 1,450 modules in 8.1 seconds, 3.6 MB Hermes bytecode under ignored .cache/export-android-review-integration. No native dependency or new signed APK was introduced.
+
+
+## DB-08 Audited driver access - 4 December 2026
+
+Full backend 107/107 passes. Six new cases cover service-only access and private-helper denial for all API roles; matching-campus pending queue with no identity/path fields and exclusion of self/foreign requests; authorized server-only sealed material/canonical document metadata with access audit; persisted non-leaking denials for role/campus/MFA/self/path errors; revocation, changed snapshots, suspended student, missing ciphertext and completed review; expired pending licence inspection/rejection while approval remains blocked. The test file also re-runs the existing eight driver-decision cases against all nine migrations.
+
+Migration 9 applied to development and four metadata flags passed for function existence, client denial, trusted service access and private-helper denial. No real driver row/evidence was read. Signed-MFA HTTP proxy and driver UI remain separate work; these database tests do not prove their integration.

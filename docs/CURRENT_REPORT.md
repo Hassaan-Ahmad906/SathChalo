@@ -8,7 +8,7 @@ Updated 4 December 2026 (Asia/Karachi). This is a development snapshot, not a re
 | Account access | Provisioned-password login, SecureStore native sessions, account support, password-change UI, sign-out | Synthetic native login/session restoration tested. Google OAuth and live password-policy verification remain open. |
 | Student verification | Profile/campus selection, private identity/address, document processing/upload, consent, pending/rejected status | Real synthetic native upload returned 201; five private objects and locked pending profile confirmed. Startup/draft cache cleanup verified. |
 | Staff student review | TOTP setup/challenge, campus queue, private application/document preview, approval/resubmission UI and atomic backend | User completed real TOTP setup. Live emulator queue/application/document access and expiry clearing now pass. No live approval/rejection has been made; decision client-to-handler contract and database behavior are tested. |
-| Driver / vehicle verification | Owner-derived metadata drafts, expiry/scope eligibility guard, bound encrypted details, private four-document upload, atomic review transaction | Eight migrations deployed with metadata/security checks. Driver private-viewer/decision HTTP API, driver mobile screens and live integration remain next. |
+| Driver / vehicle verification | Owner-derived metadata drafts, expiry/scope eligibility guard, bound encrypted details, private four-document upload, atomic review and audited private-access transactions | Nine migrations deployed with metadata/security checks. Driver private-viewer/decision HTTP API, driver mobile screens and live integration remain next. |
 | Rides / trips / booking | Planned only | Publish/search, pickup points, atomic seats, request/accept/reject/cancel/start/complete and trip history remain. |
 | Maps / matching / cost | Planned only | MapLibre/MapTiler rendering, waypoint/list fallback, deterministic ranking and contribution calculator remain. |
 | Communication / notifications | Approved call layout reference only | Private persisted chat, LiveKit tokens/voice/video/revocation and in-app/FCM notifications remain. The call design review does not connect media. |
@@ -17,7 +17,7 @@ Updated 4 December 2026 (Asia/Karachi). This is a development snapshot, not a re
 
 ## Current validation
 
-- Backend: 101 scenarios pass; latest affected Edge cases pass 15/15 in Node/Deno.
+- Backend: 107 scenarios pass; latest affected Edge cases pass 15/15 in Node/Deno.
 - Unit: 20/20 pass, including the real client-to-handler decision contract and clock-safe leases.
 - Browser: full auth/onboarding/staff suite passed 30/30. After the lease correction, nine staff cases passed in the scoped run; the corrected clock-skew case then passed its focused rerun. See TEST_REPORT.md for the fixture correction and exact sequence.
 - Hosted: eleven public reachability/denial checks pass; migration-specific RLS/grant metadata checks pass.

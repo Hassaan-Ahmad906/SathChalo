@@ -10,7 +10,8 @@ before(async()=>{for(const file of ['./auth-fixture.sql','./storage-fixture.sql'
  '../migrations/20261201000100_university_profile_foundation.sql','../migrations/20261201000200_private_student_verification.sql',
  '../migrations/20261201000300_verification_upload_admission.sql','../migrations/20261202000100_scoped_student_review.sql',
  '../migrations/20261204000100_staff_review_access.sql','../migrations/20261204000200_driver_vehicle_foundation.sql',
- '../migrations/20261204000300_private_driver_submission.sql','../migrations/20261204000400_scoped_driver_review.sql'])await db.exec(await readFile(new URL(file,import.meta.url),'utf8'));});after(()=>db.close());
+ '../migrations/20261204000300_private_driver_submission.sql','../migrations/20261204000400_scoped_driver_review.sql',
+ '../migrations/20261204000500_staff_driver_access.sql'])await db.exec(await readFile(new URL(file,import.meta.url),'utf8'));});after(()=>db.close());
 async function guard(run){await db.exec('savepoint op');try{const r=await run();await db.exec('release savepoint op');return r;}catch(error){await db.exec('rollback to savepoint op;release savepoint op');throw error;}}
 async function asRole(role,run){return guard(async()=>{assert.ok(['anon','authenticated','service_role'].includes(role));await db.exec(`set local role ${role}`);try{return await run();}finally{await db.exec('reset role').catch(()=>{});}});}
 const review=(extra={},role='service_role')=>{const p={operation,request,reviewer,mfa:true,decision:'verified',reason:null,checks,types:['car'],capacity:3,...extra};return asRole(role,()=>db.query('select public.review_driver_verification($1,$2,$3,$4::boolean,$5,$6,$7::jsonb,$8::text[],$9::integer) as id',[p.operation,p.request,p.reviewer,p.mfa,p.decision,p.reason,JSON.stringify(p.checks),p.types,p.capacity]));};
@@ -71,4 +72,51 @@ test('expiry, changed snapshots, inactive catalog and suspended student fail clo
 }));
 test('private decision rows remain inaccessible even to direct service-role queries',()=>fixture(async()=>{
  await review();for(const role of ['anon','authenticated','service_role'])await assert.rejects(asRole(role,()=>db.query('select * from sathchalo_private.driver_review_decisions')),{code:'42501'});
+}));
+
+function access(operation='application',options={}){
+ const p={actor:reviewer,mfa:true,request,kind:'licence_front',role:'service_role',...options};
+ const sql=operation==='queue'?'select public.get_driver_review_queue($1,$2::boolean) as data':operation==='application'
+  ?'select public.open_driver_review($1,$2::boolean,$3) as data':'select public.open_driver_review_document($1,$2::boolean,$3,$4) as data';
+ return asRole(p.role,()=>db.query(sql,[p.actor,p.mfa,...(operation==='queue'?[]:[p.request]),...(operation==='document'?[p.kind]:[])]));
+}
+test('driver private access RPCs are service-only and their guard/audit helpers are not exposed',()=>fixture(async()=>{
+ for(const role of ['anon','authenticated'])for(const operation of ['queue','application','document'])await assert.rejects(access(operation,{role}),{code:'42501'});
+ for(const role of ['anon','authenticated','service_role']){
+  await assert.rejects(asRole(role,()=>db.query('select sathchalo_private.driver_review_accessible($1,true,$2)',[reviewer,request])),{code:'42501'});
+  await assert.rejects(asRole(role,()=>db.query("select sathchalo_private.audit_driver_review_access($1,$2,'forged','forged')",[reviewer,request])),{code:'42501'});
+ }
+}));
+test('driver queue exposes only authorized matching pending metadata, excluding own and foreign campus requests',()=>fixture(async()=>{
+ const queue=(await access('queue')).rows[0].data;assert.equal(queue.allowed,true);assert.equal(queue.items.length,1);
+ assert.deepEqual(Object.keys(queue.items[0]).sort(),['campusName','fullName','requestId','studentNo','submittedAt','universityName'].sort());
+ assert.equal(queue.items[0].requestId,request);assert.deepEqual((await access('queue',{actor:foreign})).rows[0].data,{allowed:true,items:[]});
+ await db.query("insert into public.staff_assignments(user_id,role,university_id,campus_id) values($1,'university_admin',$2,$3)",[student,uni,campus]);
+ assert.deepEqual((await access('queue',{actor:student})).rows[0].data,{allowed:true,items:[]});
+}));
+test('authorized driver material and canonical document metadata return only to the trusted service with audited reads',()=>fixture(async()=>{
+ const data=(await access()).rows[0].data;assert.equal(data.allowed,true);assert.equal(data.ownerId,student);assert.equal(data.vehicleId,vehicle);
+ assert.equal(data.sealedDetails,'13'.repeat(96));assert.equal(data.licenceClass,'Motorcar');assert.deepEqual([...data.documentKinds].sort(),[...kinds].sort());
+ assert.deepEqual((await access('document')).rows[0].data,{allowed:true,kind:'licence_front',path:`driver/${request}/licence_front.jpg`,mimeType:'image/jpeg',size:10000});
+ assert.deepEqual((await db.query('select action from public.audit_logs order by created_at')).rows,[{action:'driver_verification.details_viewed'},{action:'driver_verification.document_viewed'}]);
+}));
+test('driver read denials persist audits without leaking metadata for wrong role, campus, assurance, self or arbitrary paths',()=>fixture(async()=>{
+ for(const options of [{actor:foreign},{actor:coordinator},{actor:globalAdmin},{actor:expired},{actor:inactive},{mfa:false},{request:id(999)}])assert.deepEqual((await access('application',options)).rows[0].data,{allowed:false});
+ assert.deepEqual((await access('document',{kind:'../../private'})).rows[0].data,{allowed:false});
+ await db.query("insert into public.staff_assignments(user_id,role,university_id,campus_id) values($1,'university_admin',$2,$3)",[student,uni,campus]);assert.deepEqual((await access('application',{actor:student})).rows[0].data,{allowed:false});
+ assert.equal((await db.query("select count(*)::int as n from public.audit_logs where action='driver_verification.access_denied'")).rows[0].n,9);
+}));
+test('revocation, changed snapshots, suspended student, missing ciphertext and completed review invalidate private access',()=>fixture(async()=>{
+ for(const sql of ["update public.staff_assignments set is_active=false", "update public.campuses set is_active=false", "update public.profiles set verification_status='suspended'",
+  "update public.vehicles set model='Changed'", "update public.driver_credentials set licence_class='Changed'", "delete from sathchalo_private.driver_private_details"]){
+  await db.exec('savepoint change');await db.exec(sql);assert.deepEqual((await access()).rows[0].data,{allowed:false});await db.exec('rollback to savepoint change;release savepoint change');
+ }
+ await review();assert.deepEqual((await access()).rows[0].data,{allowed:false});assert.deepEqual((await access('document')).rows[0].data,{allowed:false});
+}));
+test('a licence that expires while pending remains inspectable for rejection while approval stays denied',()=>fixture(async()=>{
+ await db.exec("update public.driver_credentials set expires_on='2000-01-01';update public.driver_verification_requests set expires_on='2000-01-01'");
+ assert.equal((await access()).rows[0].data.allowed,true);assert.equal((await access('document')).rows[0].data.allowed,true);
+ await assert.rejects(review(),{code:'22023'});
+ await review({decision:'rejected',reason:'expired_licence',checks:{},types:null,capacity:null});
+ assert.deepEqual((await access()).rows[0].data,{allowed:false});
 }));
