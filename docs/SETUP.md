@@ -161,6 +161,7 @@ Run native builds and browser suites sequentially on this PC. The first concurre
 | 4 | 20261202000100_scoped_student_review.sql | Applied by authenticated CLI db query on 2 December; five review security flags passed. |
 | 5 | 20261204000100_staff_review_access.sql | Applied by authenticated CLI db query on 4 December; four staff-access grant/security flags passed. |
 | 6 | 20261204000200_driver_vehicle_foundation.sql | Applied by authenticated CLI db query on 4 December; six driver RLS/grant/security flags passed. |
+| 7 | 20261204000300_private_driver_submission.sql | Applied by authenticated CLI db query on 4 December; six private-driver grant/Storage flags passed. |
 
 These SQL Editor/query deployments do not establish CLI migration-history synchronization. Do not rerun successful CREATE migrations or run db push over this existing schema without reconciling deployment history first. No student decision or staff assignment was created by migration 4. Repeat its configuration-only check with `supabase db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/staff-review-security.sql --output json` using the pinned CLI command format above.
 
@@ -191,3 +192,8 @@ The viewer deployment now includes a server-generated decisionOperationId in aut
 ## Driver/vehicle metadata foundation
 
 Migration 6 is applied; do not rerun CREATE statements or db push before reconciling migration history. Repeat only its read-only checks with the pinned CLI: db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/driver-security.sql --output json. All six flags passed. No extra secret or provider configuration is required for this metadata slice. No hosted driver approval or test vehicle was provisioned. Client driver/vehicle screens and encrypted evidence/review are still next; do not manually mark rows verified to unblock the app. Future ride transactions must lock current eligibility rows and use the private guard under their trusted transaction.
+
+
+## Private driver upload database
+
+Migration 7 is applied. Metadata-only check: pinned CLI db query --remote=YOUR_PROJECT_REF --read-only --file supabase/checks/driver-submission-security.sql --output json. All six flags passed; migration-history reconciliation is still required before db push. No new bucket/secret is required. The four canonical files are licence_front, licence_back, vehicle_registration and vehicle_photo, under driver/REQUEST_UUID/KIND.jpg or .png. Never expose those paths publicly or grant authenticated RPC execution. Driver HTTP upload is not deployed yet; do not upload manually or mark metadata approved to bypass that task. Failed-upload cleanup must use abort_driver_verification_upload and must retain files when its result is uncertain/false.

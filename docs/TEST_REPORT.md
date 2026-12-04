@@ -287,3 +287,10 @@ The initial fixture reused one uncast SQL parameter as both UUID and text, produ
 ## VER-03a Private driver details crypto - 4 December 2026
 
 Five new scenarios pass under Node and Deno 2.9.6: private-field normalization/declaration enforcement without approval claims; malformed date/control/length/type denial; random-nonce encrypted roundtrip; rejection after changing account, vehicle, application, key version, encryption key or ciphertext; invalid binding/key/ciphertext bounds. Deno lint passes. Fixtures are synthetic and the helper has no client import or deployed handler yet. No browser/native flow or live driver upload is claimed by these crypto tests.
+
+
+## DB-06 Private driver submission - 4 December 2026
+
+Full backend suite passed 85/85 serially. Eight new scenarios cover service-only server-owned admission/snapshots; complete four-document atomic submission preserving student approval; one-audit idempotency with altered-ciphertext denial and no cleanup after commit; each missing side, MIME, oversized/malformed size and nested path rollback; driver/vehicle metadata edits and revocation between admission/finalization; expired/failed/unbound attempts and another account's abort denial; one-minute/five-hourly failure-resistant limits; owner-only request reads with ciphertext, document metadata and Storage inaccessible even under permissive fixtures. A local PL/pgSQL CASE-expression parser error was corrected with explicit parentheses before any hosted deployment.
+
+Migration 7 applied through authenticated CLI, followed by six passing read-only flags: request RLS, direct-write denial, private-data denial, service-only upload RPCs, private bucket limits and no readable private identifiers. No hosted driver application/images were created or decrypted. HTTP upload, driver reviewer flow and Android driver UI remain unfinished; these SQL tests are not a live upload result.

@@ -79,3 +79,6 @@ DB-05: owner-only driver/vehicle metadata drafts, protected save RPCs, edit inva
 
 
 VER-03a: server-only private driver-detail normalization and account/vehicle/application-bound AES-GCM helper implemented; five Node and five Deno cases pass. Uses existing server encryption configuration, with no new credential/dependency. Next: private driver application/evidence/admission schema, trusted upload handler, scoped reviewer transaction/viewer and approved mobile screens. Do not expose licence numbers/plates in public vehicle metadata or mistake crypto tests for live driver verification.
+
+
+DB-06: private driver request/details/documents, bounded admission, immutable metadata snapshot, atomic four-file finalization and safe abort implemented/applied. Backend 85/85; six hosted private-driver flags pass. Next: normal-Auth HTTP multipart handler with byte validation/metadata stripping and encryption; then campus/TOTP driver review and D01-D07 UI. No new provider credential is needed for this layer. Rides/atomic seats and remaining communication still follow verification.
