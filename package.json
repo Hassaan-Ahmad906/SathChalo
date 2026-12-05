@@ -23,7 +23,8 @@
     "test:db:race": "node scripts/test-booking-races.mjs",
     "check:supabase": "node --env-file-if-exists=.env scripts/check-supabase.mjs",
     "check:verification": "node --env-file-if-exists=.env scripts/check-verification.mjs",
-    "check:rides": "node --env-file-if-exists=.env scripts/check-rides.mjs"
+    "check:rides": "node --env-file-if-exists=.env scripts/check-rides.mjs",
+    "check:chat": "node --env-file-if-exists=.env scripts/check-chat.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "0.4.2",

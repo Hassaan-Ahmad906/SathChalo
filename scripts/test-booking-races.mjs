@@ -162,6 +162,38 @@ try{
     results.forEach(success);const state=await snapshot();assert.equal(state.rideStatus,'cancelled');assert.equal(state.remaining,1);
     assert.equal(state.cancelled,1);assert.equal(state.notifications,3);assert.equal(state.outbox,3);
   });
+  const chatSend=(booking,client=id(500))=>"select public.send_chat_message('"+booking+"','"+client+"','Meet at the public test entrance')";
+  await check('concurrent_chat_exact_retry_persists_once',async()=>{
+    const b=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.alice,chatSend(b),true),()=>session('sc-race-b',t.alice,chatSend(b)));
+    results.forEach(success);assert.equal(Number(await sql('select count(*) from public.messages')),1);
+    assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received'")),1);
+  });
+  await check('committed_block_denies_waiting_message',async()=>{
+    const b=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.set_chat_block('"+b+"','"+id(600)+"',true)",true),()=>session('sc-race-b',t.alice,chatSend(b)));
+    success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from public.messages')),0);
+  });
+  await check('committed_booking_cancel_denies_waiting_message',async()=>{
+    const b=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.alice,change('cancel',id(300),b),true),()=>session('sc-race-b',t.alice,chatSend(b)));
+    success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from public.messages')),0);
+  });
+  await check('committed_revocation_denies_waiting_message_read',async()=>{
+    const b=await requested(t.alice,id(100));await session('sc-setup',t.alice,chatSend(b));
+    const results=await overlap(()=>session('sc-race-a',null,"update public.profiles set verification_status='suspended' where id='"+t.alice+"'",true),
+      ()=>session('sc-race-b',t.alice,"select public.list_chat_messages('"+b+"',0,50)"));
+    success(results[0]);denied(results[1],'42501');
+  });
+  await check('read_cursor_does_not_hide_waiting_new_message',async()=>{
+    const b=await requested(t.alice,id(100));await session('sc-setup',t.alice,chatSend(b));
+    const seq=await sql("select max(seq) from public.messages where booking_id='"+b+"'");
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.mark_chat_read('"+b+"',"+seq+")",true),()=>session('sc-race-b',t.alice,chatSend(b,id(501))));
+    results.forEach(success);
+    const output=await session('sc-setup',t.driver,"select public.get_chat_context('"+b+"')");
+    const result=JSON.parse(output.split('\n').find(line=>line.startsWith('{')));assert.equal(result.unread,1);
+    assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received' and read_at is null")),1);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;

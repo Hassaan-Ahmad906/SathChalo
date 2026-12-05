@@ -6,7 +6,7 @@ export const ids=Object.fromEntries(Object.entries({driver:1,alice:2,bob:3,other
 export async function schemaSQL(){
   const directory=new URL('../migrations/',import.meta.url);
   const files=(await readdir(directory)).filter(name=>name.endsWith('.sql')).sort();
-  return (await Promise.all([new URL('./auth-fixture.sql',import.meta.url),new URL('./storage-fixture.sql',import.meta.url),
+  return (await Promise.all([new URL('./auth-fixture.sql',import.meta.url),new URL('./storage-fixture.sql',import.meta.url),new URL('./realtime-fixture.sql',import.meta.url),
     ...files.map(file=>new URL(file,directory))].map(url=>readFile(url,'utf8')))).join('\n');
 }
 export function fixtureSQL(){
