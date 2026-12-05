@@ -120,7 +120,7 @@ test('expired participants can withdraw/reject existing requests without gaining
 
 test('new requests/acceptance reject departed/closed rides and confirmed cancellation is pre-departure only',()=>fixture(async()=>{
   const a=await request();
-  for(const sql of ["update public.rides set status='cancelled'","update public.rides set status='in_progress'","update public.rides set departure_at='2000-01-01'"]){
+  for(const sql of ["update public.rides set status='cancelled'","update public.rides set status='in_progress',started_at=clock_timestamp()","update public.rides set departure_at='2000-01-01'"]){
     await db.exec('savepoint closed');await db.exec(sql);
     await assert.rejects(request(t.bob),{code:'55000'});await assert.rejects(change('accept',a.bookingId),{code:'55000'});
     await db.exec('rollback to savepoint closed;release savepoint closed');

@@ -66,6 +66,10 @@ async function snapshot(){
     'confirmed',(select count(*) from public.bookings where status='confirmed'),
     'pending',(select count(*) from public.bookings where status='pending'),
     'cancelled',(select count(*) from public.bookings where status='cancelled'),
+    'expired',(select count(*) from public.bookings where status='expired'),
+    'completed',(select count(*) from public.bookings where status='completed'),
+    'rideStatus',(select status from public.rides where id='${t.ride}'),
+    'completionAudits',(select count(*) from public.audit_logs where action='ride.completed'),
     'confirmationAudits',(select count(*) from public.audit_logs where action='booking.confirmed'),
     'cancellationAudits',(select count(*) from public.audit_logs where action='booking.cancelled'),
     'notifications',(select count(*) from public.notifications),'outbox',(select count(*) from sathchalo_private.notification_outbox));`));
@@ -126,6 +130,37 @@ try{
     const results=await overlap(()=>session('sc-race-a',t.driver,change('accept',id(200),a),true),()=>session('sc-race-b',t.alice,change('cancel',id(300),a)));
     results.forEach(success);const state=await snapshot();assert.equal(state.remaining,1);assert.equal(state.confirmed,0);assert.equal(state.cancelled,1);
     assert.equal(state.confirmationAudits,1);assert.equal(state.cancellationAudits,1);assert.equal(state.notifications,5);assert.equal(state.outbox,5);
+  });
+  const trip=(action,operation)=>`select public.${action}_ride('${operation}','${t.ride}')`;
+  await check('acceptance_then_driver_cancel_all_is_atomic',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,change('accept',id(200),a),true),()=>session('sc-race-b',t.driver,trip('cancel',id(300))));
+    results.forEach(success);const state=await snapshot();assert.equal(state.rideStatus,'cancelled');assert.equal(state.remaining,1);
+    assert.equal(state.confirmed,0);assert.equal(state.cancelled,1);assert.equal(state.notifications,5);assert.equal(state.outbox,5);
+  });
+  await check('driver_cancel_all_prevents_waiting_acceptance',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,trip('cancel',id(300)),true),()=>session('sc-race-b',t.driver,change('accept',id(200),a)));
+    success(results[0]);denied(results[1],'55000');const state=await snapshot();assert.equal(state.rideStatus,'cancelled');assert.equal(state.remaining,1);
+    assert.equal(state.confirmed,0);assert.equal(state.cancelled,1);assert.equal(state.notifications,3);assert.equal(state.outbox,3);
+  });
+  await check('trip_start_expires_pending_before_waiting_acceptance',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,trip('start',id(300)),true),()=>session('sc-race-b',t.driver,change('accept',id(200),a)));
+    success(results[0]);denied(results[1],'55000');const state=await snapshot();assert.equal(state.rideStatus,'in_progress');assert.equal(state.remaining,1);
+    assert.equal(state.expired,1);assert.equal(state.confirmed,0);assert.equal(state.notifications,3);assert.equal(state.outbox,3);
+  });
+  await check('concurrent_trip_completion_retry_notifies_once',async()=>{
+    const a=await requested(t.alice,id(100));await session('sc-setup',t.driver,change('accept',id(200),a));await session('sc-setup',t.driver,trip('start',id(300)));
+    const results=await overlap(()=>session('sc-race-a',t.driver,trip('complete',id(301)),true),()=>session('sc-race-b',t.driver,trip('complete',id(301))));
+    results.forEach(success);const state=await snapshot();assert.equal(state.rideStatus,'completed');assert.equal(state.remaining,0);
+    assert.equal(state.completed,1);assert.equal(state.completionAudits,1);assert.equal(state.notifications,7);assert.equal(state.outbox,7);
+  });
+  await check('concurrent_driver_cancel_all_notifies_once',async()=>{
+    await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,trip('cancel',id(300)),true),()=>session('sc-race-b',t.driver,trip('cancel',id(301))));
+    results.forEach(success);const state=await snapshot();assert.equal(state.rideStatus,'cancelled');assert.equal(state.remaining,1);
+    assert.equal(state.cancelled,1);assert.equal(state.notifications,3);assert.equal(state.outbox,3);
   });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){

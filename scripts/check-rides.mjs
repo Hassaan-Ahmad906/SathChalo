@@ -14,6 +14,10 @@ const checks=[
   {name:'anonymous_discovery_denied',path:'/rest/v1/rpc/search_rides',body:{p_from:'2090-01-01T00:00:00Z',p_until:'2090-01-02T00:00:00Z',p_destination:'',p_limit:1}},
   {name:'anonymous_booking_request_denied',path:'/rest/v1/rpc/request_booking',body:{p_operation_id:id,p_ride_id:id,p_pickup_id:id}},
   ...['accept','reject','cancel'].map(action=>({name:`anonymous_booking_${action}_denied`,path:`/rest/v1/rpc/${action}_booking`,body:{p_operation_id:id,p_booking_id:id}})),
+  ...['start','complete','cancel'].map(action=>({name:`anonymous_trip_${action}_denied`,path:`/rest/v1/rpc/${action}_ride`,body:{p_operation_id:id,p_ride_id:id}})),
+  {name:'anonymous_trip_list_denied',path:'/rest/v1/rpc/list_my_trips',body:{p_history:false,p_limit:1}},
+  {name:'anonymous_ride_detail_denied',path:'/rest/v1/rpc/get_ride',body:{p_ride_id:id}},
+  {name:'anonymous_operation_resolution_denied',path:'/rest/v1/rpc/resolve_ride_operation',body:{p_operation_id:id,p_kind:'booking'}},
 ];
 for(const check of checks){
   try{
