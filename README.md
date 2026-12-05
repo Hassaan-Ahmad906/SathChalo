@@ -69,3 +69,5 @@ Protected trip cancellation/start/completion and participant-only trip/history/o
 Use Home > Find a ride / Offer a ride / My trips. A native synthetic driver ride was published and cancelled through the app; no open test ride remains. Unit 37/37, ten ride browser scenarios, related portal checks and Android JS export pass. The app uses actual backend data, explicit confirmations and status reconciliation; no map, rating, AI score or push delivery is simulated.
 
 Offer a ride includes Estimate fuel share: enter distance, efficiency, fuel price and expected occupants including the driver. The result is an editable estimate, not a live fuel-price/route service or payment. The calculator needs no additional API or setup.
+
+Eligible ride recommendation RPC is implemented/applied with deterministic factors and privacy-whitelisted explanations; mobile integration is next. Full backend 163/163, unit 40/40; no safety-score claim.

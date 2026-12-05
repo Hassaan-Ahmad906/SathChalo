@@ -283,3 +283,5 @@ PostgREST returns explicit transaction rollback and invalid-state SQL errors as 
 ## DEC-051 Editable fuel-share estimate
 
 Calculate distance/efficiency times entered fuel price, divided by expected occupants including driver. Accept explicit positive bounded decimal inputs, with integer-cent rational half-up rounding; do not fetch or imply a current fuel price. The suggested price is editable before consent/publication. Preserve driver-entered assumptions for the review screen only, and invalidate them when route, vehicle or offered seats change. Existing immutable published/booking terms remain authoritative. This satisfies the calculator with no paid service or additional provider and does not imply routed distance, ML prediction or payment.
+
+AI-01A: keep eligible candidate selection authoritative in PostgreSQL and shared with the ordinary list. Do not rank a prematurely limited candidate pool. Rating .5 is an explicit unavailable-data neutral factor; waypoint-word similarity is not physical proximity. Coordinate distances are public-point straight lines, never road routing. No ML/API spend.
