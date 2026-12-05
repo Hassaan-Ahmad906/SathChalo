@@ -20,6 +20,8 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useApprovalClock } from '@/features/portal/useApprovalClock';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useRideTask } from './useRideTask';
+import { FuelAssumptions, FuelCalculator } from './FuelCalculator';
+import type { FuelEstimate } from './fuelEstimate';
 import { actOnRide, departureISO, displayDeparture, displayPKR, eligibleVehicles, getRide, listTrips, pakistanDate,
   publishErrors, publishRide, resolveOperation, RideError, searchRides, type Action, type Booking, type PublishDraft, type Ride, type RideDetail, type Trip, type Vehicle } from './rideRepository';
 type Props = { client: SupabaseClient; accountId: string };
@@ -75,10 +77,11 @@ function FindRide({ client, accountId }: Props) {
 function OfferRide({ client, accountId }: Props) {
   const router = useRouter(); const [vehicles, setVehicles] = useState<Vehicle[] | null>(null), [step, setStep] = useState(0), [consent, setConsent] = useState(false), [error, setError] = useState('');
   const [draft, setDraft] = useState<PublishDraft>(() => ({ vehicleId: '', origin: '', destination: '', date: pakistanDate(Date.now() + 86400000), time: '08:00', seats: '1', contribution: '', pickups: [''] }));
+  const [estimate, setEstimate] = useState<FuelEstimate | null>(null);
   const clear = useCallback(() => { setVehicles(null); setConsent(false); }, []), task = useRideTask(clear), { run, revision } = task;
   useEffect(() => { void run(async (signal, current) => { if (current()) { setVehicles(null); setConsent(false); } const result = await eligibleVehicles(client, accountId, signal); if (current()) setVehicles(result); }); }, [client, accountId, revision, run]);
   const vehicle = vehicles?.find(v => v.id === draft.vehicleId), blocked = task.busy || !!task.uncertain;
-  function update<K extends keyof PublishDraft>(key: K, value: PublishDraft[K]) { setDraft(previous => ({ ...previous, [key]: value })); setError(''); setConsent(false); }
+  function update<K extends keyof PublishDraft>(key: K, value: PublishDraft[K]) { setDraft(previous => ({ ...previous, [key]: value })); setError(''); setConsent(false); if (['vehicleId', 'origin', 'destination', 'seats', 'pickups'].includes(key)) setEstimate(null); }
   const check = () => publishErrors(draft, vehicle?.capacity ?? 0);
   function next() {
     const issue = step === 0 ? (!vehicle || draft.origin.trim().length < 2 || draft.destination.trim().length < 2 || draft.origin.trim().toLowerCase() === draft.destination.trim().toLowerCase() ? 'Choose your vehicle and two different public areas.' : null)
@@ -113,9 +116,11 @@ function OfferRide({ client, accountId }: Props) {
       {step === 2 && <><DateChoice value={draft.date} onChange={v => update('date', v)} disabled={blocked} /><Field surface label="Departure time (24-hour)" placeholder="08:00" value={draft.time} onChangeText={v => update('time', v)} maxLength={5} editable={!blocked} keyboardType="numbers-and-punctuation" />
         <SelectionField label="Passenger seats" value={draft.seats} onChange={v => update('seats', v)} disabled={blocked} options={Array.from({ length: vehicle?.capacity ?? 0 }, (_, i) => ({ id: String(i + 1), label: `${i + 1} ${i === 0 ? 'passenger' : 'passengers'}` }))} />
         <Field surface label="Contribution per seat (PKR)" value={draft.contribution} onChangeText={v => update('contribution', v)} keyboardType="decimal-pad" placeholder="0 for a free ride" editable={!blocked} maxLength={11} />
+        <FuelCalculator maximumOccupants={Math.min(vehicle?.capacity ?? 1, Number(draft.seats)) + 1} previous={estimate} disabled={blocked} onApply={value => { update('contribution', value.perPersonPkr.toFixed(2)); setEstimate(value); }} />
         <AppText tone="muted">Pakistan time. The driver is not counted as a passenger seat.</AppText></>}
       {step === 3 && <><RouteSummary origin={draft.origin} destination={draft.destination} departureAt={departureISO(draft.date, draft.time) ?? ''} contribution={Number(draft.contribution)} />
         <FormCard><AppText variant="label">{vehicle?.model} · {draft.seats} passenger seats</AppText>{draft.pickups.map((point, i) => <AppText key={i}>{i + 1}. {point}</AppText>)}</FormCard>
+        {estimate && <FuelAssumptions estimate={estimate} />}
         <AppText tone="muted">The contribution is agreed before booking. Payment is outside the app. Changing the route, time or price requires cancellation and a new ride.</AppText>
         <Checkbox label="I confirm the public meeting points and ride details" checked={consent} onChange={setConsent} disabled={blocked} /></>}
     </>}

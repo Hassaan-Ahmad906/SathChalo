@@ -116,3 +116,20 @@ test('backgrounding clears participant data and revoked access cannot restore st
   state.denied=true;await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});document.dispatchEvent(new Event('visibilitychange'));});
   await expect(page.getByText('Current university or driver approval is needed for this action. Check Requests for your status.',{exact:true})).toBeVisible();await expect(page.getByText('Demo Driver',{exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Review seat request',exact:true})).toHaveCount(0);await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
 });
+test('fuel estimate includes the driver, shows assumptions and keeps the published contribution editable',async({page})=>{
+  const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();
+  await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car · White',exact:true}).click();
+  await page.getByLabel('From (public area)',{exact:true}).fill('Public station');await page.getByLabel('To (public destination)',{exact:true}).fill('Demo campus');await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByLabel('Public meeting point 1',{exact:true}).fill('Public entrance');await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:/^Passenger seats:/}).click();await page.getByRole('radio',{name:'2 passengers',exact:true}).click();
+  await page.getByRole('button',{name:'Estimate fuel share',exact:true}).click();await page.getByLabel('Estimated route distance (km)',{exact:true}).fill('20');
+  await page.getByLabel('Fuel efficiency (km per litre)',{exact:true}).fill('15');await page.getByLabel('Your fuel price (PKR per litre)',{exact:true}).fill('270');
+  await page.getByRole('button',{name:/^Expected occupants, including driver:/}).click();await page.getByRole('radio',{name:'3 people',exact:true}).click();
+  await expect(page.getByText('PKR 120',{exact:true})).toBeVisible();await expect(page.getByText('Shared by 3 people, including the driver.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Use this estimate',exact:true}).click();await expect(page.getByTestId('screen-fuel-calculator')).toHaveCount(0);
+  await expect(page.getByLabel('Contribution per seat (PKR)',{exact:true})).toHaveValue('120.00');await page.getByLabel('Contribution per seat (PKR)',{exact:true}).fill('130.00');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByText('Fuel-share estimate',{exact:true})).toBeVisible();
+  await expect(page.getByText('3 expected occupants, including driver · PKR 120 suggested per person',{exact:true})).toBeVisible();
+  expect(state.calls.filter(c=>c.name==='publish_ride')).toHaveLength(0);expect(state.calls.every(c=>['get_my_driver_eligibility'].includes(c.name))).toBe(true);
+  await page.screenshot({path:'test-results/auth/fuel-estimate-review.png'});
+});
