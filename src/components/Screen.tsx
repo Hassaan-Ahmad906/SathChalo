@@ -17,9 +17,10 @@ type ScreenProps = {
   bottomNavigation?: ReactNode;
   onBack?: () => void;
   testID?: string;
+  scrollable?: boolean;
 };
 
-export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID }: ScreenProps) {
+export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID, scrollable = true }: ScreenProps) {
   const { colors: palette } = useTheme();
   const [viewportHeight, setViewportHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
@@ -35,7 +36,7 @@ export function Screen({ title, subtitle, children, footer, bottomNavigation, on
         </View>
         {subtitle && <AppText variant="caption" tone="muted">{subtitle}</AppText>}
       </View>
-      <ScrollView
+      {scrollable ? <ScrollView
         testID={testID ? `${testID}-content` : undefined}
         style={styles.scroll}
         contentContainerStyle={styles.content}
@@ -49,7 +50,7 @@ export function Screen({ title, subtitle, children, footer, bottomNavigation, on
         overScrollMode="never"
       >
         {children}
-      </ScrollView>
+      </ScrollView> : <View style={styles.scroll}>{children}</View>}
       {footer && <View style={[styles.footer, { backgroundColor: palette.canvas }]}>{footer}</View>}
       {bottomNavigation}
     </SafeAreaView>

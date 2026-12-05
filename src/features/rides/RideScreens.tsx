@@ -205,6 +205,7 @@ function Detail({ client, accountId, rideId, selectedBooking }: Props & { rideId
           <FormCard><View style={styles.row}><MapPin size={24} color={colors.brandDark} aria-hidden /><AppText variant="label">Public meeting points</AppText></View>{ride.pickupPoints.map(p => <AppText key={p.id}>{p.sequence}. {p.label}</AppText>)}</FormCard>
           <RideMapPreview client={client} accountId={accountId} rides={[ride]} />
           {ownBooking && <FormCard><Status value={ownBooking.status} /><AppText>{ride.pickupPoints.find(p => p.id === ownBooking.pickupId)?.label}</AppText><AppText>{displayPKR(ownBooking.agreedContribution)} agreed per seat</AppText>
+            <Button label="Message driver" kind="secondary" onPress={() => router.push({ pathname: '/chat/[booking]', params: { booking: ownBooking.id } })} />
             {ride.status === 'open' && (ownBooking.status === 'pending' || (ownBooking.status === 'confirmed' && Date.parse(ride.departureAt) > clock)) && <Button label="Cancel my request" kind="secondary" disabled={blocked} onPress={() => ask('cancel_booking', 'Confirm booking cancellation', ownBooking.id)} />}</FormCard>}
           {ride.role === 'driver' && ride.status === 'open' && <>{ride.bookings.filter(b => ['pending', 'confirmed'].includes(b.status)).map(b => <RequestCard key={b.id} booking={b} ride={ride} disabled={blocked} ask={ask} />)}
             <Button label="Cancel this ride" kind="secondary" disabled={blocked} onPress={() => ask('cancel_ride', 'Confirm ride cancellation')} /></>}
@@ -214,7 +215,9 @@ function Detail({ client, accountId, rideId, selectedBooking }: Props & { rideId
   </Screen>;
 }
 function RequestCard({ booking, ride, disabled, ask }: { booking: Booking; ride: RideDetail; disabled: boolean; ask: (action: Action, label: string, id: string) => void }) {
+  const router = useRouter();
   return <FormCard><AppText variant="label">{booking.displayName}</AppText><Status value={booking.status} /><AppText tone="muted">{ride.pickupPoints.find(p => p.id === booking.pickupId)?.label}</AppText>
+    <Button label="Message passenger" kind="secondary" disabled={disabled} onPress={() => router.push({ pathname: '/chat/[booking]', params: { booking: booking.id } })} />
     <AppText>{displayPKR(booking.agreedContribution)} agreed per seat</AppText>{booking.status === 'pending' && <><Button label={`Accept ${booking.displayName}`} disabled={disabled || ride.seatsRemaining === 0} onPress={() => ask('accept', 'Confirm seat acceptance', booking.id)} />
       <Button label={`Decline ${booking.displayName}`} kind="secondary" disabled={disabled} onPress={() => ask('reject', 'Confirm request decline', booking.id)} /></>}
   </FormCard>;

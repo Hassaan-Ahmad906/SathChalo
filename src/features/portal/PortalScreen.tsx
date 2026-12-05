@@ -10,6 +10,7 @@ import ShieldCheck from 'lucide-react-native/icons/shield-check';
 import Car from 'lucide-react-native/icons/car';
 import Route from 'lucide-react-native/icons/route';
 import KeyRound from 'lucide-react-native/icons/key-round';
+import MessageCircle from 'lucide-react-native/icons/message-circle';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
@@ -114,6 +115,7 @@ function PortalContent({ tab }: { tab: Tab }) {
         <View style={styles.actions}><View style={styles.action}><Button label="Find a ride" onPress={() => router.push('/rides')} /></View><View style={styles.action}><Button label="Offer a ride" onPress={() => router.push('/rides/offer')} /></View></View>
         <Button label="My trips" kind="secondary" onPress={() => router.push('/rides/trips')} />
       </View>
+      <ActionRow title="Messages" icon={MessageCircle} onPress={() => router.push('/inbox')} />
       <ActionRow title="How it works" icon={Route} onPress={() => setExpanded((value) => !value)} />
       {expanded && <View style={styles.steps}><AppText>1. Apply for student access from Requests.</AppText><AppText>2. Your university reviews your documents.</AppText><AppText>3. Find a seat or apply to drive and share your commute.</AppText></View>}
     </>}

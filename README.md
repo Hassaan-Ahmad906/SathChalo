@@ -79,3 +79,5 @@ Android public map pins: in Offer meeting points or Find preferences, enter a pu
 Ride/search public map previews are connected through separately authorized read-only RPCs, with complete text stops and honest dashed-waypoint presentation. Native live multi-pin QA awaits the owner session; see the current report for limits.
 
 Protected booking-chat backend is implemented: current participant/campus checks, deduplicated sends, unread cursors, blocks, private empty refresh hints and versioned minimal outbox. The mobile inbox/thread is the next slice; no live chat/call/FCM completion is claimed yet.
+
+Messages now opens from Home and ride booking cards. Private booking-linked text history, unread counts, reconnect recovery, block controls and read-only states are connected; live two-account delivery validation remains in progress. See docs/CURRENT_REPORT.md.
