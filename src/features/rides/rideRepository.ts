@@ -12,7 +12,7 @@ export type Trip = { rideId: string; bookingId: string | null; role: 'driver' | 
   departureAt: string; rideStatus: RideStatus; bookingStatus: BookingStatus | null; seatsRemaining: number; contribution: number };
 export type Vehicle = { id: string; type: 'car' | 'motorcycle'; model: string; color: string; capacity: number };
 export type PublishDraft = { vehicleId: string; origin: string; destination: string; date: string; time: string; seats: string; contribution: string; pickups: string[] };
-export class RideError extends Error { constructor(message: string, public uncertain = false) { super(message); } }
+export class RideError extends Error { constructor(message: string, public uncertain = false, public code?: string) { super(message); } }
 const unavailable = () => new RideError('Your trip details could not be loaded. Refresh and try again.');
 const rideStates: RideStatus[] = ['open', 'in_progress', 'completed', 'cancelled', 'expired'];
 const bookingStates: BookingStatus[] = ['pending', 'confirmed', 'rejected', 'cancelled', 'expired', 'completed', 'no_show'];
@@ -42,7 +42,7 @@ function parseDetail(v: unknown): RideDetail {
 }
 async function account(client: SupabaseClient, accountId: string, signal: AbortSignal) {
   const session = await client.auth.getSession();
-  if (signal.aborted || session.error || session.data.session?.user.id !== accountId) throw new RideError('Sign in again to continue.');
+  if (signal.aborted || session.error || session.data.session?.user.id !== accountId) throw new RideError('Sign in again to continue.', false, 'AUTH');
 }
 async function rpc(client: SupabaseClient, accountId: string, name: string, args: Record<string, unknown>, signal: AbortSignal, mutation = false): Promise<unknown> {
   await account(client, accountId, signal);
@@ -57,7 +57,7 @@ async function rpc(client: SupabaseClient, accountId: string, name: string, args
         '22023': 'Check the meeting point, departure and ride details.', '23505': 'This request already exists or changed. Refresh your trips.',
         '55000': 'This trip has changed. Refresh to see what is available.', P0001: 'This ride is full. Choose another ride or check again later.',
         '40001': 'Passenger requests changed. Refresh the trip before continuing.' };
-      throw new RideError(messages[result.error.code] ?? 'Your request could not be confirmed. Check the latest status.', mutation && !messages[result.error.code]);
+      throw new RideError(messages[result.error.code] ?? 'Your request could not be confirmed. Check the latest status.', mutation && !messages[result.error.code], result.error.code);
     }
     return result.data;
   } catch (error) { if (error instanceof RideError) throw error; throw new RideError(mutation ? 'This action may have completed. Check the latest status before trying again.' : 'Check your connection and refresh your trips.', mutation); }
@@ -90,6 +90,43 @@ export const displayPKR = (value: number) => `PKR ${value.toLocaleString('en-PK'
 export async function searchRides(client: SupabaseClient, who: string, day: string, destination: string, signal: AbortSignal) {
   const start = departureISO(day, '00:00'); if (!start) throw new RideError('Choose a valid departure date.');
   return array(await rpc(client, who, 'search_rides', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(), p_limit: 50 }, signal), 50, parseRide);
+}
+export type MatchPreferences = { pickup: string; time: string; budget: string };
+export type MatchReason = 'near_public_pickup' | 'public_waypoint_distance' | 'pickup_words_match' | 'pickup_words_overlap' | 'departure_fits' | 'within_budget' | 'neutral_rating';
+export type RideMatch = { score: number; route: number; time: number; budget: number | null; rating: number;
+  routeBasis: 'public_waypoint_distance' | 'waypoint_words' | 'coordinates_unavailable' | 'not_set'; waypointDistanceKm: number | null; reasons: MatchReason[] };
+export type MatchedRide = Ride & { match?: RideMatch };
+const matchReasons: MatchReason[] = ['near_public_pickup', 'public_waypoint_distance', 'pickup_words_match', 'pickup_words_overlap', 'departure_fits', 'within_budget', 'neutral_rating'];
+export const matchReasonText: Record<MatchReason, string> = { near_public_pickup: 'Near your chosen public pickup', public_waypoint_distance: 'Compared public pickup points',
+  pickup_words_match: 'Public pickup matches your search', pickup_words_overlap: 'Similar public pickup name', departure_fits: 'Close to your preferred time', within_budget: 'Within your preferred budget', neutral_rating: 'Ratings not yet available' };
+export function weightedMatch(route: number, time: number, budget: number | null, rating: number): number {
+  if ([route, time, rating, ...(budget === null ? [] : [budget])].some(v => !Number.isFinite(v) || v < 0 || v > 1)) throw unavailable();
+  return 100 * (0.45 * route + 0.30 * time + 0.10 * rating + (budget === null ? 0 : 0.15 * budget)) / (budget === null ? 0.85 : 1);
+}
+function parseMatch(value: unknown): RideMatch {
+  const r = record(value), factor = (v: unknown): number => { if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 1) throw unavailable(); return v; };
+  if (r.version !== 'waypoints-v1' || r.ratingBasis !== 'neutral_unavailable' || r.rating !== 0.5 || typeof r.score !== 'number' || !Number.isFinite(r.score) || r.score < 0 || r.score > 100) throw unavailable();
+  const route = factor(r.route), time = factor(r.time), budget = r.budget === null ? null : factor(r.budget);
+  if (Math.abs(weightedMatch(route, time, budget, 0.5) - r.score) > 0.06) throw unavailable();
+  const distance = r.waypointDistanceKm;
+  if (distance !== null && (typeof distance !== 'number' || !Number.isFinite(distance) || distance < 0 || distance > 20016)) throw unavailable();
+  return { score: r.score, route, time, budget, rating: 0.5,
+    routeBasis: state(r.routeBasis, ['public_waypoint_distance', 'waypoint_words', 'coordinates_unavailable', 'not_set']), waypointDistanceKm: distance as number | null,
+    reasons: array(r.reasons, 4, v => state(v, matchReasons)) };
+}
+export async function findRecommendedRides(client: SupabaseClient, who: string, day: string, destination: string, preferences: MatchPreferences, signal: AbortSignal): Promise<{ rides: MatchedRide[]; fallback: boolean }> {
+  const start = departureISO(day, '00:00'), preferred = preferences.time ? departureISO(day, preferences.time) : null;
+  if (!start || (preferences.time && !preferred) || preferences.pickup.length > 120 || /[\x00-\x1f]/.test(preferences.pickup)
+    || (preferences.budget !== '' && !/^\d{1,8}(\.\d{1,2})?$/.test(preferences.budget))) throw new RideError('Check your pickup, preferred time and budget.', false, '22023');
+  try {
+    const data = await rpc(client, who, 'recommend_rides', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(),
+      p_pickup: preferences.pickup.trim(), p_preferred_at: preferred, p_budget: preferences.budget === '' ? null : Number(preferences.budget), p_limit: 50 }, signal);
+    return { rides: array(data, 50, v => ({ ...parseRide(v), match: parseMatch(record(v).match) })), fallback: false };
+  } catch (error) {
+    if (signal.aborted || !(error instanceof RideError) || (error.code && !['PGRST202', 'PGRST204', '57014', 'XX000'].includes(error.code))) throw error;
+    // Read-only availability fallback. Both RPCs independently recheck eligibility.
+    return { rides: await searchRides(client, who, day, destination, signal), fallback: true };
+  }
 }
 export async function getRide(client: SupabaseClient, who: string, id: string, signal: AbortSignal) {
   if (!isUuid(id)) throw unavailable(); const result = parseDetail(await rpc(client, who, 'get_ride', { p_ride_id: id }, signal)); if (result.id !== id) throw unavailable(); return result;

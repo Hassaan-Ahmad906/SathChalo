@@ -71,3 +71,5 @@ Use Home > Find a ride / Offer a ride / My trips. A native synthetic driver ride
 Offer a ride includes Estimate fuel share: enter distance, efficiency, fuel price and expected occupants including the driver. The result is an editable estimate, not a live fuel-price/route service or payment. The calculator needs no additional API or setup.
 
 Eligible ride recommendation RPC is implemented/applied with deterministic factors and privacy-whitelisted explanations; mobile integration is next. Full backend 163/163, unit 40/40; no safety-score claim.
+
+Find a ride supports optional public pickup/time/budget recommendations with explanations and a departure-list availability fallback. Unit 42/42; see TEST_REPORT for browser/native evidence and open map/media work.

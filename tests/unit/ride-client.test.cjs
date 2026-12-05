@@ -60,3 +60,31 @@ test('documented HTTP 500 rollback codes permit refresh, while a gateway error r
     assert.equal(calls,1);
   }
 });
+
+
+test('real client validates actual SQL ranking and excludes private metadata',async()=>{
+  const draft={vehicleId:t.car,origin:'Synthetic matching station',destination:'Synthetic matching campus',date:api.pakistanDate(Date.now()+86400000),time:'15:30',seats:'2',contribution:'120',pickups:['Synthetic matching public entrance']};
+  await api.publishRide(client(t.driver),t.driver,id(850),draft,3,signal());
+  const result=await api.findRecommendedRides(client(t.alice),t.alice,draft.date,draft.destination,{pickup:draft.pickups[0],time:'15:30',budget:'150'},signal());
+  assert.equal(result.fallback,false);assert.equal(result.rides.length,1);assert.equal(result.rides[0].match.score,95);assert.equal(result.rides[0].match.rating,.5);
+  assert.ok(!/latitude|longitude|email|driverId|plate/.test(JSON.stringify(result)));
+  assert.ok(Math.abs(api.weightedMatch(.9,.8,1,.8)-87.5)<1e-9);
+  assert.ok(Math.abs(api.weightedMatch(1,1,null,.5)-100*.8/.85)<1e-9);
+});
+
+test('recommendation availability falls back once, while denial, invalid input, account mismatch and abort do not',async()=>{
+  const prefs={pickup:'Public library entrance',time:'08:00',budget:'150'};
+  const ride={id:t.ride,origin:'Public library',destination:'Campus gate',departureAt:'2090-01-02T03:00:00Z',seatsRemaining:1,contribution:125,
+    driverName:'Demo Driver',vehicle:{type:'car',model:'Demo Car',color:'White'},pickupPoints:[{id:t.pickup,label:'Public library entrance',sequence:1}]};
+  for(const [code,status,fallback]of [['PGRST202',404,true],['42501',403,false],['22023',400,false],['XX000',503,true]]){
+    const calls=[];const stub={auth:{getSession:async()=>({data:{session:{user:{id:t.alice}}}})},rpc:(name)=>({abortSignal:async()=>{calls.push(name);return name==='search_rides'?{data:[ride],error:null,status:200}:{data:null,error:{code,message:'PRIVATE SQL DETAIL'},status};}})};
+    if(fallback){const result=await api.findRecommendedRides(stub,t.alice,'02/01/2090','Campus',prefs,signal());assert.equal(result.fallback,true);assert.equal(result.rides[0].match,undefined);assert.deepEqual(calls,['recommend_rides','search_rides']);}
+    else{await assert.rejects(api.findRecommendedRides(stub,t.alice,'02/01/2090','Campus',prefs,signal()));assert.deepEqual(calls,['recommend_rides']);}
+  }
+  let calls=0;const wrong={auth:{getSession:async()=>({data:{session:{user:{id:t.bob}}}})},rpc:()=>{calls++;throw Error('Unexpected');}};
+  await assert.rejects(api.findRecommendedRides(wrong,t.alice,'02/01/2090','Campus',prefs,signal()));
+  await assert.rejects(api.findRecommendedRides(wrong,t.alice,'02/01/2090','Campus',{...prefs,budget:'1.001'},signal()));
+  const controller=new AbortController();controller.abort();await assert.rejects(api.findRecommendedRides(wrong,t.alice,'02/01/2090','Campus',prefs,controller.signal));assert.equal(calls,0);
+  const malformed={auth:{getSession:async()=>({data:{session:{user:{id:t.alice}}}})},rpc:name=>({abortSignal:async()=>({data:name==='search_rides'?[ride]:[{...ride,match:{score:999,privateContact:'MUST NOT APPEAR'}}],error:null,status:200})})};
+  const safe=await api.findRecommendedRides(malformed,t.alice,'02/01/2090','Campus',prefs,signal());assert.equal(safe.fallback,true);assert.ok(!JSON.stringify(safe).includes('MUST NOT APPEAR'));
+});

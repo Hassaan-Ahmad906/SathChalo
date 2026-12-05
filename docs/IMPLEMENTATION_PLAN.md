@@ -114,3 +114,5 @@ RIDE-01: approved mobile publication/discovery/pickup/request/driver decisions/t
 AI-04: D12 fuel calculator implemented with explicit editable assumptions, driver-inclusive occupancy and exact cent rounding. Unit 40/40, browser and native no-submission checks and static checks pass. No migration/provider/dependency. Next: eligible server-side ranking, then native maps when Free key is securely configured.
 
 AI-01A backend completed/applied: eligibility-before-ranking, deterministic explanations and ordinary-list compatibility. Next AI-01B mobile preferences/explanations, then native Free MapTiler rendering/manual public pins with graceful failure.
+
+AI-01B mobile preferences, reasons and availability fallback implemented; validation is recorded in TEST_REPORT. Next native MapLibre Free rendering and explicit public pin selection; preserve manual landmarks on failure.
