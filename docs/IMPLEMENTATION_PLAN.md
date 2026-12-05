@@ -2,15 +2,28 @@
 
 Baseline date: 30 November 2026 (Asia/Karachi). UI V1.0 is approved. This is the 14-day execution roadmap, not a claim of completed implementation. Schedule changes must be recorded rather than silently moving acceptance gates.
 
+Update on 1 December: the user has roughly ten days remaining. [SCOPE_UPDATES.md](SCOPE_UPDATES.md) adds Pakistan-wide institution targeting, dark/system appearance and centered caller identity. Use the existing Figma spacing; compact implementation overrides are superseded. Working plan: days 1–2 native/auth; 3–4 verification/schema/RLS; 5–6 rides/maps/atomic seats; 7–8 communication, matching and minimum staff/feedback with feature freeze; 9–10 security/integration regression, APK and synthetic demo. Dependencies and actual results determine readiness; do not claim this schedule is a delivery guarantee.
+
 ## First milestone: repository and native feasibility
 
 | Task | Acceptance criteria | Current state |
 | --- | --- | --- |
-| BASE-01: approved baseline | Approval, source specification, architecture, setup, decisions and test evidence are reviewable; local checks pass; commit is pushed | Prepared locally; review/remote pending |
-| GIT-01: repository | Correct remote and branch agreed; remote history inspected; normal authenticated push succeeds | Awaiting URL or authorization to create private repo |
-| ENV-01: Android toolchain | Compatible JDK, Android Studio/SDK and adb available; at least one device/emulator recognized | Missing in inspected standard locations |
-| APP-01: Expo workspace | Compatible versions locked; TypeScript/lint/Expo checks pass; approved welcome screen runs in local Android development build | Not started |
-| SPIKE-01: Auth | Synthetic Google sign-in or provisioned fallback, secure session and sign-out verified | Not started; request Supabase/OAuth configuration at this task |
+| BASE-01: approved baseline | Approval, source specification, architecture, setup, decisions and test evidence are reviewable; local checks pass; commit is pushed | Complete: 254408e pushed and remote SHA verified |
+| GIT-01: repository | Correct remote and branch agreed; remote history inspected; normal authenticated push succeeds | Complete: Hassaan-Ahmad906/SathChalo; owner made it public 4 December, credential audit passed. develop/main policy retained. |
+| ENV-01: Android toolchain | Compatible JDK, Android Studio/SDK and adb available; at least one device/emulator recognized | ENV-01b/c passed. Reproducible Windows APK build and Android 37 emulator launch verified. |
+| ENV-01a: native configuration | Backup disabled, legacy storage permissions removed, approved appearance applied through reproducible Expo config | Generated manifest/resources verified; TypeScript/lint and Doctor 20/20 pass |
+| UI-02: compact layouts | Entry screens fit a short phone; necessary scrolling remains accessible with visible actions | Complete: 337ce8e pushed; seven browser checks pass; Figma guidance updated |
+| UI-04: visual refinement | Icon appearance control, centered 48 px targets, concise copy, form surfaces, hidden indicators with usable scrolling, padded app mark | Complete implementation/review; all 15 distinct UI scenarios, auth 4/4 and unit 4/4 pass; commit/push before handoff |
+| UI-05: home after sign-in | Home for all authenticated account states, voluntary applications in Requests, secondary Account support, unchanged protected authorization | User-authorized 4 December amendment implemented in eight editable Figma frames and native/web routes; full auth/portal regression 41/41, native three-tab navigation and Android JS export pass. |
+| DRIVER-01: mobile driver application | Approved D01-D07, private licence/vehicle evidence, consent, pending/rejected/approved status and safe uncertain-outcome recovery | Implemented; driver browser 8/8, unit 25/25, related portal/student regression, static checks and Android export pass. Native synthetic request is pending with four private objects; no approval granted. |
+| STAFF-03: driver review client | Assigned TOTP reviewer can inspect audited private driver evidence, confirm classes/capacity and record an explicit approval/resubmission | Implemented; unit 31/31, 26-case staff regression plus focused revocation pass, static/export checks and native queue/application/document/expiry checks pass. Live driver approval/rejection remains untested; synthetic application is pending. |
+| APP-01: Expo workspace | Compatible versions locked; TypeScript/lint/Expo checks pass; approved welcome screen runs in local Android development build | Welcome and sign-in run in the Android 37 emulator. Physical-phone testing remains open. |
+| SPIKE-01: Auth | Synthetic Google sign-in or provisioned fallback, secure session and sign-out verified | Contract/browser checks pass and synthetic provisioned sign-in reached Account support on the emulator against the configured project. Native password change, session restoration and Google integration remain open. |
+| DB-01: Profile foundation | Active campus directory, owner-only drafts, protected approval fields, staff assignments and audit table | Migration applied to development Supabase; local policy and hosted metadata checks pass. |
+| DB-02: Private student submission | Private evidence and identity records, owner-only status, complete-evidence transaction and idempotent audit | Backend and mobile onboarding implemented; hosted configuration passes. Native gallery/preview/denial exercised; live submission failure and successful cleanup remain unresolved. |
+| VER-01a: Confidential identity helper | Require consent, normalize identifiers, bind ciphertext to its owner, use separate digest key | Local crypto tests pass; helper is deployed inside the authenticated submission endpoint. Hosted full-upload result remains unverified. |
+| VER-02a: Staff decision API | Verified TOTP AAL2, server-derived reviewer identity, restricted campus transaction, strict decisions and safe errors | Implemented/deployed; backend 45/45, handler Node/Deno 7/7 and seven hosted public checks pass. Staff UI/viewer and live MFA/decision tests remain open. |
+| STAFF-01: Staff authenticator | Active assignment entry, private TOTP setup/challenge, incomplete setup handling and current assignments | Implemented; full browser suite 20/20 and static checks pass. Live MFA waits for reviewer UID/campus confirmation; private queue/viewer/decision UI remain next. |
 | SPIKE-02: Maps | Attributed MapTiler map and manual public pin; readable list fallback; routing entitlement documented | Not started; request restricted MapTiler key at this task |
 | SPIKE-03: Media | Server-issued room token; two physical devices accept and connect foreground media; results recorded | Not started; request LiveKit configuration when required |
 | SPIKE-04: Notifications | In-app delivery plus FCM token registration and measured delivery, or explicit push blocker | Not started; Firebase configuration requested when required |
@@ -43,3 +56,65 @@ No artificial commit splitting, fabricated authors/dates, force-pushes or teamma
 ## Deferred scope
 
 Saved preferences and personalization are stretch. Recurring rides, demand prediction, background/lock-screen calls, live tracking, payments, iOS and separate staff web dashboards are future work. User profile-photo uploads are not part of the approved baseline.
+
+VER-01b: upload admission and cleanup authorization completed locally; 17 SQL/crypto tests pass. Hosted migration deployment, HTTP upload and onboarding remain open.
+
+VER-01c: authenticated evidence HTTP endpoint completed locally with bounded image validation, encrypted identity and safe Storage cleanup. Node 27/27; Deno image/HTTP 10/10; app/server static checks pass. Development Supabase setup guide prepared at the user's request. Next: hosted deployment/validation, mobile profile/evidence onboarding, scoped MFA staff review and retention/reconciliation before pilot use.
+
+APP-02a: basic mobile student profile drafts implemented with scoped university/campus selection and read-only review states. Nine distinct auth/profile scenarios pass across main/focused runs; see TEST_REPORT for corrections and evidence. Hosted persistence and Android profile interaction remain unverified. Next: private identity/address/evidence steps, then authorized staff review; retain the existing security/ride gates.
+
+VER-01d: hosted public catalog/auth boundaries verified; address/accuracy declarations enforced and deployed through existing CLI login. Private onboarding and authenticated app upload remain active work.
+
+APP-02b: private identity/address/evidence/consent and pending/rejected mobile flows implemented. Full browser regression 14/14, focused return/viewport assertions, backend 27/27, unit 6/6 and static checks pass. Updated native APK compiled, signature verified, installed and launched. Live native upload/cleanup awaits the user's local sign-in. Hosted metadata checks pass without API key retrieval. Next: native integration, then scoped MFA staff verification and the ride lifecycle; retention/reconciliation remain release gates.
+
+DB-03: scoped atomic approval/rejection transaction implemented, tested and applied to development Supabase. Backend 37/37 and five hosted review metadata flags passed. No reviewer role or student decision created. Next: verified-MFA staff endpoint, private viewer and staff screens; keep native synthetic sign-in/upload integration pending until the user enters credentials locally.
+
+
+STAFF-02: separate confirmed synthetic reviewer provisioned with the owner's authorized campus-only university-admin assignment, 14-day expiry and audit. No self-review/global role or student decision. Live TOTP setup remains a private user action in the installed app.
+
+VER-02b: private queue/application/document endpoint implemented and deployed. Online/signed TOTP and audited SQL authorize every read; server-only decryption, canonical no-store binary previews and bounded display leases are enforced. Backend 60/60, focused Deno 20/20, Edge static checks and nine hosted public checks passed. Next: approved queue/private-viewer/decision mobile UI and live reviewer integration, then driver/vehicle verification and rides. Retention/reconciliation remain open.
+
+
+STAFF-03: implemented approved student queue, private application/document inspection, six-check approval with explicit validity/confirmation, actionable rejection/resubmission, saved/uncertain/empty/denied/expiry states. Signed server authorization remains authoritative; private client data is erased on lifecycle/expiry/denial. Native-compatible memory encoding adds no dependency. Live reviewer MFA/decision integration remains a private user test; proceed next with separate driver/vehicle verification and then ride lifecycle/atomic seats. No driver or ride permission is implied by this UI milestone.
+
+
+DB-05: owner-only driver/vehicle metadata drafts, protected save RPCs, edit invalidation and current eligibility guard implemented/applied. Backend 72/72; six hosted metadata flags passed. No privileged approval path, licence-number/plate exposure or driver UI was added. Next: encrypted private driver/vehicle evidence, upload admission, scoped review and mobile flows, then rides with transaction locks and atomic seats. Live reviewer enrollment remains a private user test alongside independent development.
+
+
+VER-03a: server-only private driver-detail normalization and account/vehicle/application-bound AES-GCM helper implemented; five Node and five Deno cases pass. Uses existing server encryption configuration, with no new credential/dependency. Next: private driver application/evidence/admission schema, trusted upload handler, scoped reviewer transaction/viewer and approved mobile screens. Do not expose licence numbers/plates in public vehicle metadata or mistake crypto tests for live driver verification.
+
+
+DB-06: private driver request/details/documents, bounded admission, immutable metadata snapshot, atomic four-file finalization and safe abort implemented/applied. Backend 85/85; six hosted private-driver flags pass. Next: normal-Auth HTTP multipart handler with byte validation/metadata stripping and encryption; then campus/TOTP driver review and D01-D07 UI. No new provider credential is needed for this layer. Rides/atomic seats and remaining communication still follow verification.
+
+
+VER-03b: authenticated bounded four-document driver upload, admitted snapshot matching, private encryption, real image validation/stripping and safe abort cleanup implemented/deployed. Backend 92/92, Deno 19/19, Edge checks/lint and eleven hosted public checks pass. Student handler regression passes after shared multipart extraction. No native source/dependency changed. Next: campus/TOTP driver review transaction and private viewer/decisions, then D01-D07 UI and live integration; rides and atomic seats still follow.
+
+
+DB-07: campus/MFA-scoped atomic driver decision transaction implemented/applied. Eight new scenarios, full backend 100/100 and five hosted RLS/grant flags pass. Approval requires all manual checks, complete actual evidence, valid licence and non-inflated reviewed capacity/category; rejection preserves passenger approval. Next: audited driver private reads and signed-MFA HTTP review API, then approved driver screens and synthetic live integration. Keep hosted retention/reconciliation and all remaining ride/communication gates open.
+
+
+INT-01: corrected real student decision serialization, documented TOTP claim handling and native preview clock skew; added cross-boundary/skew tests and verified live native reviewer reads/expiry without approving a student. Backend 101/101, unit 20/20, server 15/15, hosted eleven checks and browser evidence are in TEST_REPORT. Current status/report now separate live reads from untested live decisions. Resume the driver private-viewer/signed-MFA decision API, then driver UI and ride/booking lifecycle.
+
+
+DB-08: audited private driver queue/application/document RPCs implemented/applied, with protected helpers and matching pending scope. Full backend 107/107; four hosted flags passed. Next: signed-TOTP driver viewer/decision endpoints, D01-D07 onboarding and staff driver review UI, then ride/atomic-seat work. Retain the live student decision and physical-phone tests as open items.
+
+
+VER-04: signed-TOTP driver queue/private viewer/decision endpoint implemented/deployed. Backend 115/115, unit 20/20, focused Deno 16/16, Edge static checks and thirteen hosted public checks pass. SQL remains authoritative for private scope and atomic eligibility decisions. Next: approved mobile driver onboarding and reviewer screens plus real synthetic driver integration, then rides/transactional seats; remaining maps/media/notifications and release gates stay open.
+
+FIX-06: student/driver preview expiry now pauses inline and preserves non-sensitive review choices, with explicit reauthorization and server-revision reset. Relevant Node/Deno, unit/browser, static, hosted public-boundary and Android export checks pass; live native results are in TEST_REPORT. Next coherent task: protected ride publication/public-landmark pickup points and campus-only eligible discovery, followed by atomic booking/lifecycle and approved mobile ride screens.
+
+DB-09: protected publication and campus-only eligible list discovery implemented, locally tested (backend 130/130) and applied to development. Six hosted metadata flags and four anonymous denial checks pass. Publication retries are idempotent, immutable terms use fixed PKR, and public landmark points support a no-routing fallback. This is a backend-only slice; atomic booking/lifecycle/outbox plus true concurrent acceptance tests and mobile screens remain. FIX-06 is pushed as 35be252. Next: request/accept/reject/cancel booking with locked seats, then trip transitions and approved ride screens.
+
+DB-10: request/accept/reject/cancel booking RPCs, exact-retry receipts, immutable agreed PKR, composite pickup/self/active uniqueness constraints and transactional owner notifications/private outbox implemented/applied. Full backend 146/146; seven real PostgreSQL races with observed independent-connection blocking pass; eight hosted metadata flags, ten anonymous denials and static checks pass. No live booking or UI integration claimed. Next: ride lifecycle/cancel-all, scoped reconciliation reads and approved mobile ride/booking/trip screens, then maps/matching and private communication.
+
+DB-11: driver trip cancel/start/complete, atomic participant transitions, timestamp constraints, per-event notification deduplication and bounded participant/detail/history/operation reconciliation implemented. Backend 155/155, twelve real PostgreSQL races and static checks pass. Development deployment checks are in TEST_REPORT. Next: approved mobile ride publication/discovery and booking/trip integration; no unimplemented map/media/push is presented as working.
+
+RIDE-01: approved mobile publication/discovery/pickup/request/driver decisions/trip lifecycle and history connected. Unit 37/37, final ride browser 10/10, related portal 11/11 and affected pickup/recovery/layout checks pass. Native read navigation and one real synthetic driver publication/cancellation pass with aggregate audit evidence; no open test ride remains. Final navigation/static/export evidence is in TEST_REPORT. Next: map integration/free setup when required, deterministic ranking/contribution estimate, private communication/notification delivery and remaining feedback/staff/release gates.
+
+AI-04: D12 fuel calculator implemented with explicit editable assumptions, driver-inclusive occupancy and exact cent rounding. Unit 40/40, browser and native no-submission checks and static checks pass. No migration/provider/dependency. Next: eligible server-side ranking, then native maps when Free key is securely configured.
+
+AI-01A backend completed/applied: eligibility-before-ranking, deterministic explanations and ordinary-list compatibility. Next AI-01B mobile preferences/explanations, then native Free MapTiler rendering/manual public pins with graceful failure.
+
+AI-01B mobile preferences, reasons and availability fallback implemented; validation is recorded in TEST_REPORT. Next native MapLibre Free rendering and explicit public pin selection; preserve manual landmarks on failure.
+
+MAP-01 complete: native Free public pin selection/search and coordinate matching/publication, ordinary web/no-map fallback, attribution, compatible APK and transformer/native-build fixes. See TEST_REPORT for actual native checks and failures corrected. Next MAP-02 authorized ride/search previews and waypoint presentation, then protected communication/dispatch; no routing entitlement or release readiness claim.

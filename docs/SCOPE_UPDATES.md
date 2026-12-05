@@ -1,0 +1,25 @@
+# Approved scope updates
+
+Recorded 1 December 2026 (Asia/Karachi). These explicit user instructions amend V4 where they differ; the original source documents remain preserved.
+
+- **Universities:** SathChalo targets university students across Pakistan. PUCIT is the project team's institution and a sample context, not a hardcoded eligibility rule. University/campus identity must be represented as data, with separate authorized reviewers and isolation at the correct university/campus boundary. Selecting an institution never grants student or staff approval. Public national targeting is not a claim that every institution is already onboarded or officially endorses the service. The synthetic pilot remains capped at 30 accounts, 50 rides and 100 bookings.
+- **Appearance:** Light, Dark and Use device setting are required. Reuse semantic colors and preserve text/control contrast. Keep theme choice separate from authentication or identity information.
+- **Spacing:** The existing Figma screen spacing is the reference. The user clarified that the implemented app became too compact. Preserve 16 px section gaps, 24 px page margins, readable labels and at least 48 px touch targets. The later UI review explicitly requests hidden scrollbar indicators; keep necessary touch/keyboard scrolling rather than squeezing or clipping content.
+- **Visual refinement:** Use centered icon controls for familiar actions such as appearance, with accessible names. Remove redundant instructions, group related inputs, reveal password-change fields only after sign-in, and use restrained surface shadows. Keep imagery proportional, upright and uncropped, including the browser/app mark. Retain useful navigation labels and essential verification/error guidance.
+- **Calls:** Center caller avatar/photo, name and call status. Support an image when a suitable profile image is supplied and initials when unavailable; never use verification evidence as a caller image. This instruction does not add a profile-photo upload workflow. Calling still requires the server authorization, participant acceptance, revocation and five-minute controls in V4.
+- **Google button:** Use official Google artwork and current button branding. A correct button appearance does not establish configured Google OAuth.
+- **Time:** The user reports roughly one and a half weeks remaining. Use a working ten-day plan; freeze features early enough to reserve the final two days for integration/security regression and APK/demo preparation. Keep all mandatory security and booking safeguards; no paid services or unapproved stretch features.
+
+Working priority order: native feasibility and authentication; database/RLS and private verification; ride lifecycle and atomic seats; maps/list fallback and matching; scoped chat/calls/notifications; ratings and minimum staff flows; regression and APK. Time-box provider setup and record actual blockers rather than marking an untested capability complete.
+
+## 4 December: home after sign-in
+
+The user explicitly requested replacing verification-first navigation with a simple signed-in portal. This is an authorized amendment to the approved design: account authentication opens Home for new, pending, approved and restricted accounts. Home, Requests and Account are the primary destinations. Applications and review status belong under Requests; password changes and support belong under Account. Approved students should not be asked to apply again. Use plain language, restrained contrasting surfaces, readable type and comfortable spacing.
+
+Portal access grants no ride, driver, messaging or staff privilege. Retain current verification validity, tenant isolation, private evidence, signed staff MFA and server authorization. Protected actions remain unavailable until eligible and implemented. Do not present unfinished ride/driver interfaces as working, invent activity or automatically approve a test student. This amendment does not enable public signup, configure Google OAuth or change staff-provisioned account creation.
+
+The editable Figma amendment is [section 09](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=81-4159); the existing full ride design remains the future implementation reference.
+
+## 5 December: preserve review progress
+
+The owner requests that expiry must not replace student/driver review with a private-review page and discard their work. Preserve the review stage and non-sensitive choices in memory, while clearing private fields/images at the existing boundary. Explicit resume must reauthorize; changed evidence resets checks, and uncertain decisions require reconciliation. This is a behavior fix using existing components, not a security relaxation.

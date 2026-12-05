@@ -1,0 +1,168 @@
+import { expect,test,type Page } from '@playwright/test';
+import { corsHeaders,mockProvider,signIn } from '../support/auth-provider';
+test.setTimeout(60000);
+const rideId='00000000-0000-4000-8000-000000000041',vehicleId='00000000-0000-4000-8000-000000000031',pickupId='00000000-0000-4000-8000-000000000051',bookingId='00000000-0000-4000-8000-000000000061';
+async function provider(page:Page,role:'driver'|'visitor'='visitor'){
+  const state={role:role as 'driver'|'visitor'|'passenger',status:'open',bookingStatus:role==='driver'?'pending':'',remaining:1,lost:false,denied:false,recommendationsUnavailable:false,empty:false,eligible:true,operation:'',calls:[] as {name:string;args:Record<string,unknown>}[]};
+  let summary={id:rideId,origin:'Public library',destination:'Demo campus gate',departureAt:'2090-01-02T06:00:00.000Z',seatsRemaining:1,contribution:125.5,
+    driverName:'Demo Driver',vehicle:{type:'car',model:'Demo Car',color:'White'},pickupPoints:[{id:pickupId,label:'Public library entrance',sequence:1}]};
+  await mockProvider(page,{},async route=>{
+    const url=new URL(route.request().url()),name=url.pathname.split('/').at(-1)!;const reply=(json:unknown,status=200)=>route.fulfill({headers:corsHeaders,json,status});
+    if(name==='profiles')return reply([{full_name:'Demo Student',verification_status:'verified',verification_valid_until:'2099-01-01T00:00:00Z'}]);
+    if(name==='staff_assignments')return reply([]);
+    if(name==='vehicles')return reply(state.eligible?[{id:vehicleId,vehicle_type:'car',model:'Demo Car',color:'White',passenger_capacity:2}]:[]);
+    const args=route.request().postDataJSON() as Record<string,unknown>;state.calls.push({name,args});
+    if(state.denied)return reply({code:'42501',message:'PRIVATE SQL DETAIL'},403);
+    if(name==='get_my_driver_eligibility')return reply(true);
+    if(name==='recommend_rides')return state.recommendationsUnavailable?reply({code:'PGRST202',message:'PRIVATE SQL DETAIL'},404):reply(state.empty?[]:[{...summary,match:{version:'waypoints-v1',score:95,route:1,time:1,budget:1,rating:.5,ratingBasis:'neutral_unavailable',routeBasis:'waypoint_words',waypointDistanceKm:null,reasons:['pickup_words_match','departure_fits','within_budget','neutral_rating']}}]);
+    if(name==='search_rides')return reply(state.empty?[]:[{...summary,seatsRemaining:state.remaining}]);
+    if(name==='get_ride')return reply({...summary,seatsRemaining:state.remaining,seatsTotal:1,role:state.role,status:state.status,
+      startedAt:state.status==='in_progress'||state.status==='completed'?'2090-01-02T06:00:00Z':null,completedAt:state.status==='completed'?'2090-01-02T07:00:00Z':null,
+      bookings:state.bookingStatus?[{id:bookingId,status:state.bookingStatus,pickupId,agreedContribution:125.5,displayName:state.role==='driver'?'Demo Passenger':'Student'}]:[]});
+    if(name==='list_my_trips'){
+      const history=!['pending','confirmed',''].includes(state.bookingStatus)||['completed','cancelled'].includes(state.status);
+      return reply(Boolean(args.p_history)!==history||state.empty?[]:[{rideId,bookingId:state.role==='driver'?null:bookingId,role:state.role==='driver'?'driver':'passenger',origin:summary.origin,destination:summary.destination,
+        departureAt:summary.departureAt,rideStatus:state.status,bookingStatus:state.role==='driver'?null:state.bookingStatus||'pending',seatsRemaining:state.remaining,contribution:125.5}]);
+    }
+    if(name==='resolve_ride_operation')return reply(state.operation?{operationId:args.p_operation_id,kind:args.p_kind,rideId,status:state.bookingStatus,bookingId}:null);
+    state.operation=String(args.p_operation_id);expect(state.operation).toMatch(/^[0-9a-f-]{36}$/);
+    if(name==='publish_ride'){
+      summary={...summary,origin:String(args.p_origin),destination:String(args.p_destination),departureAt:String(args.p_departure_at)};state.role='driver';state.bookingStatus='';return reply(rideId);
+    }
+    if(name==='request_booking'){expect(args.p_pickup_id).toBe(pickupId);state.role='passenger';state.bookingStatus='pending';if(state.lost)return reply({code:'XX000',message:'PRIVATE SQL DETAIL'},503);}
+    else if(name==='accept_booking'){state.bookingStatus='confirmed';state.remaining=0;}
+    else if(name==='reject_booking')state.bookingStatus='rejected';
+    else if(name==='cancel_booking'){state.bookingStatus='cancelled';state.remaining=1;}
+    else if(name==='start_ride')state.status='in_progress';
+    else if(name==='complete_ride'){state.status='completed';state.bookingStatus='completed';}
+    else if(name==='cancel_ride'){state.status='cancelled';state.bookingStatus='cancelled';state.remaining=1;}
+    else throw Error(`Unexpected RPC ${name}`);
+    return reply({operationId:args.p_operation_id,rideId,...(name.endsWith('_booking')?{bookingId,status:state.bookingStatus}:{status:state.status})});
+  });return state;
+}
+async function openRide(page:Page){await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'View ride from Public library',exact:true}).click();await expect(page.getByText('Demo Driver',{exact:true})).toBeVisible();}
+async function acknowledge(page:Page){await page.getByRole('checkbox').check();}
+
+test('student searches real-shaped results, confirms a public pickup, requests one seat and cancels it',async({page})=>{
+  const state=await provider(page);await signIn(page);await openRide(page);
+  await page.getByRole('button',{name:'Choose public pickup',exact:true}).click();await page.getByRole('button',{name:'Public pickup: Choose',exact:true}).click();await page.getByRole('radio',{name:'Public library entrance',exact:true}).click();
+  await page.getByRole('button',{name:'Review seat request',exact:true}).click();await acknowledge(page);
+  await page.getByRole('button',{name:'Send seat request',exact:true}).dblclick();await expect(page.getByText('Awaiting driver',{exact:true}).first()).toBeVisible();
+  expect(state.calls.filter(c=>c.name==='request_booking')).toHaveLength(1);
+  await page.getByRole('button',{name:'Cancel my request',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm booking cancellation',exact:true}).click();
+  await expect(page.getByText('Cancelled',{exact:true}).first()).toBeVisible();expect(state.calls.filter(c=>c.name==='cancel_booking')).toHaveLength(1);
+});
+test('driver confirms a request, starts safely and completes the trip without double actions',async({page})=>{
+  const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();
+  await page.getByRole('button',{name:'Accept Demo Passenger',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm seat acceptance',exact:true}).click();
+  await expect(page.getByText('Seat confirmed',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Start trip',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm trip start',exact:true}).click();
+  await expect(page.getByText('Focus on the road',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Complete trip',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm trip completion',exact:true}).click();
+  await expect(page.getByText('Completed',{exact:true})).toBeVisible();for(const name of ['accept_booking','start_ride','complete_ride'])expect(state.calls.filter(c=>c.name===name)).toHaveLength(1);
+});
+test('unknown seat-request outcome exposes no SQL detail and reconciles without repeating the mutation',async({page})=>{
+  const state=await provider(page);state.lost=true;await signIn(page);await openRide(page);
+  await page.getByRole('button',{name:'Choose public pickup',exact:true}).click();await page.getByRole('button',{name:'Public pickup: Choose',exact:true}).click();await page.getByRole('radio',{name:'Public library entrance',exact:true}).click();await page.getByRole('button',{name:'Review seat request',exact:true}).click();await acknowledge(page);
+  await page.getByRole('button',{name:'Send seat request',exact:true}).click();await expect(page.getByRole('button',{name:'Check latest status',exact:true})).toBeVisible();
+  await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);await page.getByRole('button',{name:'Check latest status',exact:true}).click();
+  await expect(page.getByText('Awaiting driver',{exact:true}).first()).toBeVisible();expect(state.calls.filter(c=>c.name==='request_booking')).toHaveLength(1);expect(state.calls.filter(c=>c.name==='resolve_ride_operation')).toHaveLength(1);
+});
+test('driver publishes a public-landmark ride with a bounded approved vehicle and explicit consent',async({page})=>{
+  const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();
+  await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car · White',exact:true}).click();
+  await page.getByLabel('From (public area)',{exact:true}).fill('Public station');await page.getByLabel('To (public destination)',{exact:true}).fill('Demo campus');await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station public entrance');await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByLabel('Date (DD/MM/YYYY)',{exact:true}).fill('02/01/2090');await page.getByLabel('Departure time (24-hour)',{exact:true}).fill('08:00');await page.getByLabel('Contribution per seat (PKR)',{exact:true}).fill('100.50');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByRole('button',{name:'Publish ride',exact:true})).toBeDisabled();await acknowledge(page);await page.getByRole('button',{name:'Publish ride',exact:true}).click();
+  await expect(page.getByTestId('screen-ride-detail')).toBeVisible();await expect(page.getByText('Public station → Demo campus',{exact:true})).toBeVisible();
+  const sent=state.calls.filter(c=>c.name==='publish_ride');expect(sent).toHaveLength(1);expect(sent[0]!.args).toMatchObject({p_vehicle_id:vehicleId,p_contribution:100.5,p_seats:1,p_pickups:[{label:'Station public entrance'}]});
+  expect(Object.keys(sent[0]!.args).sort()).toEqual(['p_operation_id','p_vehicle_id','p_origin','p_destination','p_departure_at','p_seats','p_contribution','p_pickups'].sort());
+});
+test('no approved vehicle guides to an application; revoked detail never reveals participants',async({page})=>{
+  const state=await provider(page);state.eligible=false;await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();
+  await expect(page.getByRole('button',{name:'View driver application',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Publish ride',exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Go back',exact:true}).click();state.denied=true;await page.getByRole('button',{name:'My trips',exact:true}).click();
+  await expect(page.getByText('Current university or driver approval is needed for this action. Check Requests for your status.',{exact:true})).toBeVisible();await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
+});
+test('narrow dark ride details retain readable spacing, hidden indicators and reachable actions',async({page})=>{
+  await page.setViewportSize({width:320,height:640});await provider(page);await signIn(page);await openRide(page);
+  await page.getByRole('button',{name:'Appearance',exact:true}).click();await page.getByRole('radio',{name:'Dark',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Done',exact:true})).toHaveCount(0);
+  await expect(page.getByTestId('screen-ride-detail')).toHaveCSS('background-color','rgb(12, 28, 24)');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await expect(page.getByRole('button',{name:'Choose public pickup',exact:true})).toBeInViewport({ratio:1});
+  expect((await page.getByRole('button',{name:'Choose public pickup',exact:true}).boundingBox())!.height).toBeGreaterThanOrEqual(48);
+  await page.screenshot({path:'test-results/auth/ride-detail-dark.png'});
+});
+test('ride entry deep links stay behind account authentication',async({page})=>{
+  await mockProvider(page);for(const path of ['/rides','/rides/offer','/rides/trips',`/rides/${rideId}`]){await page.goto(path);await expect(page).toHaveURL('/sign-in');}
+});
+test('driver decline and cancel-all actions reconcile into trip history',async({page})=>{
+  const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();
+  await page.getByRole('button',{name:'Decline Demo Passenger',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm request decline',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Decline Demo Passenger',exact:true})).toHaveCount(0);expect(state.calls.filter(c=>c.name==='reject_booking')).toHaveLength(1);
+  await page.getByRole('button',{name:'Cancel this ride',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm ride cancellation',exact:true}).click();await expect(page.getByText('Cancelled',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Go back',exact:true}).click();await page.getByRole('button',{name:'History',exact:true}).click();await expect(page.getByRole('button',{name:'Open trip from Public library',exact:true})).toBeVisible();
+  expect(state.calls.filter(c=>c.name==='cancel_ride')).toHaveLength(1);
+});
+test('empty discovery and a ride becoming full have clear states without a seat request',async({page})=>{
+  const state=await provider(page);state.empty=true;await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByText('No rides found',{exact:true})).toBeVisible();
+  state.empty=false;await page.getByRole('button',{name:'Update results',exact:true}).click();await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toBeVisible();
+  state.remaining=0;await page.getByRole('button',{name:'View ride from Public library',exact:true}).click();await expect(page.getByText('White · 0 of 1 passenger seats available',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Review seat request',exact:true})).toHaveCount(0);
+  expect(state.calls.filter(c=>c.name==='request_booking')).toHaveLength(0);
+  await page.getByRole('button',{name:'Go back',exact:true}).click();await expect(page.getByTestId('screen-find-rides')).toBeVisible();
+});
+test('backgrounding clears participant data and revoked access cannot restore stale trip controls',async({page})=>{
+  const state=await provider(page);await signIn(page);await openRide(page);
+  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));});await expect(page.getByText('Demo Driver',{exact:true})).toHaveCount(0);
+  state.denied=true;await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});document.dispatchEvent(new Event('visibilitychange'));});
+  await expect(page.getByText('Current university or driver approval is needed for this action. Check Requests for your status.',{exact:true})).toBeVisible();await expect(page.getByText('Demo Driver',{exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Review seat request',exact:true})).toHaveCount(0);await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
+});
+test('fuel estimate includes the driver, shows assumptions and keeps the published contribution editable',async({page})=>{
+  const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();
+  await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car · White',exact:true}).click();
+  await page.getByLabel('From (public area)',{exact:true}).fill('Public station');await page.getByLabel('To (public destination)',{exact:true}).fill('Demo campus');await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByLabel('Public meeting point 1',{exact:true}).fill('Public entrance');await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByRole('button',{name:/^Passenger seats:/}).click();await page.getByRole('radio',{name:'2 passengers',exact:true}).click();
+  await page.getByRole('button',{name:'Estimate fuel share',exact:true}).click();await page.getByLabel('Estimated route distance (km)',{exact:true}).fill('20');
+  await page.getByLabel('Fuel efficiency (km per litre)',{exact:true}).fill('15');await page.getByLabel('Your fuel price (PKR per litre)',{exact:true}).fill('270');
+  await page.getByRole('button',{name:/^Expected occupants, including driver:/}).click();await page.getByRole('radio',{name:'3 people',exact:true}).click();
+  await expect(page.getByText('PKR 120',{exact:true})).toBeVisible();await expect(page.getByText('Shared by 3 people, including the driver.',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Use this estimate',exact:true}).click();await expect(page.getByTestId('screen-fuel-calculator')).toHaveCount(0);
+  await expect(page.getByLabel('Contribution per seat (PKR)',{exact:true})).toHaveValue('120.00');await page.getByLabel('Contribution per seat (PKR)',{exact:true}).fill('130.00');
+  await page.getByRole('button',{name:'Continue',exact:true}).click();await expect(page.getByText('Fuel-share estimate',{exact:true})).toBeVisible();
+  await expect(page.getByText('3 expected occupants, including driver · PKR 120 suggested per person',{exact:true})).toBeVisible();
+  expect(state.calls.filter(c=>c.name==='publish_ride')).toHaveLength(0);expect(state.calls.every(c=>['get_my_driver_eligibility'].includes(c.name))).toBe(true);
+  await page.screenshot({path:'test-results/auth/fuel-estimate-review.png'});
+});
+
+
+test('optional ride preferences show truthful matches and keep results focused',async({page})=>{
+  const state=await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+  await page.getByRole('button',{name:'Ride preferences',exact:true}).click();await page.getByLabel('Preferred public pickup',{exact:true}).fill('Public library entrance');
+  await page.getByLabel('Preferred time (24-hour)',{exact:true}).fill('11:00');await page.getByLabel('Preferred budget per seat (PKR)',{exact:true}).fill('150');
+  await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByText('Match \u00b7 95/100',{exact:true})).toBeVisible();
+  await expect(page.getByText('Public pickup matches your search',{exact:true})).toBeVisible();await expect(page.getByLabel('Going to',{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'How matches work',exact:true}).click();await expect(page.getByText('Match points describe preference fit. They do not measure safety.',{exact:true})).toBeVisible();
+  expect(state.calls.filter(c=>c.name==='recommend_rides')).toHaveLength(1);expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(0);
+  await page.screenshot({path:'test-results/auth/ride-matches.png'});
+});
+
+test('unavailable recommendations show departure-ordered list, while revocation never falls back',async({page})=>{
+  const state=await provider(page);state.recommendationsUnavailable=true;await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+  await page.getByRole('button',{name:'Ride preferences',exact:true}).click();await page.getByLabel('Preferred public pickup',{exact:true}).fill('Library');
+  await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByText('Showing available rides',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toBeVisible();await expect(page.getByText('Match \u00b7 95/100',{exact:true})).toHaveCount(0);
+  const before=state.calls.filter(c=>c.name==='search_rides').length;state.denied=true;await page.getByRole('button',{name:'Update results',exact:true}).click();
+  await expect(page.getByText('Current university or driver approval is needed for this action. Check Requests for your status.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toHaveCount(0);expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(before);await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
+});
+
+
+test('browser map fallback keeps manual public landmarks and never loads tiles',async({page})=>{
+ const calls=[] as string[];page.on('request',r=>{if(r.url().includes('api.maptiler.com'))calls.push('map-request');});
+ await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car \u00b7 White',exact:true}).click();
+ await page.getByLabel('From (public area)',{exact:true}).fill('Public station');await page.getByLabel('To (public destination)',{exact:true}).fill('Demo campus');await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Choose public map pin',exact:true})).toBeDisabled();await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station public entrance');await page.getByRole('button',{name:'Choose public map pin',exact:true}).click();
+ await expect(page.getByTestId('screen-public-pin')).toBeVisible();await expect(page.getByText('Use the landmark list',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Use this public pin',exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'Keep landmark without a pin',exact:true}).click();await expect(page.getByLabel('Public meeting point 1',{exact:true})).toHaveValue('Station public entrance');expect(calls).toHaveLength(0);
+});
