@@ -11,8 +11,10 @@ import Car from 'lucide-react-native/icons/car';
 import Route from 'lucide-react-native/icons/route';
 import KeyRound from 'lucide-react-native/icons/key-round';
 import MessageCircle from 'lucide-react-native/icons/message-circle';
+import Bell from 'lucide-react-native/icons/bell';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { IconButton } from '@/components/IconButton';
 import { Screen } from '@/components/Screen';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { getStaffAssignments } from '@/features/staff/staffAccessRepository';
@@ -91,7 +93,7 @@ function PortalContent({ tab }: { tab: Tab }) {
     else { setNotice(result.message); setBusy(false); }
   }
 
-  return <Screen title={tab === 'Home' ? 'SathChalo' : tab} testID={`screen-portal-${tab.toLowerCase()}`} bottomNavigation={
+  return <Screen title={tab === 'Home' ? 'SathChalo' : tab} headerAction={tab === 'Home' ? <IconButton icon={Bell} label="Notifications" onPress={() => router.push('/notifications')} /> : undefined} testID={`screen-portal-${tab.toLowerCase()}`} bottomNavigation={
     <View style={[styles.navigation, { backgroundColor: colors.surface, borderTopColor: colors.line }]}>
       {tabs.map(({ label, route, icon: Icon }) => <Pressable key={label} accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: tab === label }} onPress={() => { if (tab !== label) router.replace(route); }}
         style={({ pressed }) => [styles.tab, { backgroundColor: tab === label ? colors.tint : 'transparent' }, pressed && styles.pressed]}>

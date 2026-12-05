@@ -24,7 +24,8 @@
     "check:supabase": "node --env-file-if-exists=.env scripts/check-supabase.mjs",
     "check:verification": "node --env-file-if-exists=.env scripts/check-verification.mjs",
     "check:rides": "node --env-file-if-exists=.env scripts/check-rides.mjs",
-    "check:chat": "node --env-file-if-exists=.env scripts/check-chat.mjs"
+    "check:chat": "node --env-file-if-exists=.env scripts/check-chat.mjs",
+    "check:notifications": "node --env-file-if-exists=.env scripts/check-notifications.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "0.4.2",

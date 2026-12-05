@@ -81,3 +81,5 @@ Ride/search public map previews are connected through separately authorized read
 Protected booking-chat backend is implemented: current participant/campus checks, deduplicated sends, unread cursors, blocks, private empty refresh hints and versioned minimal outbox. The mobile inbox/thread is the next slice; no live chat/call/FCM completion is claimed yet.
 
 Messages now opens from Home and ride booking cards. Private booking-linked text history, unread counts, reconnect recovery, block controls and read-only states are connected; live two-account delivery validation remains in progress. See docs/CURRENT_REPORT.md.
+
+The Home bell now opens minimal booking/message notifications. Live Android/web synthetic booking, chat, unread recovery, blocking and completed history pass; voice/video and FCM dispatch remain unfinished. See docs/CURRENT_REPORT.md for measured results and remaining work.

@@ -86,7 +86,9 @@ try{
   assert.match(container,/^[0-9a-f]{64}$/);
   let ready=false;
   for(let attempt=0;attempt<40;attempt++){
-    try{await command(['exec',container,'pg_isready','--username=postgres'],undefined,3000);ready=true;break;}catch{await delay(200);}
+    // initdb briefly starts a Unix-socket-only server before restarting it.
+    // Wait for the final TCP listener inside the network-isolated container.
+    try{await command(['exec',container,'pg_isready','--host=127.0.0.1','--port=5432','--username=postgres'],undefined,3000);ready=true;break;}catch{await delay(200);}
   }
   assert.ok(ready,'Disposable PostgreSQL did not become ready.');
   await sql(await schemaSQL());
@@ -192,6 +194,15 @@ try{
     results.forEach(success);
     const output=await session('sc-setup',t.driver,"select public.get_chat_context('"+b+"')");
     const result=JSON.parse(output.split('\n').find(line=>line.startsWith('{')));assert.equal(result.unread,1);
+    assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received' and read_at is null")),1);
+  });
+  await check('stale_notification_ack_cannot_hide_committed_new_message',async()=>{
+    const b=await requested(t.alice,id(100));await session('sc-setup',t.alice,chatSend(b));
+    const notification=await sql("select id from public.notifications where type='message_received'");
+    const results=await overlap(()=>session('sc-race-a',t.alice,chatSend(b,id(501)),true),
+      ()=>session('sc-race-b',t.driver,"select public.read_notification('"+notification+"',1)"));
+    results.forEach(success);const result=JSON.parse(results[1].value.split('\n').find(line=>line.startsWith('{')));
+    assert.equal(result.changed,true);assert.equal(result.read,false);
     assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received' and read_at is null")),1);
   });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));

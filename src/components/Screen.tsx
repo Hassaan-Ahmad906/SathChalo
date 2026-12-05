@@ -18,9 +18,10 @@ type ScreenProps = {
   onBack?: () => void;
   testID?: string;
   scrollable?: boolean;
+  headerAction?: ReactNode;
 };
 
-export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID, scrollable = true }: ScreenProps) {
+export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID, scrollable = true, headerAction }: ScreenProps) {
   const { colors: palette } = useTheme();
   const [viewportHeight, setViewportHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
@@ -32,6 +33,7 @@ export function Screen({ title, subtitle, children, footer, bottomNavigation, on
         <View style={[styles.titleRow, onBack && styles.titleRowWithBack]}>
           {onBack && <IconButton label="Go back" icon={ChevronLeft} onPress={onBack} />}
           <AppText variant="heading" style={styles.title}>{title}</AppText>
+          {headerAction}
           <AppearanceControl />
         </View>
         {subtitle && <AppText variant="caption" tone="muted">{subtitle}</AppText>}
