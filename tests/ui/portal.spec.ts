@@ -33,7 +33,7 @@ for (const [status, label, request] of [
     await expect(page).toHaveURL('/home');
     await expect(page.getByRole('button', { name: label, exact: true })).toBeVisible();
     await expect(page.getByLabel('CNIC number', { exact: true })).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Find a ride', exact: true })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Find a ride', exact: true })).toBeEnabled();
     await page.getByRole('tab', { name: 'Requests', exact: true }).click();
     await expect(page.getByRole('button', { name: request, exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Become a driver', exact: true })).toBeEnabled();

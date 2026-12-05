@@ -268,3 +268,11 @@ Run npm.cmd run check:rides with the existing ignored public configuration for t
 ## Trip lifecycle and reconciliation
 
 Migration 20261205000300 adds protected start_ride/complete_ride/cancel_ride and get_ride/list_my_trips/resolve_ride_operation. The resolver requires operation ID plus publication/booking/trip kind; it reports current state and never retries. Trip timestamp constraints and per-event notification deduplication apply. Validate with supabase/checks/trip-lifecycle.sql (seven booleans), npm.cmd run check:rides (sixteen anonymous boundaries), test:db and test:db:race (twelve real overlapping races). Migration history still requires reconciliation before db push. Mobile integration and FCM dispatch remain separate tasks.
+
+## Test mobile rides
+
+Home now exposes Find a ride, Offer a ride and My trips. Find uses a Pakistan departure date and public destination. Open a ride, choose a public pickup, review the agreed PKR and explicitly send a request. Pending does not reserve a seat. My trips shows current and closed entries. Approved drivers can choose a current approved vehicle, public areas/landmarks, future Pakistan departure, passenger seats and manual PKR contribution, then review and consent. Driver trip detail supports explicit accept/decline, cancel-all, start after boarding and completion when safely parked. No payment is collected in the app.
+
+If an action is unconfirmed, use Check latest status or My trips; do not submit a new publication blindly. The app does not automatically retry writes. Sign-in stays private in the installed Android development client; no password/key/code is needed in chat. No new provider configuration or APK dependency is required for this task. Maps/routing, ranking/cost calculator and push/calls are not connected yet. Use public-landmark lists; do not enter a residential address.
+
+The owner's approved synthetic driver passed native publication/cancellation; the test ride is cancelled and retained as history with no open test ride left. Emulator is returned Home. To exercise a real booking, privately prepare separate approved driver/passenger accounts and use their normal app sessions. Never manually edit approval/seat rows to unblock a demo. Current debug APK remains the emulator build; this is not a final physical-phone/release package.

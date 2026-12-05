@@ -111,11 +111,11 @@ function PortalContent({ tab }: { tab: Tab }) {
       <View style={[styles.commute, elevation.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
         <AppText variant="heading">Plan your next commute</AppText>
         <AppText tone="muted">Find a seat or share your route.</AppText>
-        <View style={styles.actions}><View style={styles.action}><Button label="Find a ride" onPress={() => {}} disabled /></View><View style={styles.action}><Button label="Offer a ride" onPress={() => {}} disabled /></View></View>
-        <AppText tone="muted">Ride booking is coming soon.</AppText>
+        <View style={styles.actions}><View style={styles.action}><Button label="Find a ride" onPress={() => router.push('/rides')} /></View><View style={styles.action}><Button label="Offer a ride" onPress={() => router.push('/rides/offer')} /></View></View>
+        <Button label="My trips" kind="secondary" onPress={() => router.push('/rides/trips')} />
       </View>
       <ActionRow title="How it works" icon={Route} onPress={() => setExpanded((value) => !value)} />
-      {expanded && <View style={styles.steps}><AppText>1. Apply for student access from Requests.</AppText><AppText>2. Your university reviews your documents.</AppText><AppText>3. Once rides launch, find a seat or apply to drive.</AppText></View>}
+      {expanded && <View style={styles.steps}><AppText>1. Apply for student access from Requests.</AppText><AppText>2. Your university reviews your documents.</AppText><AppText>3. Find a seat or apply to drive and share your commute.</AppText></View>}
     </>}
     {tab === 'Requests' && <>
       <View style={styles.intro}><AppText variant="title">Everything in one place</AppText><AppText tone="muted">Apply for access and check updates here.</AppText></View>
