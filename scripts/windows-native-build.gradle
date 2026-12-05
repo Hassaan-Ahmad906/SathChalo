@@ -1,0 +1,27 @@
+if (System.getProperty('os.name').startsWith('Windows')) {
+  def localConfig = new Properties()
+  def localConfigFile = rootProject.file('local.properties')
+  if (localConfigFile.isFile()) {
+    localConfigFile.withInputStream { localConfig.load(it) }
+  }
+  def stagingRoot = localConfig.getProperty('sathchalo.cmakeCache')
+
+  subprojects { androidProject ->
+    ['com.android.application', 'com.android.library'].each { pluginId ->
+      androidProject.pluginManager.withPlugin(pluginId) {
+        androidProject.extensions.getByName('androidComponents').finalizeDsl { androidDsl ->
+          androidDsl.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_OBJECT_PATH_MAX=220')
+          // Gradle workers do not cap Ninja's compiler processes. Avoid paging
+          // out Android Studio/emulator on smaller development PCs.
+          androidDsl.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_JOB_POOLS=sathchalo_compile=2;sathchalo_link=1')
+          androidDsl.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_JOB_POOL_COMPILE=sathchalo_compile')
+          androidDsl.defaultConfig.externalNativeBuild.cmake.arguments.add('-DCMAKE_JOB_POOL_LINK=sathchalo_link')
+          if (stagingRoot && new File(stagingRoot).isDirectory() &&
+              (androidProject.path == ':app' || androidDsl.externalNativeBuild.cmake.path != null)) {
+            androidDsl.externalNativeBuild.cmake.buildStagingDirectory = new File(stagingRoot, androidProject.name)
+          }
+        }
+      }
+    }
+  }
+}

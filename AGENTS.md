@@ -2,6 +2,8 @@
 
 The UI was explicitly approved on 30 November 2026. Read `docs/PROJECT_STATUS.md` for the approval and current work; the approved frame index is `docs/UI_BASELINE.md`. The execution workflow is preserved in `docs/MASTER_PROMPT.md`. Do not revert to DESIGN_ONLY merely because the archived Phase 1 handoff contains historical pending-approval wording.
 
+The user amended scope on 1 December 2026: target universities across Pakistan, add dark/system appearance and centered caller identity, and preserve the Figma spacing in code. About ten days remain. Read `docs/SCOPE_UPDATES.md`; these explicit updates override conflicting single-campus/future-scope wording in the original specification while retaining verification and tenant isolation.
+
 Read `PROJECT_SPEC.md` (handoff) or `docs/PROJECT_SPEC.md` (repository) and `MASTER_PROMPT.md` when available. Treat V4.0 as product scope. Android-first 14-day MVP; zero additional software/API spend. No paid upgrades or billing-enabled resources without explicit approval.
 
 ## Approval gate

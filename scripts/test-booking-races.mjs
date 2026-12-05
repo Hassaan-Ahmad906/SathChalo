@@ -1,0 +1,216 @@
+// Real independent PostgreSQL connections in a NEW disposable local container.
+// No host ports, network, host mounts, Supabase URL or real credentials/data.
+import { spawn } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { setTimeout as delay } from 'node:timers/promises';
+import { fixtureSQL, schemaSQL, ids as t, id } from '../supabase/tests/booking-fixture.mjs';
+const docker=process.platform==='win32'?'docker.exe':'docker';
+const image='postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73';
+let container;
+function command(args,input,timeout=20000){
+  return new Promise((resolve,reject)=>{
+    const child=spawn(docker,args,{stdio:['pipe','pipe','pipe'],windowsHide:true});
+    let stdout='',stderr='';const timer=setTimeout(()=>child.kill(),timeout);
+    child.stdout.on('data',value=>{stdout+=value;if(stdout.length>4e6)child.kill();});
+    child.stderr.on('data',value=>{stderr+=value;if(stderr.length>4e6)child.kill();});
+    child.once('error',()=>{clearTimeout(timer);reject(new Error('Local Docker command could not start.'));});
+    child.once('close',code=>{
+      clearTimeout(timer);
+      if(code===0)resolve(stdout.trim());
+      else{const error=new Error('Local PostgreSQL test command failed.');error.code=stderr.match(/ERROR:\s+([0-9A-Z]{5}):/)?.[1]??'DOCKER';reject(error);}
+    });
+    child.stdin.on('error',()=>{});child.stdin.end(input);
+  });
+}
+function sql(text){
+  assert.match(container,/^[0-9a-f]{64}$/);
+  return command(['exec','--interactive',container,'psql','-X','--quiet','--no-align','--tuples-only',
+    '--set=ON_ERROR_STOP=1','--set=VERBOSITY=verbose','--username=postgres','--dbname=postgres'],text);
+}
+function session(name,user,body,hold=false){
+  assert.match(name,/^sc-[a-z-]+$/);if(user!==null)assert.match(user,/^[0-9a-f-]{36}$/);
+  return sql(`begin;set local application_name='${name}';set local statement_timeout='12s';
+    ${user?`set local role authenticated;select set_config('request.jwt.claim.sub','${user}',true);`:''}
+    ${body};${hold?'select pg_sleep(4);':''}commit;`);
+}
+async function observed(name,expected){
+  for(let attempt=0;attempt<18;attempt++){
+    const value=JSON.parse(await sql(`select coalesce((select json_build_object('pid',pid,'event',wait_event,'kind',wait_event_type,
+      'blockers',pg_blocking_pids(pid)) from pg_stat_activity where application_name='${name}'),'{}'::json);`));
+    if(expected(value))return value;
+    await delay(60);
+  }
+  throw new Error('The expected independent PostgreSQL lock overlap was not observed.');
+}
+async function overlap(first,second){
+  // Attach handlers immediately: a failing concurrent command must not become
+  // an unhandled rejection before the other connection finishes.
+  const a=first().then(value=>({value}),error=>({error}));
+  const active=await observed('sc-race-a',value=>value.event==='PgSleep');
+  const b=second().then(value=>({value}),error=>({error}));
+  const blocked=await observed('sc-race-b',value=>value.kind==='Lock'&&value.blockers.includes(active.pid));
+  assert.notEqual(active.pid,blocked.pid);
+  return Promise.all([a,b]);
+}
+async function reset(){await sql(`truncate auth.users,public.universities cascade;${fixtureSQL()}`);}
+function requestSQL(user,operation,ride=t.ride,pickup=t.pickup){
+  return session('sc-setup',user,`select public.request_booking('${operation}','${ride}','${pickup}')`);
+}
+async function requested(user,operation,ride=t.ride,pickup=t.pickup){
+  const output=await requestSQL(user,operation,ride,pickup);return JSON.parse(output.split('\n').find(line=>line.startsWith('{'))).bookingId;
+}
+const change=(action,operation,booking)=>`select public.${action}_booking('${operation}','${booking}')`;
+async function snapshot(){
+  return JSON.parse(await sql(`select json_build_object('remaining',(select seats_remaining from public.rides where id='${t.ride}'),
+    'remaining2',(select seats_remaining from public.rides where id='${t.ride2}'),
+    'confirmed',(select count(*) from public.bookings where status='confirmed'),
+    'pending',(select count(*) from public.bookings where status='pending'),
+    'cancelled',(select count(*) from public.bookings where status='cancelled'),
+    'expired',(select count(*) from public.bookings where status='expired'),
+    'completed',(select count(*) from public.bookings where status='completed'),
+    'rideStatus',(select status from public.rides where id='${t.ride}'),
+    'completionAudits',(select count(*) from public.audit_logs where action='ride.completed'),
+    'confirmationAudits',(select count(*) from public.audit_logs where action='booking.confirmed'),
+    'cancellationAudits',(select count(*) from public.audit_logs where action='booking.cancelled'),
+    'notifications',(select count(*) from public.notifications),'outbox',(select count(*) from sathchalo_private.notification_outbox));`));
+}
+function success(result){assert.equal(result.error,undefined);}
+function denied(result,code){assert.equal(result.error?.code,code);}
+let passed=0;
+async function check(name,run){await reset();await run();passed++;console.log(JSON.stringify({test:name,passed:true,independentConnections:true,blockingObserved:true}));}
+try{
+  container=await command(['run','--detach','--rm','--network','none','--read-only','--label','pk.edu.sathchalo.test=booking-races',
+    '--memory','512m','--cpus','1','--pids-limit','128',
+    '--tmpfs','/var/lib/postgresql/data:rw,size=268435456','--tmpfs','/var/run/postgresql:rw','--tmpfs','/tmp:rw',
+    '--env','POSTGRES_HOST_AUTH_METHOD=trust',image,'-c','shared_buffers=32MB','-c','max_connections=20']);
+  assert.match(container,/^[0-9a-f]{64}$/);
+  let ready=false;
+  for(let attempt=0;attempt<40;attempt++){
+    // initdb briefly starts a Unix-socket-only server before restarting it.
+    // Wait for the final TCP listener inside the network-isolated container.
+    try{await command(['exec',container,'pg_isready','--host=127.0.0.1','--port=5432','--username=postgres'],undefined,3000);ready=true;break;}catch{await delay(200);}
+  }
+  assert.ok(ready,'Disposable PostgreSQL did not become ready.');
+  await sql(await schemaSQL());
+  await check('concurrent_final_seat_acceptance',async()=>{
+    const a=await requested(t.alice,id(100)),b=await requested(t.bob,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,change('accept',id(200),a),true),()=>session('sc-race-b',t.driver,change('accept',id(201),b)));
+    success(results[0]);denied(results[1],'P0001');const state=await snapshot();
+    assert.equal(state.remaining,0);assert.equal(state.confirmed,1);assert.equal(state.pending,1);
+    assert.equal(state.confirmationAudits,1);assert.equal(state.notifications,4);assert.equal(state.outbox,4);
+  });
+  await check('concurrent_identical_acceptance_retry',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,change('accept',id(200),a),true),()=>session('sc-race-b',t.driver,change('accept',id(200),a)));
+    results.forEach(success);const state=await snapshot();assert.equal(state.remaining,0);assert.equal(state.confirmed,1);
+    assert.equal(state.confirmationAudits,1);assert.equal(state.notifications,3);assert.equal(state.outbox,3);
+  });
+  await check('concurrent_cancellation_releases_once',async()=>{
+    const a=await requested(t.alice,id(100));await session('sc-setup',t.driver,change('accept',id(200),a));
+    const results=await overlap(()=>session('sc-race-a',t.alice,change('cancel',id(300),a),true),()=>session('sc-race-b',t.alice,change('cancel',id(301),a)));
+    results.forEach(success);const state=await snapshot();assert.equal(state.remaining,1);assert.equal(state.cancelled,1);
+    assert.equal(state.cancellationAudits,1);assert.equal(state.notifications,5);assert.equal(state.outbox,5);
+  });
+  await check('concurrent_duplicate_passenger_requests',async()=>{
+    const body=operation=>`select public.request_booking('${operation}','${t.ride}','${t.pickup}')`;
+    const results=await overlap(()=>session('sc-race-a',t.alice,body(id(100)),true),()=>session('sc-race-b',t.alice,body(id(101))));
+    success(results[0]);denied(results[1],'23505');const state=await snapshot();assert.equal(state.remaining,1);assert.equal(state.pending,1);assert.equal(state.notifications,1);
+  });
+  await check('cross_ride_operation_conflict_rolls_back_seat_and_events',async()=>{
+    const a=await requested(t.alice,id(100)),b=await requested(t.bob,id(100),t.ride2,t.pickup2);
+    const results=await overlap(()=>session('sc-race-a',t.driver,change('accept',id(200),a),true),()=>session('sc-race-b',t.driver,change('accept',id(200),b)));
+    success(results[0]);denied(results[1],'23505');const state=await snapshot();assert.equal(state.remaining,0);assert.equal(state.remaining2,1);
+    assert.equal(state.confirmed,1);assert.equal(state.pending,1);assert.equal(state.confirmationAudits,1);assert.equal(state.notifications,4);assert.equal(state.outbox,4);
+  });
+  await check('concurrent_revocation_blocks_new_acceptance',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',null,`update public.profiles set verification_status='suspended' where id='${t.alice}'`,true),()=>session('sc-race-b',t.driver,change('accept',id(200),a)));
+    success(results[0]);denied(results[1],'42501');const state=await snapshot();assert.equal(state.remaining,1);assert.equal(state.confirmed,0);assert.equal(state.pending,1);assert.equal(state.notifications,1);
+  });
+  await check('acceptance_then_waiting_cancellation_has_no_lost_seat',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,change('accept',id(200),a),true),()=>session('sc-race-b',t.alice,change('cancel',id(300),a)));
+    results.forEach(success);const state=await snapshot();assert.equal(state.remaining,1);assert.equal(state.confirmed,0);assert.equal(state.cancelled,1);
+    assert.equal(state.confirmationAudits,1);assert.equal(state.cancellationAudits,1);assert.equal(state.notifications,5);assert.equal(state.outbox,5);
+  });
+  const trip=(action,operation)=>`select public.${action}_ride('${operation}','${t.ride}')`;
+  await check('acceptance_then_driver_cancel_all_is_atomic',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,change('accept',id(200),a),true),()=>session('sc-race-b',t.driver,trip('cancel',id(300))));
+    results.forEach(success);const state=await snapshot();assert.equal(state.rideStatus,'cancelled');assert.equal(state.remaining,1);
+    assert.equal(state.confirmed,0);assert.equal(state.cancelled,1);assert.equal(state.notifications,5);assert.equal(state.outbox,5);
+  });
+  await check('driver_cancel_all_prevents_waiting_acceptance',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,trip('cancel',id(300)),true),()=>session('sc-race-b',t.driver,change('accept',id(200),a)));
+    success(results[0]);denied(results[1],'55000');const state=await snapshot();assert.equal(state.rideStatus,'cancelled');assert.equal(state.remaining,1);
+    assert.equal(state.confirmed,0);assert.equal(state.cancelled,1);assert.equal(state.notifications,3);assert.equal(state.outbox,3);
+  });
+  await check('trip_start_expires_pending_before_waiting_acceptance',async()=>{
+    const a=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,trip('start',id(300)),true),()=>session('sc-race-b',t.driver,change('accept',id(200),a)));
+    success(results[0]);denied(results[1],'55000');const state=await snapshot();assert.equal(state.rideStatus,'in_progress');assert.equal(state.remaining,1);
+    assert.equal(state.expired,1);assert.equal(state.confirmed,0);assert.equal(state.notifications,3);assert.equal(state.outbox,3);
+  });
+  await check('concurrent_trip_completion_retry_notifies_once',async()=>{
+    const a=await requested(t.alice,id(100));await session('sc-setup',t.driver,change('accept',id(200),a));await session('sc-setup',t.driver,trip('start',id(300)));
+    const results=await overlap(()=>session('sc-race-a',t.driver,trip('complete',id(301)),true),()=>session('sc-race-b',t.driver,trip('complete',id(301))));
+    results.forEach(success);const state=await snapshot();assert.equal(state.rideStatus,'completed');assert.equal(state.remaining,0);
+    assert.equal(state.completed,1);assert.equal(state.completionAudits,1);assert.equal(state.notifications,7);assert.equal(state.outbox,7);
+  });
+  await check('concurrent_driver_cancel_all_notifies_once',async()=>{
+    await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,trip('cancel',id(300)),true),()=>session('sc-race-b',t.driver,trip('cancel',id(301))));
+    results.forEach(success);const state=await snapshot();assert.equal(state.rideStatus,'cancelled');assert.equal(state.remaining,1);
+    assert.equal(state.cancelled,1);assert.equal(state.notifications,3);assert.equal(state.outbox,3);
+  });
+  const chatSend=(booking,client=id(500))=>"select public.send_chat_message('"+booking+"','"+client+"','Meet at the public test entrance')";
+  await check('concurrent_chat_exact_retry_persists_once',async()=>{
+    const b=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.alice,chatSend(b),true),()=>session('sc-race-b',t.alice,chatSend(b)));
+    results.forEach(success);assert.equal(Number(await sql('select count(*) from public.messages')),1);
+    assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received'")),1);
+  });
+  await check('committed_block_denies_waiting_message',async()=>{
+    const b=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.set_chat_block('"+b+"','"+id(600)+"',true)",true),()=>session('sc-race-b',t.alice,chatSend(b)));
+    success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from public.messages')),0);
+  });
+  await check('committed_booking_cancel_denies_waiting_message',async()=>{
+    const b=await requested(t.alice,id(100));
+    const results=await overlap(()=>session('sc-race-a',t.alice,change('cancel',id(300),b),true),()=>session('sc-race-b',t.alice,chatSend(b)));
+    success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from public.messages')),0);
+  });
+  await check('committed_revocation_denies_waiting_message_read',async()=>{
+    const b=await requested(t.alice,id(100));await session('sc-setup',t.alice,chatSend(b));
+    const results=await overlap(()=>session('sc-race-a',null,"update public.profiles set verification_status='suspended' where id='"+t.alice+"'",true),
+      ()=>session('sc-race-b',t.alice,"select public.list_chat_messages('"+b+"',0,50)"));
+    success(results[0]);denied(results[1],'42501');
+  });
+  await check('read_cursor_does_not_hide_waiting_new_message',async()=>{
+    const b=await requested(t.alice,id(100));await session('sc-setup',t.alice,chatSend(b));
+    const seq=await sql("select max(seq) from public.messages where booking_id='"+b+"'");
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.mark_chat_read('"+b+"',"+seq+")",true),()=>session('sc-race-b',t.alice,chatSend(b,id(501))));
+    results.forEach(success);
+    const output=await session('sc-setup',t.driver,"select public.get_chat_context('"+b+"')");
+    const result=JSON.parse(output.split('\n').find(line=>line.startsWith('{')));assert.equal(result.unread,1);
+    assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received' and read_at is null")),1);
+  });
+  await check('stale_notification_ack_cannot_hide_committed_new_message',async()=>{
+    const b=await requested(t.alice,id(100));await session('sc-setup',t.alice,chatSend(b));
+    const notification=await sql("select id from public.notifications where type='message_received'");
+    const results=await overlap(()=>session('sc-race-a',t.alice,chatSend(b,id(501)),true),
+      ()=>session('sc-race-b',t.driver,"select public.read_notification('"+notification+"',1)"));
+    results.forEach(success);const result=JSON.parse(results[1].value.split('\n').find(line=>line.startsWith('{')));
+    assert.equal(result.changed,true);assert.equal(result.read,false);
+    assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received' and read_at is null")),1);
+  });
+  console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));
+}catch(error){
+  console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;
+}finally{
+  if(container&&/^[0-9a-f]{64}$/.test(container)){
+    try{await command(['rm','--force','--volumes',container]);console.log('Disposed only the test-owned PostgreSQL container and temporary data.');}
+    catch{console.error('Test-owned container cleanup failed; remove the container labelled pk.edu.sathchalo.test=booking-races.');process.exitCode=1;}
+  }
+}

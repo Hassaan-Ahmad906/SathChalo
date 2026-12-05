@@ -1,6 +1,6 @@
 # Test report
 
-Last updated: 30 November 2026 (Asia/Karachi).
+Last updated: 1 December 2026 (Asia/Karachi).
 
 ## Evidence rules
 
@@ -16,8 +16,8 @@ PASS requires an actual executed check and observed result. NOT RUN means it was
 | Java availability | PASS | Java 26.0.2.1 available; not an Android compatibility pass |
 | JDK 17 / Android SDK / adb | BLOCKED | Not found in inspected paths/PATH; Java 26 is not assumed compatible |
 | GitHub account and repository creation | PASS | Existing authenticated account Hassaan-Ahmad906 verified; unused name checked; private repository creation confirmed |
-| Git commit / push | NOT RUN | Repository created; local baseline preparation in progress |
-| Scaffold/typecheck/lint/Expo doctor | NOT RUN | App and dependency installation not started |
+| Git baseline commit / push | PASS | 254408e pushed to main/develop and both remote SHAs read back |
+| Scaffold/typecheck/lint/Expo doctor | PASS | Expo 58.1.0 entry workspace; tsc and Expo lint pass; Expo Doctor 20/20 |
 | Local Android development build | BLOCKED | Missing toolchain/device evidence |
 | Configuration and documentation review | PASS | 13 baseline files present; 11 local Markdown links resolve; copied spec/master hashes match; four public env values empty; credential-pattern scan has no matches |
 | Ignore policy | PASS | 13 checked paths: secrets, source Word file, generated native/build output and tool cache ignored; source, lockfile and migrations remain trackable |
@@ -41,3 +41,451 @@ Prioritize meaningful automated checks for:
 Record date, build SHA, two device models/Android versions, network conditions, trial count, failures and raw timing evidence. Compute p95 chat delivery and accepted-to-connected call setup only from real measurements. Record negotiated video resolution/packet loss and weak-network audio fallback. Five-minute cap, two participants and active revocation require real enforcement tests.
 
 No latency, HD resolution, call success, push delivery, migration, RLS or security metric is currently measured. Signed APK and release acceptance remain NOT RUN.
+
+## APP-01a: entry UI and browser validation
+
+Executed 30 November 2026 on this Windows PC, installed Chrome, viewport 393 × 852 and a smaller 320 × 640 viewport. This is an independently validated UI/workspace slice of APP-01; the full Android-native acceptance criterion remains blocked.
+
+| Check | Result | Actual evidence |
+| --- | --- | --- |
+| Exact dependency and lockfile consistency | PASS | All direct versions are exact; lockfile root matches package.json |
+| TypeScript | PASS | npm run typecheck exits 0 after explicit Node test-tool typings were added |
+| Lint | PASS | npm run lint exits 0 |
+| Expo Doctor | PASS | 20/20 checks, exit 0; not a native build test |
+| Web export | PASS | Metro export produced welcome/sign-in and framework internal routes; final source export rechecked before commit |
+| Dependency audit | PASS | Initial three moderate entries traced to one minimatch advisory; scoped patched override installed; npm reports zero vulnerabilities |
+| Patched Expo fingerprint integration | PASS | Android fingerprint API completed with 31 sources; Expo stack was not downgraded |
+| Chrome entry flow | PASS | Final run: 5/5 tests passed, 36.7 seconds, exit 0 |
+| Visual review | PASS | Welcome/sign-in screenshots compared with retrieved Figma renders; banner width corrected; no complete-UI raster used |
+| Static assets and typography | PASS | Six nonempty local SVGs; route 345 × 285, sign-in icons 24 × 24, rendered Manrope family asserted; no temporary runtime Figma URLs |
+| Android native build / emulator | BLOCKED | Android Studio/SDK/JDK 17 not yet configured or validated |
+| Real authentication / ride functions | NOT RUN | Backend integration is not implemented; sign-in remains restricted |
+
+Browser scenarios:
+
+1. Welcome and original route asset render; Get started opens sign-in; password is masked; back returns; product font and active-screen asset sizes match.
+2. Empty provisioned login shows email/password requirements and stays on sign-in.
+3. Valid-looking synthetic credentials cannot grant local verified access and make no external HTTP request.
+4. Google entry stays restricted until integration exists.
+5. Narrow viewport keeps entry actions reachable without horizontal document overflow.
+
+QA fixes: an initial asset-count assertion included a retained inactive navigation screen; it was scoped to the active sign-in screen. The first sandboxed test run needed its own Metro helper stopped after successful cases; the final normal-permission run cleaned up and exited successfully. These are UI-test/tooling observations, not backend authorization results.
+
+Local evidence is under ignored .cache/ui and test-results. No real credentials or identity data were used. The native gate, two-physical-device media measurements and T01–T27 remain outstanding.
+
+## Verified collaboration handoff
+
+- APP-01a commit 3f3386386c76cd9c02f629f3e686a57514c9cf4d was pushed to develop and the remote SHA matched.
+- Draft PR #1 was confirmed open with that implementation SHA and main as its base; no merge was performed.
+- The running localhost PC preview returned HTTP 200. This confirms local serving, not native Android or provider integration.
+- Preview startup in the managed sandbox used the bundled React Native DevTools fallback after an outside-workspace cache write was denied. The application continued serving normally. Normal-permission UI tests passed and cleaned up their own Metro process.
+
+## UI-02: compact layouts
+
+Executed 1 December 2026 on this Windows PC with installed Chrome. TypeScript and lint exit 0. All seven browser scenarios pass in 33.9 seconds, exit 0. The original five scenarios still pass, including reference-size asset dimensions and restricted authentication behavior.
+
+| Responsive check | Result | Actual evidence / limitation |
+| --- | --- | --- |
+| Compact welcome and sign-in | PASS | At 320 × 640 both content areas have at most 1 px vertical overflow; actions and account-access row are fully in the viewport |
+| Reduced-height sign-in | PASS | At 320 × 420 content can scroll, password can enter the viewport, action stays fully visible and at least 48 px tall |
+| Compact visual review | PASS | Inspected welcome-320.png and sign-in-320.png; readable labels, no overlapping controls, 52 px actions |
+| Figma guidance | PASS | Review guide 22:106 updated and rendered; 128 descendants, including 38 text nodes and 36 component instances; no image fills; edited text retains Inter/Manrope |
+| Actual Android keyboard / increased system font size | NOT RUN | Browser height reduction is a layout simulation only; Android toolchain/device gate remains open |
+
+The existing preview occupied port 8081. Stopping that owned process returned a PowerShell error, so the successful run used an ignored alternate configuration on port 8082 with the same test suite and app. Initial port-conflict attempts executed no test scenarios; only the subsequent seven-test run is reported as passing. Local screenshots and the temporary configuration remain ignored under .cache.
+
+## ENV-01a: reproducible Android configuration
+
+Executed 1 December 2026. The first prebuild succeeded but reported the missing expo-system-ui module and showed template backup/storage defaults. Configuration was corrected and the compatible module installed at exact version 58.0.7. The final prebuild exits 0 without that warning.
+
+| Check | Result | Actual evidence / limitation |
+| --- | --- | --- |
+| Native generation | PASS | expo prebuild --platform android --no-install completed; generated directory remains ignored |
+| Backup and storage manifest | PASS | Parsed generated XML: allowBackup=false; both legacy storage permissions have tools:node=remove |
+| Compact keyboard configuration | PASS | Generated MainActivity has adjustResize; runtime keyboard behavior remains NOT RUN |
+| Approved light appearance | PASS | Generated expo_system_ui_user_interface_style resource is light; runtime appearance remains NOT RUN |
+| TypeScript / lint | PASS | Both exit 0 after the native configuration/module change; telemetry disabled for the managed environment |
+| Expo Doctor | PASS | 20/20 checks, exit 0 after the dependency change |
+| Exact dependencies / audit | PASS | Compatible module pinned at 58.0.7 with lockfile; install audited 820 packages with zero vulnerabilities |
+| Tool installation | BLOCKED | SDK timeout and stopped partial JDK transfers; no checksum-verified archives or installed SDK/JDK 17 |
+| Android compilation / emulator | NOT RUN | Prebuild generates files only; missing toolchain prevents claiming APK/device success |
+
+The last browser suite passed 7/7 before this native-only configuration change. It was not repeated because no screen source changed afterward. Download cache and generated Android source are ignored; no secrets or real identity data were used.
+
+## UI-03: revised spacing, Google branding, themes and call review
+
+Executed 1 December 2026. TypeScript and lint exit 0. Final Chrome run: 11/11 passed, 35.9 seconds, exit 0. It covers original entry restrictions, readable 16 px input text and separated fields, full-size original assets, local Google logo and Google Sans font, visible actions with necessary scrolling, explicit dark/light choice, persisted browser preference, system appearance changes and centered caller/control interaction in the development-only review. Light/dark sign-in screenshots were visually inspected.
+
+An initial appearance test exposed that React Native Web did not emit aria-checked from accessibilityState alone. Explicit aria-checked was added; the full subsequent suite passed. Earlier automatic approval review hit a usage limit and executed no browser checks; after its reset time passed, the review/test command succeeded. No bypass was used.
+
+Figma readback confirms centered avatar x=196.5 in all five 393 px voice frames, preserving 16 px spacing. The active voice screen remains editable (33 descendants, including eight instances) with no image fills. Dark palette has 16 existing semantic values plus a dedicated on-brand token; a contrast defect in the first dark reference was corrected and its final render inspected. No existing light-screen spacing was changed.
+
+Android Studio installation and bundled Java were inspected. emulator -accel-check exits 0 and reports WHPX usable. ADB, android-37 platform and build-tools 37.0.0 are not yet installed; compilation/device execution remain NOT RUN. Browser call-control changes are local preview state and do not test WebRTC, tokens, camera/microphone permissions or media revocation. Native appearance persistence remains NOT RUN.
+
+## AUTH-01a: provisioned authentication and account support
+
+Executed 1 December 2026. TypeScript/lint pass. Unit boundaries: 4/4 pass (build-time private-key rejection, public client/HTTPS configuration, new-password length/confirmation/reuse policy). Expo Doctor passes 20/20 and static web export succeeds with the new route. Production npm audit reports zero vulnerabilities. Exact direct dependencies and lockfile root match.
+
+The full UI suite passed 12/12 after the auth integration. Account support was rechecked after adding current-password entry: 1/1 pass. Final configured-provider browser run: 4/4 in 30.0 seconds with the actual Supabase SDK and intercepted synthetic HTTPS responses. It covers successful sign-in/password update/sign-out, navigation back without losing the account, rejected credentials, reload losing browser session, blocked unsigned password updates, editable metadata not granting UI privileges and local logout while the revocation endpoint is offline. Current password is sent with the authenticated update; new password fields clear. These are provider contract/UI checks, not successful production-account or database/RLS tests.
+
+Live read-only Auth settings check: reachable=true, password provider=true, Google provider=false. No values, tokens or credentials were printed. Positive password sign-in/change against the user's real project awaits a privately provisioned synthetic account/manual check. Matching server password policy settings are not verified. Native SecureStore session restoration, student/driver/staff authorization, tenant RLS and T01–T27 remain NOT RUN.
+
+The live localhost:8083 sign-in page returned HTTP 200. A separate clean browser context confirmed its configured Auth hostname matches the local environment, intercepting the synthetic login request before any real provider attempt. No actual email/password or token was used or printed. The preview is running in watch mode; this is not unattended monitoring or hosted deployment.
+
+Two concurrent browser suites initially shared Playwright's artifact directory, causing a trace-file cleanup failure although the app assertions passed. Each suite now has its own output directory; both subsequent runs completed successfully. Automated suites disable local dotenv loading; the configured suite blocks all external HTTPS hosts except its intercepted synthetic provider, avoiding use of the user's live credentials. Docker CLI is installed but the engine is not running; no local database tests have executed.
+
+## UI-04: icon controls, form surfaces and app branding
+
+Executed 1 December 2026. TypeScript, Expo lint, unit boundaries 4/4, exact dependency/lock verification and production web export pass. Production npm audit: zero vulnerabilities. Final configured-auth run: 4/4 in 1.6 minutes, including password change, session loss on reload, spoofed-metadata restrictions and offline local sign-out.
+
+Final main UI run: 14/15 passed in 2.7 minutes; only the newly added favicon assertion failed because it assumed an explicit link element. Expo's development middleware serves the configured image at the browser-default /favicon.ico path. The corrected test checks that endpoint's successful image response and square decoded dimensions, or an explicit icon link if present. The subsequent focused visual-control run passes 3/3 in 40.8 seconds. Together these establish passes for all 15 distinct UI scenarios; no single 15/15 run is claimed.
+
+Coverage includes 48 px targets with centered glyphs, icon-only appearance entry with accessible name, deliberately revealed/re-masked passwords, automatically closing appearance choices, hidden scrollbar CSS with reachable overflowing content, readable separated fields, 320 × 420 keyboard-height simulation, no horizontal overflow at 320 × 640, local official Google artwork/font, theme persistence/system response, centered caller identity and functional entry/account-support behavior. Light/dark sign-in, 320 px sign-in, welcome and call-review screenshots were visually inspected. Full PNG app mark was inspected: upright complete SC lettering with inset spacing. Android launcher masks/native keyboard/system font scaling remain NOT RUN.
+
+An initial icon accessible=false prop produced a browser warning overlay covering actions; removed from SVG icon props. Root icon imports also slowed Metro enough to time out the auth suite; changed to the package's supported per-icon subpaths, after which the same four auth tests passed within their unchanged 30-second budgets. An initial password-visibility assertion expected a literal type attribute; React Native Web removes it when revealed, so the test now checks the effective input.type property. None of these failed/interrupted runs is counted as passing.
+
+Live preview restarted at http://localhost:8083 after app configuration changed. Its sign-in route returns HTTP 200 and the configured public auth hostname matches .env; synthetic login was intercepted before any real provider request. No secret, real identity data or private test password was used. User has prepared a synthetic account for direct manual testing. No real-project successful sign-in or installed Android build is claimed.
+
+Database work remains unfinished and excluded from this UI commit. Docker engine 29.7.2 now runs, but the official Postgres image pull failed at Docker Hub with a TLS handshake timeout; no container, migration or RLS integration tests executed. Existing local SQL drafts need review and execution before any deployment.
+
+## ENV-01b Windows Android toolchain
+
+Verified Android Studio's Android 37 AVD boots with WHPX acceleration and appears as an authorized ADB device. The Windows setup check reported Platform-Tools 37.0.3 and Microsoft JDK 17.0.21.1+2. The JDK archive matched Microsoft's SHA-256 before extraction. Gradle 9.4.1 reported Studio JBR 25 in its version check and compiled the React Native and Expo build plugins with the local JDK 17. SDK Build-Tools 37.0.0 and NDK 27.1.12297006 completed installation. Native prebuild regenerated the ignored project and adaptive launcher resources. The Studio launch command opened the generated project. TypeScript, lint and diff whitespace checks passed.
+
+Studio sync initially collided with the terminal build. The retry aligned the generated Gradle daemon criteria to Java 17 and configured one build at a time. The earlier terminal session disconnected before APK generation. The new build reuses cached dependencies and has a retained local console log. APK compilation, installation and native screen checks have their own acceptance record below when complete.
+
+## DB-01 University profile policies
+
+`npm.cmd run test:db` applied migration `20261201000100_university_profile_foundation.sql` in an in-memory PostgreSQL instance, with a fixture that simulates Supabase roles and broad default grants. Six scenarios passed. They cover active directory visibility, owner-only access, draft edit state, foreign user and university/campus mismatch denial, protection of approval fields and role/audit grants, verified roll-number uniqueness, and RLS enabled across all five tables. TypeScript, lint, lock consistency and npm install audit also passed. No hosted schema was changed. Supabase JWT, API, storage and real reviewer authorization still require integration validation.
+
+## ENV-01c Android compile, install and launch
+
+The first app build encountered Ninja's Windows path limit. Mapping the source drive failed because Gradle resolved native dependencies back to their physical paths. The final Windows runner mapped only an ignored C++ output cache and generated the Gradle configuration through an Expo config plugin. CMake shortened object paths, with the longest observed app object path at 218 characters. The generated Gradle hook runs before the Expo root plugin finalizes Android DSL settings.
+
+`npm.cmd run android:windows -- -Mode Build` completed successfully in 9m 53s. The x86_64 debug APK was 98,546,415 bytes and passed `apksigner verify`. Android 37 booted, ADB installed the APK, and Metro returned HTTP 200 on port 8084. The native JS entry bundle loaded. ADB UI checks verified Get started, navigation to Welcome back, the Sign in action, and choosing both Dark and Light. The Android screenshot confirmed visible backgrounds, fields and centered icons. Expo's development overlay initially covered the appearance icon. The final launch used Expo's supported overlay flags, and the Windows runner sets EXPO_NO_DEV_MENU for future launches. Android Studio opened the generated project. TypeScript, lint, four auth boundary tests and six database policy tests passed.
+
+After handoff to the sign-in screen, the user's synthetic account reached the authenticated Account support screen against configured Supabase. The account session was left open. No credentials were entered or captured by the agent. ADB showed no authorized physical phone at the last check. Native password change, session restoration, physical device operation and media tests remain open. No debug APK or screenshot was committed.
+
+## UI-05 Entry and password screen readability
+
+Body copy, labels and field errors use 15 px text. Sign-in's verification and help rows have the same icon width and text column. Account status and identity share the banner text column. Password headings, fields and responses share the form card's inset. Eleven targeted entry and support Chrome scenarios passed, including 320 px alignment and keyboard-height overflow. All four configured auth scenarios passed. A focused repeat of provisioned sign-in and password change passed the updated alignment assertions for account identity and the form heading. TypeScript, lint and diff whitespace checks passed.
+
+## DB-02 Private student verification
+
+`npm.cmd run test:db` passed all ten policy scenarios in the local PostgreSQL engine. New coverage checks denial of direct client submission, owner-only visibility, hidden identity and file paths, private bucket behavior even with permissive override policies, and transactional rejection of incomplete, oversized, mismatched or duplicate identities. Service retries preserve one request and one audit event. The fixture supplies dummy ciphertext and a digest to exercise database boundaries. Encryption, media decoding and hosted Storage API behavior were outside these SQL tests.
+
+## VER-01a Server identity protection
+
+Four local tests exercise consent and input validation, randomized AES-GCM encryption, matching HMAC for equivalent normalized CNIC inputs, different HMAC for different inputs, and authentication failures when decrypting under another account or key version. Invalid or reused keys are rejected. All 14 checks pass when run together with the ten SQL tests. The tests use synthetic identities and dummy keys. The helper is not yet connected to an HTTP endpoint or deployed.
+
+## VER-01b Upload admission
+
+`npm.cmd run test:db`: 17/17 passed, including three new admission scenarios. These exercise API-role denial, foreign-account denial, cross-worker admission via database locks, cooldown/hourly budget, failed/expired attempt rejection, idempotent finalize, and cleanup refusal after commit. PGlite tests are local; live concurrency, JWT and hosted Storage remain unverified.
+
+## VER-01c Authenticated evidence endpoint
+
+`npm.cmd run test:db`: 27/27 passed. Four image tests cover JPEG pixel decode/re-encode, PNG CRC and bounded scanline inflation, metadata removal, MIME spoofing, truncation, invalid filters, animation, extra bytes, dimensions and expansion limits. Six handler scenarios cover live-auth contract calls, account-forgery denial, ciphertext-only SQL parameters, required sides/consent, duplicate fields, quota denial, partial upload cleanup, ambiguous submit/abort protection, generic errors, origin/method policy and body limits. Storage/Auth responses are synthetic contract fixtures, not a hosted integration result.
+
+The same ten image/HTTP scenarios passed in Deno 2.9.6 (initial run 344 ms). The isolated Edge entrypoint passed `deno check --config supabase/functions/submit-student-verification/deno.json .../index.ts`; `deno lint supabase/functions` passed. Initial checks identified an inferred never[] origin-list type and inline-import lint findings; both were fixed and rerun. A final focused Node handler run passed 6/6 after adding anonymous/unconfirmed-account denial, five-document success and measured stream-size assertions. App TypeScript/lint and four auth-boundary tests passed. npm install audit: zero vulnerabilities. Secret preparation was run twice: it printed no key material, the second run preserved the original file, and git check-ignore confirmed the file is excluded. Hosted CPU/memory and a full five-image submission still require measurement; no release readiness claim follows from local timings.
+
+## APP-02a Student profile drafts
+
+`npm.cmd run test:auth` main run: 7 passed, 1 failed in 3.5 minutes. The four existing auth scenarios passed after extracting the shared provider fixture. Three profile scenarios passed: read-only pending state; empty directory/missing schema; rejected draft validation and generic write denial. The fourth found that Save became enabled before choosing a campus after a university change. The handler already rejected a mismatched/missing campus; the button now also checks the selected campus/university pair. Its focused rerun passed in 27.9 seconds, covering create then update with exactly whitelisted fields and no profile/session persistence in browser storage.
+
+A fifth profile scenario checks a 320×640 dark screen, readable field text, searchable selection, 48px targets and no horizontal overflow. Its first run used the wrong theme button role; the corrected radio selector passed (24.5 seconds; focused run 48.3 seconds). Nine distinct auth/profile scenarios therefore have passing results across these runs; no single 9/9 full-run claim is made. Screenshots of the light saved profile and narrow dark selection were reviewed. Final TypeScript/lint passed. Development directory SQL was applied twice in PGlite and retained exactly two fictional universities and campuses. No hosted profile persistence, native profile interaction or private onboarding is claimed tested.
+
+## VER-01d Hosted checks and declarations — 2 December 2026
+
+Five public checks passed against configured Supabase: populated university/campus APIs, anonymous profile denial, exact deployed method response and unauthenticated submission denial. Trusted-origin preflight also passed. Local backend 27/27, Edge type check/lint and Deno handler 6/6 passed after requiring address/accuracy confirmations in the encrypted payload. Existing CLI authentication deployed the function successfully; no API keys were retrieved. Hosted authenticated uploads, encrypted payload storage and cross-account RLS remain unverified by these public checks.
+
+## APP-02b Private onboarding and updated Android build — 2 December 2026
+
+The final full auth/profile/verification browser run passed 14/14 in 2.1 minutes. It exercises local photo processing with generated pixels, all five evidence uploads, conditional student-card back, address/accuracy/consent requirements, consent invalidation after edits, exactly one submission, uncertain-response refresh with no automatic retry, pending/rejected states, private preview/removal/discard and signed-out denial. Additional focused assertions passed for a read-only profile after returning from submission (15.4 seconds) and a fully visible replacement button on a 320px preview (14.3 seconds). Consent/pending/preview screenshots were visually inspected; review cards were corrected to the Figma proportions.
+
+Earlier runs were interrupted or failed: concurrent native compilation left 243 MB free RAM and caused auth timeouts; those auth cases passed when rerun separately. A rejected-profile test restored an unchanged name and incorrectly expected Save instead of Continue; it now makes a genuine edit. An empty-string conditional created an Expo error overlay and was changed to a boolean condition. A duplicate profile route exposed by the discard test was fixed with dismissTo and profile refresh on focus. The final 14-case run passed after these fixes; no failures are hidden by forced taps or disabled checks.
+
+Node backend 27/27, unit boundaries 6/6, app TypeScript/lint and Edge type check/lint pass. Unit cleanup cases reject gallery originals, directories, sibling caches, other hosts, traversal, query strings and other URI schemes. Hosted public checks passed 5/5. A CLI read-only query returned twelve true security flags for RLS, private bucket limits and restricted functions. Required secret names are present; no values/digests were printed or retrieved. Authenticated native uploads and owner/cross-user Storage behavior remain separate integration checks.
+
+The x86_64 debug build succeeded in 21m 16s (466 tasks, 450 executed), its signature verified, and it installed over the existing emulator app with data preserved. APK: 99,068,383 bytes; SHA256 D39CA1B287CA769683680646400C346B7A6B9AF6EC2092CF24005C883C31A7AC. The first install attempt preceded Android's package-service readiness; an explicit boot wait and retry succeeded. Android 37 requested ACCESS_LOCAL_NETWORK for development connectivity. After allowing it on the test emulator, Metro loaded the updated bundle and the sign-in screen rendered. The merged manifest keeps allowBackup=false, camera permission and no broad media/storage or microphone permissions. The user has been asked to sign in locally; native photo selection/compression/upload/cleanup and camera denial are not yet claimed passed. A physical phone is not connected. Large-photo Edge CPU/memory, crash-orphan cleanup and reviewed-document retention remain acceptance work.
+
+## DB-03 Scoped student review
+
+`npm.cmd run test:db`: 37/37 passed after adding ten SQL scenarios. New coverage includes service-only execution; missing/false MFA rejection; foreign campus, coordinator, global admin, inactive/expired assignment and self-review denial; atomic approval/rejection, expiry and audit; idempotency and altered retry rejection; required boolean confirmations; each evidence kind and private identity independently required; inactive catalog/campus mismatch/suspended student denial; verified-roll uniqueness rollback; and private-decision RLS/grants. These fixtures simulate a trusted backend's MFA result and do not validate a real JWT/TOTP session.
+
+The development migration applied successfully through authenticated CLI db query. Five read-only hosted flags passed: private review RLS, private schema denial, anonymous/authenticated RPC denial and trusted-server RPC access. No roles or decisions were provisioned. Real staff JWT AAL2, secure identity/document viewing and reviewer UI remain untested/unimplemented until the staff endpoint milestone. The retention timestamp is tested; actual Storage deletion is not implemented.
+
+## SEC-01 Public repository credential audit — 4 December 2026
+
+Confirmed public GitHub visibility and fetched refs. Official Gitleaks 8.30.1 Windows archive SHA-256 matched D29144DEFF3A68AA93CED33DDDF84B7FDC26070ADD4AA0F4513094C8332AFC4E. Full reachable history scan: 20 commits, approximately 1.02 MB of changes. Initial four generic-rule matches were individually verified as a Git commit hash, appearance preference storage name, prose about server-secret types and the approved Figma file ID. Exact historical fingerprints were recorded, and the reviewed scan exited 0 with no remaining leaks. Independently compared five local configuration values against 315 unique reachable blobs: no private-key match; only the documented localhost origin matched. No historical environment/private-key/service-account/private-data/APK paths were found; ignored-file checks passed. Reports contain fully redacted findings and remain ignored. This is a credential audit, not an application release/security certification.
+
+Native integration status correction: the user signed in directly on the emulator. Profile continuation, synthetic private form entry, four gallery document selections, uncropped private preview, camera denial with the selected photo preserved, address proof and consent were exercised. Submission returned an uncertain result. Explicit refresh did not show pending, and a read-only last-15-minute aggregate found zero admissions/requests/evidence objects. Ten owned image-cache files remained after the failed submission, as intended for an unresolved draft; successful cleanup remains unverified. The gallery fixture was preserved. No duplicate retry or real document was used.
+
+## VER-01e Diagnostic privacy and preview recovery — 4 December 2026
+
+Backend suite passed 38/38; focused handler suite passed 7/7. New assertions verify that identity-configuration, Storage and submission failures report exactly a fixed stage and status, expose no account/request/identity values, preserve ambiguous-commit evidence and still clean up safely when the reporter itself throws. Auth failures are not reported as unexpected faults. App TypeScript/lint and Deno 2.9.6 Edge type check/lint passed. The updated function deployed successfully without API key retrieval. Native development output records numeric HTTP statuses or a fixed transport-incomplete message only.
+
+Emulator startup initially hit a System UI ANR, not an observed app crash. A cold boot without snapshot loading/saving restored the visible welcome screen; the existing APK's checksum was verified before installation and no data wipe was performed. The sign-in form was opened for the user. A fresh authenticated submission remains pending; these diagnostic tests do not establish hosted upload success.
+
+## VER-02a Staff decision HTTP boundary — 4 December 2026
+
+Combined backend suite passed 45/45. Seven new handler scenarios passed under both Node and Deno 2.9.6 (Deno: 214 ms). They cover missing/invalid/anonymous/unconfirmed accounts; claim signature/subject/issuer/audience/role/time/session checks; AAL1 and absent/unverified/non-TOTP factors; server-derived reviewer/MFA; forged authority and extra JSON fields; strict confirmations, dates and reason codes; generic SQL denial/conflict/failure responses; CORS/method/MIME and declared/measured body bounds. A test uses the actual Supabase SDK with generated ephemeral ES256 keys and an intercepted JWKS/Auth/database server: a valid token reaches the decision once, while an edited assurance claim, AAL1 token and foreign issuer do not. No real provider request or private credential is involved in that test.
+
+Edge type check/lint passed with the new isolated dependency lock. Existing CLI login deployed the function. The seven public hosted checks passed, including the exact new GET 405 response and missing-auth POST 401; these prove deployment/denial, not a successful staff decision. Earlier SQL tests cover scoped roles, self-review denial and atomic/idempotent decisions. Real TOTP enrollment/challenge, staff authorization and private evidence viewing remain untested until the staff UI and a separately authorized synthetic reviewer are ready.
+
+## APP-02c Native upload integration — 4 December 2026
+
+Reproduced the pre-admission failure with the actual installed Expo multipart serializer: URI-only photo parts throw Unsupported FormDataPart implementation. Added a regression check executing the installed Expo FormData patch/serializer, then round-tripping all five byte-backed evidence parts through a standard multipart parser to verify names, MIME and content. Unit suite passes 8/8. Native files now use Expo File; web uses its existing processed Blob. Unavailable or changed cached files fail before a request is sent.
+
+The initial retest was invalidated by private-wizard hot reload retaining stale state after effect cleanup. No extra request/admission was recorded; the app was force-stopped/relaunched with its session preserved, and the synthetic draft was rebuilt using generated pixels. That fresh-process test returned 201, displayed pending, persisted one admitted/submitted attempt and one request with five private Storage objects, and retained pending after explicit refresh. Returning to the profile showed View verification status and the submitted fields were locked. The original synthetic gallery image remained available. No real identity document was used.
+
+Cache verification found ten remaining files, all approximately 25 minutes old and none younger than five minutes; they predated the successful test. Newly selected picker/manipulator files had been removed. This establishes normal successful cleanup, not crash/force-stop orphan cleanup. Startup orphan handling remains the next task. After the change, the full browser auth/profile/verification regression passed 14/14 in 2.3 minutes; TypeScript/lint and unit 8/8 passed. The emulator was temporarily closed with userdata preserved for these memory-intensive checks.
+
+## PRIV-01 Local orphan cleanup — 4 December 2026
+
+Unit suite passed 11/11. Three new scenarios cover deletion only within the two SDK photo directories, once-per-process behavior, outside/sibling/traversal paths, unexpected directories, retry after deletion failure and absent directories. No recursive or external deletion occurs. TypeScript/lint passed; an initial lint finding about synchronous setState in an effect was fixed by moving the retry loading transition into the button event. Three focused browser cases passed in 42.7 seconds through the new startup gate: provisioned sign-in/password/sign-out, full five-photo submission and signed-out denial.
+
+Cold-start integration used the ten known synthetic files left by earlier force-stops. The first inspection occurred while the app was still loading; after the welcome screen rendered, the app's cache count was zero and the original gallery fixture remained. No ADB deletion of these private cache files was used. No app data wipe or new native dependency was needed. Hosted orphan cleanup and 30-day raw-evidence deletion remain separate tasks.
+
+## STAFF-01 Staff authenticator UI — 4 December 2026
+
+Final auth/profile/verification/staff suite passed 20/20 in 2.6 minutes. Six staff scenarios cover forged metadata without assignments; role revocation before opening/verification; TOTP enrollment/challenge with no setup/token persistence in browser storage; invalid codes; restart of only an incomplete SathChalo factor; clearing setup material on recovery navigation; and readable narrow dark layouts with 48px actions and no horizontal overflow. Setup checks also require the primary action and app heading to remain inside the viewport. Light challenge/enrollment and 320px dark screenshots were reviewed with animations disabled and the appearance sheet closed. The two original recovery SVGs retain their geometry and native 24px dimensions with semantic stroke colors.
+
+TypeScript/lint passed. Initial failures exposed malformed synthetic JWT signature encoding in the old shared fixture and a duplicate support route; the fixture was corrected without relaxing server validation, and recovery now dismisses to the existing route. Route-transition selectors were scoped to the newly opened screen so tests do not wait on retained controls from the previous route. One overlapping browser invocation invalidated that run's artifacts; it was not counted as a pass, and the final suite ran serially. SDK MFA responses, factors and QR are synthetic intercepted fixtures; real staff TOTP, native enrollment/QR and live review authorization remain unverified pending the separately provisioned reviewer account. No staff role or live factor was created during these tests.
+
+## DB-04 Audited staff-access data boundary — 4 December 2026
+
+`node --test --test-concurrency=1 supabase/tests/*.test.mjs`: 51/51 passed in 13 seconds. Six new SQL scenarios verify API-role/private-helper denial, campus-only pending queues without identity/path fields, authorized server material and successful-view audits, denied foreign/self/MFA/role/arbitrary-file access with persistent safe audits, revoked roles/inactive catalog/suspended or mismatched profiles, actual same-campus staff self-review denial, missing private identity and completed-request denial. Local fixtures use synthetic ciphertext and paths; they do not prove hosted decryption or Storage reads.
+
+The development migration applied through existing CLI authentication. Four read-only metadata flags passed for function existence, API denial, trusted access and private-helper denial. No role was provisioned. A separate live reviewer preflight showed one eligible supplied account but it matched the pending student, so assignment was stopped before mutation. The owner was asked for a different UID; same-campus authorization remains confirmed.
+
+
+## STAFF-02 and VER-02b - 4 December 2026
+
+Hosted reviewer preflight confirmed the corrected UID is eligible, separate from the pending student, has no existing assignments and matches an active catalog scope. A guarded transaction assigned only the authorized campus university-admin role for 14 days. Postflight confirmed active/unexpired/temporary scope, a distinct student and the bootstrap audit entry. No student approval, live MFA enrollment or private evidence access was performed.
+
+Full backend suite passed 60/60 serially in 10 seconds. Seven viewer scenarios cover online/signed TOTP authorization before private access; server-derived authority; queue output whitelisting; real AES identity roundtrip and corruption denial; canonical audited Storage downloads without public URLs; scope/RPC/path/missing/size/expired-preview failures; forged fields, unknown kinds, measured/declared body limits; MIME/origin/method/CORS rules. Two additional identity tests reject changed owner/version/key/ciphertext and malformed configuration. Existing decision tests still pass, including real SDK signature verification and edited-assurance rejection. Twenty focused viewer/identity/decision tests also passed under Deno 2.9.6; Edge type checking and four-file lint passed.
+
+Deployed staff-verification through the authenticated CLI without retrieving secrets. All nine public hosted checks passed, including exact viewer GET 405 and unauthenticated POST 401. These tests establish endpoint deployment/denial, not live AAL2 private access. Queue/viewer/decision client UI, native real-provider TOTP and a real staff decision remain untested/unfinished. No frontend source changed in this slice; prior 20/20 browser evidence remains the latest UI regression.
+
+
+## STAFF-03 Student queue, private review and decisions - 4 December 2026
+
+Full synthetic auth/profile/verification/staff browser regression passed 30/30 in 2.6 minutes. Ten new review scenarios cover denied/signed-out and empty queue states; memory-only document/identity inspection and no browser persistence; background/pagehide clearing; display expiry; clearing open identity after campus revocation; all six approval checks, impossible-date denial, Pakistan validity and explicit confirmation; allowlisted rejection guidance; network-uncertain/conflicting decisions without automatic retries; readable narrow dark layout and no page overflow. Existing 20 cases also pass. A final two-case run passed for preview encoding and rapid approval taps after native compatibility review; a rapid second tap cannot abort or duplicate an in-progress decision.
+
+Unit suite passed 18/18, with the seven affected cases rerun successfully after final strict-TypeScript adjustments. Tests compare the Hermes-safe encoder against standard Base64 for all byte values, padding boundaries and 500,000 bytes; reject oversize/empty/non-image data; enforce account binding, current bearer/no forged reviewer fields, display leases, bounded document MIME/size and uncertain decision behavior. TypeScript and Expo lint passed. The affected viewer/decision backend suite passed 14/14, Edge type check/lint passed, and nine hosted public checks passed after viewer deployment. No SQL changed; prior full backend 60/60 remains the latest full SQL/security run.
+
+Reviewed synthetic application, decision and explicit-confirmation light screenshots and the 320px dark application screenshot. Refined the applicant summary and moved decision headings/confirmation ahead of secondary content to match the Figma hierarchy. No real account/QR/document screenshot was captured. Android production export passed in 16.4 seconds: 1,449 modules and 3.6 MB Hermes bundle. No native dependency changed, so the installed development APK loads the new JS through Metro. Reopened the emulator after browser checks; real-provider staff TOTP/authorized private reads and a live decision remain unverified until the user completes enrollment privately. This milestone does not prove a release APK, driver eligibility, rides, chat/calls or retention.
+
+
+## DB-05 Driver/vehicle foundation - 4 December 2026
+
+Full backend suite passed 72/72 serially in 8.3 seconds. Twelve driver cases cover owner-only reads, anonymous denial and no direct mutation even with the service role; server-derived owner/campus and fixed audit reasons; unverified/expired/suspended students and inactive catalog; invalid fields/capacity/foreign vehicle/missing driver denial; pending/suspended/revoked edit locks; separate licence/vehicle approval with permitted category; Pakistan-date licence expiry and immediate revocation; changed tenant snapshots; material licence and vehicle edits invalidating only affected approval, unchanged no-ops and another unchanged vehicle staying eligible; self-approval/capacity constraints even on trusted metadata; bounded three-vehicle pilot creation and private-helper denial for API roles.
+
+The initial fixture reused one uncast SQL parameter as both UUID and text, producing an inconsistent-types error before scenarios ran. Explicit UUID casting corrected the fixture; no production authorization was loosened. The migration then applied through authenticated development CLI. Six metadata flags passed: RLS, anonymous read denial, direct-write denial, authenticated-only draft RPCs, private helper denial and owner policy presence. No hosted driver/vehicle rows or approvals were created, and this does not prove private driver evidence, review or ride publication.
+
+
+## VER-03a Private driver details crypto - 4 December 2026
+
+Five new scenarios pass under Node and Deno 2.9.6: private-field normalization/declaration enforcement without approval claims; malformed date/control/length/type denial; random-nonce encrypted roundtrip; rejection after changing account, vehicle, application, key version, encryption key or ciphertext; invalid binding/key/ciphertext bounds. Deno lint passes. Fixtures are synthetic and the helper has no client import or deployed handler yet. No browser/native flow or live driver upload is claimed by these crypto tests.
+
+
+## DB-06 Private driver submission - 4 December 2026
+
+Full backend suite passed 85/85 serially. Eight new scenarios cover service-only server-owned admission/snapshots; complete four-document atomic submission preserving student approval; one-audit idempotency with altered-ciphertext denial and no cleanup after commit; each missing side, MIME, oversized/malformed size and nested path rollback; driver/vehicle metadata edits and revocation between admission/finalization; expired/failed/unbound attempts and another account's abort denial; one-minute/five-hourly failure-resistant limits; owner-only request reads with ciphertext, document metadata and Storage inaccessible even under permissive fixtures. A local PL/pgSQL CASE-expression parser error was corrected with explicit parentheses before any hosted deployment.
+
+Migration 7 applied through authenticated CLI, followed by six passing read-only flags: request RLS, direct-write denial, private-data denial, service-only upload RPCs, private bucket limits and no readable private identifiers. No hosted driver application/images were created or decrypted. HTTP upload, driver reviewer flow and Android driver UI remain unfinished; these SQL tests are not a live upload result.
+
+
+## VER-03b Driver upload endpoint - 4 December 2026
+
+Full backend 92/92 passes. Seven new HTTP scenarios cover confirmed online Auth and forged root fields; canonical four-image private upload with actual crypto roundtrip and no plaintext SQL/original filenames; unique fields, all evidence, consent/authorization and bounded private JSON; budget/stale metadata denial before uploads and corrupt-image abort; safe cleanup after partial Storage failure; retention on uncertain commit/abort with generic errors and fixed diagnostics even when the reporter throws; origin/method/MIME and measured/declared total body limits. Optional registered-owner data is not required for the approved licence/plate flow.
+
+The existing seven student-handler scenarios also pass after sharing the same bounded-form implementation. Nineteen driver HTTP/student HTTP/private-detail cases passed under Deno 2.9.6; both Edge entrypoints type-check and five changed server files lint cleanly. Deployed both upload functions through existing CLI authentication, retrieving no secret. Eleven public hosted checks pass, including exact driver GET 405 and unauthenticated POST 401. No hosted driver evidence was submitted, decrypted or approved. These are deployment/denial and isolated handler proofs, not a live Android driver flow; UI and staff driver review remain next.
+
+
+## DB-07 Scoped driver decisions - 4 December 2026
+
+Full backend suite passed 100/100 serially. Eight new driver-review scenarios cover service-only trusted MFA; wrong campus/coordinator/global/expired/inactive staff and self-review denial; atomic driver/vehicle permission and lowered capacity with preserved student approval and a 30-day evidence deadline; actionable rejection; exact idempotency with altered payload/operation and revoked-authority denial; each manual check and permitted category/capacity bounds; each required document, actual stored object and sealed details; expired/changed/inactive/suspended state; private decision-row denial even to direct service-role queries. Constraints/transactions are tested locally; no concurrent real-server driver-review race was measured.
+
+Migration 8 applied to development and all five metadata flags passed: function exists, client EXECUTE denied, service EXECUTE allowed, decision RLS enabled and private decision table access denied. No hosted driver row/approval changed. Signed-MFA driver HTTP API/private viewer and native driver flows remain unimplemented; database tests alone do not establish live staff review or release readiness.
+
+
+## INT-01 Real staff provider/native integration - 4 December 2026
+
+Found and fixed three integration defects despite earlier separate unit/browser/server passes: decision status/date/checks serialization; the provider's canonical signed TOTP method; and native/server clock skew rejecting a valid preview lease. Added a real repository-to-real-Edge-handler unit boundary for both decisions and Pakistan end-of-day conversion. Provider-shaped fixtures now use totp objects; malformed/invented methods, OTP, password-only and AAL1 remain denied. Added skew tests in both directions, including five-minute clock offsets, while capping local display at thirty seconds from request start and rejecting longer/stale leases. No security check was bypassed to make the live test pass.
+
+Unit 20/20, full backend 101/101, affected Edge Node/Deno 15/15, TypeScript/lint and eleven hosted public checks pass. The full browser suite passed 30/30 in 3.7 minutes after the decision/TOTP changes. After the final clock helper, the scoped run had nine passing cases and one failure because the new mock document response overrode Date exposure with an old header. Corrected that fixture to match the deployed endpoint; the focused clock-skew/private-document/background-clearing case passed 1/1 in 17.9 seconds. Those results are recorded separately, not claimed as a fresh full thirty-case run.
+
+Real Android reviewer setup was performed privately by the owner. After deploying the corrected verifier, safe fixed-label checks confirmed queue/application/document rendering and Enlarge preview; later Private view cleared/Refresh queue confirmed expiry. No screenshots of private content or authenticator material were taken. Aggregate audit counters confirmed authorized reads; zero student decisions were made. One automation selection stopped safely before an offscreen control, and a temporary UI-dump failure did not count as a pass; subsequent checks succeeded. Live approval/rejection and physical-phone testing remain open. Temporary development telemetry printed only booleans/numeric clocks and was removed before commit.
+
+INT-01 Android production export also passed: 1,450 modules in 8.1 seconds, 3.6 MB Hermes bytecode under ignored .cache/export-android-review-integration. No native dependency or new signed APK was introduced.
+
+
+## DB-08 Audited driver access - 4 December 2026
+
+Full backend 107/107 passes. Six new cases cover service-only access and private-helper denial for all API roles; matching-campus pending queue with no identity/path fields and exclusion of self/foreign requests; authorized server-only sealed material/canonical document metadata with access audit; persisted non-leaking denials for role/campus/MFA/self/path errors; revocation, changed snapshots, suspended student, missing ciphertext and completed review; expired pending licence inspection/rejection while approval remains blocked. The test file also re-runs the existing eight driver-decision cases against all nine migrations.
+
+Migration 9 applied to development and four metadata flags passed for function existence, client denial, trusted service access and private-helper denial. No real driver row/evidence was read. Signed-MFA HTTP proxy and driver UI remain separate work; these database tests do not prove their integration.
+
+
+## VER-04 Driver staff HTTP - 4 December 2026
+
+Full backend suite 115/115 and unit suite 20/20 pass. Eight new driver-handler scenarios cover online/signed current TOTP AAL2 before SQL; actor derivation, whitelisted queue and bounded no-store leases; actual bound decryption and rejection of corrupted ciphertext/snapshot mismatch; canonical private binary download with exposed Date/expiry; scope/path/missing/changed/expired-byte failures; canonical approval/rejection, exact operation result and generic SQL/uncertain errors; forged authority/check/category/capacity/reason fields; unsafe origin/method/MIME and measured/declared JSON caps. Shared student-handler JSON parsing and real SDK signature tests still pass.
+
+Sixteen driver/student decision-handler cases passed under Deno 2.9.6. Edge entrypoint typecheck and three-file lint passed. Deployed driver-staff-verification through existing CLI authentication; all thirteen public configuration/denial checks passed. No frontend source changed in this slice, so prior browser/native INT-01 evidence remains latest. No real driver was submitted/approved or privately inspected; driver mobile UI/live integration remains open.
+
+## UI-05 Home after sign-in - 4 December; handoff 5 December 2026
+
+Final complete auth/portal/onboarding/staff suite passed 41/41 in 5.5 minutes; entry/visual suite passed 15/15 in 1.3 minutes. Eleven added portal cases cover new/draft/pending/rejected/suspended/deactivated accounts entering Home; voluntary Requests navigation with no profile/role writes; current approval without application prompts; revocation refreshed on return; expired validity; safe load errors/retry; guidance expansion; 320 x 640 dark layout with reachable 48+ px tabs and no horizontal overflow; signed-out deep-link denial. Existing submission test now returns Home after successful submission, reopens the request and confirms exactly one upload. Existing private photo cleanup, uncertain-response, campus/MFA/review and current-password checks remain in the full regression.
+
+Initial run passed 38/41: an account-email locator matched a hidden underlying screen, a pending-status test still expected the old profile destination, and adding a new module during that running development-server session produced a stale Metro resolution error. Scoped the email to the support screen, updated the navigation expectation and restarted before the final full passing run. A direct Date.now render call was caught by lint and replaced with an effect-managed approval clock. Final TypeScript/lint pass; unit suite passed 20/20. Backend/server code is unchanged; 115 backend and sixteen Deno cases are previous VER-04 evidence, not newly rerun here.
+
+Eight editable Figma amendment frames plus reusable cards/navigation were created with existing semantic variables/components and inspected as rendered light/dark Home, Requests and Account. Sign-in/tab/request prototype links were updated. Component instance text was raised to at least 15 px, with dark vector contrast corrected. Invalid prototype and unsupported parent-property attempts were corrected through state inspection; final tool calls and screenshots confirmed the actual result. Frame IDs are in UI_BASELINE.md.
+
+Live Android emulator navigation passed Requests, Account and Home using only allowlisted labels; all tabs measured 318 x 168 physical pixels at density 420, approximately 121 x 64 dp. The current account's approved status appeared on Home without an application prompt. A Home-only screenshot confirmed layout without private evidence, account email or authenticator material. No approval, role, profile or backend write was performed. Android production JS export passed with 1,460 modules in 21.6 seconds and a 3.7 MB Hermes bundle. Existing development APK retained; this is not a new release APK or physical-phone test. Web /home returned HTTP 200, Studio is running, and native Metro 8084/web 8083 were restarted for new route discovery.
+
+## DRIVER-01 Mobile application - 5 December 2026
+
+Unit suite passed 25/25. Five new cases cover exact Pakistan end-of-day/leap-date validation and capacity bounds; account mismatch, consent and evidence rejection before writes; strict private-data-free draft RPCs and four-part canonical payload; metadata/network/server/conflict/malformed uncertainty without retries or private diagnostics; actual client-to-actual Edge handler admission/encryption/upload with successful bound decryption and four canonical private objects.
+
+Final driver browser suite passed 8/8 in 1.7 minutes. Covers non-approved users reading requirements without writes; four processed images and exactly one consented submission; invalid dates/missing evidence; lost response requiring refresh; metadata permission denial without upload; pending/rejected/approved status and empty resubmission fields; 320 x 640 dark preview/removal/background cleanup; unavailable reads and false server eligibility without invented approval. The related 24-case run passed all eleven portal and five student-photo cases plus seven driver cases; the remaining preview assertion incorrectly inspected the hidden accessibility img rather than its visible fitted sibling. Corrected the assertion against React Native Web's actual rendering; the subsequent full eight-driver run passed. An earlier lost-response assertion expected newly saved metadata before refreshing; clarified the uncertain UI to offer refresh without another application action. Final screenshots confirm the concise two-card consent screen; the narrow dark capture includes the theme transition sheet and is not claimed as a final unobstructed full-form image.
+
+TypeScript/lint and diff whitespace checks passed. Android production JS export passed: 1,463 modules in 11.2 seconds, 3.7 MB Hermes bundle under ignored .cache/export-android-driver-application. No native dependency or new APK. Figma Requests entries now link into approved D01 and show application availability; D02/D04/D05/D06/D07 text/layout was inspected before implementation.
+
+Live installed Android app loaded own driver state, accepted masked synthetic licence/plate and readable date/vehicle inputs, processed all four selections from the only confirmed synthetic gallery fixture and preserved the draft across system-picker returns. Android 37's picker required Done after selection. A native development performance overlay initially obscured automated inspection; its menu toggle was used and normal app inspection resumed. Consent and submission completed through the real configured backend: native pending labels are visible and a read-only aggregate query confirms one matching synthetic pending request, four document rows and four matching private Storage objects. No real identity data, private paths, credentials or authenticator material were printed/captured. No student/driver approval or staff role was changed. Manual staff driver-review integration remains next.
+
+## STAFF-03 Driver review client - 5 December 2026
+
+Unit suite passed 31/31. Six new driver-review client scenarios cover bearer/account binding and DTO whitelisting; malformed date/request/capacity/kinds/leases; memory-only bounded image reads; required checks/classes/capacity/reasons before network work; uncertain/denied/conflicting outcomes without retries or private errors; actual client-to-actual Edge handler bound decryption and canonical approval/rejection with provider/RPC fixtures. Approval sends verified plus six checks and reviewed passenger capacity; rejection sends empty checks without approval fields. Existing real student decision contract still passes after extracting shared HTTP/image helpers.
+
+The 26-case browser run passed in 6.1 minutes: ten new driver review cases, six staff/MFA and ten existing student-review cases. Driver cases cover signed-out/denied/empty states, deliberate reveal, private binary display/background cleanup, six-check/class/capacity and explicit approval confirmation, actionable rejection, unknown/conflicting decisions, expired/incomplete evidence, display expiry and narrow dark layout. An added driver revocation case passed its focused 1/1 run in 18.5 seconds. Approval screenshots show reviewed total occupants and permitted types; existing student review and authenticator behavior remained intact. Staff Back was then aligned to Home and that queue-navigation case extended to verify it; the original 30-second test budget expired after reaching its final expected signed-out view, so only this expanded case was given sixty seconds for its rerun. This is test orchestration, not a measured app latency or a relaxed authorization assertion.
+
+TypeScript/lint and diff checks pass. Android JS export passed: 1,465 modules in 32.4 seconds, 3.7 MB Hermes bundle under ignored .cache/export-android-driver-review. No native dependency, new APK, migration or endpoint deployment. Approved U08/U08C were inspected against the shared native forms.
+
+The owner entered the separate reviewer and existing authenticator privately. Real emulator checks confirmed one authorized driver queue item, a loaded application with masked licence/plate, private licence image rendering and subsequent expiry clearing (document and private inspect controls absent). Read-only aggregate audit counts were two queue reads, two application reads and one document read; the matching synthetic request remained pending, with zero approved. Initial automation guards stopped safely on duplicate native button/text matches, a workspace still loading, and Windows PowerShell middle-dot source encoding; after fixing only the ignored helper, actual native document rendering and clearing passed. No screenshot, document bytes, raw identity fields, passwords or MFA material were collected. No live approval or rejection was attempted; those live decisions remain an explicit integration gap rather than being inferred from contract tests.
+
+The final expanded queue/denial/back-to-Home/signed-out case passed 1/1 in 24.5 seconds (31.4 seconds including test startup). This covers the last navigation change; it does not represent a newly rerun full 27-case suite. A subsequent optional native Back helper found the hierarchy temporarily unavailable and stopped without a tap; this does not negate the earlier successful private-view expiry check.
+
+## FIX-06 Review resume - 5 December 2026
+
+Student/driver browser regression: 25/25 passed in 5.7 minutes, covering expiry-in-place, retained date/checks/class/capacity, evidence-change reset, revoked access and a fresh operation ID for an explicit mocked decision. Two added focused cases passed (final Playwright last-run artifact status passed, no failed tests): private image cleared/re-fetched in place and repeated background events after an uncertain decision leave queue reconciliation usable. Unit suite 31/31; affected backend Node and pinned Deno suites 18/18, including three new canonical/key/domain/version revision tests. Both Edge entrypoint checks pass. Final TypeScript/lint and thirteen hosted public denial/reachability checks pass. Android Hermes export passes: 1,465 modules, 3.7 MB bundle, ignored .cache/export-android-review-resume; existing APK retained.
+
+The first lint attempt caught a render-time ref read; replaced it with explicit canResume state. Review also caught repeat-background events disabling uncertain-outcome refresh; fixed and regression-tested. Both development viewers deployed successfully with their existing custom signed-MFA authorization. Browser decisions are synthetic mocks; no hosted approval/rejection was submitted. Native live resume validation is recorded separately below.
+
+Native follow-up: the existing reviewer session opened the authorized driver queue, which returned the explicit caught-up/empty state on refresh. The smoke test therefore stopped before opening any application; a live expiry/resume cycle could not be exercised. No replacement application or approval was fabricated. Browser resume coverage and Android export pass; live native resume remains unverified until a pending application exists. Prior pending counts are historical snapshots, not current state.
+
+## DB-09 Ride publication/discovery - 5 December 2026
+
+Full local backend regression passes 130/130 in 17.5 seconds with serial file execution. Twelve new SQL scenarios cover owner/scope derivation, ordered normalized landmarks, one receipt/audit, exact retry across session time zones, changed payload conflicts, independent student/driver/vehicle/class approval, immediate revocation and tenant changes, invalid capacities/money/time/coordinates/unknown fields, covered departure validity, campus privacy DTOs, bounded stable literal search, current driver/vehicle validity filtering, inactive/expired viewer denial, direct API/service access denial and seat/point constraints. An initial test-hook failure was a wrong migration filename; corrected before the successful targeted/full runs and remote application.
+
+Development preflight confirmed the required eligibility helper and absent new tables. Additive migration applied successfully. All six read-only metadata flags in supabase/checks/ride-publication.sql pass; npm run check:rides confirms four anonymous boundaries return 401. TypeScript/lint and diff whitespace checks pass. No hosted ride was published, no account approved, and no UI or native dependency changed in DB-09. Existing native review/export evidence remains in FIX-06. PGlite is a single-connection harness; this task does not implement seat booking or prove parallel acceptance. Those require the next transaction slice and an independent-connection race test.
+
+## DB-10 Atomic booking and real concurrency - 5 December 2026
+
+Full local backend suite passes 146/146 in 34.0 seconds, serial file execution, including sixteen new booking scenarios. Coverage includes unreserved pending requests, agreed fare/pickup derivation, exact retry/conflict/duplicate prevention, current campus/student/driver/vehicle/expiry/class/capacity checks, full-ride failure, owner authorization, once-only cancellation, rebooking with a new operation, current-status replay after cancellation, pre-departure/closed-state guards, revocation-safe withdrawal, owner-only notification columns/RLS, API/service/private-helper denial and relational/seat constraints. A deliberately failing outbox insert proves the seat, booking status, receipt, audit and new notification all roll back.
+
+The initial fourteen-case run passed; two meaningful capacity/outbox-failure cases were added and all sixteen passed in the full run. TypeScript/lint and diff checks pass. No UI/native dependency changed, so previous mobile/browser checks remain historical evidence rather than being rerun or claimed as booking UI tests.
+
+Real PostgreSQL command npm.cmd run test:db:race passes 7/7. Each race uses distinct backend PIDs and verifies that the second connection is blocked by the first through pg_stat_activity/pg_blocking_pids before outcomes are asserted. Tests: competing final-seat acceptance (one confirmed, other pending with Ride full); identical accept retry (one decrement/audit); concurrent cancellations (one release/event); duplicate active passenger request; operation-ID conflict across rides (losing seat/booking/events rolled back); committed suspension while acceptance waits (denied); acceptance then waiting cancellation (no lost seat). Notification/outbox counts match exactly.
+
+Runner creates only a new digest-pinned official PostgreSQL 17.12 local container with network none, no published ports/host mounts, read-only root and bounded tmpfs data. Test-only local trust never affects Supabase; no real secrets are used. The runner removed its own container/data, and a label-filtered Docker check found no remaining test container. It leaves unrelated containers/images untouched. The pinned image remains cached for reruns. These are real PostgreSQL concurrency tests, not a PGlite parallelism claim or hosted performance measurement.
+
+After the development additive migration applied, all eight flags in supabase/checks/atomic-bookings.sql and all ten public check:rides boundaries passed (401). No hosted booking mutation or approval was performed. Trip transitions/cancellation, scoped reconciliation/list UI, notification dispatch and physical/mobile booking integration remain untested/unimplemented follow-up work.
+
+## DB-11 Lifecycle and read contracts - 5 December 2026
+
+Backend 155/155 passes in 38.2 seconds, with nine lifecycle/read scenarios plus the updated atomic tests. Covers cancel-all/once-only events, pending expiration, completion/utilization/timestamps, state/actor/operation conflicts, confirmed-student/driver/vehicle rechecks, withdrawal after expiry, outbox-failure rollback, visitor/driver/passenger DTO separation, cross-campus denial, historical booking list filters, kind/owner-specific operation resolution and private/API denial. Corrected the old test's direct in-progress fixture to include a start time under the new timestamp constraint. TypeScript/lint and diff checks pass.
+
+Real PostgreSQL races expanded from seven to twelve; all pass with separate backend PIDs and observed blocking. New cases cover acceptance then cancel-all, cancel-all preventing waiting acceptance, start expiring pending before waiting acceptance, identical completion retry and concurrent cancel-all. Notification/outbox counts and seat/status invariants pass. Test-owned network-isolated container/tmpfs data were removed; no hosted data or secrets used. No native/UI lifecycle test is claimed yet.
+
+DB-11 deployment: additive migration applied successfully to development; all seven lifecycle metadata flags and sixteen anonymous REST denial checks pass. Twelve development migrations are applied, with CLI migration history still unreconciled. No hosted trip mutation/test approval was performed.
+
+## RIDE-01 Mobile core flows - 5 December 2026
+
+Unit suite passes 37/37. Six new cases cover Pakistan calendar/timezone/midnight validation, the real mobile RPC client against the actual SQL schema for publish/search/request/accept/cancel/start/complete/history/operation resolution, real SQL denial masked at the client, mismatched-account prevention, uncertain malformed/server-success responses and invalid capacity/money/landmark input. No fake success is used for this contract test.
+
+Final ride browser suite passes 10/10 in 2.7 minutes: passenger pickup/request/cancel including rapid double tap, driver acceptance/start/completion, unknown-response reconciliation without a second write, consented four-stage publisher, unavailable driver/revoked access, 320 x 640 dark layout/touch targets, signed-out deep links, decline/cancel-all/history, empty/full discovery and background/revocation clearing. Eleven portal cases passed in the related 18-case run. After the approved pickup-step visual correction, all three affected passenger/recovery/narrow-dark cases pass in 40.7 seconds. Final Back-navigation checks and final render evidence are recorded below.
+
+Initial runs exposed genuine defects: empty-string conditional children created a development error toast over footer buttons; driver detail incorrectly selected a passenger booking as its own; after cancellation, the latest closed booking was omitted. Fixed all three. Route typing required app/rides.tsx rather than a stale new-folder index, and render-time clock calls were moved into lazy initialization/useApprovalClock. Extended multistep test timeout to sixty seconds, matching existing long workflows; no forced clicks or hidden errors. A remaining eligibility conditional was corrected after the combined run (16/18, with all eleven portal cases passing). The final ten-case run passes.
+
+Native read-only navigation passed against the real development account: public date/destination form, loaded upcoming/history and driver eligibility. The owner then confirmed an approved synthetic driver signed in privately. Native app publication and cancellation passed: tomorrow, one passenger seat, zero PKR, clearly synthetic public labels. Read-only aggregate verification: synthetic_rides=1, synthetic_cancelled=1, synthetic_open=0, publication_audits=1, cancellation_audits=1. No raw identity/auth material, private document, approval or existing ride was touched. No automatic retry was made. Live two-account native booking/acceptance/completion and physical-phone tests remain open.
+
+Android JS export passed with 1,473 modules and a 3.8 MB Hermes bundle using existing dependencies/APK. Final source export is recorded below; this is not a new signed release APK or proof of phone media. Previous full backend 155/155 and twelve real PostgreSQL races remain valid; UI integration adds no migration.
+
+Final RIDE-01 follow-ups: pickup/request/reconciliation/dark cases pass 3/3 after progressive disclosure; Back navigation from search/history passes 2/2; final dark screenshot passes after the appearance modal closes and was visually inspected from ignored .cache/qa/ride-detail-dark-final.png. The first visual capture was taken during the fade and was replaced; Playwright also rotates its output directory, so the passing final artifact was copied before later runs. No test warning was hidden. Final unit suite 37/37 includes documented HTTP 500 SQL rollback handling (40001/55000) versus ambiguous gateway failures, with exactly one RPC call in each case. Final static and Android export results are recorded below.
+
+Final RIDE-01 validation: TypeScript/lint pass. Android Hermes export .cache/export-android-rides-final-transport passes with 1,473 modules, 3.8 MB bytecode in 11.5 seconds; no new native dependency/APK required. Home/rides web pages and native Metro returned HTTP 200. Final native state is signed-in Home, with exactly one cancelled synthetic test ride and zero open test rides.
+
+AI-04 (5 December): unit suite 40/40, three new exact-cost/rounding/input/occupancy cases; focused browser estimate/apply/manual-edit/review test passes in 20.8 seconds. No RPC is sent by the calculator. Live native example passes at 180.00 per person with driver included; no ride/booking/approval/private identity changed. TypeScript/lint pass. Figma D12 screenshot and source controls inspected, using existing components; browser review screenshot uses synthetic values. Android export result recorded below.
+
+AI-04 final Android JS export passed: 1,475 modules, 3.8 MB Hermes bundle, 9.0 seconds, ignored .cache/export-android-fuel-estimate. Existing native app executed the BigInt decimal calculation successfully. No new APK/dependency required.
+
+## AI-01A Eligible recommendation backend - 5 December 2026
+
+AI-04 is pushed/origin-verified as 6d75cc7f85a39e0b4b6447adf531a1b1a39fa3c3. Added and applied additive migration 20261205000400 after a no-conflict development preflight. search_rides and recommend_rides share one current-student/campus/driver/vehicle/departure-validity/seat boundary. Rank the whole eligible set before limiting results; stable score/departure/UUID ordering. Public pickup straight-line proximity or literal waypoint-word similarity, preferred departure and optional budget are deterministic preferences. Rating remains explicitly neutral/unavailable until feedback exists. Weights .45/.30/.15/.10; absent budget redistributes proportionally. Matching never represents safety or road travel distance. Only whitelisted display/match fields leave RPCs; private helpers and direct tables stay denied. Ordinary list fallback is preserved.
+
+Validation: backend 163/163 (eight new formula/ranking/eligibility/coordinate/fallback-grant cases), existing unit 40/40, TypeScript/lint pass. Development metadata 5/5 and all seventeen anonymous REST boundaries pass. No hosted ride/booking/approval was created or changed. Thirteen development migrations now applied; CLI history still needs reconciliation before db push. No app/native dependency added in this slice. Owner confirmed MapTiler Free key saved locally with no billing; never print or commit it. Mobile ranking/preferences and native maps remain next, not completed by the backend. Preserve owner SUPABASE_VERIFICATION_SETUP.md edits.
+
+## AI-01B Mobile recommendations - 5 December 2026
+
+AI-01A is pushed/origin-verified as 6a140aee3e25d6fc6e38b7a38986e619b1d80c58. Find a ride now optionally accepts a public pickup name, preferred Pakistan time and per-seat budget. With preferences, use the protected recommendation RPC; without preferences preserve ordinary departure search. Results hide the search form behind Change search, show brief preference-fit reasons and expose the full explanation only on request. Ratings remain explicitly unavailable/neutral; match points never imply safety. DTO factors/version/reasons/score consistency are bounded and whitelisted; malformed/unavailable ranking falls back once to independently authorized ordinary search. Denial, invalid input, account mismatch and abort do not trigger fallback. No mutations are retried.
+
+Validation: unit 42/42, including real mobile-client-to-actual-SQL ranking and availability/denial/account/abort/malformed-result boundaries. TypeScript/lint pass. Real emulator preference search against development completes without a ride/booking mutation, then returns Home. Initial browser regression: twelve of thirteen passed; new recommendation case failed because the Windows-generated test string replaced the middle dot with '?'. Fixed the test literal with a Unicode escape; focused rerun outcome below. Existing functionality and actual recommendation data had no failure in that case. No new dependency/native module, backend migration or provider secret. Native map key check: expected Android User-Agent style HTTP 200, alternate User-Agent HTTP 403; no value or URL printed.
+
+AI-01B focused rerun passes (1/1, 26.0s), completing coverage of all thirteen ride cases across the regression and corrected-label rerun. The synthetic recommendation screenshot was inspected. Native remains Home; no additional hosted mutation or APK needed.
+
+## MAP-01 completed - 5 December 2026
+
+Native MapLibre 11.5.2 optional public-pin selection is implemented in Offer meeting points and Find preferences. Manual Pakistan place lookup uses at most five whitelisted results and the restricted direct provider key; no GPS/IP/home lookup or backend Auth header. Pin confirmation is explicit, names/point order changes clear stale pins, and price estimates invalidate when points change. Existing SQL publication and ranking contracts validate/store only selected public coordinates. Browser/no-key/module/network/quota failure retains manual landmark use. The unmodified official logo preserves 67x20 dimensions in an 83x48 link target; the 48px info control opens explicit provider/data copyright links, dismissible with Android Back. A selected pin uses one primary confirmation; redundant secondary text is hidden in that native state.
+
+Review: approved D10 (7:1579) metadata/render inspected in Figma session 49ead1dc-bcb7-4a07-96dc-df72bf371af6. Reuse existing Screen, fields, cards, buttons, icons, semantic appearance, comfortable spacing and hidden indicators. Real Lahore station map screenshot was visually checked; tiles, centered pin, proportional logo, readable copy and fixed confirmation are present. No illustrative map is presented as live.
+
+Validation: unit 47/47 including actual coordinate publication/ranking SQL, bounded provider requests/failures and real SVG/SDK JavaScript transforms; TypeScript/lint pass. Four affected ride browser cases pass; two fresh-transformer browser cases pass after the integration fix. Native restricted map render, manual tap, public station lookup, explicit pin application and coordinate recommendation read pass without a hosted trip/booking/approval mutation. Credits contain MapTiler/OpenStreetMap links; Back dismisses the dialog. Browser requests no map/geocoding resources. Initial direct probes: expected User-Agent style 200, alternate User-Agent 403.
+
+Builds: first x86_64 debug build passed in 17m9s; final build with least-privilege manifest/job pools passed in 12m38s. Final installed APK is 124987034 bytes, SHA256 A8812C36F32AE3E07FF81A144F15A02F1C74986F79194E7F1414C9D3ED9651E6. AAPT confirms fine/coarse location and legacy/media storage-read permissions absent. install -r preserved the private sign-in; no app data was cleared. Android Hermes export (one worker) passes: 1556 modules, 4 MB; final refresh after the last small UI condition is recorded below. Native Metro 8084 and browser 8083 are restarted with the corrected transformer; both return HTTP 200, emulator Home retained. npm audit reports zero known vulnerabilities after the existing minimatch override patch to 11.0.10. Owner confirms MapTiler Free/no billing; no paid resource enabled.
+
+Integration/test corrections: concurrent export/native compilation caused memory pressure, so the first export was stopped and repeated with one worker after compilation. Gradle workers did not cap Ninja; CMake compile/link job pools now cap 2/1 per native project. Deduplication exposed a null upstream SVG transformer on lazy SDK JS; an Expo-owned resolver adapter and real transform regression fix this. Development-tool overlay was dismissed before app testing; no account was re-entered. The SDK's initial credit list showed only MapLibre, so explicit provider/data credits were added. Alert's default non-cancelable behavior was corrected. Native visual-helper quoting errors executed no UI; a later capture exceeded its default 1 MB buffer and was repeated with a bounded 8 MB buffer from the same public screen, then the flow completed. No failed attempt is counted as a passed native check.
+
+This completes public pin selection and its matching/publication integration, not all map features or the application. Next: authorized ride/search map previews and graceful route/waypoint presentation, then private chat/calls and notification dispatch. Routing entitlement, two-account native booking/trip completion, physical-phone/media measurements, Google OAuth, feedback/staff operations, quota/retention/reconciliation and final release APK remain open. Preserve the owner's SUPABASE_VERIFICATION_SETUP.md changes; commit/push only this coherent task on develop and verify origin.
+
+MAP-01 final refresh: current Android Hermes export passes after the last UI condition (1556 modules, 4 MB, entry-8ffa7d9283f232bba3c65a6d57a36e62.hbc). Final TypeScript/lint pass. Public map screenshot inspected; native visual/credits/manual-tap flow completed through explicit pin confirmation and coordinate matching, then returned Home. Both local previews HTTP 200.
+
+## MAP-02 Authorized ride/search previews - 5 December 2026
+
+MAP-01 is pushed as dc816b8fd06ec451b3f6e0f7f712f753d34051cc. Added/applied migration 20261205000500: get_ride_map reuses participant/visitor authorization plus current student/original-campus scope; discovery maps intersect the current ranked result IDs with server-rechecked eligible rides. Return only ordered deliberately published public pickup coordinates/labels. Never join private address/verification tables. Bound IDs to fifty and points to eight, preserve requested result order, omit foreign/full/revoked discovery rides. History maps require current student/original-campus status; ordinary ride history remains unchanged.
+
+Find results > Explore pickup maps and trip > View pickup map show focused previews with complete landmark lists. Missing pins/provider failure/browser use the list. The renderer fits all pinned stops and connects them with dashed lines explicitly labelled as public waypoints, not road directions or tracking. Close/unmount/background aborts reads and clears data; reopening reauthorizes. No new native dependency/APK. Approved P04/P06 metadata/render reviewed in Figma session 6ae1d277-e04a-4b9f-a8e0-233fb8476815.
+
+Validation: backend 168/168, unit 48/48 (actual mobile-to-SQL map contract), three focused browser cases, final TypeScript/lint and Android export pass (entry-d4ade3d9aa94dc14151fe62fe3a149a8.hbc, 4 MB). Hosted metadata 4/4 and nineteen anonymous ride API denials pass. Corrected the SQL test bridge to bind UUID arrays as arrays instead of JSON text; production PostgREST input was correct. Fixed SDK camera bounds to the documented flat four-number tuple and React Compiler dependency lint. No booking writer changed; prior twelve real lock races remain historical evidence, not rerun here.
+
+Native integration limit: original emulator snapshot was stuck offline. Graceful console stop and cold boot without snapshot load/save restored it, preserving userdata without a wipe. The app is at sign-in; owner private approved-driver sign-in requested. Live preview publication/cancellation script stopped before any publication, so no new hosted ride/approval mutation occurred. A native two-public-pin render test remains pending the owner session; do not claim it passed. Native/web Metro restarted on 8084/8083. Optional documented routing probe with the restricted Free key returned HTTP 200 and a route; no billing changed. Road-routing UI is optional and not connected; current dashed waypoints remain accurately labelled.
+
+Fourteen additive development migrations applied; reconcile CLI history before db push. Commit/push this validated map slice with the explicit live-test limit, excluding the owner SUPABASE_VERIFICATION_SETUP.md edit. Next implement protected messaging, unread/reconnect/block and private refresh hints. Supabase private-channel dashboard setup and native driver sign-in are pending user replies; neither is a reason to stop independent backend work.
+
+## CHAT-01 Protected messaging backend - 5 December 2026
+
+MAP-02 is pushed as 8096a96bd0bb880a12b04098f340dc20d83f8dd8. Added/applied migration 20261205000600 with protected booking-linked text messages, sender-derived client-UUID deduplication, bounded ordered history/inbox/context, monotonic owner read cursors and reciprocal owner-controlled blocks with operation receipts. Current campus/student/driver/vehicle and booking state gate sends; closed trips retain authorized read-only history, changed-scope/revoked actors cannot read, and active drivers cannot initiate messages. Profile/directory/ride/booking locks and per-pair serialization enforce revocation/block/cancel ordering. Bodies never enter Realtime or notification payloads; private per-account channels carry empty refresh hints and each body read reauthorizes. Repeated read cursors are no-ops, avoiding hint/ack feedback loops.
+
+Pilot guards: 2000 characters/8000 UTF-8 bytes per message; 30 new sends/minute/actor, 200 messages/booking, 5000 total; 30 block operations/minute/actor and 1000 total, serialized by a private budget row. Minimal per-thread message notifications and versioned private retry outbox commit with messages. No FCM dispatcher, media or E2EE claim. Transport failure cannot roll back durable content. Public API roles including service_role cannot directly read/write message/block/read/budget/receipt tables.
+
+Validation: backend 180/180, existing client unit 48/48, final static checks pass. Seventeen real PostgreSQL 17.12 races with distinct backend PIDs and observed blocking pass, including five new chat/revocation/read-cursor cases; the test-owned container was removed. Development metadata 9/9 and ten anonymous chat API denials pass. Owner confirms Realtime Allow public access is off; no new service key, dependency or billing setting. Fifteen migrations are applied; reconcile CLI history before db push. The mobile inbox/thread client and live two-account message delivery remain next, so this backend alone is not a completed chat experience.
+
+Native MAP-02 follow-up now passed: after owner private sign-in, the cold-booted emulator was found running the old 99068383-byte APK without MLRNCameraModule. Reinstalled the exact verified 124987034-byte APK with -r and retained the owner session. A normal driver workflow published one clearly synthetic zero-PKR one-seat ride with two explicit public station/campus pins, rendered the authorized fit-bounds/dashed map and full stop list, then cancelled it. Screenshot visually checked. Read-only aggregates confirm two historical synthetic rides, two cancelled, zero open, two publication and two cancellation audits. No approval/private evidence changed; emulator returned Home.
+
+Commit/push CHAT-01 separately on develop, preserve the owner's setup-guide edit, then implement approved inbox/thread UI with private hints, reconnect synchronization, uncertainty handling and block/read-only states. Live recipient/device tests remain mandatory and unclaimed.
+
+## CHAT-02 client/integration checks - 5 December 2026
+
+- Unit 54/54: six new actual-client/actual-SQL tests cover sender/recipient exchange, exact deduplication, unread, blocks, account/abort guards, 61-message paging with sequences above 2^53, malformed/private DTO rejection and uncertain responses. Test-only savepoints isolate expected SQL failures; no production authorization was relaxed.
+- Browser 32/32 across chat, portal and rides; three additional explicit retry, missed-hint reconnect and narrow conversation tests pass 3/3. Seven chat cases total use isolated synthetic Auth/RPC/WebSocket fixtures and assert private own-account subscriptions. These are not live two-account delivery measurements. Initial two test failures came from the inbox accessibility name including an unread suffix; fixed locator and all affected cases pass.
+- Final TypeScript/lint and Android Hermes export pass: entry-c4bd5dec5e78e05724725c2a3fc0ed22.hbc, 4 MB. No native module change/rebuild needed.
+- Real signed-in Android driver: Messages opens, private channel reports Live updates, empty state and Find a ride render, no password field/redbox. Guarded screenshot inspected. 320px browser screenshot shows readable body/timestamps, centered 48px send control, hidden indicators and no horizontal overflow.
+- No live hosted message or second-account approval was created in this slice. Owner preparing the isolated student2 browser session; reviewer MFA stays private. Two-account native delivery/unread/reconnect/p95 and physical-phone tests remain open.
+
+## Live paired chat/lifecycle and NOTIF-01 - 5 December 2026
+
+Real development test: owner-authenticated web student2 submitted five watermarked synthetic fixtures; an independently owner-authenticated MFA reviewer inspected/approved the exact request through the app. Android driver published a zero-PKR one-seat test ride, accepted the web request, started and completed the synthetic trip. Bidirectional private chat, one-unread missed-message recovery, reciprocal block/unblock, active-driver composer restriction and completed-history read-only states pass. Aggregate audit: ride_completed=true, booking_completed=true, messages=5, distinct_client_ids=5, both_read=true (incoming messages), pair_unblocked=true, open_synthetic_rides=0. No passwords, MFA codes, keys or private evidence were printed/screenshot. This is Android plus web, not two physical/native phones or a p95/HD result.
+
+NOTIF-01: backend 185/185, unit 58/58, 18/18 independent-connection PostgreSQL races with observed blocking, hosted metadata 6/6 and 2/2 anonymous notification denials (401). Existing owner/table policies remain enforced; new RPCs recheck current student/campus. Tests pass for stale versions, repeated reads, pages with equal timestamps, campus boundaries, anonymous requests, suspended users and empty hints. Client tests cross the actual SQL contract. Chat/notification/portal browser suite 21/21 passes; final three focused cases cover role-neutral wording and unavailable state. Static checks and Android export pass (entry-98254ba666d949c95217b753d73202ce.hbc, 4 MB).
+
+Native actual notification records render with generic titles, readable dates, centered icons, hidden indicators and unread dots. Tapping the real message event acknowledges its version and opens independently authorized completed-trip history. Back/Home bell entry passes. Several UIAutomator idle/hierarchy attempts failed under load; later guarded reads/navigation pass without clearing data. SQL/transport code was not weakened. The race-wrapper parser, temporary initdb readiness check and overly strong own-send read-cursor audit were test/helper defects corrected before recording passing results. No FCM/LiveKit delivery claim.
