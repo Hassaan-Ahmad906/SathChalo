@@ -11,7 +11,8 @@ export type RideDetail = Ride & { role: 'driver' | 'passenger' | 'visitor'; stat
 export type Trip = { rideId: string; bookingId: string | null; role: 'driver' | 'passenger'; origin: string; destination: string;
   departureAt: string; rideStatus: RideStatus; bookingStatus: BookingStatus | null; seatsRemaining: number; contribution: number };
 export type Vehicle = { id: string; type: 'car' | 'motorcycle'; model: string; color: string; capacity: number };
-export type PublishDraft = { vehicleId: string; origin: string; destination: string; date: string; time: string; seats: string; contribution: string; pickups: string[] };
+export type PublicPin = { latitude: number; longitude: number };
+export type PublishDraft = { vehicleId: string; origin: string; destination: string; date: string; time: string; seats: string; contribution: string; pickups: string[]; pins?: (PublicPin | null)[] };
 export class RideError extends Error { constructor(message: string, public uncertain = false, public code?: string) { super(message); } }
 const unavailable = () => new RideError('Your trip details could not be loaded. Refresh and try again.');
 const rideStates: RideStatus[] = ['open', 'in_progress', 'completed', 'cancelled', 'expired'];
@@ -82,6 +83,7 @@ export function publishErrors(draft: PublishDraft, capacity: number, now = Date.
   if (!/^[1-8]$/.test(draft.seats) || Number(draft.seats) > capacity) return 'Choose seats within the approved passenger capacity.';
   if (!/^\d{1,8}(\.\d{1,2})?$/.test(draft.contribution) || Number(draft.contribution) > 99999999.99) return 'Enter a valid contribution in PKR, with up to two decimal places.';
   const points = draft.pickups.map(v => v.trim());
+  if (draft.pins && (draft.pins.length !== points.length || draft.pins.some(p => p !== null && (!Number.isFinite(p.latitude) || Math.abs(p.latitude) > 90 || !Number.isFinite(p.longitude) || Math.abs(p.longitude) > 180)))) return 'Check the public map pins or remove them to use landmark names.';
   if (points.length < 1 || points.length > 8 || points.some(v => v.length < 2 || v.length > 120 || /[\x00-\x1f]/.test(v)) || new Set(points.map(v => v.toLowerCase())).size !== points.length) return 'Choose distinct public meeting landmarks.';
   return null;
 }
@@ -91,7 +93,7 @@ export async function searchRides(client: SupabaseClient, who: string, day: stri
   const start = departureISO(day, '00:00'); if (!start) throw new RideError('Choose a valid departure date.');
   return array(await rpc(client, who, 'search_rides', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(), p_limit: 50 }, signal), 50, parseRide);
 }
-export type MatchPreferences = { pickup: string; time: string; budget: string };
+export type MatchPreferences = { pickup: string; time: string; budget: string; pin?: PublicPin | null };
 export type MatchReason = 'near_public_pickup' | 'public_waypoint_distance' | 'pickup_words_match' | 'pickup_words_overlap' | 'departure_fits' | 'within_budget' | 'neutral_rating';
 export type RideMatch = { score: number; route: number; time: number; budget: number | null; rating: number;
   routeBasis: 'public_waypoint_distance' | 'waypoint_words' | 'coordinates_unavailable' | 'not_set'; waypointDistanceKm: number | null; reasons: MatchReason[] };
@@ -117,10 +119,11 @@ function parseMatch(value: unknown): RideMatch {
 export async function findRecommendedRides(client: SupabaseClient, who: string, day: string, destination: string, preferences: MatchPreferences, signal: AbortSignal): Promise<{ rides: MatchedRide[]; fallback: boolean }> {
   const start = departureISO(day, '00:00'), preferred = preferences.time ? departureISO(day, preferences.time) : null;
   if (!start || (preferences.time && !preferred) || preferences.pickup.length > 120 || /[\x00-\x1f]/.test(preferences.pickup)
+    || (preferences.pin && (!Number.isFinite(preferences.pin.latitude) || Math.abs(preferences.pin.latitude) > 90 || !Number.isFinite(preferences.pin.longitude) || Math.abs(preferences.pin.longitude) > 180))
     || (preferences.budget !== '' && !/^\d{1,8}(\.\d{1,2})?$/.test(preferences.budget))) throw new RideError('Check your pickup, preferred time and budget.', false, '22023');
   try {
     const data = await rpc(client, who, 'recommend_rides', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(),
-      p_pickup: preferences.pickup.trim(), p_preferred_at: preferred, p_budget: preferences.budget === '' ? null : Number(preferences.budget), p_limit: 50 }, signal);
+      p_pickup: preferences.pickup.trim(), p_preferred_at: preferred, p_budget: preferences.budget === '' ? null : Number(preferences.budget), p_latitude: preferences.pin?.latitude ?? null, p_longitude: preferences.pin?.longitude ?? null, p_limit: 50 }, signal);
     return { rides: array(data, 50, v => ({ ...parseRide(v), match: parseMatch(record(v).match) })), fallback: false };
   } catch (error) {
     if (signal.aborted || !(error instanceof RideError) || (error.code && !['PGRST202', 'PGRST204', '57014', 'XX000'].includes(error.code))) throw error;
@@ -151,7 +154,7 @@ export async function eligibleVehicles(client: SupabaseClient, who: string, sign
 export async function publishRide(client: SupabaseClient, who: string, operationId: string, draft: PublishDraft, capacity: number, signal: AbortSignal) {
   const error = publishErrors(draft, capacity); if (error || !isUuid(operationId)) throw new RideError(error ?? 'Refresh the ride before submitting.');
   const value = await rpc(client, who, 'publish_ride', { p_operation_id: operationId, p_vehicle_id: draft.vehicleId, p_origin: draft.origin.trim(), p_destination: draft.destination.trim(),
-    p_departure_at: departureISO(draft.date, draft.time), p_seats: Number(draft.seats), p_contribution: Number(draft.contribution), p_pickups: draft.pickups.map(label => ({ label: label.trim() })) }, signal, true);
+    p_departure_at: departureISO(draft.date, draft.time), p_seats: Number(draft.seats), p_contribution: Number(draft.contribution), p_pickups: draft.pickups.map((label, i) => ({ label: label.trim(), ...(draft.pins?.[i] ? { latitude: draft.pins[i].latitude, longitude: draft.pins[i].longitude } : {}) })) }, signal, true);
   if (!isUuid(value)) throw new RideError('Publication was not confirmed. Check your trips before trying again.', true); return value;
 }
 export type Action = 'request' | 'accept' | 'reject' | 'cancel_booking' | 'start' | 'complete' | 'cancel_ride';

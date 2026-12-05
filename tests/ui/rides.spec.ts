@@ -156,3 +156,13 @@ test('unavailable recommendations show departure-ordered list, while revocation 
   await expect(page.getByText('Current university or driver approval is needed for this action. Check Requests for your status.',{exact:true})).toBeVisible();
   await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toHaveCount(0);expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(before);await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
 });
+
+
+test('browser map fallback keeps manual public landmarks and never loads tiles',async({page})=>{
+ const calls=[] as string[];page.on('request',r=>{if(r.url().includes('api.maptiler.com'))calls.push('map-request');});
+ await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car \u00b7 White',exact:true}).click();
+ await page.getByLabel('From (public area)',{exact:true}).fill('Public station');await page.getByLabel('To (public destination)',{exact:true}).fill('Demo campus');await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Choose public map pin',exact:true})).toBeDisabled();await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station public entrance');await page.getByRole('button',{name:'Choose public map pin',exact:true}).click();
+ await expect(page.getByTestId('screen-public-pin')).toBeVisible();await expect(page.getByText('Use the landmark list',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Use this public pin',exact:true})).toBeDisabled();
+ await page.getByRole('button',{name:'Keep landmark without a pin',exact:true}).click();await expect(page.getByLabel('Public meeting point 1',{exact:true})).toHaveValue('Station public entrance');expect(calls).toHaveLength(0);
+});

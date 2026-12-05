@@ -88,3 +88,11 @@ test('recommendation availability falls back once, while denial, invalid input, 
   const malformed={auth:{getSession:async()=>({data:{session:{user:{id:t.alice}}}})},rpc:name=>({abortSignal:async()=>({data:name==='search_rides'?[ride]:[{...ride,match:{score:999,privateContact:'MUST NOT APPEAR'}}],error:null,status:200})})};
   const safe=await api.findRecommendedRides(malformed,t.alice,'02/01/2090','Campus',prefs,signal());assert.equal(safe.fallback,true);assert.ok(!JSON.stringify(safe).includes('MUST NOT APPEAR'));
 });
+
+
+test('publication sends only explicitly selected public pins and rejects invalid pairs before transport',async()=>{
+ const draft={vehicleId:t.car,origin:'Synthetic pinned station',destination:'Synthetic pinned campus',date:api.pakistanDate(Date.now()+86400000),time:'16:30',seats:'1',contribution:'100',pickups:['Synthetic pinned public entrance'],pins:[{latitude:31.5,longitude:74.3}]};
+ const ride=await api.publishRide(client(t.driver),t.driver,id(860),draft,3,signal());const stored=(await db.query('select latitude,longitude from public.pickup_points where ride_id=$1',[ride])).rows[0];assert.equal(Number(stored.latitude),31.5);assert.equal(Number(stored.longitude),74.3);
+ const result=await api.findRecommendedRides(client(t.alice),t.alice,draft.date,draft.destination,{pickup:draft.pickups[0],time:'16:30',budget:'100',pin:{latitude:31.5,longitude:74.3}},signal());assert.equal(result.rides[0].match.routeBasis,'public_waypoint_distance');assert.equal(result.rides[0].match.waypointDistanceKm,0);
+ for(const pins of [[],[{latitude:91,longitude:0}],[{latitude:31,longitude:NaN}]])assert.ok(api.publishErrors({...draft,pins},3));
+});

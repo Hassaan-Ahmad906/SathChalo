@@ -116,3 +116,5 @@ AI-04: D12 fuel calculator implemented with explicit editable assumptions, drive
 AI-01A backend completed/applied: eligibility-before-ranking, deterministic explanations and ordinary-list compatibility. Next AI-01B mobile preferences/explanations, then native Free MapTiler rendering/manual public pins with graceful failure.
 
 AI-01B mobile preferences, reasons and availability fallback implemented; validation is recorded in TEST_REPORT. Next native MapLibre Free rendering and explicit public pin selection; preserve manual landmarks on failure.
+
+MAP-01 complete: native Free public pin selection/search and coordinate matching/publication, ordinary web/no-map fallback, attribution, compatible APK and transformer/native-build fixes. See TEST_REPORT for actual native checks and failures corrected. Next MAP-02 authorized ride/search previews and waypoint presentation, then protected communication/dispatch; no routing entitlement or release readiness claim.
