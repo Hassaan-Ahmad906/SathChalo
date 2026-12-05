@@ -134,6 +134,27 @@ export async function findRecommendedRides(client: SupabaseClient, who: string, 
 export async function getRide(client: SupabaseClient, who: string, id: string, signal: AbortSignal) {
   if (!isUuid(id)) throw unavailable(); const result = parseDetail(await rpc(client, who, 'get_ride', { p_ride_id: id }, signal)); if (result.id !== id) throw unavailable(); return result;
 }
+export type MapPickup = Pickup & { latitude: number | null; longitude: number | null };
+export type RideMap = { rideId: string; points: MapPickup[] };
+function parseRideMap(value: unknown): RideMap {
+  const r = record(value), points = array(r.points, 8, value => {
+    const p = record(value), latitude = p.latitude, longitude = p.longitude;
+    if ((latitude === null) !== (longitude === null) || (latitude !== null && (typeof latitude !== 'number' || !Number.isFinite(latitude) || Math.abs(latitude) > 90
+      || typeof longitude !== 'number' || !Number.isFinite(longitude) || Math.abs(longitude) > 180))) throw unavailable();
+    return { id: identifier(p.id), label: text(p.label), sequence: integer(p.sequence), latitude: latitude as number | null, longitude: longitude as number | null };
+  });
+  if (new Set(points.map(p => p.id)).size !== points.length || points.some((p, i) => p.sequence < 1 || (i > 0 && p.sequence <= points[i - 1]!.sequence))) throw unavailable();
+  return { rideId: identifier(r.rideId), points };
+}
+export async function getRideMap(client: SupabaseClient, who: string, id: string, signal: AbortSignal): Promise<RideMap[]> {
+  if (!isUuid(id)) throw unavailable(); const result = parseRideMap(await rpc(client, who, 'get_ride_map', { p_ride_id: id }, signal));
+  if (result.rideId !== id) throw unavailable(); return [result];
+}
+export async function getDiscoveryMaps(client: SupabaseClient, who: string, day: string, destination: string, ids: string[], signal: AbortSignal): Promise<RideMap[]> {
+  const start = departureISO(day, '00:00'); if (!start || ids.length < 1 || ids.length > 50 || ids.some(id => !isUuid(id)) || new Set(ids).size !== ids.length) throw unavailable();
+  const result = array(await rpc(client, who, 'get_discovery_map', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(), p_ride_ids: ids }, signal), 50, parseRideMap);
+  if (result.some(r => !ids.includes(r.rideId)) || new Set(result.map(r => r.rideId)).size !== result.length) throw unavailable(); return result;
+}
 export async function listTrips(client: SupabaseClient, who: string, history: boolean, signal: AbortSignal) {
   return array(await rpc(client, who, 'list_my_trips', { p_history: history, p_limit: 50 }, signal), 50, (value): Trip => {
     const r = record(value); return { rideId: identifier(r.rideId), bookingId: r.bookingId === null ? null : identifier(r.bookingId), role: state(r.role, ['driver', 'passenger']),

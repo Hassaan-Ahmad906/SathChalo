@@ -23,6 +23,7 @@ import { useRideTask } from './useRideTask';
 import { FuelAssumptions, FuelCalculator } from './FuelCalculator';
 import type { FuelEstimate } from './fuelEstimate';
 import { PublicPinPicker } from './PublicPinPicker';
+import { RideMapPreview } from './RideMapPreview';
 import { actOnRide, departureISO, displayDeparture, displayPKR, eligibleVehicles, getRide, listTrips, pakistanDate,
   publishErrors, publishRide, resolveOperation, RideError, searchRides, findRecommendedRides, matchReasonText, type MatchPreferences, type MatchedRide, type Action, type Booking, type PublishDraft, type Ride, type RideDetail, type Trip, type Vehicle } from './rideRepository';
 type Props = { client: SupabaseClient; accountId: string };
@@ -81,6 +82,7 @@ function FindRide({ client, accountId }: Props) {
     {!!task.notice && <AppText accessibilityRole="alert" tone="red">{task.notice}</AppText>}
     {!!task.notice && <Button label="View approval requests" kind="secondary" onPress={() => router.push('/requests')} />}
     {rides?.length === 0 && <InfoBanner title="No rides found">Try another date or public destination.</InfoBanner>}
+    {!!rides?.length && filter && <RideMapPreview client={client} accountId={accountId} rides={rides} search={filter} onOpenRide={id => router.push({ pathname: '/rides/[id]', params: { id } })} />}
     {fallback && <InfoBanner title="Showing available rides">Recommendations are temporarily unavailable. Rides are ordered by departure.</InfoBanner>}
     {!!rides?.length && rides.some(r => r.match) && <><Button label={why ? 'Hide match explanation' : 'How matches work'} kind="ghost" onPress={() => setWhy(v => !v)} />
       {why && <FormCard><AppText variant="heading">Your commute preferences</AppText><AppText>Public pickup 45%, departure time 30%, budget 15% and rating 10%. Without a budget, the remaining weights increase proportionally.</AppText>
@@ -201,6 +203,7 @@ function Detail({ client, accountId, rideId, selectedBooking }: Props & { rideId
         : <><MetadataRow icon={UserRound} title={ride.driverName} /><MetadataRow icon={Car} title={ride.vehicle.model} detail={`${ride.vehicle.color} · ${ride.seatsRemaining} of ${ride.seatsTotal} passenger seats available`} />
           {ride.status === 'in_progress' && <InfoBanner title="Focus on the road">Drivers should use the app only when safely parked.</InfoBanner>}
           <FormCard><View style={styles.row}><MapPin size={24} color={colors.brandDark} aria-hidden /><AppText variant="label">Public meeting points</AppText></View>{ride.pickupPoints.map(p => <AppText key={p.id}>{p.sequence}. {p.label}</AppText>)}</FormCard>
+          <RideMapPreview client={client} accountId={accountId} rides={[ride]} />
           {ownBooking && <FormCard><Status value={ownBooking.status} /><AppText>{ride.pickupPoints.find(p => p.id === ownBooking.pickupId)?.label}</AppText><AppText>{displayPKR(ownBooking.agreedContribution)} agreed per seat</AppText>
             {ride.status === 'open' && (ownBooking.status === 'pending' || (ownBooking.status === 'confirmed' && Date.parse(ride.departureAt) > clock)) && <Button label="Cancel my request" kind="secondary" disabled={blocked} onPress={() => ask('cancel_booking', 'Confirm booking cancellation', ownBooking.id)} />}</FormCard>}
           {ride.role === 'driver' && ride.status === 'open' && <>{ride.bookings.filter(b => ['pending', 'confirmed'].includes(b.status)).map(b => <RequestCard key={b.id} booking={b} ride={ride} disabled={blocked} ask={ask} />)}

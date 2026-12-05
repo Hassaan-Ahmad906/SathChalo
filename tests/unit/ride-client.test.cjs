@@ -8,7 +8,7 @@ const db=new PGlite();let fixture,t,id;
 before(async()=>{fixture=await import('../../supabase/tests/booking-fixture.mjs');({ids:t,id}=fixture);await db.exec(await fixture.schemaSQL());});after(()=>db.close());
 function client(user){return {auth:{getSession:async()=>({data:{session:{user:{id:user}}},error:null})},rpc:(name,args)=>({abortSignal:async()=>{
   assert.match(name,/^[a-z_]+$/);await db.exec('begin;set local role authenticated');await db.query("select set_config('request.jwt.claim.sub',$1,true)",[user]);
-  try{const keys=Object.keys(args);keys.forEach(key=>assert.match(key,/^p_[a-z_]+$/));const result=await db.query(`select public.${name}(${keys.map((key,i)=>`${key} => $${i+1}`).join(',')}) result`,keys.map(key=>typeof args[key]==='object'&&args[key]!==null?JSON.stringify(args[key]):args[key]));await db.exec('commit');return {data:result.rows[0].result,error:null,status:200};}
+  try{const keys=Object.keys(args);keys.forEach(key=>assert.match(key,/^p_[a-z_]+$/));const result=await db.query(`select public.${name}(${keys.map((key,i)=>`${key} => $${i+1}`).join(',')}) result`,keys.map(key=>key==='p_ride_ids'?args[key]:typeof args[key]==='object'&&args[key]!==null?JSON.stringify(args[key]):args[key]));await db.exec('commit');return {data:result.rows[0].result,error:null,status:200};}
   catch(e){await db.exec('rollback');return {data:null,error:{code:e.code,message:'PRIVATE SQL DETAIL'},status:e.code==='42501'?403:['40001','55000'].includes(e.code)?500:400};}
 }})};}
 const signal=()=>new AbortController().signal;
@@ -95,4 +95,13 @@ test('publication sends only explicitly selected public pins and rejects invalid
  const ride=await api.publishRide(client(t.driver),t.driver,id(860),draft,3,signal());const stored=(await db.query('select latitude,longitude from public.pickup_points where ride_id=$1',[ride])).rows[0];assert.equal(Number(stored.latitude),31.5);assert.equal(Number(stored.longitude),74.3);
  const result=await api.findRecommendedRides(client(t.alice),t.alice,draft.date,draft.destination,{pickup:draft.pickups[0],time:'16:30',budget:'100',pin:{latitude:31.5,longitude:74.3}},signal());assert.equal(result.rides[0].match.routeBasis,'public_waypoint_distance');assert.equal(result.rides[0].match.waypointDistanceKm,0);
  for(const pins of [[],[{latitude:91,longitude:0}],[{latitude:31,longitude:NaN}]])assert.ok(api.publishErrors({...draft,pins},3));
+});
+
+
+test('real map clients validate public coordinates against SQL and whitelist map metadata',async()=>{
+ const rows=await api.searchRides(client(t.alice),t.alice,api.pakistanDate(Date.now()+86400000),'Synthetic pinned campus',signal());assert.equal(rows.length,1);
+ const map=await api.getRideMap(client(t.alice),t.alice,rows[0].id,signal());assert.equal(map[0].points[0].latitude,31.5);
+ const discovery=await api.getDiscoveryMaps(client(t.alice),t.alice,api.pakistanDate(Date.now()+86400000),'Synthetic pinned campus',[rows[0].id],signal());assert.deepEqual(discovery,map);
+ await assert.rejects(api.getRideMap(client(t.outsider),t.outsider,rows[0].id,signal()));
+ const malformed={auth:{getSession:async()=>({data:{session:{user:{id:t.alice}}}})},rpc:()=>({abortSignal:async()=>({data:{rideId:rows[0].id,points:[{id:t.pickup,label:'Public entrance',sequence:1,latitude:31,longitude:null}],privateContact:'MUST NOT APPEAR'},error:null,status:200})})};await assert.rejects(api.getRideMap(malformed,t.alice,rows[0].id,signal()));
 });

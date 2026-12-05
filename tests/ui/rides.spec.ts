@@ -3,7 +3,7 @@ import { corsHeaders,mockProvider,signIn } from '../support/auth-provider';
 test.setTimeout(60000);
 const rideId='00000000-0000-4000-8000-000000000041',vehicleId='00000000-0000-4000-8000-000000000031',pickupId='00000000-0000-4000-8000-000000000051',bookingId='00000000-0000-4000-8000-000000000061';
 async function provider(page:Page,role:'driver'|'visitor'='visitor'){
-  const state={role:role as 'driver'|'visitor'|'passenger',status:'open',bookingStatus:role==='driver'?'pending':'',remaining:1,lost:false,denied:false,recommendationsUnavailable:false,empty:false,eligible:true,operation:'',calls:[] as {name:string;args:Record<string,unknown>}[]};
+  const state={role:role as 'driver'|'visitor'|'passenger',status:'open',bookingStatus:role==='driver'?'pending':'',remaining:1,lost:false,denied:false,recommendationsUnavailable:false,mapsMissing:false,mapPins:false,empty:false,eligible:true,operation:'',calls:[] as {name:string;args:Record<string,unknown>}[]};
   let summary={id:rideId,origin:'Public library',destination:'Demo campus gate',departureAt:'2090-01-02T06:00:00.000Z',seatsRemaining:1,contribution:125.5,
     driverName:'Demo Driver',vehicle:{type:'car',model:'Demo Car',color:'White'},pickupPoints:[{id:pickupId,label:'Public library entrance',sequence:1}]};
   await mockProvider(page,{},async route=>{
@@ -16,6 +16,7 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
     if(name==='get_my_driver_eligibility')return reply(true);
     if(name==='recommend_rides')return state.recommendationsUnavailable?reply({code:'PGRST202',message:'PRIVATE SQL DETAIL'},404):reply(state.empty?[]:[{...summary,match:{version:'waypoints-v1',score:95,route:1,time:1,budget:1,rating:.5,ratingBasis:'neutral_unavailable',routeBasis:'waypoint_words',waypointDistanceKm:null,reasons:['pickup_words_match','departure_fits','within_budget','neutral_rating']}}]);
     if(name==='search_rides')return reply(state.empty?[]:[{...summary,seatsRemaining:state.remaining}]);
+    if(name==='get_ride_map'||name==='get_discovery_map'){const data={rideId,points:[{id:pickupId,label:'Public library entrance',sequence:1,latitude:state.mapPins?31.5:null,longitude:state.mapPins?74.3:null}]};return reply(name==='get_ride_map'?data:state.mapsMissing?[]:[data]);}
     if(name==='get_ride')return reply({...summary,seatsRemaining:state.remaining,seatsTotal:1,role:state.role,status:state.status,
       startedAt:state.status==='in_progress'||state.status==='completed'?'2090-01-02T06:00:00Z':null,completedAt:state.status==='completed'?'2090-01-02T07:00:00Z':null,
       bookings:state.bookingStatus?[{id:bookingId,status:state.bookingStatus,pickupId,agreedContribution:125.5,displayName:state.role==='driver'?'Demo Passenger':'Student'}]:[]});
@@ -165,4 +166,22 @@ test('browser map fallback keeps manual public landmarks and never loads tiles',
  await expect(page.getByRole('button',{name:'Choose public map pin',exact:true})).toBeDisabled();await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station public entrance');await page.getByRole('button',{name:'Choose public map pin',exact:true}).click();
  await expect(page.getByTestId('screen-public-pin')).toBeVisible();await expect(page.getByText('Use the landmark list',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Use this public pin',exact:true})).toBeDisabled();
  await page.getByRole('button',{name:'Keep landmark without a pin',exact:true}).click();await expect(page.getByLabel('Public meeting point 1',{exact:true})).toHaveValue('Station public entrance');expect(calls).toHaveLength(0);
+});
+
+
+test('ride map rechecks access, preserves public landmark fallback and does not expose stale controls',async({page})=>{
+ const state=await provider(page);await signIn(page);await openRide(page);await page.getByRole('button',{name:'View pickup map',exact:true}).click();
+ await expect(page.getByTestId('screen-ride-map')).toBeVisible();await expect(page.getByText('The driver has not added map pins. All meeting points are listed below.',{exact:true})).toBeVisible();await expect(page.getByText('1. Public library entrance \u00b7 no map pin',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Back to trip',exact:true}).click();state.denied=true;await page.getByRole('button',{name:'View pickup map',exact:true}).click();await expect(page.getByText('Current university or driver approval is needed for this action. Check Requests for your status.',{exact:true})).toBeVisible();await expect(page.getByText('1. Public library entrance \u00b7 no map pin',{exact:true})).toHaveCount(0);await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
+ expect(state.calls.filter(c=>c.name==='get_ride_map')).toHaveLength(2);
+});
+
+test('ranked search maps use only current result IDs and return to the selected ride without browser tiles',async({page})=>{
+ const state=await provider(page);state.mapPins=true;let requests=0;page.on('request',r=>{if(r.url().includes('api.maptiler.com'))requests++;});await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'Explore pickup maps',exact:true}).click();
+ await expect(page.getByTestId('screen-ride-map')).toBeVisible();await expect(page.getByText('Public waypoints only. Lines connect pinned stops; they are not road directions or live tracking.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'View this ride',exact:true}).click();await expect(page.getByTestId('screen-ride-detail')).toBeVisible();expect(state.calls.find(c=>c.name==='get_discovery_map')?.args.p_ride_ids).toEqual([rideId]);expect(requests).toBe(0);
+});
+
+test('discovery map drops changed rides and backgrounding closes the public preview',async({page})=>{
+ const state=await provider(page);state.mapsMissing=true;await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'Explore pickup maps',exact:true}).click();await expect(page.getByText('These rides have changed',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'View this ride',exact:true})).toHaveCount(0);
+ await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));});await expect(page.getByTestId('screen-ride-map')).toHaveCount(0);
 });

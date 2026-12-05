@@ -75,3 +75,5 @@ Eligible ride recommendations are connected to optional public pickup/time/budge
 Find a ride supports optional public pickup/time/budget recommendations with explanations and a departure-list availability fallback. Unit 42/42; see TEST_REPORT for browser/native evidence and open map/media work.
 
 Android public map pins: in Offer meeting points or Find preferences, enter a public landmark and choose an optional pin. Live MapLibre/MapTiler rendering, manual place search, attribution and explicit confirmation are tested. No GPS/home lookup; web uses the landmark list. Ride/search map previews and routing remain open. See [current report](docs/CURRENT_REPORT.md) for completed work and remaining core features.
+
+Ride/search public map previews are connected through separately authorized read-only RPCs, with complete text stops and honest dashed-waypoint presentation. Native live multi-pin QA awaits the owner session; see the current report for limits.

@@ -118,3 +118,5 @@ AI-01A backend completed/applied: eligibility-before-ranking, deterministic expl
 AI-01B mobile preferences, reasons and availability fallback implemented; validation is recorded in TEST_REPORT. Next native MapLibre Free rendering and explicit public pin selection; preserve manual landmarks on failure.
 
 MAP-01 complete: native Free public pin selection/search and coordinate matching/publication, ordinary web/no-map fallback, attribution, compatible APK and transformer/native-build fixes. See TEST_REPORT for actual native checks and failures corrected. Next MAP-02 authorized ride/search previews and waypoint presentation, then protected communication/dispatch; no routing entitlement or release readiness claim.
+
+MAP-02 implemented/applied: authorized ride/search previews and waypoint/list fallback. Backend 168/168, unit 48/48, browser 3/3, static/export and hosted checks pass. Native live two-pin preview pending private sign-in. Next CHAT-01 protected persistence/authorization/idempotency/unread/block and minimal private refresh hints, then approved inbox/thread UI.
