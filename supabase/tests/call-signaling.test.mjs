@@ -14,7 +14,7 @@ async function fixture(run, ready = true) {
   await db.exec('begin');
   try {
     await db.exec(fixtureSQL());
-    if (ready) await db.exec('update sathchalo_private.media_control set enabled=true,worker_last_success=clock_timestamp()');
+    if (ready) await db.exec('update sathchalo_private.media_control set enabled=true,worker_last_success=clock_timestamp(),scheduler_last_tick=clock_timestamp()');
     const b = await api(t.alice, 'select public.request_booking($1,$2,$3) result', [id(100), t.ride, t.pickup]); await run(b.bookingId);
   } finally { await db.exec('rollback'); }
 }

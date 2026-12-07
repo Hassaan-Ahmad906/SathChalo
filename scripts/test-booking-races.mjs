@@ -82,7 +82,7 @@ try{
   container=await command(['run','--detach','--rm','--network','none','--read-only','--label','pk.edu.sathchalo.test=booking-races',
     '--memory','512m','--cpus','1','--pids-limit','128',
     '--tmpfs','/var/lib/postgresql/data:rw,size=268435456','--tmpfs','/var/run/postgresql:rw','--tmpfs','/tmp:rw',
-    '--env','POSTGRES_HOST_AUTH_METHOD=trust',image,'-c','shared_buffers=32MB','-c','max_connections=20']);
+    '--env','POSTGRES_HOST_AUTH_METHOD=trust',image,'-c','shared_buffers=32MB','-c','max_connections=20'],undefined,60000);
   assert.match(container,/^[0-9a-f]{64}$/);
   let ready=false;
   for(let attempt=0;attempt<40;attempt++){
@@ -205,7 +205,7 @@ try{
     assert.equal(result.changed,true);assert.equal(result.read,false);
     assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received' and read_at is null")),1);
   });
-  const callingReady=()=>sql('update sathchalo_private.media_control set enabled=true,worker_last_success=clock_timestamp()');
+  const callingReady=()=>sql('update sathchalo_private.media_control set enabled=true,worker_last_success=clock_timestamp(),scheduler_last_tick=clock_timestamp()');
   const callRequest=(booking,operation)=>"select public.request_call('"+booking+"','"+operation+"','voice')";
   await check('simultaneous_opposite_callers_create_one_invitation',async()=>{
     const b=await requested(t.alice,id(100)),other=await requested(t.alice,id(101),t.ride2,t.pickup2);await callingReady();
@@ -227,6 +227,28 @@ try{
     const results=await overlap(()=>session('sc-race-a',t.driver,accept,true),()=>session('sc-race-b',t.driver,accept));
     results.forEach(success);assert.equal(await sql('select status from public.calls'),'accepted');
     assert.equal(Number(await sql("select count(*) from sathchalo_private.call_operations where action='respond'")),1);
+  });
+  await check('committed_call_end_denies_waiting_ticket_confirmation',async()=>{
+    const b=await requested(t.alice,id(100));await callingReady();await session('sc-setup',t.alice,callRequest(b,id(500)));
+    const c=await sql('select id from public.calls');
+    await session('sc-setup',t.driver,"select public.respond_to_call('"+c+"','"+id(600)+"',true)");
+    const ticket=JSON.parse(await sql("select public.prepare_call_ticket('"+t.alice+"','"+c+"')")).ticketId;
+    const results=await overlap(
+      ()=>session('sc-race-a',t.alice,"select public.end_call('"+c+"','"+id(700)+"')",true),
+      ()=>session('sc-race-b',null,"set local role service_role;select public.confirm_call_ticket('"+t.alice+"','"+ticket+"')"));
+    results.forEach(success);assert.equal(results[1].value.trim(),'f');
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.call_tickets where issued_at is not null')),0);
+    assert.equal(await sql('select status from public.calls'),'ended');
+  });
+  await check('concurrent_cleanup_claims_grant_only_one_live_worker_lease',async()=>{
+    const proof='ab'.repeat(32);
+    await sql("update sathchalo_private.media_control set worker_key_hash=sha256(convert_to('"+proof+"','UTF8')),worker_key_expires_at=clock_timestamp()+interval '30 seconds',worker_lease=null,worker_lease_until=null");
+    const body="set local role service_role;select public.claim_call_work('"+proof+"')";
+    const results=await overlap(()=>session('sc-race-a',null,body,true),()=>session('sc-race-b',null,body));
+    results.forEach(success);
+    const first=JSON.parse(results[0].value.split('\n').find(line=>line.startsWith('{')));
+    const second=JSON.parse(results[1].value.split('\n').find(line=>line.startsWith('{')));
+    assert.match(first.lease,/^[0-9a-f-]{36}$/);assert.equal(second.lease,null);
   });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){

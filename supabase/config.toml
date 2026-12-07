@@ -21,3 +21,11 @@ verify_jwt = false
 # Online account and cryptographically verified TOTP AAL2 precede every operation.
 [functions.driver-staff-verification]
 verify_jwt = false
+
+# Online Auth validation; admission RPCs are service-role only.
+[functions.call-session]
+verify_jwt = false
+
+# No client JWT is worker authority; dispatch uses a thirty-second opaque proof.
+[functions.call-worker]
+verify_jwt = false

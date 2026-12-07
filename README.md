@@ -85,3 +85,5 @@ Messages now opens from Home and ride booking cards. Private booking-linked text
 The Home bell now opens minimal booking/message notifications. Live Android/web synthetic booking, chat, unread recovery, blocking and completed history pass; voice/video and FCM dispatch remain unfinished. See docs/CURRENT_REPORT.md for measured results and remaining work.
 
 The 7 December Android development build includes a verified native calling runtime. Protected call signaling and live two-device voice/video are still being implemented; the SDK check does not establish working calls.
+
+Trusted call admission and scheduled cleanup are now deployed to development, with calling disabled until its screens and paired media tests are ready. See [calling setup](docs/CALLING_SETUP.md) and the [current report](docs/CURRENT_REPORT.md) for verified behavior and remaining acceptance.
