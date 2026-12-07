@@ -205,6 +205,29 @@ try{
     assert.equal(result.changed,true);assert.equal(result.read,false);
     assert.equal(Number(await sql("select count(*) from public.notifications where type='message_received' and read_at is null")),1);
   });
+  const callingReady=()=>sql('update sathchalo_private.media_control set enabled=true,worker_last_success=clock_timestamp()');
+  const callRequest=(booking,operation)=>"select public.request_call('"+booking+"','"+operation+"','voice')";
+  await check('simultaneous_opposite_callers_create_one_invitation',async()=>{
+    const b=await requested(t.alice,id(100)),other=await requested(t.alice,id(101),t.ride2,t.pickup2);await callingReady();
+    const results=await overlap(()=>session('sc-race-a',t.alice,callRequest(b,id(500)),true),
+      ()=>session('sc-race-b',t.driver,callRequest(other,id(501))));
+    success(results[0]);denied(results[1],'55000');assert.equal(Number(await sql('select count(*) from public.calls')),1);
+  });
+  await check('committed_block_prevents_waiting_call_acceptance',async()=>{
+    const b=await requested(t.alice,id(100));await callingReady();await session('sc-setup',t.alice,callRequest(b,id(500)));
+    const c=await sql('select id from public.calls');
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.set_chat_block('"+b+"','"+id(800)+"',true)",true),
+      ()=>session('sc-race-b',t.driver,"select public.respond_to_call('"+c+"','"+id(600)+"',true)"));
+    success(results[0]);denied(results[1],'55000');assert.equal(await sql('select status from public.calls'),'revoked');
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.call_cleanup')),1);
+  });
+  await check('concurrent_call_acceptance_retry_uses_one_receipt',async()=>{
+    const b=await requested(t.alice,id(100));await callingReady();await session('sc-setup',t.alice,callRequest(b,id(500)));
+    const c=await sql('select id from public.calls'),accept="select public.respond_to_call('"+c+"','"+id(600)+"',true)";
+    const results=await overlap(()=>session('sc-race-a',t.driver,accept,true),()=>session('sc-race-b',t.driver,accept));
+    results.forEach(success);assert.equal(await sql('select status from public.calls'),'accepted');
+    assert.equal(Number(await sql("select count(*) from sathchalo_private.call_operations where action='respond'")),1);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;
