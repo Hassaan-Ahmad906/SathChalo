@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -11,12 +12,14 @@ import { colors } from '@/theme/tokens';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { StartupPrivacyGate } from '@/components/StartupPrivacyGate';
+import { initializeNativeMedia } from '@/features/calls/nativeMedia';
 
 export default function RootLayout() {
   return <ThemeProvider><RootNavigator /></ThemeProvider>;
 }
 
 function RootNavigator() {
+  useEffect(() => { void initializeNativeMedia(); }, []);
   const { colors: palette, dark } = useTheme();
   const [loaded, error] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Manrope_700Bold, GoogleSans_500Medium: require('../assets/fonts/GoogleSans-Medium.ttf') });
 

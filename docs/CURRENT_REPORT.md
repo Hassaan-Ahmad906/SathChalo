@@ -1,8 +1,8 @@
 # SathChalo current development report
 
-Updated 5 December 2026 (Asia/Karachi). Development is active; the application is not release ready.
+Updated 7 December 2026 (Asia/Karachi). Development is active; the application is not release ready.
 
-PC preview: http://localhost:8083 . Android Studio emulator: installed x86_64 development app, native Metro 8084. Both local servers return HTTP 200. The verified map-enabled APK is installed and the emulator is on the signed-in Notifications inbox. Restart instructions are in [SETUP.md](SETUP.md).
+PC preview: http://localhost:8083 . Android Studio emulator: installed x86_64 development app, native Metro 8084. Both local servers return HTTP 200. The verified map/calling-SDK APK is installed and the emulator is on signed-in Home. Restart instructions are in [SETUP.md](SETUP.md).
 
 | Area | Working now | Still required |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ PC preview: http://localhost:8083 . Android Studio emulator: installed x86_64 de
 - Unit: 58/58 pass, including actual mobile-client/SQL ride and coordinate-ranking contracts, rounding, transport/security boundaries and real SVG/lazy SDK transforms. TypeScript/lint pass.
 - Browser: earlier ride regression passed twelve of thirteen; correcting a Windows test-label encoding issue made the remaining case pass. Map integration then passed four affected cases, and the fresh-transformer fallback/recommendation checks passed 2/2. Earlier portal/verification/staff coverage and exact failure/fix details are in [TEST_REPORT.md](TEST_REPORT.md).
 - Native: synthetic private verification upload/reviewer reads were checked in earlier slices. Current maps, manual tap, public station search, explicit pin confirmation, coordinate ranking, provider credit links and Android Back behavior pass. The rendered public map was inspected. Two real synthetic publication/cancellation checks now leave two cancelled rides and zero open test rides; the second validates two public pins. No approval/private evidence was changed.
-- Build: final x86_64 APK builds and installs without clearing sign-in. APK manifest excludes location and legacy/media storage-read permissions. Android Hermes export passes (4 MB). Installed debug APK: 124987034 bytes; SHA256 A8812C36F32AE3E07FF81A144F15A02F1C74986F79194E7F1414C9D3ED9651E6. This is not a phone/release build.
+- Build: final x86_64 APK builds and installs without clearing sign-in. APK manifest excludes location and legacy/media storage-read permissions. Android Hermes export with native calling SDK passes (6.2 MB). Installed debug APK: 130542927 bytes; SHA256 AD73B474B61E9DA5603E10959189E050343E3436B2D805E0EDF96C49532270D5. This is not a phone/release build.
 - Security/cost: MapTiler Android User-Agent succeeds; alternate User-Agent is denied. Key stays in ignored local configuration. Owner confirms Free/no billing. npm audit reports zero known vulnerabilities after the minimatch 11.0.10 patch; staged secret scan/push are completed per task. No paid resource or production operation.
 
 ## Next work
@@ -39,3 +39,5 @@ CHAT-01 hosted metadata 9/9 and anonymous chat checks 10/10 pass. Mobile chat is
 CHAT-02: 32/32 chat/portal/ride browser regression and 3/3 additional retry/reconnect/narrow-layout cases pass; TypeScript/lint and current Android export pass. Student2 synthetic application/authorized review and live paired delivery remain pending the owner private browser/reviewer sessions.
 
 NOTIF-01: backend 185/185, unit 58/58, PostgreSQL races 18/18, notification metadata 6/6 and anonymous denials 2/2 pass. Chat/notification/portal browser 21/21, final static/export and native minimal inbox/link/bell checks pass. Live paired audit confirms five unique messages, no incoming unread, completed booking/ride, no block and zero open synthetic rides. Two physical/native-device p95 and HD calling remain unmeasured. LiveKit free setup is the next owner configuration step; secrets stay in ignored local/provider configuration.
+
+7 December CALL-00: compatible native SDK build and installed local receive-only audio/video offer smoke pass, with no room/capture. Unit 58/58, static checks and focused browser 3/3 pass. LiveKit Free/no-billing and three private backend variable names are confirmed. Voice/video calls still require protected signaling/admission/revocation and actual two-device tests; they are not implemented by this SDK checkpoint.

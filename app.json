@@ -40,7 +40,9 @@
       "expo-secure-store",
       "expo-status-bar",
       "@maplibre/maplibre-react-native",
-      ["expo-image-picker", { "photosPermission": "Choose verification photos to submit privately to your university.", "cameraPermission": "Take verification photos for your university review.", "microphonePermission": false }],
+      ["expo-image-picker", { "photosPermission": "Choose verification photos to submit privately to your university.", "cameraPermission": "Take verification photos or use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],
+      ["@livekit/react-native-expo-plugin", { "android": { "audioType": "communication", "enableScreenShareService": false } }],
+      ["@config-plugins/react-native-webrtc", { "cameraPermission": "Use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],
       "./plugins/withWindowsNativeBuild.cjs"
     ],
     "experiments": {

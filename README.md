@@ -83,3 +83,5 @@ Protected booking-chat backend is implemented: current participant/campus checks
 Messages now opens from Home and ride booking cards. Private booking-linked text history, unread counts, reconnect recovery, block controls and read-only states are connected; live two-account delivery validation remains in progress. See docs/CURRENT_REPORT.md.
 
 The Home bell now opens minimal booking/message notifications. Live Android/web synthetic booking, chat, unread recovery, blocking and completed history pass; voice/video and FCM dispatch remain unfinished. See docs/CURRENT_REPORT.md for measured results and remaining work.
+
+The 7 December Android development build includes a verified native calling runtime. Protected call signaling and live two-device voice/video are still being implemented; the SDK check does not establish working calls.
