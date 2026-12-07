@@ -68,4 +68,6 @@ begin
   update sathchalo_private.media_control set scheduler_job_id=configured_job where id=1;
 end;
 $job$;
+insert into public.audit_logs(action,target_type,reason)
+  values('calls.worker_configured','media_control','Development operator configured the encrypted scheduler seed, expiring dispatch proofs and cleanup job.');
 commit;

@@ -3,6 +3,7 @@ import { AppState, Platform } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { uuid } from 'expo';
+import { subscribePrivateRefresh } from '@/lib/supabase/privateRefresh';
 import { ChatError, listChats, loadConversation, markRead, sendMessage, setBlock, type ChatContext, type ChatOperation, type Message } from './chatRepository';
 
 type View = { chats: ChatContext[]; context: ChatContext | null; messages: Message[] };
@@ -19,7 +20,6 @@ export function useChatFeed(client: SupabaseClient, who: string, booking?: strin
       stopCurrent(); const version = ++generation.current; active.current = true;
       let stopped = false, fetching = false, queued = false;
       let readAbort: AbortController | null = null;
-      const channel = client.channel('sathchalo:user:' + who, { config: { private: true } });
       const current = () => !stopped && version === generation.current;
       const refresh = async () => {
         if (!current()) return;
@@ -46,19 +46,15 @@ export function useChatFeed(client: SupabaseClient, who: string, booking?: strin
         }
       };
       refreshRef.current = () => { void refresh(); }; setView(null); setConnected(false); void refresh();
-      channel.on('broadcast', { event: 'refresh' }, () => { void refresh(); });
-      void client.auth.getSession().then(async result => {
-        if (!current() || result.error || result.data.session?.user.id !== who) return;
-        await client.realtime.setAuth(); if (!current()) return;
-        channel.subscribe(status => { if (current()) { setConnected(status === 'SUBSCRIBED'); if (status === 'SUBSCRIBED') void refresh(); } });
-      }).catch(() => { if (current()) setConnected(false); });
+      const unsubscribe = subscribePrivateRefresh(client, who, () => { void refresh(); },
+        connected => { if (current()) setConnected(connected); });
       // Hints contain no bodies. Polling also recovers missed hints, time-based
       // approval/departure changes, and a free-tier transport outage.
       const poll = setInterval(() => { void refresh(); }, 15000);
       stopCurrent = () => {
         stopped = true; active.current = false; generation.current++; clearInterval(poll);
         readAbort?.abort(); writeAbort.current?.abort(); writing.current = false; setBusy(false);
-        void client.removeChannel(channel); setView(null); setConnected(false); setLoading(false);
+        unsubscribe(); setView(null); setConnected(false); setLoading(false);
         if (operation.current) { setPending(operation.current); setWriteNotice('The last action is unconfirmed. Check messages before retrying.'); }
         refreshRef.current = () => {};
       };

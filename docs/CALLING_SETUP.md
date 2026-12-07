@@ -2,6 +2,8 @@
 
 Updated 7 December 2026. The native SDK, signaling and trusted admission/cleanup backend are installed in development. Incoming/outgoing media screens and real paired-call acceptance remain unfinished. Calling is disabled until that integration is tested.
 
+8 December update: incoming/outgoing/active client screens and guarded media lifecycle are implemented; backend 221/221, unit 67/67 and final browser 27/27 pass. Actual paired voice connection did not pass and video was not reached. Initiation was disabled again at session closeout; do not enable it for general use. Diagnose the live failure first. The guarded enable-development-calls.sql requires fresh real worker/scheduler health and records an operator audit; disable-development-calls.sql retires signaling while leaving cleanup scheduled. These are development operator tools, not app-role permissions or release approval.
+
 Use the owner's existing LiveKit Build/free project with no billing. The public WebSocket URL belongs in the ignored app environment. LIVEKIT_API_KEY and LIVEKIT_API_SECRET belong only in backend secrets; never in EXPO_PUBLIC variables, chat, Git or screenshots. No agents, recording, telephony, screen sharing or paid service is configured.
 
 ## Backend

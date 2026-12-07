@@ -18,6 +18,7 @@ import { typography } from '@/theme/tokens';
 import { elevation } from '@/theme/elevation';
 import { type Message } from './chatRepository';
 import { useChatFeed } from './useChatFeed';
+import { CallActions } from '@/features/calls/CallActions';
 
 export function ChatScreen({ booking }: { booking?: string }) {
   const { ready, account, client } = useAuth();
@@ -48,7 +49,8 @@ function ChatContent({ client, who, booking }: { client: SupabaseClient; who: st
   const readOnly = context?.reason === 'blocked' ? 'Messaging is blocked. Previous messages remain available.' : context?.reason === 'driving' ? 'Messaging is paused while you are driving.'
     : context?.reason === 'closed' ? 'This trip is closed. You can read previous messages.' : 'Messaging needs current approval and an active booking.';
   const disabled = !context?.canSend || feed.busy || !!feed.pending;
-  return <Screen title={context?.displayName ?? 'Conversation'} testID="screen-conversation" scrollable={false} onBack={() => router.dismissTo('/inbox')} footer={
+  return <Screen title={context?.displayName ?? 'Conversation'} testID="screen-conversation" scrollable={false} onBack={() => router.dismissTo('/inbox')}
+    headerAction={context && <CallActions client={client} who={who} booking={booking} canSend={context.canSend} />} footer={
     <View style={styles.stack}>
       {notice}
       {feed.pending && !feed.busy && <><AppText tone="muted">Check for the last action before retrying. A retry uses the same reference.</AppText><Button label="Check last action" kind="secondary" onPress={feed.refresh} disabled={feed.loading} />

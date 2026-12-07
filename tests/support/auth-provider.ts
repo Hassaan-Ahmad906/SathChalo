@@ -11,7 +11,7 @@ export const user = {
 // Valid JWT encoding for client parsing; this synthetic signature grants no server access.
 export const fakeJwt = `${Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')}.${Buffer.from(JSON.stringify({ sub: user.id, exp: Math.floor(Date.now() / 1000) + 3600, role: 'authenticated', aal: 'aal1' })).toString('base64url')}.${Buffer.from('synthetic-signature-not-valid').toString('base64url')}`;
 export const corsHeaders = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PUT,PATCH,OPTIONS' };
-export async function mockProvider(page: Page, options: { reject?: boolean; offlineLogout?: boolean } = {}, rest?: (route: Route) => Promise<unknown>) {
+export async function mockProvider(page: Page, options: { reject?: boolean; offlineLogout?: boolean; calls?: boolean } = {}, rest?: (route: Route) => Promise<unknown>) {
   const requests = { passwordChanges: 0, signIns: 0 };
   await page.route('https://**/*', async (route) => {
     const request = route.request(), url = new URL(request.url());
@@ -36,6 +36,8 @@ export async function mockProvider(page: Page, options: { reject?: boolean; offl
       if (options.offlineLogout) return route.abort('internetdisconnected');
       return route.fulfill({ status: 204, headers });
     }
+    if (!options.calls && url.pathname.endsWith('/list_my_calls')) return route.fulfill({ headers, json: [] });
+    if (!options.calls && url.pathname.endsWith('/get_call_setup')) return route.fulfill({ headers, json: { canTry: false } });
     if (url.pathname.startsWith('/rest/v1/') && rest) return rest(route);
     if (request.method() === 'GET' && ['/rest/v1/profiles', '/rest/v1/staff_assignments'].includes(url.pathname)) return route.fulfill({ headers, json: [] });
     return route.abort('blockedbyclient');

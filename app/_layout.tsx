@@ -13,6 +13,7 @@ import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { StartupPrivacyGate } from '@/components/StartupPrivacyGate';
 import { initializeNativeMedia } from '@/features/calls/nativeMedia';
+import { CallProvider } from '@/features/calls/CallProvider';
 
 export default function RootLayout() {
   return <ThemeProvider><RootNavigator /></ThemeProvider>;
@@ -37,7 +38,7 @@ function RootNavigator() {
       <View style={[styles.page, { backgroundColor: palette.line }]}>
         <View style={[styles.app, { backgroundColor: palette.canvas }]}>
           <StatusBar style={dark ? 'light' : 'dark'} />
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.canvas } }} />
+          <CallProvider><Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.canvas } }} /></CallProvider>
         </View>
       </View>
     </AuthProvider></StartupPrivacyGate></SafeAreaProvider>

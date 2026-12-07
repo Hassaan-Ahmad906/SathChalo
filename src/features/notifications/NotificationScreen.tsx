@@ -14,6 +14,7 @@ import { Screen } from '@/components/Screen';
 import { useAuth } from '@/features/auth/AuthProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 import { elevation } from '@/theme/elevation';
+import { subscribePrivateRefresh } from '@/lib/supabase/privateRefresh';
 import { listNotifications, readNotification, notificationTitles, NotificationError, type Notification } from './notificationRepository';
 
 export function NotificationScreen() {
@@ -34,7 +35,6 @@ function NotificationContent({ client, who }: { client: SupabaseClient; who: str
       stopCurrent(); const version = ++generation.current;
       let stopped = false, fetching = false, queued = false, controller: AbortController | null = null;
       const current = () => !stopped && generation.current === version;
-      const channel = client.channel('sathchalo:user:' + who, { config: { private: true } });
       const refresh = async () => {
         if (!current()) return; if (fetching) { queued = true; return; }
         fetching = true; setLoading(true); controller = new AbortController(); const signal = controller.signal, timeout = setTimeout(() => controller?.abort(), 15000);
@@ -50,10 +50,9 @@ function NotificationContent({ client, who }: { client: SupabaseClient; who: str
         finally { clearTimeout(timeout); fetching = false; if (current()) { setLoading(false); if (queued) { queued = false; void refresh(); } } }
       };
       refreshRef.current = () => { void refresh(); }; setItems(null); void refresh();
-      channel.on('broadcast', { event: 'refresh' }, () => { void refresh(); });
-      void client.auth.getSession().then(async result => { if (!current() || result.error || result.data.session?.user.id !== who) return; await client.realtime.setAuth(); if (current()) channel.subscribe(status => { if (current() && status === 'SUBSCRIBED') void refresh(); }); }).catch(() => {});
+      const unsubscribe = subscribePrivateRefresh(client, who, () => { void refresh(); });
       const timer = setInterval(() => { void refresh(); }, 15000);
-      stopCurrent = () => { stopped = true; generation.current++; controller?.abort(); actionAbort.current?.abort(); openingRef.current = false; setOpening(false); clearInterval(timer); void client.removeChannel(channel); setItems(null); refreshRef.current = () => {}; };
+      stopCurrent = () => { stopped = true; generation.current++; controller?.abort(); actionAbort.current?.abort(); openingRef.current = false; setOpening(false); clearInterval(timer); unsubscribe(); setItems(null); refreshRef.current = () => {}; };
     }
     start(); const listener = AppState.addEventListener('change', state => { if (state === 'active') start(); else stopCurrent(); });
     const visibility = () => { if (document.visibilityState === 'visible') start(); else stopCurrent(); }, hide = () => stopCurrent();

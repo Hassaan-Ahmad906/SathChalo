@@ -6,6 +6,7 @@ if (!config) throw new Error('Public development Supabase configuration is requi
 const id = '00000000-0000-4000-8000-000000000001';
 const checks = [
   ['get_call_availability', { p_booking_id: id }],
+  ['get_call_setup', { p_booking_id: id }],
   ['request_call', { p_booking_id: id, p_operation_id: id, p_kind: 'voice' }],
   ['respond_to_call', { p_call_id: id, p_operation_id: id, p_accept: true }],
   ['end_call', { p_call_id: id, p_operation_id: id }],

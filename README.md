@@ -87,3 +87,5 @@ The Home bell now opens minimal booking/message notifications. Live Android/web 
 The 7 December Android development build includes a verified native calling runtime. Protected call signaling and live two-device voice/video are still being implemented; the SDK check does not establish working calls.
 
 Trusted call admission and scheduled cleanup are now deployed to development, with calling disabled until its screens and paired media tests are ready. See [calling setup](docs/CALLING_SETUP.md) and the [current report](docs/CURRENT_REPORT.md) for verified behavior and remaining acceptance.
+
+8 December: calling screens and client controls are implemented; final browser 27/27, unit 67/67 and backend 221/221 checks pass. The live paired call did not reach Connected, so calling remains disabled pending diagnosis. This is not a release-ready app. See the current report for the session closeout and remaining work.
