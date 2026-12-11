@@ -2,7 +2,7 @@
 
 Updated 11 December 2026 (Asia/Karachi). The owner resumed project completion and requested a phone APK. The application is not release ready.
 
-PC preview address: http://localhost:8083 (not running during standalone APK validation). The standalone ARM64 phone preview now passes signed-in Home launch with Metro off and app data preserved. Its first package hit the documented SoLoader direct-APK lookup issue on x86 ARM translation; compressed/extracted preview libraries fix the observed launch failure. See ANDROID_PREVIEW.md for installation, exact checksum and limits.
+PC preview: http://localhost:8083 is running in stable, non-watching review mode after the reported unknown-module SSR error. Use npm run web:review -- -ClearCache to reproduce; restart for code changes. Home/sign-in/notifications return 200 and the labelled test window renders without that error. Browser sign-in was cleared by the reload; owner is restoring Student2 privately for paired calling. The standalone ARM64 phone preview independently passes signed-in Home with native Metro off and app data preserved. See ANDROID_PREVIEW.md for its checksum/installation/limits.
 
 | Area | Implemented and tested | Remaining |
 | --- | --- | --- |

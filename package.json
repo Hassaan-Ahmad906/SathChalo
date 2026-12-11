@@ -13,6 +13,7 @@
     "android:check": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/android-windows.ps1 -Mode Check",
     "android:studio": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/android-windows.ps1 -Mode Studio",
     "web": "expo start --web --host localhost",
+    "web:review": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/web-review.ps1",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "export:web": "expo export --platform web",

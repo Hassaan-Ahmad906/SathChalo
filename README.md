@@ -26,8 +26,10 @@ From this folder in PowerShell:
 
 ```powershell
 npm.cmd ci
-npm.cmd run web -- --port 8083
+npm.cmd run web:review -- -ClearCache
 ```
+
+Review mode uses one worker and disables file watching to avoid the observed Expo SSR unknown-module error. Restart the server after code changes. Use `npm.cmd run web -- --port 8083` when actively authoring with hot reload; the stable review command is recommended for testing sessions. It changes no account, credential or Android configuration.
 
 Open http://localhost:8083. This is a local development preview, not a production website. Both welcome actions open sign-in. Configure the public Supabase URL/publishable key in an ignored .env; use a synthetic account created in Supabase Authentication. Sign-in opens Home immediately. Requests contains student and driver applications/status; Account contains profile, password support and sign-out. Approved students see their status without repeated application prompts. Home access does not grant protected privileges. Verified students can apply to drive with licence and vehicle evidence; Home now opens Find a ride, Offer a ride and My trips; protected actions still require current approvals. Google OAuth is not configured yet. A browser reload forgets the in-memory auth session; native sessions use SecureStore. The header's appearance icon opens System/Light/Dark choices. Scrollbar indicators are hidden while necessary content scrolling remains available. The explicitly labelled /design-review/voice-call route previews call layout in development only and connects no media.
 
