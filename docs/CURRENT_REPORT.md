@@ -2,7 +2,7 @@
 
 Updated 11 December 2026 (Asia/Karachi). The owner resumed project completion and requested a phone APK. The application is not release ready.
 
-PC preview address: http://localhost:8083 (not running during standalone APK validation). The phone preview is being validated with Metro off. The first ARM64 package built and installed, but hit the documented SoLoader direct-APK lookup issue on the x86 emulator's ARM translation; corrected preview packaging is pending. App data has been preserved. Do not distribute that first package as launch-tested.
+PC preview address: http://localhost:8083 (not running during standalone APK validation). The standalone ARM64 phone preview now passes signed-in Home launch with Metro off and app data preserved. Its first package hit the documented SoLoader direct-APK lookup issue on x86 ARM translation; compressed/extracted preview libraries fix the observed launch failure. See ANDROID_PREVIEW.md for installation, exact checksum and limits.
 
 | Area | Implemented and tested | Remaining |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ The real scheduled worker is healthy when explicitly awakened, with no idle Edge
 
 Earlier native and browser evidence includes private verification, approved review, two-public-pin map rendering/credits, paired booking/trip completion, five unique bidirectional messages, unread recovery, block/unblock, active-driver restriction, completed read-only history and minimal notification links. Aggregate audit leaves zero open synthetic rides. These tests do not establish physical-phone performance or working voice/video.
 
-Installed x86_64 APK: 130542927 bytes, SHA256 AD73B474B61E9DA5603E10959189E050343E3436B2D805E0EDF96C49532270D5. Camera/microphone permissions support the approved call feature; location, storage-read and screen-share permissions are absent. Android Hermes export with calling SDK passes (6.2 MB). No media resolution, HD, p95 or release-readiness claim is made.
+Installed standalone ARM64 preview: 32,911,487 bytes, SHA256 6D782E3308C5CCC6852111AA3272F607F47BB4CF06861ACB7E764E614EDE050B. It contains the CALL-03 code from ff8a9f7 and a 5,085,412-byte app bundle; non-debuggable release variant signed with the generated test certificate. Signature/alignment, known LiveKit/FCM private-key absence and camera/microphone with no location/storage-read checks pass. Data-preserving installation and signed-in Home launch pass without Metro. Full client unit is now 75/75 and the focused calling browser regression 6/6, with static checks passing. Physical phones, live media, HD, p95 and production release readiness remain unverified.
 
 Current work: finish the standalone phone preview, repeat paired media acceptance with the permission-flow correction, then FCM, feedback/minimum staff and operational/release checks. The owner confirmed Firebase Spark/no billing and FCM V1 enabled. Local Android/server files pass six structural/project checks; the double server-file extension was corrected inside the ignored cache. No credential value was printed or committed. Push implementation/deployment/delivery remains unfinished. Full owner instructions are in FIREBASE_SETUP.md. Keep develop and draft PR #1 into main; preserve the owner's SUPABASE_VERIFICATION_SETUP.md edit. No completion percentage, billing or production change.
 

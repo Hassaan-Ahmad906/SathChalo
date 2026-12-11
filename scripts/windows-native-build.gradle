@@ -7,6 +7,11 @@ if (System.getProperty('os.name').startsWith('Windows')) {
   def stagingRoot = localConfig.getProperty('sathchalo.cmakeCache')
 
   subprojects { androidProject ->
+    androidProject.pluginManager.withPlugin('com.facebook.react') {
+      // Keep standalone preview bundling within the same memory budget as the
+      // native compiler. Debug builds still use their existing Metro process.
+      androidProject.extensions.getByName('react').extraPackagerArgs.addAll(['--max-workers', '1'])
+    }
     ['com.android.application', 'com.android.library'].each { pluginId ->
       androidProject.pluginManager.withPlugin(pluginId) {
         androidProject.extensions.getByName('androidComponents').finalizeDsl { androidDsl ->

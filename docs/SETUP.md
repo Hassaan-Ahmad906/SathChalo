@@ -316,3 +316,7 @@ CALL-01B supersedes that setup state: nineteen migrations are applied, both call
 ## Firebase Free setup (11 December)
 
 See [FIREBASE_SETUP.md](FIREBASE_SETUP.md) for complete console/service-account/JSON/API steps. Owner confirmed Spark/no billing and V1 enabled. Ignored Android configuration matches pk.edu.sathchalo.app; ignored dedicated server JSON passes six structural/project checks. Its accidental double extension was corrected without exposing contents. Do not add this credential to Expo public configuration. Server upload, notification module/device registration, authenticated dispatcher/retries and live delivery remain next; setup validation does not prove push works.
+
+## Standalone phone preview
+
+Use [ANDROID_PREVIEW.md](ANDROID_PREVIEW.md) for the local APK, USB installation, exact checksum and test limits. Rebuild with npm run android:windows -- -Mode Build -BuildVariant Preview -Architecture arm64-v8a, then run scripts/verify-android-preview.ps1. This release-variant package bundles JS and needs neither Metro nor Expo Go; internet is still required for online features. It uses the generated test certificate, not a production signing identity. Corrected preview native-library extraction passes data-preserving signed-in Home launch. Keep generated binaries/credentials ignored. Physical-device calling and push delivery remain unfinished.

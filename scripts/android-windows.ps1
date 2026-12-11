@@ -2,6 +2,7 @@ param(
   [ValidateSet('Check', 'Run', 'Studio', 'Build')][string]$Mode = 'Run',
   [ValidateRange(1024, 65535)][int]$Port = 8084,
   [ValidateSet('x86_64', 'arm64-v8a', 'armeabi-v7a', 'x86')][string]$Architecture = 'x86_64',
+  [ValidateSet('Debug', 'Preview')][string]$BuildVariant = 'Debug',
   [string]$Device,
   [switch]$NoBundler
 )
@@ -106,9 +107,28 @@ try {
   }
 
   if ($Mode -eq 'Build') {
+    $gradleTask = ':app:assembleDebug'
+    $buildOptions = @()
+    if ($BuildVariant -eq 'Preview') {
+      # A standalone internal-testing APK, using the generated debug certificate.
+      # Never silently package this task with an owner's production signing key.
+      $appGradle = [IO.File]::ReadAllText((Join-Path $nativeRoot 'app/build.gradle'))
+      if ($appGradle -notmatch '(?s)release\s*\{.*?signingConfig\s+signingConfigs\.debug') {
+        throw 'Preview requires the generated debug signing configuration; production signing was not used.'
+      }
+      $gradleTask = ':app:assembleRelease'
+      $env:NODE_ENV = 'production'
+      $env:CI = '1'
+      # Use a fresh JVM for the standalone build. An old daemon can retain a
+      # stale network context; dependency reads must not wait indefinitely.
+      # Extract compressed native libraries on install. This also avoids the
+      # SoLoader direct-APK ABI lookup failure on ARM-translating emulators.
+      $buildOptions = @('--no-daemon', '-Pexpo.useLegacyPackaging=true', '-Dorg.gradle.internal.http.connectionTimeout=15000',
+        '-Dorg.gradle.internal.http.socketTimeout=30000')
+    }
     Push-Location -LiteralPath $nativeRoot
     try {
-      & .\gradlew.bat :app:assembleDebug "-PreactNativeArchitectures=$Architecture" "-PreactNativeDevServerPort=$Port" --max-workers=2 --console plain
+      & .\gradlew.bat $gradleTask "-PreactNativeArchitectures=$Architecture" "-PreactNativeDevServerPort=$Port" --max-workers=2 --console plain @buildOptions
       exit $LASTEXITCODE
     } finally {
       Pop-Location
