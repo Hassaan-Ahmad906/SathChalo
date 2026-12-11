@@ -3,6 +3,10 @@
 Last updated: 30 November 2026 (Asia/Karachi).
 Status: APPROVED BASELINE. The user approved V1.0 on 30 November 2026 with `sure design is approved startdvelopemnt`. Phase 2 is authorized; current progress is in PROJECT_STATUS.md.
 
+User-authorized amendment on 4 December: login opens Home and applications move inside the portal. [Section 09](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=81-4159) adds eight editable 393 x 852 frames: Home new `81:4211`, pending `81:4264`, approved `81:4317`; Requests new `81:4363`, pending `81:4406`, approved `81:4449`; Account `81:4492`; approved Home dark `81:4546`. Reusable Welcome, Commute preview and three navigation components reuse the existing semantic Light/Dark variables, fonts, buttons and icons. Body, action and navigation text is at least 15 px. Rendered light/dark Home, Requests and Account were inspected through MCP. Sign-in prototype actions now enter Home; tabs, application status and Account links are connected. These are development-availability views, not a claim that ride booking or driver onboarding works. New task MCP session: `bc602ea0-8d5f-42e1-bbe2-84cae343a7a0`. No named Figma history version is claimed.
+
+On 5 December DRIVER-01 connects the approved D01-D07 screens. Requests driver rows `81:4384`, `81:4427`, `81:4470` now say "Apply or check your application" and prototype into D01 `7:1056`; ride booking remains unavailable. Driver task MCP session: `de2b6fba-6a7f-4d47-aad8-55e8f68cfd86`. Existing licence/vehicle/review/status frames were inspected before implementation. This enables an already approved flow; it does not change verification requirements.
+
 ## Approval gate
 
 The user has released the UI gate with an unambiguous equivalent of **UI APPROVED — START DEVELOPMENT**. Keep material UI, security, cost and scope changes behind the remaining approval gates. The sections below preserve Phase 1 evidence and describe the design as delivered, not application implementation.
@@ -113,6 +117,8 @@ After explicit UI approval, follow MASTER_PROMPT.md: record approval and the app
 ## Next action
 
 Resume Phase 2 from PROJECT_STATUS.md using the approved stack and just-in-time secure setup workflow. Apply future requested UI changes to the same Figma file and validate affected frames. Approval was explicit; do not infer additional scope such as profile-photo uploads.
+
+APP-02a implements the basic profile portion of A05 (4:277): shared 24px page margins, 16px section gaps, 20px heading and readable inputs. University selection is added for the approved Pakistan-wide scope. The currently supported provisioned account supplies the read-only university email. Mobile number belongs to the forthcoming private step; it is not stored in the basic profile table. The current slice uses Save profile instead of implying that the unfinished document flow can continue. Existing Figma frames were read and retained without edits.
 
 ## Frame index
 
@@ -263,3 +269,5 @@ Resume Phase 2 from PROJECT_STATUS.md using the approved stack and just-in-time 
 | Q07-4 | [Q07-4 · Rating selected · 4 of 5](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=17-4357) | 17:4357 |
 | Q07-5 | [Q07-5 · Rating selected · 5 of 5](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=17-4375) | 17:4375 |
 | M09C | [M09C · Video call · speaker on](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=17-4393) | 17:4393 |
+
+APP-02b reads and implements A06 4:317, A07 4:363, A08 4:411, A11 4:543 and A12 4:586 from the approved file. The private mobile number moved from the basic profile slice into private identity collection, preserving the public/private data boundary. Review cards use the Figma row proportions with centered icons and readable shared typography. Preview images use contain without cropping or rotation. Necessary form scrolling remains enabled with indicators hidden. Consent/pending and narrow private-preview renders were inspected; no Figma frames were changed.

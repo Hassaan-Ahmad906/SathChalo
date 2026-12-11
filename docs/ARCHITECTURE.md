@@ -1,6 +1,6 @@
 # Architecture baseline
 
-Status: approved stack and planned implementation boundaries; no backend or native application is deployed.
+Status: entry UI and provisioned authentication client implemented; most backend boundaries remain planned. No verified native application or database schema is deployed by this work. The configured Supabase Auth endpoint responds, but positive real-account/device validation is pending.
 
 ## Client structure
 
@@ -25,6 +25,10 @@ docs/                        current state, decisions, setup and test evidence
 Do not implement UI-only authorization. Treat remote data as untrusted and minimize sensitive values retained on the device. Logout clears the session and user-specific state; no private image paths or identity data in analytics/logs. Persistence and token handling must follow current provider guidance at implementation.
 
 ## Data and authorization boundaries
+
+Target universities across Pakistan using data-driven university/campus associations and authorized reviewer scopes. PUCIT is the team's sample context, not a hardcoded login or enrollment condition. Preserve tenant isolation when extending the original single-campus pilot model; do not interpret a university selection as approval.
+
+Current authentication: Supabase password sign-in; native SecureStore persistence; browser-only in-memory session storage; server validation on restore and refresh tied to app lifecycle. Public configuration accepts an HTTPS origin and a current publishable key; app config rejects secret/service-role keys before bundling. No token is written to browser local/session storage. Theme choice is nonsensitive and stored separately. Local sign-out clears this device's session; server-side refresh-token revocation is attempted, and already issued JWTs retain their normal expiry. University and staff privileges still require the upcoming database/RLS checks.
 
 - Supabase Auth identifies the account; university review separately establishes student access.
 - PostgreSQL constraints, RLS and authorized RPCs enforce campus scope, ownership and state transitions.
@@ -56,3 +60,17 @@ Use public pickup landmarks and coarse discovery areas. Residential addresses, C
 ## Required proof before claiming readiness
 
 Validate migrations/RLS locally or in an authorized disposable development environment before remote application. Exercise concurrent final-seat acceptance, cross-campus denial, document isolation and block/suspension revocation. Measure chat/calls on two physical phones over Wi-Fi/mobile and poor connectivity. Record actual failures and negotiated resolution; simulated checks cannot prove media quality or security enforcement.
+
+## Implemented ride publication boundary (DB-09)
+
+The first ride migration now exists: protected publication, immutable terms, ordered public landmarks, private idempotency receipts and same-campus eligible list discovery. API roles have no direct table grants; security-definer RPCs use fixed pg_catalog search_path and derive auth.uid/scope. Publication serializes each driver's retries with the existing profile -> directory -> credential -> vehicle locking order. Search returns a limited display DTO and rechecks current/departure eligibility. No private residential address or evidence source is exposed. Booking/notification/communication tables and their authorization remain planned; no pending seat reservation or fake booking is implied.
+
+## Implemented atomic seat boundary (DB-10)
+
+Protected request/accept/reject/cancel RPCs now implement unreserved pending requests, verified same-campus granting, ordered eligibility locks, ride-row serialization, once-only confirmed cancellation, active uniqueness and immutable agreed contribution. Private operation receipts make exact retries safe and report current state. Notifications and a private retry outbox commit with the booking/seat/audit; owner RLS/column-whitelisted reads expose no message, address, evidence or contact fields. Dispatch and mobile Inbox are not yet implemented. Original parties retain narrow withdrawal/rejection access after expiry; they cannot gain seats or inspect new private data. Seven separate-connection PostgreSQL lock races pass. Ride lifecycle, scoped participant history/read reconciliation and UI integration remain next.
+
+DB-11 adds driver-owned trip cancellation/start/completion and bounded participant/detail/history/operation reconciliation. A start requires locked current approvals; closure only removes access. Pending requests expire at start; completion retains occupied-seat utilization. Historical ownership does not enable cross-campus discovery, private evidence or new communication. Notification uniqueness is recipient/booking/event type, preserving distinct confirmation/start events.
+
+## Mobile ride integration (RIDE-01)
+
+Account-gated routes delegate all granting/state changes to protected RPCs. The client bounds and whitelists DTOs, uses current-session account checks and an abort/generation lifecycle controller, and performs no automatic mutation retry. Unknown outcomes retain an in-memory operation handle for explicit owner/kind resolution; participant snapshots clear on blur/background/new reads. Native/web operation IDs use the existing Expo implementation. The real-client/actual-SQL contract test and real native synthetic publication/cancellation cover transport beyond isolated fixtures. Map/ranking/media/FCM integration remain separate.

@@ -1,0 +1,52 @@
+# Install the current Android preview
+
+Built and launch-tested locally on 11 December 2026. This is an internal testing APK, signed with the generated Android debug certificate. It is not a production release or a store package.
+
+## Install on your phone
+
+1. On this PC, find `SathChalo-0.1.0-preview-arm64.apk` in the project folder:
+
+   ```text
+   C:\Users\User\Desktop\Sath Chalo HCI Project
+   ```
+
+2. Copy the APK to your phone using USB file transfer.
+3. Open the APK with the phone's Files app. If prompted, allow **Install unknown apps** for that file manager and return to **Install**.
+4. Open **SathChalo**. Sign in privately with your prepared synthetic account. Internet is required for Supabase and map services.
+
+Expo Go, Metro and a connection to this PC are unnecessary. This package contains ARM64 native libraries only; its manifest minimum is Android 7/API 24. Physical-phone compatibility and media quality remain untested. If Android reports an incompatible app or a signature conflict, report the message; do not uninstall an existing app and lose its local data to work around it.
+
+## Artifact and verification
+
+| Property | Verified result |
+| --- | --- |
+| Package / app version | `pk.edu.sathchalo.app` / `0.1.0` |
+| Size | 32,911,487 bytes (about 33 MB) |
+| SHA256 | `6D782E3308C5CCC6852111AA3272F607F47BB4CF06861ACB7E764E614EDE050B` |
+| Bundled app code | 5,085,412 bytes; includes CALL-03 code from `ff8a9f7` |
+| Build / signing | Release variant, non-debuggable, generated test certificate |
+| Permissions | Camera/microphone; no fine/coarse location or storage-read |
+| Known server-key check | Configured LiveKit API key/secret and FCM private key absent from bundled code |
+| Installation | Existing certificate matched; `adb install -r` preserved app data |
+| Standalone launch | Signed-in Home, Requests and Account visible with Metro 8084 off |
+
+Signature and `zipalign -c -P 16 4` checks pass. This alignment check does not replace a physical 16 KB-page device test. The known-key scan is not an exhaustive proof that all possible secrets are absent. Public Supabase configuration and the restricted MapTiler client key are expected in the mobile bundle.
+
+The first uncompressed-library APK built successfully but failed to open on the x86 emulator's ARM translation: SoLoader searched the wrong direct-APK ABI. Preview builds now use compressed/extracted native libraries. The corrected package passes standalone launch and its Home screenshot was inspected. The original failed artifact was replaced; use the checksum above.
+
+Calling remains disabled because actual paired voice/video acceptance is incomplete. FCM setup is locally validated, but native push registration and delivery are not in this APK. Ratings/reports, remaining staff/operational work and release acceptance remain unfinished. See [CURRENT_REPORT.md](CURRENT_REPORT.md).
+
+## Rebuild locally
+
+From the project root, with the existing public `.env` and local Android toolchain:
+
+```powershell
+npm.cmd run android:windows -- -Mode Build -BuildVariant Preview -Architecture arm64-v8a
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/verify-android-preview.ps1
+```
+
+Output: `android/app/build/outputs/apk/release/app-release.apk`. Copy that file to the root preview filename only after verification. Build tooling uses two native workers, one Metro bundling worker and a fresh Gradle JVM with bounded dependency-read timeouts. The preview explicitly requires the generated debug signing configuration; do not substitute a production signing key. Default Debug builds still use the existing development workflow.
+
+APKs, generated native projects, caches and credentials stay ignored by Git. The source/build tooling and test evidence are versioned; this local artifact has not been uploaded to a public release. Update its checksum and validation evidence whenever rebuilding.
+
+References checked 11 December: [Expo local production builds](https://docs.expo.dev/guides/local-app-production/), [Expo native-library packaging](https://docs.expo.dev/distribution/app-size/), [React Native ARM-translation loader issue](https://github.com/react/react-native/issues/54624), [Android signing](https://developer.android.com/studio/publish/app-signing).

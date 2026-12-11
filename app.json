@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "SathChalo",
+    "slug": "sathchalo",
+    "version": "0.1.0",
+    "icon": "./assets/branding/sathchalo/app-icon.png",
+    "scheme": "sathchalo",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F4F7F5",
+    "platforms": [
+      "android",
+      "web"
+    ],
+    "android": {
+      "package": "pk.edu.sathchalo.app",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/branding/sathchalo/adaptive-foreground.png",
+        "backgroundColor": "#087F6D"
+      },
+      "blockedPermissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO"
+      ],
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/branding/sathchalo/app-icon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      "expo-status-bar",
+      "@maplibre/maplibre-react-native",
+      ["expo-image-picker", { "photosPermission": "Choose verification photos to submit privately to your university.", "cameraPermission": "Take verification photos or use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],
+      ["@livekit/react-native-expo-plugin", { "android": { "audioType": "communication", "enableScreenShareService": false } }],
+      ["@config-plugins/react-native-webrtc", { "cameraPermission": "Use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],
+      "./plugins/withWindowsNativeBuild.cjs"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

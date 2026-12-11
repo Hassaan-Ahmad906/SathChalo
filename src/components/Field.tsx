@@ -1,0 +1,48 @@
+import { useId, useState } from 'react';
+import { StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
+import Eye from 'lucide-react-native/icons/eye';
+import EyeOff from 'lucide-react-native/icons/eye-off';
+import LockKeyhole from 'lucide-react-native/icons/lock-keyhole';
+import Mail from 'lucide-react-native/icons/mail';
+import { IconButton } from './IconButton';
+
+import { AppText } from '@/components/AppText';
+import { radii, spacing, typography } from '@/theme/tokens';
+import { useTheme } from '@/theme/ThemeProvider';
+
+type FieldProps = TextInputProps & { label: string; error?: string; surface?: boolean };
+
+export function Field({ label, error, surface = false, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
+  const id = useId();
+  const { colors: palette } = useTheme();
+  const [revealed, setRevealed] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const LeadingIcon = secureTextEntry ? LockKeyhole : props.keyboardType === 'email-address' ? Mail : null;
+
+  return (
+    <View style={styles.field}>
+      <AppText nativeID={`${id}-label`} variant="label">{label}</AppText>
+      <View style={[styles.control, { backgroundColor: surface ? palette.surface : palette.canvas, borderColor: error ? palette.red : focused ? palette.brand : palette.line }]}>
+      {LeadingIcon && <View style={styles.leading}><LeadingIcon size={20} strokeWidth={1.8} color={palette.muted} aria-hidden /></View>}
+      <TextInput
+        {...props}
+        accessibilityLabel={label}
+        secureTextEntry={!!secureTextEntry && !revealed}
+        onFocus={(event) => { setFocused(true); onFocus?.(event); }}
+        onBlur={(event) => { setFocused(false); onBlur?.(event); }}
+        placeholderTextColor={palette.muted}
+        style={[styles.input, { color: palette.ink }, style]}
+      />
+      {secureTextEntry && <IconButton icon={revealed ? EyeOff : Eye} label={`${revealed ? 'Hide' : 'Show'} ${label.toLowerCase()}`} onPress={() => setRevealed((value) => !value)} disabled={props.editable === false} />}
+      </View>
+      {error && <AppText accessibilityLiveRegion="polite" tone="red">{error}</AppText>}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  field: { gap: spacing.xs },
+  control: { minHeight: 56, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, paddingHorizontal: 4 },
+  leading: { width: 36, height: 48, alignItems: 'center', justifyContent: 'center' },
+  input: { ...typography.body, fontSize: 16, lineHeight: 24, minHeight: 54, paddingHorizontal: 4, paddingVertical: spacing.md, flex: 1, minWidth: 0, outlineWidth: 0 },
+});

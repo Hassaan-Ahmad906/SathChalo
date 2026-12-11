@@ -1,0 +1,31 @@
+project_id = "sathchalo"
+
+# JWTs are validated online with auth.getUser by this endpoint. This also supports
+# projects using asymmetric JWT signing keys; no request is trusted via decoding.
+[functions.submit-student-verification]
+verify_jwt = false
+
+# This endpoint validates getUser AND signed getClaims, requiring a TOTP AAL2
+# session before invoking the server-only campus-scoped decision transaction.
+[functions.review-student-verification]
+verify_jwt = false
+
+# Online account + cryptographically verified TOTP AAL2 precede every private read.
+[functions.staff-verification]
+verify_jwt = false
+
+# Normal user authentication is verified online; the upload RPC derives scope.
+[functions.submit-driver-verification]
+verify_jwt = false
+
+# Online account and cryptographically verified TOTP AAL2 precede every operation.
+[functions.driver-staff-verification]
+verify_jwt = false
+
+# Online Auth validation; admission RPCs are service-role only.
+[functions.call-session]
+verify_jwt = false
+
+# No client JWT is worker authority; dispatch uses a thirty-second opaque proof.
+[functions.call-worker]
+verify_jwt = false
