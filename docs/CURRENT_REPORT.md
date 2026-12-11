@@ -1,8 +1,8 @@
 # SathChalo current development report
 
-Updated 8 December 2026 (Asia/Karachi). Session winding up at the owner's request; the application is not release ready.
+Updated 11 December 2026 (Asia/Karachi). The owner resumed project completion and requested a phone APK. The application is not release ready.
 
-PC preview: http://localhost:8083 . Android emulator uses the installed x86_64 development app and Metro 8084. The calling SDK build preserves the signed-in driver account. It is a development APK, not the final phone/release build.
+PC preview address: http://localhost:8083 (not running during standalone APK validation). The phone preview is being validated with Metro off. The first ARM64 package built and installed, but hit the documented SoLoader direct-APK lookup issue on the x86 emulator's ARM translation; corrected preview packaging is pending. App data has been preserved. Do not distribute that first package as launch-tested.
 
 | Area | Implemented and tested | Remaining |
 | --- | --- | --- |
@@ -24,6 +24,6 @@ Earlier native and browser evidence includes private verification, approved revi
 
 Installed x86_64 APK: 130542927 bytes, SHA256 AD73B474B61E9DA5603E10959189E050343E3436B2D805E0EDF96C49532270D5. Camera/microphone permissions support the approved call feature; location, storage-read and screen-share permissions are absent. Android Hermes export with calling SDK passes (6.2 MB). No media resolution, HD, p95 or release-readiness claim is made.
 
-Next session: diagnose the native/browser call connection before re-enabling media, then finish FCM, feedback/minimum staff and operational/release acceptance. The final live helper stopped at voice-connected; video was not reached. An earlier call expired during tool approval and another was cancelled by the caller before acceptance, with no tickets issued. The cause of the final connection failure is not established; do not label it a permission or SDK defect without evidence. The synthetic ride was cancelled through the driver's app and the emulator returned Home. No completion percentage is invented. Keep develop and draft PR #1 into main; preserve the owner's SUPABASE_VERIFICATION_SETUP.md edit. No billing or production change.
+Current work: finish the standalone phone preview, repeat paired media acceptance with the permission-flow correction below, then FCM, feedback/minimum staff and operational/release checks. Firebase Android configuration is present and package-valid; the owner is receiving step-by-step server service-account setup guidance. Spark/no-billing and API confirmation are pending; push is not configured. Keep develop and draft PR #1 into main; preserve the owner's SUPABASE_VERIFICATION_SETUP.md edit. No completion percentage, billing or production change.
 
 Closeout audit: calling disabled, zero active calls, test ride/booking cancelled and all scoped LiveKit rooms absent. Three synthetic call records remain for diagnosis; no history was rewritten. Emulator Home and localhost preview remain available.

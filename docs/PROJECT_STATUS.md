@@ -1,10 +1,10 @@
 # SathChalo project status
 
-Last updated: 5 December 2026 (Asia/Karachi).
+Last updated: 11 December 2026 (Asia/Karachi).
 
 ## Current phase
 
-PHASE 2 - DEVELOPMENT AUTHORIZED. Native authentication/portal, private student/driver applications and scoped review are implemented. Ride publication/discovery and atomic booking backends are deployed; trip lifecycle/read backends and mobile ride/booking screens are implemented. Maps/matching, communication/notifications and remaining release gates are next. The 4 December amendment makes Home the signed-in destination, with applications under Requests.
+PHASE 2 - DEVELOPMENT AUTHORIZED. Portal/authentication, private student/driver verification, scoped review, rides/atomic bookings/trips, native maps, deterministic matching/calculator, private chat and in-app notifications are implemented. Calling signaling/admission/cleanup and UI exist behind a disabled gate; live media acceptance remains unfinished. FCM, feedback/minimum staff, operational checks and release acceptance remain. The 4 December amendment makes Home the signed-in destination, with applications under Requests.
 
 Latest approved scope and remaining-time changes are recorded in [SCOPE_UPDATES.md](SCOPE_UPDATES.md). Target universities across Pakistan; PUCIT is a sample/team institution. Dark/system appearance is required. Preserve Figma spacing in code; center caller identity.
 
@@ -490,3 +490,11 @@ Live QA limitation: owner privately signed approved Student2 into a separate loc
 Owner explicitly requested completing the current task and winding up. Stop further feature work for this session. Disabled call initiation through the guarded development operator script; cleanup remains active. Cancelled the synthetic ride/booking through the driver's app and returned emulator Home. Final read-only closeout audit is recorded below. Save this as client integration behind a disabled server gate, not completed live calling or release-ready work. Next session starts with that call-connection diagnosis; FCM, feedback/minimum staff, quota/retention/reconciliation, physical-device QA and signed release remain. Preserve the owner's separate verification-guide edit.
 
 Closeout verified 8 December: media disabled; no active calls; synthetic ride and booking cancelled; all three synthetic call rooms absent from LiveKit. Native emulator is back on Home. Final bundle is entry-fbbe511b3814b882678aae515e14139c.hbc (6.2 MB). No remaining active synthetic media resource was found.
+
+## CALL-03 initial Android permission lifecycle - 11 December 2026
+
+The owner resumed completion after the earlier wind-up. Read-only diagnosis of the last accepted synthetic call found a callee end three seconds after acceptance and zero issued tickets. This is consistent with permission UI triggering foreground cleanup, but does not establish the sole cause of the live failure.
+
+Initial native permission requests now have an abort-aware pending marker. During that marker, and only before any Room exists, an Android background event pauses private refresh without ending setup. Each permission grant waits for active AppState before admission/capture, with a two-second resume bound; denial, abort and timeout clear the exception. Existing rooms, normal backgrounding, account exit and unmount retain immediate capture teardown and best-effort server end. Web behavior is unchanged. Server eligibility, twenty-second unattended setup, caps and cleanup are unchanged; calling remains disabled.
+
+Validation: eight real native-adapter tests using mocked OS permissions/AppState pass; full client unit 75/75, focused calling browser 6/6, TypeScript/lint and diff whitespace checks pass. Tests include delayed foreground return, denial, abort during the dialog/resume wait and genuine background timeout. No successful live media or physical-device result is claimed. Commit/push this correction separately from the standalone APK tooling. Next: launch-verified phone package, fresh paired voice/video and pending Firebase setup. Owner guide edit remains excluded.

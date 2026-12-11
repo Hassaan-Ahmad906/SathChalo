@@ -19,6 +19,7 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
   const currentCall = useRef(call);
   useEffect(() => { currentCall.current = call; }, [call]);
   const stop = useCallback(() => { cleanupRef.current(); }, []);
+  const hasRoom = useCallback(() => roomRef.current !== null, []);
   useEffect(() => {
     if (!callKey || !kind) return;
     let stopped = false, activeRoom: Room | null = null; const abort = new AbortController();
@@ -86,7 +87,7 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
     finally { controlBusy.current = false; }
   };
   return { phase: !live ? 'idle' as const : owner !== callKey ? 'connecting' as const : phase,
-    room: live && owner === callKey ? room : null, version, microphone, camera, speaker, weak: live && weak, notice: live && owner === callKey ? notice : '', stop,
+    room: live && owner === callKey ? room : null, version, microphone, camera, speaker, weak: live && weak, notice: live && owner === callKey ? notice : '', stop, hasRoom,
     audioBlocked: live && audioBlocked, resumeAudio: () => control(async r => { await r.startAudio(); setAudioBlocked(!r.canPlaybackAudio); }),
     retry: () => setRetry(v => v + 1), audioOnly: () => { setAudioOnlyFor(callKey); setRetry(v => v + 1); },
     toggleMicrophone: () => control(async r => { const on = !r.localParticipant.isMicrophoneEnabled; await r.localParticipant.setMicrophoneEnabled(on); if (roomRef.current === r) setMicrophone(on); }),

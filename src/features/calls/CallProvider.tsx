@@ -6,6 +6,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { subscribePrivateRefresh } from '@/lib/supabase/privateRefresh';
 import { actOnCall, callSecondsRemaining, CallError, listCalls, resolveCall, type Call, type CallAction, type CallKind } from './callRepository';
 import { useCallMedia } from './useCallMedia';
+import { isMediaPermissionPending } from './mediaPlatform';
 import { CallModal } from './CallModal';
 
 type Actions = { start: (booking: string, kind: CallKind) => void; busy: boolean };
@@ -27,6 +28,7 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
   const consentOperation = useRef<string | null>(null);
   const media = useCallMedia(client, who, call, consent);
   const stopMedia = media.stop;
+  const hasMediaRoom = media.hasRoom;
   const update = useCallback((value: Call) => {
     const previous = current.current;
     if (previous && ((previous.callId === value.callId
@@ -116,14 +118,24 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
     const isForeground = () => Platform.OS !== 'web' ? AppState.currentState === 'active' : document.visibilityState === 'visible';
     if (isForeground()) start();
     const hide = () => { endOnExit(); stopCurrent(); setBusy(false); };
-    const state = AppState.addEventListener('change', value => { if (value === 'active') start(); else if (value === 'background') hide(); });
+    const state = AppState.addEventListener('change', value => {
+      if (value === 'active') start();
+      else if (value === 'background') {
+        if (isMediaPermissionPending() && !hasMediaRoom()) {
+          // Pause private refresh while Android owns the permission dialog.
+          // prepareMedia waits for active before admission or capture. Existing
+          // rooms and every normal background/unmount still stop immediately.
+          stopCurrent(); setBusy(false);
+        } else hide();
+      }
+    });
     const visibility = () => { if (document.visibilityState === 'visible') start(); else hide(); };
     if (Platform.OS === 'web') { document.addEventListener('visibilitychange', visibility); window.addEventListener('pagehide', hide); }
     return () => {
       endOnExit(); stopCurrent(); state.remove();
       if (Platform.OS === 'web') { document.removeEventListener('visibilitychange', visibility); window.removeEventListener('pagehide', hide); }
     };
-  }, [client, who, update, endOnExit, stopMedia]);
+  }, [client, who, update, endOnExit, stopMedia, hasMediaRoom]);
   async function execute(action: CallAction) {
     if (!foreground.current || writing.current) return;
     writing.current = true; setBusy(true); setNotice(''); operation.current = action; setPending(action); setVisible(true);
