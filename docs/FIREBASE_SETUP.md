@@ -4,6 +4,8 @@ Checked 11 December 2026. FCM delivery is not implemented or verified yet. The o
 
 The private device-registration backend is now deployed in development and disabled until dispatch is ready. It stores only a hash of the installation proof, binds a token to one installation/account, supports atomic account transfer and allows revoked students to opt out. It exposes no token reads. Native SDK/token integration and actual delivery remain next.
 
+The server-only HTTP v1 transport passes seven offline cases and Deno checks. Google's OAuth endpoint accepted the supplied credential in a local, fixed-endpoint authentication probe; zero notifications were sent. Repeat this private operator check with `npm.cmd run check:fcm-server` from the project root. It prints only fixed flags, verifies the Android/server project association, and never returns tokens or sends FCM messages. This does not prove message delivery or the final sending-role configuration.
+
 ## Select the existing Firebase project
 
 1. Open [Firebase Console](https://console.firebase.google.com/) and select SathChalo.
