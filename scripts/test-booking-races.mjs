@@ -250,6 +250,32 @@ try{
     const second=JSON.parse(results[1].value.split('\n').find(line=>line.startsWith('{')));
     assert.match(first.lease,/^[0-9a-f-]{36}$/);assert.equal(second.lease,null);
   });
+  await check('push_account_transfer_is_atomic_for_one_installation',async()=>{
+    await sql('update sathchalo_private.push_control set enabled=true');
+    const body="select public.register_push_device('"+id(601)+"','synthetic_fcm_device_token_0000000000000001')";
+    const results=await overlap(()=>session('sc-race-a',t.alice,body,true),()=>session('sc-race-b',t.bob,body));
+    results.forEach(success);
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.push_devices')),1);
+    assert.equal(await sql('select user_id from sathchalo_private.push_devices'),t.bob);
+    await session('sc-setup',t.alice,"select public.unregister_push_device('"+id(601)+"')");
+    assert.equal(await sql('select enabled from sathchalo_private.push_devices'),'t');
+  });
+  await check('push_token_cannot_be_claimed_by_two_installations',async()=>{
+    await sql('update sathchalo_private.push_control set enabled=true');
+    const body=proof=>"select public.register_push_device('"+proof+"','synthetic_fcm_device_token_0000000000000001')";
+    const results=await overlap(()=>session('sc-race-a',t.alice,body(id(601)),true),()=>session('sc-race-b',t.bob,body(id(602))));
+    success(results[0]);denied(results[1],'42501');
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.push_devices')),1);
+    assert.equal(await sql('select user_id from sathchalo_private.push_devices'),t.alice);
+  });
+  await check('push_two_device_limit_holds_under_competing_registrations',async()=>{
+    await sql('update sathchalo_private.push_control set enabled=true');
+    const body=n=>"select public.register_push_device('"+id(600+n)+"','synthetic_fcm_device_token_000000000000000"+n+"')";
+    await session('sc-setup',t.alice,body(1));
+    const results=await overlap(()=>session('sc-race-a',t.alice,body(2),true),()=>session('sc-race-b',t.alice,body(3)));
+    success(results[0]);denied(results[1],'54000');
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.push_devices where enabled')),2);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;

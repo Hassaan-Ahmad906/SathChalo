@@ -26,7 +26,8 @@
     "check:rides": "node --env-file-if-exists=.env scripts/check-rides.mjs",
     "check:chat": "node --env-file-if-exists=.env scripts/check-chat.mjs",
     "check:notifications": "node --env-file-if-exists=.env scripts/check-notifications.mjs",
-    "check:calls": "node --env-file-if-exists=.env scripts/check-calls.mjs"
+    "check:calls": "node --env-file-if-exists=.env scripts/check-calls.mjs",
+    "check:push": "node --env-file-if-exists=.env scripts/check-push.mjs"
   },
   "dependencies": {
     "@config-plugins/react-native-webrtc": "15.0.2",

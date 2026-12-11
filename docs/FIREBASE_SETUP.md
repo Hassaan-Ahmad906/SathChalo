@@ -2,6 +2,8 @@
 
 Checked 11 December 2026. FCM delivery is not implemented or verified yet. The owner confirmed Spark/no billing and Cloud Messaging API V1 enabled. Android configuration matches `pk.edu.sathchalo.app`; the dedicated server JSON is locally present and passes six structural/project checks without printing values. The accidental `.json.json` extension was corrected within the ignored cache. The server credential has not yet been deployed. In-app notifications already work independently.
 
+The private device-registration backend is now deployed in development and disabled until dispatch is ready. It stores only a hash of the installation proof, binds a token to one installation/account, supports atomic account transfer and allows revoked students to opt out. It exposes no token reads. Native SDK/token integration and actual delivery remain next.
+
 ## Select the existing Firebase project
 
 1. Open [Firebase Console](https://console.firebase.google.com/) and select SathChalo.
