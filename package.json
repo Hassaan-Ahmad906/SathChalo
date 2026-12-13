@@ -31,7 +31,8 @@
     "check:push": "node --env-file-if-exists=.env scripts/check-push.mjs",
     "check:fcm-server": "node scripts/check-fcm-server.mjs",
     "check:feedback": "node --env-file-if-exists=.env scripts/check-feedback.mjs",
-    "check:staff": "node --env-file-if-exists=.env scripts/check-staff-workflows.mjs"
+    "check:staff": "node --env-file-if-exists=.env scripts/check-staff-workflows.mjs",
+    "check:filters": "node --env-file-if-exists=.env scripts/check-ride-filters.mjs"
   },
   "dependencies": {
     "@config-plugins/react-native-webrtc": "15.0.2",

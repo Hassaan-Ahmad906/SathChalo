@@ -164,3 +164,8 @@ system-admin campus assignments/audit. Backend/client/real-SQL concurrency and
 role assignment. Next: FR-04 hard filters, final APK and live push/media plus
 retention/recovery/quota acceptance. These are required completion checks,
 not stretch scope or a claim of release readiness.
+
+DISCOVERY-02: required hard filters implemented/deployed; five SQL, two client
+and twenty ride UI checks pass. Native validation follows the updated APK.
+Remaining required tasks: controlled actual push/media integration, retention,
+quota/history/recovery checks, final security/device regression and handoff.

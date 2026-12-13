@@ -4,7 +4,7 @@ Current development state (13 December): private FCM dispatch is deployed and
 passes zero-send warmup; native opt-in/token controls and updated APK are implemented,
 with actual delivery acceptance next. Ratings/private reports and eligible rating
 ranking and scoped moderation, appeals, campus and staff workspaces are connected;
-required search filters, operations and final device/media checks remain. This is not a
+hard search filters are deployed. Operations and final device/media checks remain. This is not a
 release-ready build. See [current report](docs/CURRENT_REPORT.md),
 [push setup](docs/PUSH_SETUP.md) and [preview APK guide](docs/ANDROID_PREVIEW.md)
 for current evidence; dated development notes below are historical.

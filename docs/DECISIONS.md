@@ -340,3 +340,10 @@ actor references, and never restore an expired student approval. Coordinator
 reports use coarse public areas/time groups with at least five students.
 Private view expiry keeps the review stage with inline resume; document access
 retains its separate stricter lease. See STAFF_WORKFLOWS_SETUP.md.
+
+DISCOVERY-02 (13 December): close mandatory FR-04 origin/window/seats and hard
+price/rating/distance discovery gaps. Keep ranking preferences optional and
+separate. SQL applies exclusions to all eligible candidates before limit;
+new-driver neutral matching is never treated as an earned rating. Public-pin
+straight-line distance requires actual coordinates. An unavailable filtered
+endpoint fails visibly instead of silently showing unfiltered results.

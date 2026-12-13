@@ -14,7 +14,7 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
     const args=route.request().postDataJSON() as Record<string,unknown>;state.calls.push({name,args});
     if(state.denied)return reply({code:'42501',message:'PRIVATE SQL DETAIL'},403);
     if(name==='get_my_driver_eligibility')return reply(true);
-    if(name==='recommend_rides_with_feedback')return state.recommendationsUnavailable?reply({code:'PGRST202',message:'PRIVATE SQL DETAIL'},404):reply(state.empty?[]:[{...summary,match:{version:'waypoints-v2',score:95,route:1,time:1,budget:1,rating:.5,ratingBasis:'neutral_unavailable',routeBasis:'waypoint_words',waypointDistanceKm:null,reasons:['pickup_words_match','departure_fits','within_budget','neutral_rating']}}]);
+    if(name==='recommend_rides_with_feedback'||name==='search_filtered_rides')return state.recommendationsUnavailable?reply({code:'PGRST202',message:'PRIVATE SQL DETAIL'},404):reply(state.empty?[]:[{...summary,match:{version:'waypoints-v2',score:95,route:1,time:1,budget:1,rating:.5,ratingBasis:'neutral_unavailable',routeBasis:'waypoint_words',waypointDistanceKm:null,reasons:['pickup_words_match','departure_fits','within_budget','neutral_rating']}}]);
     if(name==='search_rides')return reply(state.empty?[]:[{...summary,seatsRemaining:state.remaining}]);
     if(name==='get_ride_map'||name==='get_discovery_map'){const data={rideId,points:[{id:pickupId,label:'Public library entrance',sequence:1,latitude:state.mapPins?31.5:null,longitude:state.mapPins?74.3:null}]};return reply(name==='get_ride_map'?data:state.mapsMissing?[]:[data]);}
     if(name==='get_ride')return reply({...summary,seatsRemaining:state.remaining,seatsTotal:1,role:state.role,status:state.status,
@@ -184,4 +184,34 @@ test('ranked search maps use only current result IDs and return to the selected 
 test('discovery map drops changed rides and backgrounding closes the public preview',async({page})=>{
  const state=await provider(page);state.mapsMissing=true;await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'Explore pickup maps',exact:true}).click();await expect(page.getByText('These rides have changed',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'View this ride',exact:true})).toHaveCount(0);
  await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));});await expect(page.getByTestId('screen-ride-map')).toHaveCount(0);
+});
+
+test('hard filters remain separate from preferences, retain choices and fit narrow screens',async({page})=>{
+  await page.setViewportSize({width:320,height:740});const state=await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+  await page.getByRole('button',{name:'Edit filters',exact:true}).click();await page.getByLabel('Starting area',{exact:true}).fill('Library');
+  await page.getByLabel('Maximum per seat (PKR)',{exact:true}).fill('150');await page.getByLabel('Depart after',{exact:true}).fill('08:00');await page.getByLabel('Before',{exact:true}).fill('13:00');
+  await page.getByRole('button',{name:'Seats available: 1 or more',exact:true}).click();await page.getByRole('radio',{name:'2 or more',exact:true}).click();
+  await page.getByRole('button',{name:'Minimum driver rating: Any, including new drivers',exact:true}).click();await page.getByRole('radio',{name:'4 stars or higher',exact:true}).click();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const box=await page.getByRole('button',{name:'Hide filters',exact:true}).boundingBox();expect(box!.width).toBeGreaterThanOrEqual(48);expect(box!.height).toBeGreaterThanOrEqual(48);
+  await expect(page.getByRole('dialog', { name: 'Choose minimum driver rating', exact: true })).toBeHidden();
+  await page.screenshot({path:'test-results/auth/ride-hard-filters-320.png'});
+  await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toBeVisible();
+  expect(state.calls.find(c=>c.name==='search_filtered_rides')?.args).toMatchObject({p_origin:'Library',p_max_price:150,p_min_seats:2,p_min_rating:4});
+  expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(0);
+  await page.getByRole('button',{name:'Change search',exact:true}).click();await page.getByRole('button',{name:'Edit filters',exact:true}).click();await expect(page.getByLabel('Maximum per seat (PKR)',{exact:true})).toHaveValue('150');
+  await page.getByRole('button',{name:'Clear filters',exact:true}).click();await expect(page.getByLabel('Maximum per seat (PKR)',{exact:true})).toHaveValue('');
+});
+
+test('filtered endpoint failure never silently returns unfiltered rides',async({page})=>{
+  const state=await provider(page);state.recommendationsUnavailable=true;await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Edit filters',exact:true}).click();
+  await page.getByLabel('Maximum per seat (PKR)',{exact:true}).fill('150');await page.getByRole('button',{name:'Show available rides',exact:true}).click();
+  await expect(page.getByRole('alert')).toContainText('could not be confirmed');expect(state.calls.filter(c=>c.name==='search_filtered_rides')).toHaveLength(1);expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(0);
+  await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toHaveCount(0);await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
+});
+
+test('pickup distance without a public map pin asks for correction before searching',async({page})=>{
+  const state=await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Edit filters',exact:true}).click();await page.getByLabel('Pickup within (km)',{exact:true}).fill('2');
+  await expect(page.getByText('Straight-line distance to a pinned public meeting point. Rides without pins are excluded.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Show available rides',exact:true}).click();
+  await expect(page.getByRole('alert')).toContainText('Distance needs a public pickup pin');expect(state.calls.filter(c=>c.name==='search_filtered_rides'||c.name==='search_rides')).toHaveLength(0);
 });

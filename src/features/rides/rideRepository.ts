@@ -118,20 +118,46 @@ function parseMatch(value: unknown): RideMatch {
     routeBasis: state(r.routeBasis, ['public_waypoint_distance', 'waypoint_words', 'coordinates_unavailable', 'not_set']), waypointDistanceKm: distance as number | null,
     reasons: array(r.reasons, 4, v => state(v, matchReasons)) };
 }
-export async function findRecommendedRides(client: SupabaseClient, who: string, day: string, destination: string, preferences: MatchPreferences, signal: AbortSignal): Promise<{ rides: MatchedRide[]; fallback: boolean }> {
+function matchArguments(day: string, destination: string, preferences: MatchPreferences) {
   const start = departureISO(day, '00:00'), preferred = preferences.time ? departureISO(day, preferences.time) : null;
   if (!start || (preferences.time && !preferred) || preferences.pickup.length > 120 || /[\x00-\x1f]/.test(preferences.pickup)
     || (preferences.pin && (!Number.isFinite(preferences.pin.latitude) || Math.abs(preferences.pin.latitude) > 90 || !Number.isFinite(preferences.pin.longitude) || Math.abs(preferences.pin.longitude) > 180))
     || (preferences.budget !== '' && !/^\d{1,8}(\.\d{1,2})?$/.test(preferences.budget))) throw new RideError('Check your pickup, preferred time and budget.', false, '22023');
+  return { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(),
+    p_pickup: preferences.pickup.trim(), p_preferred_at: preferred, p_budget: preferences.budget === '' ? null : Number(preferences.budget), p_latitude: preferences.pin?.latitude ?? null, p_longitude: preferences.pin?.longitude ?? null, p_limit: 50 };
+}
+export async function findRecommendedRides(client: SupabaseClient, who: string, day: string, destination: string, preferences: MatchPreferences, signal: AbortSignal): Promise<{ rides: MatchedRide[]; fallback: boolean }> {
+  const args = matchArguments(day, destination, preferences);
   try {
-    const data = await rpc(client, who, 'recommend_rides_with_feedback', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(),
-      p_pickup: preferences.pickup.trim(), p_preferred_at: preferred, p_budget: preferences.budget === '' ? null : Number(preferences.budget), p_latitude: preferences.pin?.latitude ?? null, p_longitude: preferences.pin?.longitude ?? null, p_limit: 50 }, signal);
+    const data = await rpc(client, who, 'recommend_rides_with_feedback', args, signal);
     return { rides: array(data, 50, v => ({ ...parseRide(v), match: parseMatch(record(v).match) })), fallback: false };
   } catch (error) {
     if (signal.aborted || !(error instanceof RideError) || (error.code && !['PGRST202', 'PGRST204', '57014', 'XX000'].includes(error.code))) throw error;
     // Read-only availability fallback. Both RPCs independently recheck eligibility.
     return { rides: await searchRides(client, who, day, destination, signal), fallback: true };
   }
+}
+export type RideFilters = { origin: string; after: string; before: string; minSeats: string; maxPrice: string; minRating: string; maxDistance: string; pickup: string; pin: PublicPin | null };
+export const emptyRideFilters: RideFilters = { origin: '', after: '', before: '', minSeats: '1', maxPrice: '', minRating: '', maxDistance: '', pickup: '', pin: null };
+export function hasRideFilters(f: RideFilters) { return !!(f.origin.trim() || f.after || f.before || f.minSeats !== '1' || f.maxPrice || f.minRating || f.maxDistance); }
+export async function findFilteredRides(client: SupabaseClient, who: string, day: string, destination: string, preferences: MatchPreferences | null, filters: RideFilters, signal: AbortSignal): Promise<{ rides: MatchedRide[]; fallback: boolean }> {
+  const f = filters, args = matchArguments(day, destination, preferences ?? { pickup: '', time: '', budget: '' });
+  const lower = f.after ? departureISO(day, f.after) : args.p_from, upper = f.before ? departureISO(day, f.before) : args.p_until;
+  if (f.origin.length > 120 || /[\x00-\x1f]/.test(f.origin) || !/^[1-8]$/.test(f.minSeats)
+    || (f.maxPrice !== '' && !/^\d{1,8}(\.\d{1,2})?$/.test(f.maxPrice))
+    || (f.minRating !== '' && (!/^[1-5](\.\d)?$/.test(f.minRating) || Number(f.minRating) > 5))
+    || (f.maxDistance !== '' && (!/^\d{1,3}(\.\d{1,2})?$/.test(f.maxDistance) || Number(f.maxDistance) < 0.1 || Number(f.maxDistance) > 100 || !f.pin))
+    || !lower || !upper || Date.parse(upper) <= Date.parse(lower)) throw new RideError('Check the filters and departure window. Distance needs a public pickup pin.', false, '22023');
+  if (f.maxDistance && f.pin) {
+    if (!Number.isFinite(f.pin.latitude) || Math.abs(f.pin.latitude) > 90 || !Number.isFinite(f.pin.longitude) || Math.abs(f.pin.longitude) > 180) throw new RideError('Choose a valid public pickup pin.', false, '22023');
+    args.p_latitude = f.pin.latitude; args.p_longitude = f.pin.longitude;
+  }
+  // A soft time preference outside the hard window cannot affect its eligibility.
+  if (args.p_preferred_at && (Date.parse(args.p_preferred_at) < Date.parse(lower) || Date.parse(args.p_preferred_at) >= Date.parse(upper))) args.p_preferred_at = null;
+  const data = await rpc(client, who, 'search_filtered_rides', { ...args, p_from: lower, p_until: upper, p_origin: f.origin.trim(), p_min_seats: Number(f.minSeats),
+    p_max_price: f.maxPrice === '' ? null : Number(f.maxPrice), p_min_rating: f.minRating === '' ? null : Number(f.minRating), p_max_distance: f.maxDistance === '' ? null : Number(f.maxDistance) }, signal);
+  // Never fall back to unfiltered results when hard filters cannot be applied.
+  return { rides: array(data, 50, v => ({ ...parseRide(v), match: parseMatch(record(v).match) })), fallback: false };
 }
 export async function getRide(client: SupabaseClient, who: string, id: string, signal: AbortSignal) {
   if (!isUuid(id)) throw unavailable(); const result = parseDetail(await rpc(client, who, 'get_ride', { p_ride_id: id }, signal)); if (result.id !== id) throw unavailable(); return result;

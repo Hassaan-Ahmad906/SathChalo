@@ -31,6 +31,14 @@ filters, native rebuild and live push/media/operational checks.
 
 STAFF-04 final regression: backend 280/280, client 96/96, TypeScript and lint pass.
 
+DISCOVERY-02 (13 December): FR-04 hard origin/time/seat/price/rating/public-pin
+distance filters implemented and deployed in additive migration 005 (26 total).
+Five SQL, two actual-client/SQL and all 20 ride browser scenarios pass;
+TypeScript/lint and five hosted metadata flags pass. Filter failures never
+return unfiltered rides. Final APK/native acceptance is next. Stable review
+HTTP 200 with no unknown-module/resolution error is confirmed at localhost:8083;
+the owner has been asked to restore Student2 privately for live push/media QA.
+
 ## UI approval record
 
 - User approval: `sure design is approved startdvelopemnt`

@@ -624,3 +624,23 @@ pass. No real user was suspended or assigned privileges by these tests. Signed
 live staff interaction and final APK screens remain integration acceptance.
 The six moderate SVG-toolchain advisories documented at FCM-03 are not fixed
 by this task; no untrusted SVG upload is introduced.
+
+## DISCOVERY-02 required hard filters - 13 December 2026
+
+Five SQL and two actual-client/SQL cases pass, including hard origin/window/
+price/seats, free contribution, eligible actual ratings versus unrated drivers,
+missing/unrounded public-pin distance, malformed/anonymous/service/cross-campus
+and revoked-vehicle denial, and a matching candidate beyond fifty exclusions.
+Client account checks and failed endpoint behavior cannot fall back to unfiltered
+results. All 20 ride browser scenarios pass (3.0m), including 320px layout,
+48px filter control, preserved/cleared choices and missing-pin feedback.
+TypeScript/lint pass. Five hosted filter metadata flags pass after applying the
+additive development migration. Native filter acceptance remains for rebuild.
+Stable review HTTP 200 has no unknown-module/resolution error after restarting
+only the identified project Expo process to include newly added files.
+
+The final screenshot wait initially matched two nested dialog roles and failed
+strict matching; targeting the named rating sheet fixed the test helper. The
+focused scenario then passed and the 320px rendered form was visually reviewed.
+Public anonymous filtered search returns 401. This does not change the earlier
+20/20 functional result or imply native acceptance.

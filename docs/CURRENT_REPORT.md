@@ -7,7 +7,7 @@ The application is not release ready.
 | --- | --- | --- |
 | UI/account | Approved portal, readable spacing, light/dark/system, provisioned sign-in and native secure restoration | Google OAuth or documented provisioned fallback; final account/device regression |
 | Verification | Encrypted private student and separate driver/vehicle applications, scoped signed-TOTP review and progress restoration; live synthetic approval | Broader renewal/revocation/retention acceptance |
-| Rides/bookings | Publish/search/public pickups, atomic request/accept/reject/cancel, start/complete/history and exact retries; live Android/web lifecycle | Final physical-device regression |
+| Rides/bookings | Publish/search/public pickups, hard origin/time/seat/price/rating/distance filters, atomic bookings, trip lifecycle/history and exact retries; live Android/web lifecycle | Final native filter and physical-device regression |
 | Matching/maps | Eligible deterministic ranking with completed-trip rating aggregates, fuel-share calculator, native Free public pins/list fallback | Final native feedback integration; no road-routing or live GPS claim |
 | Chat/inbox | Private booking messages, unread/reconnect/block/read-only history; actual Android/web exchange; minimal notifications | Physical-device delivery/latency measurements |
 | Push | Private registry/worker deployed; bounded scheduling, zero-send warmup; Android explicit opt-in, secure installation proof/choice, rotation/account cleanup and inbox-only taps implemented; native build/install pass | Native permission and actual send/receipt acceptance. Push remains disabled outside controlled QA |
@@ -42,7 +42,11 @@ rerun after correcting the assignment expiry date format. Hosted metadata
 10/10 and public authorization denials 9/9 pass. No real staff privilege was
 assigned. New screens still need live staff/native integration acceptance.
 
-Twenty-five additive development migrations are applied; reconcile CLI history
+Discovery filters: five SQL, two actual-client/SQL and twenty ride browser
+scenarios pass; TypeScript/lint and five hosted metadata flags pass. Hard
+filters run before ranking/limit and never fall back to unfiltered results.
+
+Twenty-six additive development migrations are applied; reconcile CLI history
 before `db push`. The dedicated FCM server credential is in Supabase secrets,
 never the app. Firebase Spark/no billing, MapTiler Free and LiveKit Build/free
 were confirmed. [Push setup](PUSH_SETUP.md) records pilot limits and fallback.
@@ -53,9 +57,10 @@ The updated `SathChalo-0.1.0-preview-arm64.apk` is an internal preview:
 It contains the preceding 6b737aa call/push client, before feedback. The test certificate
 matches the earlier preview; its prior APK is retained in ignored cache.
 See [ANDROID_PREVIEW.md](ANDROID_PREVIEW.md). Do not call it final.
-Localhost availability has not been re-established this session.
+Stable localhost:8083 returns HTTP 200 without unknown-module/resolution errors.
+The separate Student2 test window is ready for the owner's private sign-in.
 
-Next: required hard search filters and actual push delivery;
+Next: updated APK and actual push delivery;
 then integration, operational and
 physical-media acceptance and an updated APK. No stretch features or paid
 services. The owner's unrelated SUPABASE_VERIFICATION_SETUP.md edit is preserved.
