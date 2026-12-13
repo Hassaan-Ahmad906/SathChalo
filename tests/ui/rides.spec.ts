@@ -14,7 +14,7 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
     const args=route.request().postDataJSON() as Record<string,unknown>;state.calls.push({name,args});
     if(state.denied)return reply({code:'42501',message:'PRIVATE SQL DETAIL'},403);
     if(name==='get_my_driver_eligibility')return reply(true);
-    if(name==='recommend_rides')return state.recommendationsUnavailable?reply({code:'PGRST202',message:'PRIVATE SQL DETAIL'},404):reply(state.empty?[]:[{...summary,match:{version:'waypoints-v1',score:95,route:1,time:1,budget:1,rating:.5,ratingBasis:'neutral_unavailable',routeBasis:'waypoint_words',waypointDistanceKm:null,reasons:['pickup_words_match','departure_fits','within_budget','neutral_rating']}}]);
+    if(name==='recommend_rides_with_feedback')return state.recommendationsUnavailable?reply({code:'PGRST202',message:'PRIVATE SQL DETAIL'},404):reply(state.empty?[]:[{...summary,match:{version:'waypoints-v2',score:95,route:1,time:1,budget:1,rating:.5,ratingBasis:'neutral_unavailable',routeBasis:'waypoint_words',waypointDistanceKm:null,reasons:['pickup_words_match','departure_fits','within_budget','neutral_rating']}}]);
     if(name==='search_rides')return reply(state.empty?[]:[{...summary,seatsRemaining:state.remaining}]);
     if(name==='get_ride_map'||name==='get_discovery_map'){const data={rideId,points:[{id:pickupId,label:'Public library entrance',sequence:1,latitude:state.mapPins?31.5:null,longitude:state.mapPins?74.3:null}]};return reply(name==='get_ride_map'?data:state.mapsMissing?[]:[data]);}
     if(name==='get_ride')return reply({...summary,seatsRemaining:state.remaining,seatsTotal:1,role:state.role,status:state.status,
@@ -144,7 +144,7 @@ test('optional ride preferences show truthful matches and keep results focused',
   await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByText('Match \u00b7 95/100',{exact:true})).toBeVisible();
   await expect(page.getByText('Public pickup matches your search',{exact:true})).toBeVisible();await expect(page.getByLabel('Going to',{exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'How matches work',exact:true}).click();await expect(page.getByText('Match points describe preference fit. They do not measure safety.',{exact:true})).toBeVisible();
-  expect(state.calls.filter(c=>c.name==='recommend_rides')).toHaveLength(1);expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(0);
+  expect(state.calls.filter(c=>c.name==='recommend_rides_with_feedback')).toHaveLength(1);expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(0);
   await page.screenshot({path:'test-results/auth/ride-matches.png'});
 });
 

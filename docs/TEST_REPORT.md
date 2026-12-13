@@ -26,6 +26,19 @@ are not accepted by the verification pipeline.
 
 ## Evidence rules
 
+FB-01 (13 December): feedback SQL 8/8, actual-client/SQL 3/3, real PostgreSQL
+feedback races 3/3, client unit 90/90 and static checks pass. Browser suite first
+passed 26/28; two driver cases exposed duplicate status labels. Removing the
+redundant labels fixed both, and focused four-case reconciliation/denial/driver
+rerun passes. All 28 distinct affected scenarios passed. Hosted metadata 10/10,
+anonymous denials 4/4 and both additive migrations pass. Full local backend
+278/278 includes the separate staff draft awaiting publication/deployment.
+Native feedback, real counterpart submission and final APK remain acceptance work.
+
+FCM-04 progress: actual emulator permission declared/granted, app On state and
+one private current installation observed, zero send receipts. Denial choice
+was not observed; denial and actual FCM send/OS receipt remain NOT PASSED.
+
 PASS requires an actual executed check and observed result. NOT RUN means it was not executed. BLOCKED identifies a missing prerequisite. Documentation inspection is not a backend, native-build or media test.
 
 ## Baseline evidence

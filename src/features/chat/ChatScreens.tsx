@@ -3,6 +3,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, TextInput, View } f
 import { Redirect, useRouter } from 'expo-router';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import MessageCircle from 'lucide-react-native/icons/message-circle';
+import Flag from 'lucide-react-native/icons/flag';
 import Send from 'lucide-react-native/icons/send';
 import ShieldBan from 'lucide-react-native/icons/shield-ban';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
@@ -65,7 +66,9 @@ function ChatContent({ client, who, booking }: { client: SupabaseClient; who: st
     </View>
   }>
     <View style={styles.details}>{controls}{context && <><AppText numberOfLines={2} tone="muted">{context.origin} → {context.destination}</AppText>
-      <View style={styles.tools}><AppText style={styles.fill} tone="muted">{context.role === 'driver' ? 'Pull over before interacting.' : 'Keep meeting points public.'}</AppText><IconButton icon={ShieldBan} label={context.blockedByYou ? 'Unblock this person' : 'Block this person'} disabled={feed.busy || !!feed.pending} onPress={() => setConfirmBlock(v => !v)} /></View>
+      <View style={styles.tools}><AppText style={styles.fill} tone="muted">{context.role === 'driver' ? 'Pull over before interacting.' : 'Keep meeting points public.'}</AppText>
+        <IconButton icon={Flag} label="Trip feedback and report" disabled={feed.busy || !!feed.pending || context.reason === 'driving'} onPress={() => router.push({ pathname: '/feedback/[booking]', params: { booking } })} />
+        <IconButton icon={ShieldBan} label={context.blockedByYou ? 'Unblock this person' : 'Block this person'} disabled={feed.busy || !!feed.pending} onPress={() => setConfirmBlock(v => !v)} /></View>
       {confirmBlock && <FormCard><AppText variant="label">{context.blockedByYou ? 'Unblock this person?' : 'Block this person?'}</AppText><AppText>Blocking stops new messages in both directions. Your booking stays unchanged.</AppText><Button label={context.blockedByYou ? 'Confirm unblock' : 'Confirm block'} disabled={feed.busy || !!feed.pending} onPress={() => { setConfirmBlock(false); feed.block(!context.blockedByYou); }} /><Button label="Keep conversation" kind="ghost" onPress={() => setConfirmBlock(false)} /></FormCard>}</>}
     </View>
     <FlatList ref={list} data={feed.view?.messages ?? []} keyExtractor={item => item.id} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.messages}

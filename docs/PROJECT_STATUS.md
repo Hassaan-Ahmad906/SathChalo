@@ -14,6 +14,10 @@ FCM-03 client: Expo notifications 58.1.11, explicit opt-in, native-secure proof/
 
 Latest approved scope and remaining-time changes are recorded in [SCOPE_UPDATES.md](SCOPE_UPDATES.md). Target universities across Pakistan; PUCIT is a sample/team institution. Dark/system appearance is required. Preserve Figma spacing in code; center caller identity.
 
+FB-01 (13 December): completed-trip ratings, private counterpart reports, exact-reference reconciliation, trip/chat entry points and eligible rating aggregates are implemented and deployed. Development has 24 applied additive migrations. Feedback SQL 8/8, actual-client/SQL 3/3, real feedback races 3/3, client unit 90/90 and static checks pass. All 28 distinct affected browser scenarios pass across initial/focused rerun after redundant driver status labels were removed. Hosted metadata 10/10 and anonymous denials 4/4 pass. Full local backend 278/278 includes the next staff draft, still awaiting publication/deployment. Next: staff mobile/deployment, push receipt and remaining integration/operations. Current APK is the preceding 6b737aa client; final rebuild must include feedback.
+
+FCM-04 progress: Android permission observed granted, app On state and one valid private installation confirmed; zero sends/OS receipts demonstrated. The denial choice was not observed. Push is enabled only for controlled development QA and must be disabled outside it.
+
 ## UI approval record
 
 - User approval: `sure design is approved startdvelopemnt`

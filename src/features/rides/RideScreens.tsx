@@ -86,7 +86,7 @@ function FindRide({ client, accountId }: Props) {
     {fallback && <InfoBanner title="Showing available rides">Recommendations are temporarily unavailable. Rides are ordered by departure.</InfoBanner>}
     {!!rides?.length && rides.some(r => r.match) && <><Button label={why ? 'Hide match explanation' : 'How matches work'} kind="ghost" onPress={() => setWhy(v => !v)} />
       {why && <FormCard><AppText variant="heading">Your commute preferences</AppText><AppText>Public pickup 45%, departure time 30%, budget 15% and rating 10%. Without a budget, the remaining weights increase proportionally.</AppText>
-        <AppText>Public pins use straight-line proximity, not road distance. Without pins, pickup names are compared as words. Ratings are unavailable and use the same neutral value for every driver. Missing preferences use neutral values.</AppText><AppText>Match points describe preference fit. They do not measure safety.</AppText></FormCard>}</>}
+        <AppText>Public pins use straight-line proximity, not road distance. Without pins, pickup names are compared as words. Ratings use eligible completed trips; new drivers use a neutral value. Missing preferences use neutral values.</AppText><AppText>Match points describe preference fit. They do not measure safety.</AppText></FormCard>}</>}
     {rides?.map(ride => <TripLink key={ride.id} label={`View ride from ${ride.origin}`} title={`${ride.origin} → ${ride.destination}`} onPress={() => router.push({ pathname: '/rides/[id]', params: { id: ride.id } })}><AppText>{displayDeparture(ride.departureAt)}</AppText>
       <AppText tone="muted">{ride.driverName} · {ride.vehicle.model}</AppText><AppText variant="label" tone="brandDark">{displayPKR(ride.contribution)} · {ride.seatsRemaining} {ride.seatsRemaining === 1 ? 'seat' : 'seats'} available</AppText>
       {ride.match && <><AppText variant="label" tone="brandDark">Match · {ride.match.score}/100</AppText>{ride.match.reasons.filter(reason => reason !== 'neutral_rating').map(reason => <AppText key={reason} tone="muted">{matchReasonText[reason]}</AppText>)}</>}
@@ -206,9 +206,12 @@ function Detail({ client, accountId, rideId, selectedBooking }: Props & { rideId
           <RideMapPreview client={client} accountId={accountId} rides={[ride]} />
           {ownBooking && <FormCard><Status value={ownBooking.status} /><AppText>{ride.pickupPoints.find(p => p.id === ownBooking.pickupId)?.label}</AppText><AppText>{displayPKR(ownBooking.agreedContribution)} agreed per seat</AppText>
             <Button label="Message driver" kind="secondary" onPress={() => router.push({ pathname: '/chat/[booking]', params: { booking: ownBooking.id } })} />
+            <Button label="Trip feedback" kind="ghost" onPress={() => router.push({ pathname: '/feedback/[booking]', params: { booking: ownBooking.id } })} />
             {ride.status === 'open' && (ownBooking.status === 'pending' || (ownBooking.status === 'confirmed' && Date.parse(ride.departureAt) > clock)) && <Button label="Cancel my request" kind="secondary" disabled={blocked} onPress={() => ask('cancel_booking', 'Confirm booking cancellation', ownBooking.id)} />}</FormCard>}
           {ride.role === 'driver' && ride.status === 'open' && <>{ride.bookings.filter(b => ['pending', 'confirmed'].includes(b.status)).map(b => <RequestCard key={b.id} booking={b} ride={ride} disabled={blocked} ask={ask} />)}
             <Button label="Cancel this ride" kind="secondary" disabled={blocked} onPress={() => ask('cancel_ride', 'Confirm ride cancellation')} /></>}
+          {ride.role === 'driver' && ['completed', 'cancelled', 'expired'].includes(ride.status) && ride.bookings.map(b => <FormCard key={b.id}><AppText variant="label">{b.displayName}</AppText>{b.status !== ride.status && <Status value={b.status} />}
+            <Button label={`Feedback for ${b.displayName}`} kind="secondary" onPress={() => router.push({ pathname: '/feedback/[booking]', params: { booking: b.id } })} /></FormCard>)}
         </>}
     </>}
     {!!task.notice && <AppText accessibilityRole="alert" tone="red">{task.notice}</AppText>}
@@ -218,6 +221,7 @@ function RequestCard({ booking, ride, disabled, ask }: { booking: Booking; ride:
   const router = useRouter();
   return <FormCard><AppText variant="label">{booking.displayName}</AppText><Status value={booking.status} /><AppText tone="muted">{ride.pickupPoints.find(p => p.id === booking.pickupId)?.label}</AppText>
     <Button label="Message passenger" kind="secondary" disabled={disabled} onPress={() => router.push({ pathname: '/chat/[booking]', params: { booking: booking.id } })} />
+    <Button label="Trip feedback" kind="ghost" disabled={disabled} onPress={() => router.push({ pathname: '/feedback/[booking]', params: { booking: booking.id } })} />
     <AppText>{displayPKR(booking.agreedContribution)} agreed per seat</AppText>{booking.status === 'pending' && <><Button label={`Accept ${booking.displayName}`} disabled={disabled || ride.seatsRemaining === 0} onPress={() => ask('accept', 'Confirm seat acceptance', booking.id)} />
       <Button label={`Decline ${booking.displayName}`} kind="secondary" disabled={disabled} onPress={() => ask('reject', 'Confirm request decline', booking.id)} /></>}
   </FormCard>;

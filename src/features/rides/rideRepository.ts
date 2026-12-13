@@ -94,25 +94,27 @@ export async function searchRides(client: SupabaseClient, who: string, day: stri
   return array(await rpc(client, who, 'search_rides', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(), p_limit: 50 }, signal), 50, parseRide);
 }
 export type MatchPreferences = { pickup: string; time: string; budget: string; pin?: PublicPin | null };
-export type MatchReason = 'near_public_pickup' | 'public_waypoint_distance' | 'pickup_words_match' | 'pickup_words_overlap' | 'departure_fits' | 'within_budget' | 'neutral_rating';
+export type MatchReason = 'near_public_pickup' | 'public_waypoint_distance' | 'pickup_words_match' | 'pickup_words_overlap' | 'departure_fits' | 'within_budget' | 'neutral_rating' | 'trip_ratings';
 export type RideMatch = { score: number; route: number; time: number; budget: number | null; rating: number;
   routeBasis: 'public_waypoint_distance' | 'waypoint_words' | 'coordinates_unavailable' | 'not_set'; waypointDistanceKm: number | null; reasons: MatchReason[] };
 export type MatchedRide = Ride & { match?: RideMatch };
-const matchReasons: MatchReason[] = ['near_public_pickup', 'public_waypoint_distance', 'pickup_words_match', 'pickup_words_overlap', 'departure_fits', 'within_budget', 'neutral_rating'];
+const matchReasons: MatchReason[] = ['near_public_pickup', 'public_waypoint_distance', 'pickup_words_match', 'pickup_words_overlap', 'departure_fits', 'within_budget', 'neutral_rating', 'trip_ratings'];
 export const matchReasonText: Record<MatchReason, string> = { near_public_pickup: 'Near your chosen public pickup', public_waypoint_distance: 'Compared public pickup points',
-  pickup_words_match: 'Public pickup matches your search', pickup_words_overlap: 'Similar public pickup name', departure_fits: 'Close to your preferred time', within_budget: 'Within your preferred budget', neutral_rating: 'Ratings not yet available' };
+  pickup_words_match: 'Public pickup matches your search', pickup_words_overlap: 'Similar public pickup name', departure_fits: 'Close to your preferred time', within_budget: 'Within your preferred budget', neutral_rating: 'Ratings not yet available', trip_ratings: 'Uses completed-trip ratings' };
 export function weightedMatch(route: number, time: number, budget: number | null, rating: number): number {
   if ([route, time, rating, ...(budget === null ? [] : [budget])].some(v => !Number.isFinite(v) || v < 0 || v > 1)) throw unavailable();
   return 100 * (0.45 * route + 0.30 * time + 0.10 * rating + (budget === null ? 0 : 0.15 * budget)) / (budget === null ? 0.85 : 1);
 }
 function parseMatch(value: unknown): RideMatch {
   const r = record(value), factor = (v: unknown): number => { if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 1) throw unavailable(); return v; };
-  if (r.version !== 'waypoints-v1' || r.ratingBasis !== 'neutral_unavailable' || r.rating !== 0.5 || typeof r.score !== 'number' || !Number.isFinite(r.score) || r.score < 0 || r.score > 100) throw unavailable();
-  const route = factor(r.route), time = factor(r.time), budget = r.budget === null ? null : factor(r.budget);
-  if (Math.abs(weightedMatch(route, time, budget, 0.5) - r.score) > 0.06) throw unavailable();
+  if (!['waypoints-v1', 'waypoints-v2'].includes(r.version as string) || !['neutral_unavailable', 'completed_trips'].includes(r.ratingBasis as string)
+    || (r.ratingBasis === 'neutral_unavailable' && r.rating !== 0.5) || (r.version === 'waypoints-v1' && r.ratingBasis !== 'neutral_unavailable')
+    || typeof r.score !== 'number' || !Number.isFinite(r.score) || r.score < 0 || r.score > 100) throw unavailable();
+  const route = factor(r.route), time = factor(r.time), budget = r.budget === null ? null : factor(r.budget), rating = factor(r.rating);
+  if (Math.abs(weightedMatch(route, time, budget, rating) - r.score) > 0.06) throw unavailable();
   const distance = r.waypointDistanceKm;
   if (distance !== null && (typeof distance !== 'number' || !Number.isFinite(distance) || distance < 0 || distance > 20016)) throw unavailable();
-  return { score: r.score, route, time, budget, rating: 0.5,
+  return { score: r.score, route, time, budget, rating,
     routeBasis: state(r.routeBasis, ['public_waypoint_distance', 'waypoint_words', 'coordinates_unavailable', 'not_set']), waypointDistanceKm: distance as number | null,
     reasons: array(r.reasons, 4, v => state(v, matchReasons)) };
 }
@@ -122,7 +124,7 @@ export async function findRecommendedRides(client: SupabaseClient, who: string, 
     || (preferences.pin && (!Number.isFinite(preferences.pin.latitude) || Math.abs(preferences.pin.latitude) > 90 || !Number.isFinite(preferences.pin.longitude) || Math.abs(preferences.pin.longitude) > 180))
     || (preferences.budget !== '' && !/^\d{1,8}(\.\d{1,2})?$/.test(preferences.budget))) throw new RideError('Check your pickup, preferred time and budget.', false, '22023');
   try {
-    const data = await rpc(client, who, 'recommend_rides', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(),
+    const data = await rpc(client, who, 'recommend_rides_with_feedback', { p_from: start, p_until: new Date(Date.parse(start) + 86400000).toISOString(), p_destination: destination.trim(),
       p_pickup: preferences.pickup.trim(), p_preferred_at: preferred, p_budget: preferences.budget === '' ? null : Number(preferences.budget), p_latitude: preferences.pin?.latitude ?? null, p_longitude: preferences.pin?.longitude ?? null, p_limit: 50 }, signal);
     return { rides: array(data, 50, v => ({ ...parseRide(v), match: parseMatch(record(v).match) })), fallback: false };
   } catch (error) {

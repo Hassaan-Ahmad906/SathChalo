@@ -7,6 +7,7 @@ import { fixtureSQL, schemaSQL, ids as t, id } from '../supabase/tests/booking-f
 const docker=process.platform==='win32'?'docker.exe':'docker';
 const image='postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73';
 let container;
+const filter=process.argv[2]??'';assert.match(filter,/^[a-z_]*$/);
 function command(args,input,timeout=20000){
   return new Promise((resolve,reject)=>{
     const child=spawn(docker,args,{stdio:['pipe','pipe','pipe'],windowsHide:true});
@@ -77,7 +78,7 @@ async function snapshot(){
 function success(result){assert.equal(result.error,undefined);}
 function denied(result,code){assert.equal(result.error?.code,code);}
 let passed=0;
-async function check(name,run){await reset();await run();passed++;console.log(JSON.stringify({test:name,passed:true,independentConnections:true,blockingObserved:true}));}
+async function check(name,run){if(filter&&!name.includes(filter))return;await reset();await run();passed++;console.log(JSON.stringify({test:name,passed:true,independentConnections:true,blockingObserved:true}));}
 try{
   container=await command(['run','--detach','--rm','--network','none','--read-only','--label','pk.edu.sathchalo.test=booking-races',
     '--memory','512m','--cpus','1','--pids-limit','128',
@@ -302,7 +303,27 @@ try{
     results.forEach(success);assert.equal(results[1].value.trim(),'');
     assert.equal(Number(await sql('select max(attempts) from sathchalo_private.push_deliveries')),0);
   });
-  console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));
+  async function feedbackReady(){
+    const b=await requested(t.alice,id(100));await session('sc-setup',t.driver,change('accept',id(200),b));
+    await session('sc-setup',t.driver,"select public.start_ride('"+id(300)+"','"+t.ride+"');select public.complete_ride('"+id(301)+"','"+t.ride+"')");return b;
+  }
+  const rating=(b,op=id(500),score=5)=>"select public.submit_rating('"+b+"','"+op+"',"+score+",null)";
+  await check('feedback_exact_retry_records_one_rating_and_audit',async()=>{
+    const b=await feedbackReady(),body=rating(b);
+    const results=await overlap(()=>session('sc-race-a',t.alice,body,true),()=>session('sc-race-b',t.alice,body));results.forEach(success);
+    assert.equal(Number(await sql('select count(*) from public.ratings')),1);
+    assert.equal(Number(await sql("select count(*) from public.audit_logs where action='feedback.rating_submitted'")),1);
+  });
+  await check('feedback_distinct_operations_cannot_rate_one_booking_twice',async()=>{
+    const b=await feedbackReady();const results=await overlap(()=>session('sc-race-a',t.alice,rating(b),true),()=>session('sc-race-b',t.alice,rating(b,id(501),1)));
+    success(results[0]);denied(results[1],'23505');assert.equal(Number(await sql('select score from public.ratings')),5);
+  });
+  await check('feedback_duplicate_reports_cannot_create_two_moderation_cases',async()=>{
+    const b=await requested(t.alice,id(100)),body=op=>"select public.submit_report('"+b+"','"+op+"','other','Synthetic moderation concern.')";
+    const results=await overlap(()=>session('sc-race-a',t.alice,body(id(600)),true),()=>session('sc-race-b',t.alice,body(id(601))));
+    success(results[0]);denied(results[1],'23505');assert.equal(Number(await sql('select count(*) from public.reports')),1);
+  });
+  console.log(JSON.stringify({postgres:'17.12',passed,failed:0,filter:filter||'all',hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;
 }finally{

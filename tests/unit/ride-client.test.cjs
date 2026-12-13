@@ -78,8 +78,8 @@ test('recommendation availability falls back once, while denial, invalid input, 
     driverName:'Demo Driver',vehicle:{type:'car',model:'Demo Car',color:'White'},pickupPoints:[{id:t.pickup,label:'Public library entrance',sequence:1}]};
   for(const [code,status,fallback]of [['PGRST202',404,true],['42501',403,false],['22023',400,false],['XX000',503,true]]){
     const calls=[];const stub={auth:{getSession:async()=>({data:{session:{user:{id:t.alice}}}})},rpc:(name)=>({abortSignal:async()=>{calls.push(name);return name==='search_rides'?{data:[ride],error:null,status:200}:{data:null,error:{code,message:'PRIVATE SQL DETAIL'},status};}})};
-    if(fallback){const result=await api.findRecommendedRides(stub,t.alice,'02/01/2090','Campus',prefs,signal());assert.equal(result.fallback,true);assert.equal(result.rides[0].match,undefined);assert.deepEqual(calls,['recommend_rides','search_rides']);}
-    else{await assert.rejects(api.findRecommendedRides(stub,t.alice,'02/01/2090','Campus',prefs,signal()));assert.deepEqual(calls,['recommend_rides']);}
+    if(fallback){const result=await api.findRecommendedRides(stub,t.alice,'02/01/2090','Campus',prefs,signal());assert.equal(result.fallback,true);assert.equal(result.rides[0].match,undefined);assert.deepEqual(calls,['recommend_rides_with_feedback','search_rides']);}
+    else{await assert.rejects(api.findRecommendedRides(stub,t.alice,'02/01/2090','Campus',prefs,signal()));assert.deepEqual(calls,['recommend_rides_with_feedback']);}
   }
   let calls=0;const wrong={auth:{getSession:async()=>({data:{session:{user:{id:t.bob}}}})},rpc:()=>{calls++;throw Error('Unexpected');}};
   await assert.rejects(api.findRecommendedRides(wrong,t.alice,'02/01/2090','Campus',prefs,signal()));
