@@ -644,3 +644,13 @@ strict matching; targeting the named rating sheet fixed the test helper. The
 focused scenario then passed and the 320px rendered form was visually reviewed.
 Public anonymous filtered search returns 401. This does not change the earlier
 20/20 functional result or imply native acceptance.
+
+## OPS-01 synthetic recovery - 13 December 2026
+
+npm run test:recovery passes on real isolated PostgreSQL 17.12. pg_dump exports
+schema/data/grants/RLS/constraints/sequences; restore into a second empty local
+database preserves all 47 table fingerprints. RLS, cross-campus/private identity
+denial, one exact acceptance/audit and cancellation seat restoration pass. No
+host ports/mounts/network, .env, provider secrets or hosted access; only its
+labelled container/tmpfs data were removed. This does not back up hosted Auth,
+Vault/encryption keys or Storage binary files. JS syntax check passes.

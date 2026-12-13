@@ -39,6 +39,12 @@ return unfiltered rides. Final APK/native acceptance is next. Stable review
 HTTP 200 with no unknown-module/resolution error is confirmed at localhost:8083;
 the owner has been asked to restore Student2 privately for live push/media QA.
 
+OPS-01 recovery (13 December): actual local PostgreSQL dump/restore passes with
+identical content across all 47 tables, RLS, campus/private denial, exact retry
+and seat restoration. Disposable network-isolated data removed. This is
+synthetic application recovery, not hosted Auth/Vault or Storage-binary backup.
+See RECOVERY.md. Student2 Home is now confirmed for paired QA.
+
 ## UI approval record
 
 - User approval: `sure design is approved startdvelopemnt`

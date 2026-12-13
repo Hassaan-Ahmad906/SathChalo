@@ -169,3 +169,7 @@ DISCOVERY-02: required hard filters implemented/deployed; five SQL, two client
 and twenty ride UI checks pass. Native validation follows the updated APK.
 Remaining required tasks: controlled actual push/media integration, retention,
 quota/history/recovery checks, final security/device regression and handoff.
+
+OPS-01: synthetic manual database export/restore drill completed and reproduced
+with preserved application data, RLS and booking invariants. Provider Auth/Vault,
+private object binaries and policy approval remain separate recovery concerns.

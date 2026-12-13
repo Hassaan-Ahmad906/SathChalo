@@ -13,7 +13,7 @@ The application is not release ready.
 | Push | Private registry/worker deployed; bounded scheduling, zero-send warmup; Android explicit opt-in, secure installation proof/choice, rotation/account cleanup and inbox-only taps implemented; native build/install pass | Native permission and actual send/receipt acceptance. Push remains disabled outside controlled QA |
 | Calls | Protected signaling/admission/cleanup and centered UI; paired emulator/browser voice Connected, remote audio attached and browser mute/unmute/end; both peers observed publishing video | Decoded remote video, native routing/denial/weak-network/revocation/cap and physical-device quality/performance. Calling remains disabled outside controlled QA |
 | Feedback/staff | Ratings/private reports and trip/chat screens deployed; versioned rating ranking; verification, moderation/appeals, campus summaries and staff/audit workspaces deployed | Live staff integration and updated Android client acceptance |
-| Operations | Local toolchain, standalone preview APK, free stack, incremental Git/pushes and credential scans | Retention/quota/history reconciliation, recovery, final integration/security/performance checks, updated APK/demo |
+| Operations | Local toolchain, free stack, incremental Git/pushes, credential scans; actual synthetic local dump/restore with 47 identical tables and preserved authorization/seat invariants | Retention/quota/history reconciliation, hosted/provider/binary recovery acceptance, final integration/security/performance checks, APK/demo |
 
 Latest validation: **254/254 backend**, **29/29 real PostgreSQL concurrency**
 cases, **4/4 notification browser** cases, TypeScript/lint and Deno worker
