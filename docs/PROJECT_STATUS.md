@@ -1,12 +1,18 @@
 # SathChalo project status
 
-Last updated: 13 December 2026 (Asia/Karachi).
+Last updated: 14 December 2026 (Asia/Karachi).
 
 ## Current phase
 
 RESUMED on 13 December at the owner's explicit request to complete the application. The earlier break snapshot is preserved in [RESUME_CHECKPOINT.md](RESUME_CHECKPOINT.md). Current evidence is in [CURRENT_REPORT.md](CURRENT_REPORT.md).
 
-PHASE 2 - DEVELOPMENT AUTHORIZED. Portal/authentication, private student/driver verification, scoped review, rides/atomic bookings/trips, native maps, deterministic matching/calculator, private chat and in-app notifications are implemented. Calling signaling/admission/cleanup and UI exist behind a disabled gate; live media acceptance remains unfinished. FCM, feedback/minimum staff, operational checks and release acceptance remain. The 4 December amendment makes Home the signed-in destination, with applications under Requests.
+PHASE 2 - DEVELOPMENT AUTHORIZED. Portal/authentication, verification, rides,
+maps/matching, chat/inbox, FCM, feedback and minimum staff workflows are
+implemented. Standalone APK and actual push receipt/tap pass. Evidence retention
+is deployed, deletion disabled. Receiving video, physical integration,
+operational and release acceptance remain. Home is the signed-in destination;
+applications are under Requests. CURRENT_REPORT.md is the current snapshot;
+dated checkpoints below preserve their evidence at the time.
 
 FCM-02B: private dispatcher, per-device receipts, expiring one-use scheduler proofs, lease-bound callbacks, retries, generic call alerts and no-idle-HTTP scheduling are implemented and deployed to development. Zero-send authenticated warmup, ten hosted metadata checks and seven public denials pass. Push remains disabled pending native controls/delivery. Backend 254/254, actual PostgreSQL races 29/29, notification browser 4/4, TypeScript/lint and Deno check/lint pass. Twenty-two additive development migrations are applied; CLI history remains unreconciled. Next: native opt-in/token lifecycle and actual delivery, then feedback/minimum staff, operational checks and final media/device acceptance.
 
@@ -54,6 +60,16 @@ OS notification. Generic body and authenticated Notifications-only tap pass.
 Fresh paired video connects and remote audio plays, but decoded remote video
 still fails; test ended after 46 seconds. Codec/EGL flags are diagnostic leads,
 not a confirmed cause. Software emulator graphics/physical testing is next.
+
+OPS-02 (13-14 December): private 30-day evidence retention worker, one-use
+proof/lease, canonical Storage API deletion, hold serialization and final pause
+guard implemented and deployed. Hourly SQL job configured; deletion remains
+disabled. Twenty-eight additive migrations applied. Ten hosted metadata flags,
+six public denials, nine focused SQL/HTTP cases and two real hold/claim races
+pass; Deno/static checks pass. Initial full regression 293/293 backend and 98/98
+client passes; final guard adds one SQL case already covered in the focused run.
+Dry run: zero due/held/completed requests, no hosted deletion. See EVIDENCE_RETENTION.md.
+Final backend 294/294 and client 98/98 pass. The combined concurrency run is ongoing.
 
 ## UI approval record
 

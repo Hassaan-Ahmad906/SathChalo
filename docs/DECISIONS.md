@@ -347,3 +347,10 @@ separate. SQL applies exclusions to all eligible candidates before limit;
 new-driver neutral matching is never treated as an earned rating. Public-pin
 straight-line distance requires actual coordinates. An unavailable filtered
 endpoint fails visibly instead of silently showing unfiltered results.
+
+OPS-02 (13-14 December): private hourly SQL tick with no idle HTTP, random
+30-second one-use proof, 120-second lease and per-removal pause/due check.
+Delete canonical final-reviewed, unheld raw evidence older than 30 days through
+Storage API; confirm object absence before atomic audit and retain metadata.
+Serialize holds before row locking; an external deletion in flight cannot be
+recalled. Default deletion disabled, no hosted files removed. See EVIDENCE_RETENTION.md.

@@ -173,3 +173,7 @@ quota/history/recovery checks, final security/device regression and handoff.
 OPS-01: synthetic manual database export/restore drill completed and reproduced
 with preserved application data, RLS and booking invariants. Provider Auth/Vault,
 private object binaries and policy approval remain separate recovery concerns.
+
+OPS-02: evidence retention deployed, disabled, zero due. Nine focused SQL/HTTP,
+two actual hold/claim races, Deno, ten hosted metadata and six public denials
+pass. Final combined regression and operational/device acceptance remain.

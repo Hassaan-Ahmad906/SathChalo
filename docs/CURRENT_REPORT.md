@@ -1,73 +1,58 @@
 # SathChalo current development report
 
-Updated 13 December 2026 (Asia/Karachi). Work resumed at the owner's request.
-The application is not release ready.
+Updated 14 December 2026 (Asia/Karachi). This is an internal Android preview,
+not a release-ready application.
 
-| Area | Implemented and tested | Remaining |
+| Area | Implemented / evidence | Remaining acceptance |
 | --- | --- | --- |
-| UI/account | Approved portal, readable spacing, light/dark/system, provisioned sign-in and native secure restoration | Google OAuth or documented provisioned fallback; final account/device regression |
-| Verification | Encrypted private student and separate driver/vehicle applications, scoped signed-TOTP review and progress restoration; live synthetic approval | Broader renewal/revocation/retention acceptance |
-| Rides/bookings | Publish/search/public pickups, hard origin/time/seat/price/rating/distance filters, atomic bookings, trip lifecycle/history and exact retries; live Android/web lifecycle | Final native filter and physical-device regression |
-| Matching/maps | Eligible deterministic ranking with completed-trip rating aggregates, fuel-share calculator, native Free public pins/list fallback | Final native feedback integration; no road-routing or live GPS claim |
-| Chat/inbox | Private booking messages, unread/reconnect/block/read-only history; actual Android/web exchange; minimal notifications | Physical-device delivery/latency measurements |
-| Push | Private registry/worker deployed; explicit Android opt-in and lifecycle; actual synthetic booking FCM send, background OS receipt, generic content and authenticated inbox-only tap pass | OS denial/opt-out, rotation/logout and physical delivery acceptance. Push remains disabled outside controlled QA |
-| Calls | Protected signaling/admission/cleanup and centered UI; paired emulator/browser voice Connected, remote audio attached and browser mute/unmute/end; both peers observed publishing video | Decoded remote video, native routing/denial/weak-network/revocation/cap and physical-device quality/performance. Calling remains disabled outside controlled QA |
-| Feedback/staff | Ratings/private reports and trip/chat screens deployed; versioned rating ranking; verification, moderation/appeals, campus summaries and staff/audit workspaces deployed | Live staff integration and updated Android client acceptance |
-| Operations | Local toolchain, free stack, incremental Git/pushes, credential scans; actual synthetic local dump/restore with 47 identical tables and preserved authorization/seat invariants | Retention/quota/history reconciliation, hosted/provider/binary recovery acceptance, final integration/security/performance checks, APK/demo |
+| Account/UI | Approved portal, readable spacing, icon appearance, light/dark/system, provisioned fallback and native secure restoration | Final physical-device/account regression; Google OAuth is not configured |
+| Verification | Encrypted private student and separate driver/vehicle applications; signed-TOTP scoped review; synthetic native approval | Broader renewal/revocation and new staff screens on an actual device |
+| Rides | Public landmarks/pins, hard origin/time/seat/price/rating/distance filters, atomic bookings, retries and trip lifecycle/history | Final native filter and physical-device regression |
+| Matching/maps | Eligible deterministic ranking, actual rating aggregates, explanations, fuel calculator and Free native maps/list fallback | Final native feedback integration; no road routing/live GPS claim |
+| Chat/inbox | Private messages, unread/reconnect/block/history; actual native/web exchange | Physical delivery/latency measurements |
+| Push | Bounded dispatcher, native opt-in/lifecycle; actual FCM send, background OS receipt, generic content and authenticated inbox-only tap | Denial, native opt-out UI/rotation/logout and physical checks; backend registration was revoked by opt-out |
+| Calls | Authorized signaling/admission/cleanup, centered UI; actual voice connection/controls; video connection and playable remote audio | Decoded remote video, physical quality, routing/permission/weak-network/revocation/cap measurements; no HD/p95 claim |
+| Feedback/staff | Ratings/reports, scoped moderation/appeals, suppressed campus summaries and staff/audit workspaces deployed | Live signed staff and final native integration |
+| Operations | Synthetic PostgreSQL export/restore; private 30-day evidence worker, holds, bounded proofs/leases and pause guard deployed | Deletion disabled; approved operational policy, quota/history and provider/binary recovery acceptance |
 
-Latest validation: **254/254 backend**, **29/29 real PostgreSQL concurrency**
-cases, **4/4 notification browser** cases, TypeScript/lint and Deno worker
-check/lint pass. Browser assertions passed; the fixture server required scoped
-Windows process cleanup to finish teardown, after which Playwright exited zero.
-Hosted push: **10/10 metadata checks**, **7/7 public authorization denials** and
-authenticated zero-message warmup pass. These do not prove delivery or HD media.
+Latest completed full regression: **294/294 backend**, **98/98 client**.
+All **9/9 focused retention SQL/HTTP** cases
+and **2/2 actual hold/claim races** pass. Final combined race results
+are being recorded in TEST_REPORT.md. TypeScript, lint and Deno checks pass.
+Staff: all 24 distinct affected UI scenarios pass across initial/focused rerun;
+ten hosted metadata and nine public denials pass. Discovery: all 20 ride UI
+scenarios, five SQL/two actual-client cases, five hosted metadata and anonymous
+denial pass. Hosted retention: ten metadata and six public denials pass.
+Dry run: zero due, held and completed requests; no hosted file was deleted.
 
-Native client: **87/87 unit** and static checks pass. Nineteen distinct
-auth/portal/inbox scenarios pass across the first browser run and focused rerun;
-the initial build-overlapping run had two timeouts. Local ARM64 build succeeds
-and install-over-existing preserves sign-in; approved Home and Phone alerts
-render without Metro. Native permission is observed granted and one private
-installation registered; actual sending/receipt remains open.
+There are **28 applied additive development migrations**. Reconcile CLI history
+before db push; do not blindly reapply them. The FCM credential remains server-only.
+Firebase Spark/no billing, MapTiler Free and LiveKit Build/free were confirmed.
+No paid upgrade or new real staff privilege assignment was made.
 
-Feedback: eight SQL, three client/SQL and three real PostgreSQL races pass;
-client unit 90/90 and static checks pass. All 28 distinct chat/ride/feedback
-scenarios pass across initial/focused rerun after redundant driver status labels
-were removed. Hosted feedback metadata 10/10 and public denials 4/4 pass. Full
-workspace regression now passes 280/280 backend and 96/96 client tests;
-TypeScript and lint pass.
+Current APK: SathChalo-0.1.0-preview-arm64.apk, **33,618,861 bytes**. SHA256:
+6B5F498012C79B35FBD7A75B36B5395C81737A2302C6B3458E04041636DAFB41.
+Source bf3cf39 includes feedback, staff, filters and call/push fixes. Later
+server/test/documentation tasks do not change this mobile bundle. Build 3m9s,
+signature/alignment/known-secret checks and matching-certificate install-r pass.
+Existing sign-in/data were preserved. See ANDROID_PREVIEW.md.
 
-Staff: nine SQL, nine HTTP, six new client and four real PostgreSQL staff races
-pass. All 24 distinct affected browser scenarios pass across initial/focused
-rerun after correcting the assignment expiry date format. Hosted metadata
-10/10 and public authorization denials 9/9 pass. No real staff privilege was
-assigned. New screens still need live staff/native integration acceptance.
+Live QA: Student2 and the native driver produced a genuine booking push; generic
+OS receipt/tap passed. Two successful receipts now exist for this booking
+(including a later call alert); active registrations became zero after opt-out.
+The helper did not confirm its final UI state. Video explicitly ended after
+46 seconds; receiving video failed. Codec/EGL flags are diagnostic leads, not
+a proven cause. Software graphics required recovery of Android Launcher.
+Later automated retries did not produce new video acceptance. A physical USB
+phone has been requested and is not yet connected. The suspected busy guard
+was not reproduced: its new background/exact-retry regression passes on the
+existing implementation, so no speculative client change was made.
 
-Discovery filters: five SQL, two actual-client/SQL and twenty ride browser
-scenarios pass; TypeScript/lint and five hosted metadata flags pass. Hard
-filters run before ranking/limit and never fall back to unfiltered results.
+Stable localhost:8083 returned HTTP 200 without module/resolution errors.
+Keep its non-watching review server running during owner tests. Browser auth
+is memory-only. Calls/push are controlled synthetic QA only and must be disabled
+outside it. Evidence deletion remains disabled independently.
 
-Twenty-six additive development migrations are applied; reconcile CLI history
-before `db push`. The dedicated FCM server credential is in Supabase secrets,
-never the app. Firebase Spark/no billing, MapTiler Free and LiveKit Build/free
-were confirmed. [Push setup](PUSH_SETUP.md) records pilot limits and fallback.
-
-The updated `SathChalo-0.1.0-preview-arm64.apk` is an internal preview:
-33,618,861 bytes; SHA256
-`6B5F498012C79B35FBD7A75B36B5395C81737A2302C6B3458E04041636DAFB41`.
-It contains source bf3cf39: feedback, staff workflows, filters and call/push fixes. The test certificate
-matches the earlier preview; its prior APK is retained in ignored cache.
-See [ANDROID_PREVIEW.md](ANDROID_PREVIEW.md). Do not call it final.
-Stable localhost:8083 returns HTTP 200 without unknown-module/resolution errors.
-The separate Student2 test window is ready for the owner's private sign-in.
-
-Live 13 December: Student2 signed in; one actual booking produced one successful
-FCM receipt and the Android generic OS notification/tap passed. The fresh video
-test connected natively and decoded remote audio, but remote video did not
-decode; it was explicitly ended after 46 seconds. Emulator diagnostics report
-codec/EGL flags; the cause is not established. A documented software-graphics
-fallback is being tested and physical USB-device preparation requested.
-
-Next: updated APK and actual push delivery;
-then integration, operational and
-physical-media acceptance and an updated APK. No stretch features or paid
-services. The owner's unrelated SUPABASE_VERIFICATION_SETUP.md edit is preserved.
+Next: device/media and notification acceptance, quota/history checks, final
+security/regression and demo handoff. Preserve the owner's unrelated
+SUPABASE_VERIFICATION_SETUP.md edit. No stretch features or paid services.

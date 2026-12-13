@@ -37,3 +37,7 @@ verify_jwt = false
 # Online account + cryptographically verified signed TOTP + current SQL scope.
 [functions.staff-workflows]
 verify_jwt = false
+
+# One-use short scheduler proof, never an application JWT.
+[functions.evidence-retention]
+verify_jwt = false

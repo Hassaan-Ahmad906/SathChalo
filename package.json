@@ -33,7 +33,8 @@
     "check:fcm-server": "node scripts/check-fcm-server.mjs",
     "check:feedback": "node --env-file-if-exists=.env scripts/check-feedback.mjs",
     "check:staff": "node --env-file-if-exists=.env scripts/check-staff-workflows.mjs",
-    "check:filters": "node --env-file-if-exists=.env scripts/check-ride-filters.mjs"
+    "check:filters": "node --env-file-if-exists=.env scripts/check-ride-filters.mjs",
+    "check:retention": "node --env-file-if-exists=.env scripts/check-retention.mjs"
   },
   "dependencies": {
     "@config-plugins/react-native-webrtc": "15.0.2",

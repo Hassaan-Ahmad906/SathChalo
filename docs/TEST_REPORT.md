@@ -681,3 +681,32 @@ tickets. No HD or receiving-video pass. App-scoped logs report codec/EGL flags,
 including a goldfish VP8 decoder, but not a proven root cause. A documented
 SwiftShader retry and physical USB device check remain. Google documents the
 software-rendering option: https://developer.android.com/studio/run/emulator-acceleration .
+
+## OPS-02 evidence retention - 13-14 December 2026
+
+Nine focused SQL/HTTP cases pass: final-review age/deadline/status/hold filters,
+one-use proof/lease binding, canonical paths, actual object absence before
+completion, one atomic audit, role denial/expiry, pause/headroom authorization
+and partial failures without a false acknowledgment. The first test assumed
+student precedes driver for tied deadlines; selecting by kind corrected the
+fixture without changing production order. Deno check/lint pass.
+
+Two real PostgreSQL races pass with independent blocking: committed hold excludes
+a waiting claim; earlier claim rejects a later hold during its bounded lease.
+Worker, hourly SQL schedule and two additive migrations are deployed, deletion
+disabled. Ten metadata and six public denials pass. Dry run: zero due/held/
+completed requests; no hosted deletion or hold/date change. The final guard is
+additive; the already-applied initial migration remains unchanged.
+
+Pre-guard full backend 293/293 and client 98/98 pass; the added guard case passes
+in the focused run. Final combined results follow. Native opt-out removed the
+active registration (zero), but its helper did not confirm the final UI state.
+A synthetic incoming-call alert accounts for a second sent receipt. Video
+retries did not add acceptance. Launcher-only ANR was closed without clearing
+app data. The suspected busy guard is not reproduced: its new lifecycle/exact-
+retry browser test passes unchanged production code.
+
+OPS-02 final backend regression passes 294/294 (213.3s) against the complete
+ordered schema including the additive guard. Client 98/98 and TypeScript/lint
+pass. Combined PostgreSQL concurrency is still running; its previous focused
+hold/claim results remain separate evidence.

@@ -1,10 +1,10 @@
 # SathChalo
 
-Current development state (13 December): private FCM dispatch is deployed and
-passes zero-send warmup; native opt-in/token controls and updated APK are implemented,
-with actual delivery acceptance next. Ratings/private reports and eligible rating
-ranking and scoped moderation, appeals, campus and staff workspaces are connected;
-hard search filters are deployed. Operations and final device/media checks remain. This is not a
+Current development state (14 December): the updated standalone APK includes
+feedback, scoped staff workspaces and hard search filters. Actual Android FCM
+send, background receipt and authenticated inbox-only tap pass. Synthetic
+database export/restore passes. Private 30-day evidence retention is deployed
+with deletion disabled. Operational and final device/media checks remain. This is not a
 release-ready build. See [current report](docs/CURRENT_REPORT.md),
 [push setup](docs/PUSH_SETUP.md) and [preview APK guide](docs/ANDROID_PREVIEW.md)
 for current evidence; dated development notes below are historical.
@@ -24,6 +24,7 @@ The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906
 - [Technical decisions](docs/DECISIONS.md)
 - [Test evidence](docs/TEST_REPORT.md)
 - [Synthetic recovery drill](docs/RECOVERY.md)
+- [Private evidence retention](docs/EVIDENCE_RETENTION.md)
 - [Development reviewer and authenticator setup](docs/STAFF_SETUP.md)
 - [Scoped reports, appeals and staff workflows](docs/STAFF_WORKFLOWS_SETUP.md)
 - [Product specification V4.0](docs/PROJECT_SPEC.md)

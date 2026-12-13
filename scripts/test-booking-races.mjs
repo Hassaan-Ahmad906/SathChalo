@@ -352,6 +352,22 @@ try{
     assert.equal(Number(await sql('select count(*) from sathchalo_private.staff_role_operations')),1);
     assert.equal(Number(await sql("select count(*) from public.audit_logs where action='staff.assignment_changed'")),1);
   });
+  async function retentionReady(){
+    const request=id(940),proof='a'.repeat(64);
+    await sql("delete from sathchalo_private.retention_jobs;update sathchalo_private.retention_control set enabled=true,lease=null,lease_until=null,proof_hash=sha256(convert_to('"+proof+"','UTF8')),proof_until=clock_timestamp()+interval '30 seconds';"+
+      "insert into public.verification_requests(id,user_id,university_id,campus_id,status) values('"+request+"','"+t.alice+"','"+t.university+"','"+t.campus+"','verified');"+
+      "insert into sathchalo_private.student_review_decisions(operation_id,request_id,reviewer_id,decision,checks,card_back_required,valid_until,reviewed_at,evidence_delete_after) values('"+id(941)+"','"+request+"','"+t.reviewer+"','verified','{}',false,'2099-01-01',now()-interval '31 days',now()-interval '1 day');"+
+      "insert into sathchalo_private.verification_documents(request_id,kind,private_path,mime_type,file_size) values('"+request+"','cnic_front','"+request+"/cnic_front.jpg','image/jpeg',100)");
+    return "set local role service_role;select public.claim_evidence_retention('"+proof+"')";
+  }
+  await check('retention_committed_hold_excludes_a_waiting_claim',async()=>{
+    const claim=await retentionReady();const results=await overlap(()=>session('sc-race-a',null,'update sathchalo_private.student_review_decisions set retention_hold=true',true),()=>session('sc-race-b',null,claim));
+    results.forEach(success);assert.equal(Number(await sql('select count(*) from sathchalo_private.retention_jobs')),0);
+  });
+  await check('retention_claim_serializes_a_later_hold_until_its_bounded_lease',async()=>{
+    const claim=await retentionReady();const results=await overlap(()=>session('sc-race-a',null,claim,true),()=>session('sc-race-b',null,'update sathchalo_private.student_review_decisions set retention_hold=true'));
+    success(results[0]);denied(results[1],'55000');assert.equal(Number(await sql('select count(*) from sathchalo_private.retention_jobs')),1);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,filter:filter||'all',hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;
