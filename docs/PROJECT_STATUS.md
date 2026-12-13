@@ -70,6 +70,14 @@ pass; Deno/static checks pass. Initial full regression 293/293 backend and 98/98
 client passes; final guard adds one SQL case already covered in the focused run.
 Dry run: zero due/held/completed requests, no hosted deletion. See EVIDENCE_RETENTION.md.
 Final backend 294/294 and client 98/98 pass. The combined concurrency run is ongoing.
+Final combined PostgreSQL concurrency now passes 38/38; test-owned data removed.
+
+CALL-05 (14 December): reproduced a separate availability-read defect: one
+failed get_call_setup read hid call controls until navigation. Foreground
+availability now retries after five seconds and refreshes successful checks
+once a minute; background cancels reads/timers. No automatic invitation or
+capture retry, and server gates are unchanged. The new test failed before the
+fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## UI approval record
 

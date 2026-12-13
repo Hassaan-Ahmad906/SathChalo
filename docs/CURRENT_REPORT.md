@@ -17,8 +17,9 @@ not a release-ready application.
 
 Latest completed full regression: **294/294 backend**, **98/98 client**.
 All **9/9 focused retention SQL/HTTP** cases
-and **2/2 actual hold/claim races** pass. Final combined race results
-are being recorded in TEST_REPORT.md. TypeScript, lint and Deno checks pass.
+and **38/38 combined actual PostgreSQL races** pass. TypeScript, lint and Deno
+checks pass. All **10/10 call UI** cases pass after fixing recovery from a
+temporary call-availability read failure.
 Staff: all 24 distinct affected UI scenarios pass across initial/focused rerun;
 ten hosted metadata and nine public denials pass. Discovery: all 20 ride UI
 scenarios, five SQL/two actual-client cases, five hosted metadata and anonymous
@@ -46,7 +47,9 @@ a proven cause. Software graphics required recovery of Android Launcher.
 Later automated retries did not produce new video acceptance. A physical USB
 phone has been requested and is not yet connected. The suspected busy guard
 was not reproduced: its new background/exact-retry regression passes on the
-existing implementation, so no speculative client change was made.
+existing implementation. A separate first-availability-read failure was then
+reproduced and fixed, with a failing-before/passing-after test. Only availability
+reads recover automatically; invitations and capture require explicit consent.
 
 Stable localhost:8083 returned HTTP 200 without module/resolution errors.
 Keep its non-watching review server running during owner tests. Browser auth

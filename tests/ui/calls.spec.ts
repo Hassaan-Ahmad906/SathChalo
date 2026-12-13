@@ -3,7 +3,7 @@ import { corsHeaders, mockProvider, signIn, user } from '../support/auth-provide
 const booking = '00000000-0000-4000-8000-000000000061', callId = '00000000-0000-4000-8000-000000000091';
 async function provider(page: Page, incoming = false) {
   type Call = Record<string, unknown>;
-  const state = { call: null as Call | null, lost: false, drop: false, requests: [] as Record<string, unknown>[], joins: 0, media: 0 };
+  const state = { call: null as Call | null, lost: false, drop: false, pauseRequest: false, setupFailures: 0, setupReads: 0, release: null as (() => void) | null, requests: [] as Record<string, unknown>[], joins: 0, media: 0 };
   const hints = new Set<() => void>(), receipts = new Map<string, Call>();
   const context = { bookingId: booking, rideId: '00000000-0000-4000-8000-000000000041', origin: 'Public library', destination: 'Demo campus',
     role: 'passenger', displayName: 'Demo Driver', canSend: true, blocked: false, blockedByYou: false, reason: 'ready',
@@ -40,7 +40,11 @@ async function provider(page: Page, incoming = false) {
       const receipt = receipts.get(route.request().postDataJSON().p_operation_id);
       return reply(receipt ? { ...dto(), operationId: route.request().postDataJSON().p_operation_id } : null);
     }
-    if (name === 'get_call_setup') return reply({ canTry: true });
+    if (name === 'get_call_setup') {
+      state.setupReads++;
+      if (state.setupFailures-- > 0) return route.fulfill({ status: 503, headers: corsHeaders, json: { error: 'Synthetic temporary availability failure' } });
+      return reply({ canTry: true });
+    }
     if (name === 'list_my_chats') return reply([context]);
     if (name === 'list_chat_messages') return reply({
       context, messages: [], hasMore: false,
@@ -50,6 +54,10 @@ async function provider(page: Page, incoming = false) {
   await page.route('https://sathchalo-browser-test.supabase.co/functions/v1/call-session', async route => {
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: corsHeaders });
     const action = route.request().postDataJSON(); state.requests.push(action);
+    if (action.action === 'request' && state.pauseRequest) {
+      await new Promise<void>(resolve => { state.release = resolve; });
+      return route.abort().catch(() => {});
+    }
     if (action.action === 'join') { state.joins++; return route.fulfill({ status: 503, headers: corsHeaders, json: { error: 'Synthetic media not configured' } }); }
     if (state.drop) return route.fulfill({ status: 503, headers: corsHeaders, json: { error: 'Synthetic uncertain outcome' } });
     if (action.action === 'request') state.call ??= make(false, action.kind);
@@ -153,4 +161,28 @@ test('a session that explicitly joined ends once on background even if admission
   await background(page);
   await expect.poll(() => f.state.requests.filter(action => action.action === 'end').length).toBe(1);
   expect(f.state.call?.status).toBe('ended');
+});
+
+test('backgrounding an uncommitted invitation releases the busy guard and permits only an explicit exact retry', async ({ page }) => {
+  const f = await provider(page); f.state.pauseRequest = true; await conversation(page);
+  await page.getByRole('button', { name: 'Start video call', exact: true }).click();
+  await expect.poll(() => f.state.requests.length).toBe(1); await background(page);
+  f.state.pauseRequest = false; f.state.release?.();
+  await page.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
+  const retry = page.getByRole('button', { name: 'Retry same call action', exact: true });
+  await expect(retry).toBeVisible(); expect(f.state.requests).toHaveLength(1);
+  await retry.click(); await expect(page.getByTestId('screen-call').getByText('Ringing\u2026', { exact: true })).toBeVisible();
+  expect(f.state.requests).toHaveLength(2); expect(f.state.requests[1]).toEqual(f.state.requests[0]); expect(f.state.joins).toBe(0);
+});
+
+test('transient call availability read recovers without leaving chat or sending an invitation', async ({ page }) => {
+  test.setTimeout(60000);
+  const f = await provider(page); f.state.setupFailures = 1; await signIn(page);
+  await page.getByRole('button', { name: 'Messages', exact: true }).click();
+  await page.getByRole('button', { name: 'Conversation with Demo Driver', exact: true }).click();
+  await expect(page.getByLabel('Message', { exact: true })).toBeVisible();
+  await expect.poll(() => f.state.setupReads).toBeGreaterThanOrEqual(1);
+  await expect(page.getByRole('button', { name: 'Start voice call', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Start voice call', exact: true })).toBeVisible({ timeout: 22000 });
+  expect(f.state.setupReads).toBeGreaterThanOrEqual(2); expect(f.state.requests).toHaveLength(0); expect(f.state.joins).toBe(0);
 });

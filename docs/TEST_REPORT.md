@@ -710,3 +710,22 @@ OPS-02 final backend regression passes 294/294 (213.3s) against the complete
 ordered schema including the additive guard. Client 98/98 and TypeScript/lint
 pass. Combined PostgreSQL concurrency is still running; its previous focused
 hold/claim results remain separate evidence.
+
+## CALL-05 availability recovery - 14 December 2026
+
+The new transient get_call_setup failure scenario failed before implementation:
+call controls stayed hidden for the entire 22-second recovery wait. Foreground
+read recovery now retries failed availability after five seconds, refreshes a
+known result once a minute, and cancels reads/timers in background. No invitation,
+room admission or capture is automatic, and server authority is unchanged.
+All ten call UI cases pass (3.1m); TypeScript/lint pass. The preceding nine-case
+run had one cold/resource-pressure timeout and eight passes; the final full ten
+includes that scenario and passes. Existing background exact-reference behavior
+also passes; it was not changed speculatively. Native updated APK is next.
+
+Final combined real PostgreSQL suite passes 38/38 with independent sessions and
+observed blocking. Backend 294/294 and client 98/98 remain the latest full runs.
+The read-only deployed schema audit matches 982/982 migration contracts, with
+zero changed/missing/extra entries and zero application rows read. PostgreSQL
+18's NOT NULL catalog representation is normalized through attnotnull column
+checks; three scheduler bodies remain covered by their dedicated checks.

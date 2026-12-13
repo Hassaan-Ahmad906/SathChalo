@@ -354,3 +354,9 @@ Delete canonical final-reviewed, unheld raw evidence older than 30 days through
 Storage API; confirm object absence before atomic audit and retain metadata.
 Serialize holds before row locking; an external deletion in flight cannot be
 recalled. Default deletion disabled, no hosted files removed. See EVIDENCE_RETENTION.md.
+
+CALL-05 (14 December): recover foreground call availability reads after a
+transient error without reopening a conversation. Retry in five seconds after
+failure, refresh successful state each minute and cancel on background. This
+is read-only discovery; call writes/consent/server gates remain unchanged. The
+new failing-before test and complete ten-case browser run prove recovery.
