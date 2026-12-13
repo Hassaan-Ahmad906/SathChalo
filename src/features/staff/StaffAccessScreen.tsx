@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { SvgXml } from 'react-native-svg';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { AppText } from '@/components/AppText';
@@ -28,6 +28,7 @@ export function StaffAccessScreen() {
 
 function StaffAccessForm({ client, accountId }: { client: SupabaseClient; accountId: string }) {
   const router = useRouter();
+  const { resume } = useLocalSearchParams<{ resume?: string }>();
   const { colors } = useTheme();
   const [snapshot, setSnapshot] = useState<StaffSnapshot | null>(null);
   const [enrollment, setEnrollment] = useState<AuthenticatorEnrollment | null>(null);
@@ -71,7 +72,7 @@ function StaffAccessForm({ client, accountId }: { client: SupabaseClient; accoun
   const confirmed = !!snapshot?.confirmed;
   const assigned = !!snapshot?.assignments.length;
   const needsCode = assigned && !confirmed && !!(enrollment || snapshot?.factorId);
-  const leave = () => { if (!pending.current) router.dismissTo('/home'); };
+  const leave = () => { if (!pending.current) { if (resume === 'workflow' && router.canGoBack()) router.back(); else router.dismissTo('/home'); } };
   return <Screen testID="screen-staff-access" title={confirmed ? 'Staff workspace' : 'Confirm staff access'} onBack={leave}
     footer={snapshot && (confirmed || !assigned) ? <Button label="Refresh access" disabled={busy} onPress={() => void refresh()} />
       : needsCode ? <Button label={busy ? 'Verifying…' : 'Verify & enter workspace'} disabled={busy || !/^\d{6}$/.test(code)} onPress={() => void verify()} />
@@ -96,8 +97,12 @@ function StaffAccessForm({ client, accountId }: { client: SupabaseClient; accoun
     </>}
     {confirmed && <>
       <InfoBanner title="Authenticator verified">Your assigned roles determine the actions available to this staff session.</InfoBanner>
+      {resume === 'workflow' && <Button label="Resume staff task" onPress={() => router.back()} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review student applications" onPress={() => router.push('/staff/review')} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review driver applications" onPress={() => router.push('/staff/driver-review')} />}
+      {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Reports & appeals" onPress={() => router.push('/staff/moderation')} />}
+      {snapshot.assignments.some((assignment) => ['university_admin', 'coordinator'].includes(assignment.role)) && <Button label="Campus overview" onPress={() => router.push('/staff/campus')} />}
+      {snapshot.assignments.some((assignment) => assignment.role === 'system_admin') && <Button label="Staff & activity" onPress={() => router.push('/staff/system')} />}
       <AppText variant="heading">Your staff assignments</AppText>
       {snapshot.assignments.map((assignment) => <FormCard key={assignment.id}>
         <AppText variant="label">{roleLabels[assignment.role]}</AppText>

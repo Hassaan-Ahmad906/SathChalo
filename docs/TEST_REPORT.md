@@ -598,3 +598,29 @@ QA limitations corrected: avoid redundant uiautomator dumps before taps; parenth
 ## CALL-04B session ownership - 13 December 2026
 
 TypeScript/lint and eight focused calling browser tests pass (1.2m). New cases use the actual provider/UI with an existing accepted call: a passive session backgrounds without a join/end request, while a session that explicitly joins and receives a denied admission issues exactly one end on background. Both native-web AppState and visibility handlers may fire; clearing ownership before cleanup deduplicates them. The six existing call/uncertain-response/layout cases also pass. Local capture teardown remains unconditional; server policy and SQL were not changed. Shared standalone APK has not yet been rebuilt with this source fix. Controlled development calling was disabled successfully at resume; no live media acceptance is inferred from fixture tests.
+
+## STAFF-04 scoped workflows - 13 December 2026
+
+Full backend 280/280 (64.2s), client 96/96 (30.9s), TypeScript and lint pass.
+Nine SQL and nine HTTP cases cover scoped report/context reads, signed MFA,
+restricted-account appeals, expired-verification restoration, actor/role guards,
+aggregate suppression, exact retries and trusted result reconciliation. Four
+actual PostgreSQL staff races pass with independent sessions and observed
+blocking: duplicate review, competing decisions, committed role revocation and
+duplicate role assignment. Three feedback and 29 earlier races are separate
+runs, not a new full 36-case execution.
+
+All 24 distinct affected staff/account browser scenarios pass across initial
+23/24 and one focused rerun. The first system-assignment case caught a disabled
+button: a DD/MM/YYYY field was passed to an ISO-date helper. It now validates
+Pakistan end-of-day through the ride date parser and enforces future/90-day
+bounds; the unchanged scenario passes. Inline private expiry keeps case/decision
+stage, clears private text/reason and resumes current authorization. Narrow
+coordinator layouts and suspended-account appeals are covered.
+
+Deno check/lint pass. The additive development migration and endpoint are
+deployed; ten hosted metadata flags and nine public/forged authority denials
+pass. No real user was suspended or assigned privileges by these tests. Signed
+live staff interaction and final APK screens remain integration acceptance.
+The six moderate SVG-toolchain advisories documented at FCM-03 are not fixed
+by this task; no untrusted SVG upload is introduced.

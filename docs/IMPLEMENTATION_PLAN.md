@@ -156,3 +156,11 @@ WEB-01 reported localhost SSR issue recovered with stable non-watching review mo
 CALL-04A: paired voice acceptance now has real emulator/browser evidence; video signaling/publication is observed, decoded receiving remains open. Previous synthetic fixture is completed/expired and all its rooms are absent with calling disabled. Preserve its history and use a fresh labelled fixture. Test helper faults and uncertain-action reconciliation are recorded separately from app behavior. Next finish receiving/native controls/revocation/cap and passive-session cleanup; FCM queue/native delivery and other core features remain.
 
 CALL-04B complete: session-scoped background cleanup, TypeScript/lint and eight calling browser cases pass. Controlled calling is disabled; the old phone APK needs the final rebuild. Next FCM-02B protected queue/worker and FCM-03 native lifecycle/delivery, then feedback/minimum staff, operations and final acceptance. Prior uncertain live-video evidence remains open.
+
+STAFF-04 (13 December): finish FR-09/role requirements with campus moderation,
+restricted-account appeals, suppressed coarse demand/counts, and existing
+system-admin campus assignments/audit. Backend/client/real-SQL concurrency and
+24 affected browser scenarios pass; deployed metadata/denials pass. No new real
+role assignment. Next: FR-04 hard filters, final APK and live push/media plus
+retention/recovery/quota acceptance. These are required completion checks,
+not stretch scope or a claim of release readiness.

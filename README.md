@@ -3,7 +3,8 @@
 Current development state (13 December): private FCM dispatch is deployed and
 passes zero-send warmup; native opt-in/token controls and updated APK are implemented,
 with actual delivery acceptance next. Ratings/private reports and eligible rating
-ranking are connected; staff/operations and final device/media checks remain. This is not a
+ranking and scoped moderation, appeals, campus and staff workspaces are connected;
+required search filters, operations and final device/media checks remain. This is not a
 release-ready build. See [current report](docs/CURRENT_REPORT.md),
 [push setup](docs/PUSH_SETUP.md) and [preview APK guide](docs/ANDROID_PREVIEW.md)
 for current evidence; dated development notes below are historical.
@@ -23,6 +24,7 @@ The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906
 - [Technical decisions](docs/DECISIONS.md)
 - [Test evidence](docs/TEST_REPORT.md)
 - [Development reviewer and authenticator setup](docs/STAFF_SETUP.md)
+- [Scoped reports, appeals and staff workflows](docs/STAFF_WORKFLOWS_SETUP.md)
 - [Product specification V4.0](docs/PROJECT_SPEC.md)
 - [Execution workflow](docs/MASTER_PROMPT.md)
 - [Design baseline and full frame index](docs/UI_BASELINE.md)

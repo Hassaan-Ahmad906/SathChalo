@@ -18,6 +18,19 @@ FB-01 (13 December): completed-trip ratings, private counterpart reports, exact-
 
 FCM-04 progress: Android permission observed granted, app On state and one valid private installation confirmed; zero sends/OS receipts demonstrated. The denial choice was not observed. Push is enabled only for controlled development QA and must be disabled outside it.
 
+STAFF-04 (13 December): scoped moderation/appeals, privacy-preserving campus
+summaries and system-admin staff/audit screens are implemented. Migration 004
+and the signed-MFA endpoint are deployed: development now has 25 applied
+additive migrations. Hosted metadata 10/10 and public denials 9/9 pass. Nine
+SQL, nine HTTP, six new client and four real PostgreSQL staff races pass.
+All 24 distinct affected browser scenarios pass across initial/focused rerun;
+the initial expiry-format defect was fixed. No new real privilege assignment.
+Live staff interaction and the updated APK remain acceptance work. See
+[STAFF_WORKFLOWS_SETUP.md](STAFF_WORKFLOWS_SETUP.md). Next: required search
+filters, native rebuild and live push/media/operational checks.
+
+STAFF-04 final regression: backend 280/280, client 96/96, TypeScript and lint pass.
+
 ## UI approval record
 
 - User approval: `sure design is approved startdvelopemnt`

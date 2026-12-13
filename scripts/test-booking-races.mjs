@@ -323,6 +323,35 @@ try{
     const results=await overlap(()=>session('sc-race-a',t.alice,body(id(600)),true),()=>session('sc-race-b',t.alice,body(id(601))));
     success(results[0]);denied(results[1],'23505');assert.equal(Number(await sql('select count(*) from public.reports')),1);
   });
+  async function staffReady(){
+    await sql("insert into public.staff_assignments(user_id,role,university_id,campus_id) values('"+t.reviewer+"','university_admin','"+t.university+"','"+t.campus+"')");
+    const b=await requested(t.alice,id(100));
+    const response=parsed(await session('sc-setup',t.alice,"select public.submit_report('"+b+"','"+id(600)+"','other','Synthetic moderation concern.')"));return response.report.id;
+  }
+  const decision=(r,actor=t.reviewer,op=id(700),action='warn')=>"set local role service_role;select public.review_report('"+actor+"',true,'"+r+"','"+op+"','"+action+"','Synthetic campus review reason.')";
+  await check('staff_exact_moderation_retry_records_one_decision',async()=>{
+    const r=await staffReady(),body=decision(r);const results=await overlap(()=>session('sc-race-a',null,body,true),()=>session('sc-race-b',null,body));results.forEach(success);
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.moderation_decisions')),1);
+    assert.equal(Number(await sql("select count(*) from public.audit_logs where action='moderation.warn'")),1);
+  });
+  await check('staff_competing_reviewers_cannot_apply_two_report_decisions',async()=>{
+    const r=await staffReady(),other=id(902);
+    await sql("insert into auth.users(id,email) values('"+other+"','otherstaff@example.test');insert into public.staff_assignments(user_id,role,university_id,campus_id) values('"+other+"','university_admin','"+t.university+"','"+t.campus+"')");
+    const results=await overlap(()=>session('sc-race-a',null,decision(r),true),()=>session('sc-race-b',null,decision(r,other,id(701),'suspend')));
+    success(results[0]);denied(results[1],'55000');assert.equal(await sql("select verification_status from public.profiles where id='"+t.driver+"'"),'verified');
+  });
+  await check('staff_assignment_revocation_denies_a_waiting_moderation_write',async()=>{
+    const r=await staffReady();const results=await overlap(()=>session('sc-race-a',null,"update public.staff_assignments set is_active=false where user_id='"+t.reviewer+"'",true),()=>session('sc-race-b',null,decision(r)));
+    success(results[0]);denied(results[1],'42501');assert.equal(await sql('select status from public.reports'),'open');
+  });
+  await check('staff_assignment_exact_retry_has_one_privilege_change_and_audit',async()=>{
+    const actor=id(901),target=id(903),expiry=new Date(Date.now()+2*86400000).toISOString();
+    await sql("alter table auth.users add column if not exists email_confirmed_at timestamptz default '2026-01-01';insert into auth.users(id,email) values('"+actor+"','sysadmin@example.test'),('"+target+"','newstaff@example.test');insert into public.staff_assignments(user_id,role) values('"+actor+"','system_admin')");
+    const body="set local role service_role;select public.set_campus_staff('"+actor+"',true,'"+id(850)+"','"+target+"','coordinator','"+t.campus+"',true,'"+expiry+"','Synthetic staff provisioning reason.')";
+    const results=await overlap(()=>session('sc-race-a',null,body,true),()=>session('sc-race-b',null,body));results.forEach(success);
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.staff_role_operations')),1);
+    assert.equal(Number(await sql("select count(*) from public.audit_logs where action='staff.assignment_changed'")),1);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,filter:filter||'all',hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;

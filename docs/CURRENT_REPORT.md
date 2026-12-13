@@ -12,7 +12,7 @@ The application is not release ready.
 | Chat/inbox | Private booking messages, unread/reconnect/block/read-only history; actual Android/web exchange; minimal notifications | Physical-device delivery/latency measurements |
 | Push | Private registry/worker deployed; bounded scheduling, zero-send warmup; Android explicit opt-in, secure installation proof/choice, rotation/account cleanup and inbox-only taps implemented; native build/install pass | Native permission and actual send/receipt acceptance. Push remains disabled outside controlled QA |
 | Calls | Protected signaling/admission/cleanup and centered UI; paired emulator/browser voice Connected, remote audio attached and browser mute/unmute/end; both peers observed publishing video | Decoded remote video, native routing/denial/weak-network/revocation/cap and physical-device quality/performance. Calling remains disabled outside controlled QA |
-| Feedback/staff | Ratings/private reports and trip/chat screens deployed; versioned rating ranking; verification workspaces | Moderation/appeals, coordinator/system-admin mobile/deployment; staff backend draft passes local SQL/HTTP tests |
+| Feedback/staff | Ratings/private reports and trip/chat screens deployed; versioned rating ranking; verification, moderation/appeals, campus summaries and staff/audit workspaces deployed | Live staff integration and updated Android client acceptance |
 | Operations | Local toolchain, standalone preview APK, free stack, incremental Git/pushes and credential scans | Retention/quota/history reconciliation, recovery, final integration/security/performance checks, updated APK/demo |
 
 Latest validation: **254/254 backend**, **29/29 real PostgreSQL concurrency**
@@ -33,9 +33,16 @@ Feedback: eight SQL, three client/SQL and three real PostgreSQL races pass;
 client unit 90/90 and static checks pass. All 28 distinct chat/ride/feedback
 scenarios pass across initial/focused rerun after redundant driver status labels
 were removed. Hosted feedback metadata 10/10 and public denials 4/4 pass. Full
-workspace backend 278/278 includes the next staff draft, not yet deployed/published.
+workspace regression now passes 280/280 backend and 96/96 client tests;
+TypeScript and lint pass.
 
-Twenty-four additive development migrations are applied; reconcile CLI history
+Staff: nine SQL, nine HTTP, six new client and four real PostgreSQL staff races
+pass. All 24 distinct affected browser scenarios pass across initial/focused
+rerun after correcting the assignment expiry date format. Hosted metadata
+10/10 and public authorization denials 9/9 pass. No real staff privilege was
+assigned. New screens still need live staff/native integration acceptance.
+
+Twenty-five additive development migrations are applied; reconcile CLI history
 before `db push`. The dedicated FCM server credential is in Supabase secrets,
 never the app. Firebase Spark/no billing, MapTiler Free and LiveKit Build/free
 were confirmed. [Push setup](PUSH_SETUP.md) records pilot limits and fallback.
@@ -48,7 +55,7 @@ matches the earlier preview; its prior APK is retained in ignored cache.
 See [ANDROID_PREVIEW.md](ANDROID_PREVIEW.md). Do not call it final.
 Localhost availability has not been re-established this session.
 
-Next: actual push delivery and required staff mobile/deployment;
+Next: required hard search filters and actual push delivery;
 then integration, operational and
 physical-media acceptance and an updated APK. No stretch features or paid
 services. The owner's unrelated SUPABASE_VERIFICATION_SETUP.md edit is preserved.

@@ -7,7 +7,7 @@ const factor = '00000000-0000-4000-8000-000000000061';
 const pendingFactor = '00000000-0000-4000-8000-000000000062';
 const otherFactor = '00000000-0000-4000-8000-000000000063';
 const secret = 'A'.repeat(32); // Synthetic fixture only, never an enrolled provider secret.
-export async function staffProvider(page: Page, options: { assigned?: boolean; verified?: boolean; incomplete?: boolean; invalidCode?: boolean } = {}) {
+export async function staffProvider(page: Page, options: { assigned?: boolean; verified?: boolean; incomplete?: boolean; invalidCode?: boolean; role?: 'university_admin' | 'coordinator' | 'system_admin' } = {}) {
   const state = { assigned: options.assigned !== false, verified: !!options.verified, incomplete: !!options.incomplete, enrolled: 0, challenged: 0, verifiedCalls: 0, removed: [] as string[] };
   let activeFactor = state.incomplete ? pendingFactor : factor;
   const factors = () => state.verified ? [{ id: activeFactor, factor_type: 'totp', status: 'verified', friendly_name: 'SathChalo staff' }]
@@ -19,7 +19,7 @@ export async function staffProvider(page: Page, options: { assigned?: boolean; v
     if (url.pathname.endsWith('/profiles')) return route.fulfill({ headers: corsHeaders, json: [] });
     if (url.pathname.endsWith('/staff_assignments')) {
       expect(url.searchParams.get('user_id')).toBe(`eq.${user.id}`);
-      return route.fulfill({ headers: corsHeaders, json: state.assigned ? [{ id: 'assignment-demo', role: 'university_admin', university_id: university, campus_id: campus, expires_at: null }] : [] });
+      return route.fulfill({ headers: corsHeaders, json: state.assigned ? [{ id: 'assignment-demo', role: options.role ?? 'university_admin', university_id: options.role === 'system_admin' ? null : university, campus_id: options.role === 'system_admin' ? null : campus, expires_at: null }] : [] });
     }
     if (url.pathname.endsWith('/universities')) return route.fulfill({ headers: corsHeaders, json: [{ id: university, name: 'Demo University' }] });
     if (url.pathname.endsWith('/campuses')) return route.fulfill({ headers: corsHeaders, json: [{ id: campus, university_id: university, name: 'Demo Campus' }] });

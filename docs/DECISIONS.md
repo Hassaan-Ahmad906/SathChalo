@@ -331,3 +331,12 @@ FCM-02B (13 December): use per-device versioned delivery receipts so partial ret
 FCM-03 (13 December): pin Expo notifications 58.1.11 and use direct native FCM tokens. Persist only a native-secure random installation proof, account choice and pending-cleanup marker, never a token. Save the proof before an uncertain registration and bind RPC Authorization to the checked bearer. Serialize registration/opt-out/account changes; invalidated work cannot persist opt-in. Delete the Firebase token and revoke owner registration on logout/opt-out; retry unfinished cleanup without auto-enabling. Use supplied rotation events without fetching recursively. Taps use only an exact generic refresh hint and open the authorized inbox. SDK Android source confirms unregister invokes Firebase deleteToken; no Expo push relay or paid build service.
 
 FB-01 (13 December): derive counterpart/tenant from the locked booking, require completed eligible shared trips for one immutable rating per reviewer, and allow private reports on blocked/closed trips. Exact references/atomic audits protect uncertain retries. A new ranking RPC excludes invalid feedback and exposes only aggregate factors; preserve v1 for older previews. Normalize (average-1)/4, neutral 0.5 without evidence. Keep 48px stars at narrow widths and remove redundant status labels. See FEEDBACK_SETUP.md.
+
+STAFF-04 (13 December): reuse signed online TOTP authorization for every
+privileged workflow; campus roles cannot grant global access. Allow a suspended
+account to read only its own notices and submit a bounded private appeal.
+Serialize and audit decisions/assignments, reconcile uncertain writes by exact
+actor references, and never restore an expired student approval. Coordinator
+reports use coarse public areas/time groups with at least five students.
+Private view expiry keeps the review stage with inline resume; document access
+retains its separate stricter lease. See STAFF_WORKFLOWS_SETUP.md.
