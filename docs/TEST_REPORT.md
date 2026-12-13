@@ -4,6 +4,19 @@ Last updated: 13 December 2026 (Asia/Karachi). Dated entries below retain histor
 
 ## FCM-02B dispatch evidence — 13 December
 
+FCM-03 client evidence (same date): unit 87/87, TypeScript/lint and nineteen
+distinct auth/portal/inbox browser scenarios pass across initial and focused
+rerun; two initial thirty-second timeouts occurred while the native build was
+running and passed unchanged after it completed. Local standalone ARM64 build
+passes (20m31s), with the notification module and Firebase resources processed.
+APK signature/alignment/known-private-key scan pass; 33,543,037 bytes, SHA256
+AD2166351795F13CD666D13B9189A1595CB99E728BF3BB31CD22DB1148105C3A.
+Install-over-existing succeeds with matching test certificate and retained
+approved Home; Phone alerts renders. Native permission/send/receipt is not yet
+passed. Six moderate dependency advisories remain in the existing SVG tooling
+chain; no automatic breaking dependency upgrade applied. Untrusted SVG uploads
+are not accepted by the verification pipeline.
+
 - PASS: backend 254/254, including nine SQL dispatch, six HTTP worker and three scheduler cases. Scheduler tests execute the production tick against isolated managed-extension stand-ins; no real network or credentials.
 - PASS: independent PostgreSQL 17.12 races 29/29, including one-use competing claims, duplicate preparation and opt-out committed during preparation; observed blocking on separate connections. Disposable network-isolated test container removed.
 - PASS: notification browser 4/4 including call update → authorized chat without media admission. Fixture assertions passed; scoped process cleanup was needed for Windows web-server teardown, then runner exited zero.

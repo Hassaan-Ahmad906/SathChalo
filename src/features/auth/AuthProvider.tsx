@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 
 import { createAppAuthClient } from '@/lib/supabase/client';
@@ -12,6 +12,7 @@ type Auth = {
   signIn: (email: string, password: string) => Promise<Result>;
   changePassword: (currentPassword: string, password: string) => Promise<Result>;
   signOut: () => Promise<Result>;
+  beforeSignOut: (handler: () => Promise<void>) => () => void;
 };
 const AuthContext = createContext<Auth | null>(null);
 const unavailable: Result = { ok: false, message: 'Sign-in is temporarily unavailable. Please try again later.' };
@@ -20,6 +21,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [client] = useState(createAppAuthClient);
   const [account, setAccount] = useState<Account | null>(null);
   const [ready, setReady] = useState(false);
+  const signOutHandlers = useRef(new Set<() => Promise<void>>());
+  const beforeSignOut = useCallback((handler: () => Promise<void>) => { signOutHandlers.current.add(handler); return () => { signOutHandlers.current.delete(handler); }; }, []);
 
   useEffect(() => {
     let active = true;
@@ -74,6 +77,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function signOut(): Promise<Result> {
     if (!client) { setAccount(null); return { ok: true }; }
     try {
+      await Promise.allSettled([...signOutHandlers.current].map(handler => handler()));
       await client.auth.signOut({ scope: 'local' });
       const { data, error } = await client.auth.getSession();
       if (error || data.session) return { ok: false, message: 'Unable to finish signing out. Please try again.' };
@@ -82,7 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch { return { ok: false, message: 'Unable to finish signing out. Please try again.' }; }
   }
 
-  return <AuthContext.Provider value={{ client, account, ready, signIn, changePassword, signOut }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ client, account, ready, signIn, changePassword, signOut, beforeSignOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

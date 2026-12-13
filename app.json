@@ -14,6 +14,7 @@
     ],
     "android": {
       "package": "pk.edu.sathchalo.app",
+      "googleServicesFile": "./google-services.json",
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/branding/sathchalo/adaptive-foreground.png",
@@ -38,6 +39,7 @@
       "expo-router",
       "expo-font",
       "expo-secure-store",
+      ["expo-notifications", { "defaultChannel": "updates", "color": "#087F6D" }],
       "expo-status-bar",
       "@maplibre/maplibre-react-native",
       ["expo-image-picker", { "photosPermission": "Choose verification photos to submit privately to your university.", "cameraPermission": "Take verification photos or use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],

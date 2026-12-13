@@ -1,6 +1,6 @@
 # Install the current Android preview
 
-Built and launch-tested locally on 11 December 2026. This is an internal testing APK, signed with the generated Android debug certificate. It is not a production release or a store package.
+Updated and launch-tested locally on 13 December 2026. This is an internal testing APK, signed with the same generated Android debug certificate as the earlier preview. It is not a production release or a store package.
 
 ## Install on your phone
 
@@ -21,9 +21,9 @@ Expo Go, Metro and a connection to this PC are unnecessary. This package contain
 | Property | Verified result |
 | --- | --- |
 | Package / app version | `pk.edu.sathchalo.app` / `0.1.0` |
-| Size | 32,911,487 bytes (about 33 MB) |
-| SHA256 | `6D782E3308C5CCC6852111AA3272F607F47BB4CF06861ACB7E764E614EDE050B` |
-| Bundled app code | 5,085,412 bytes; includes CALL-03 code from `ff8a9f7` |
+| Size | 33,543,037 bytes (about 34 MB) |
+| SHA256 | `AD2166351795F13CD666D13B9189A1595CB99E728BF3BB31CD22DB1148105C3A` |
+| Bundled app code | 5,195,440 bytes; includes call ownership fix and FCM-03 client |
 | Build / signing | Release variant, non-debuggable, generated test certificate |
 | Permissions | Camera/microphone; no fine/coarse location or storage-read |
 | Known server-key check | Configured LiveKit API key/secret and FCM private key absent from bundled code |
@@ -34,7 +34,7 @@ Signature and `zipalign -c -P 16 4` checks pass. This alignment check does not r
 
 The first uncompressed-library APK built successfully but failed to open on the x86 emulator's ARM translation: SoLoader searched the wrong direct-APK ABI. Preview builds now use compressed/extracted native libraries. The corrected package passes standalone launch and its Home screenshot was inspected. The original failed artifact was replaced; use the checksum above.
 
-Calling remains disabled because actual paired voice/video acceptance is incomplete. FCM setup is locally validated, but native push registration and delivery are not in this APK. Ratings/reports, remaining staff/operational work and release acceptance remain unfinished. See [CURRENT_REPORT.md](CURRENT_REPORT.md).
+Calling remains disabled because paired media acceptance is incomplete. The APK includes native push opt-in/registration controls; actual permission/send/receipt acceptance remains in progress. Ratings/reports, remaining staff/operational work and release acceptance remain unfinished. See [CURRENT_REPORT.md](CURRENT_REPORT.md).
 
 ## Rebuild locally
 

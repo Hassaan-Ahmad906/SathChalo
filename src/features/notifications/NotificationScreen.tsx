@@ -17,6 +17,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { elevation } from '@/theme/elevation';
 import { subscribePrivateRefresh } from '@/lib/supabase/privateRefresh';
 import { listNotifications, readNotification, notificationTitles, NotificationError, type Notification } from './notificationRepository';
+import { PushControls } from './PushControls';
 
 export function NotificationScreen() {
   const { ready, account, client } = useAuth();
@@ -79,6 +80,7 @@ function NotificationContent({ client, who }: { client: SupabaseClient; who: str
     <View style={styles.header}><AppText tone="muted" style={styles.fill}>{loading ? 'Checking updates…' : !items ? 'Updates unavailable' : unread ? unread + ' unread' : 'You’re up to date'}</AppText><IconButton icon={RefreshCw} label="Refresh notifications" disabled={loading} onPress={() => refreshRef.current()} /></View>
     {!!notice && <View style={styles.header}><AppText accessibilityRole="alert" tone="red">{notice}</AppText></View>}
     <FlatList data={items ?? []} keyExtractor={item => item.id} showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}
+      ListHeaderComponent={<PushControls />}
       ListEmptyComponent={loading && !items ? <ActivityIndicator accessibilityLabel="Loading notifications" color={colors.brand} /> : items ? <FormCard><Bell size={32} color={colors.brandDark} aria-hidden /><AppText variant="heading">All caught up</AppText><AppText tone="muted">Booking and message updates will appear here.</AppText></FormCard> : <Button label="Check approval requests" kind="secondary" onPress={() => router.push('/requests')} />}
       renderItem={({ item }) => { const Icon = item.type === 'message_received' ? MessageCircle : item.type === 'incoming_call' ? Phone : Bell;
         return <Pressable accessibilityRole="button" accessibilityLabel={notificationTitles[item.type] + (item.readAt ? '' : ', unread')} disabled={opening} onPress={() => void open(item)} style={({ pressed }) => [styles.item, elevation.card, { backgroundColor: colors.surface, borderColor: colors.line, opacity: pressed ? 0.75 : 1 }]}>

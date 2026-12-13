@@ -1,7 +1,8 @@
 # SathChalo
 
 Current development state (13 December): private FCM dispatch is deployed and
-passes zero-send warmup; native push and delivery acceptance are next. Core
+passes zero-send warmup; native opt-in/token controls and updated APK are implemented,
+with permission/delivery acceptance next. Core
 feedback/staff/operations and final device/media checks remain. This is not a
 release-ready build. See [current report](docs/CURRENT_REPORT.md),
 [push setup](docs/PUSH_SETUP.md) and [preview APK guide](docs/ANDROID_PREVIEW.md)

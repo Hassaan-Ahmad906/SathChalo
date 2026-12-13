@@ -55,6 +55,24 @@ generic alerts: delivery is at least once, not exactly once. Explicit FCM
 `UNREGISTERED` responses only disable the matching current owner/token hash.
 Call alerts expire with ringing and never start background camera/microphone.
 
+## Native controls and acceptance
+
+The Android build includes Expo notifications 58.1.11. Notifications → Phone
+alerts is the explicit opt-in; initial sign-in never prompts. An approved
+account and enabled server gate are required. Android channel creation precedes
+permission/token requests. Browser and older-native module failures retain the
+in-app fallback. No Expo push relay is used.
+
+SecureStore holds the random installation proof, owning account choice and
+pending-cleanup marker, never the FCM token. Foreground refresh renews opted-in
+registrations without requesting permission. Token rotation uses the supplied
+event token. Logout/opt-out revokes the registration and deletes the Firebase
+token, with failed cleanup retried without re-enabling. In-flight generic OS
+alerts can still arrive; tapping always opens the current authorized inbox.
+
+Native permission, actual provider send and OS receipt need separate evidence.
+The local build/install and controller tests alone do not establish delivery.
+
 ## Provider references
 
 Checked 13 December 2026: [Expo notifications SDK 58](https://docs.expo.dev/versions/latest/sdk/notifications/)
