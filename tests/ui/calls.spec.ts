@@ -122,3 +122,35 @@ test('320px incoming call keeps tap targets and centered avatar without a visibl
   expect(await screen.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
   await page.screenshot({ path: '.cache/call-incoming-320.png' });
 });
+
+function acceptedElsewhere() {
+  const now = Date.now();
+  return { callId, bookingId: booking, kind: 'voice', status: 'accepted', incoming: false, displayName: 'Demo Driver',
+    createdAt: new Date(now - 2000).toISOString(), acceptedAt: new Date(now - 1000).toISOString(),
+    deadline: new Date(now + 299000).toISOString(), endedAt: null, connectedAt: new Date(now - 500).toISOString(), endReason: null,
+    route: { origin: 'Public library', destination: 'Demo campus', departureAt: '2026-12-13T03:00:00Z' } };
+}
+async function background(page: Page) {
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+}
+test('a passive second session backgrounds without ending another device call or joining media', async ({ page }) => {
+  const f = await provider(page); f.state.call = acceptedElsewhere(); await signIn(page);
+  await expect(page.getByRole('button', { name: 'Join accepted call', exact: true })).toBeVisible();
+  const endRequest = page.waitForRequest(request => {
+    try { return request.url().endsWith('/functions/v1/call-session') && request.postDataJSON()?.action === 'end'; }
+    catch { return false; }
+  }, { timeout: 1500 }).catch(() => null);
+  await background(page); expect(await endRequest).toBeNull();
+  expect(f.state.requests).toHaveLength(0); expect(f.state.joins).toBe(0); expect(f.state.call?.status).toBe('accepted');
+});
+test('a session that explicitly joined ends once on background even if admission failed', async ({ page }) => {
+  const f = await provider(page); f.state.call = acceptedElsewhere(); await signIn(page);
+  await page.getByRole('button', { name: 'Join accepted call', exact: true }).click();
+  await expect(page.getByText('Connection interrupted', { exact: true })).toBeVisible(); expect(f.state.joins).toBe(1);
+  await background(page);
+  await expect.poll(() => f.state.requests.filter(action => action.action === 'end').length).toBe(1);
+  expect(f.state.call?.status).toBe('ended');
+});

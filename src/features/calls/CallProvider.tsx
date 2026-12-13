@@ -26,6 +26,8 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
   const generation = useRef(0), refreshRef = useRef<() => void>(() => {}), actionAbort = useRef<AbortController | null>(null);
   const clock = useRef({ at: 0, server: 0 }), lastLimited = useRef<string | null>(null);
   const consentOperation = useRef<string | null>(null);
+  const participatingCall = useRef<string | null>(null);
+  const consentToCall = useCallback((id: string) => { participatingCall.current = id; setConsent(id); }, []);
   const media = useCallMedia(client, who, call, consent);
   const stopMedia = media.stop;
   const hasMediaRoom = media.hasRoom;
@@ -37,15 +39,19 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
     current.current = value; setCall(value); setKind(value.kind);
     clock.current = { at: performance.now(), server: Date.parse(value.serverTime) };
     setRemaining(callSecondsRemaining(value));
-    if (!active(value)) { stopMedia(); setConsent(null); }
+    if (!active(value)) { participatingCall.current = null; stopMedia(); setConsent(null); }
     return true;
   }, [stopMedia]);
   // End is best-effort on background/unmount. Provider cleanup independently
   // retires a missing peer; capture always stops synchronously on this client.
   const endOnExit = useCallback(() => {
-    stopMedia(); setConsent(null); consentOperation.current = null;
     const selected = current.current;
-    if (selected && active(selected)) {
+    const participated = selected && participatingCall.current === selected.callId;
+    participatingCall.current = null;
+    stopMedia(); setConsent(null); consentOperation.current = null;
+    // A passive second session must not end a call owned by another device.
+    // Capture always stops; only this session's explicit consent owns cleanup.
+    if (selected && active(selected) && participated) {
       const action: CallAction = { action: 'end', callId: selected.callId, operationId: uuid.v4() };
       const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 5000);
       void actOnCall(client, who, action, controller.signal).catch(() => {}).finally(() => clearTimeout(timer));
@@ -70,7 +76,7 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
             if (!valid()) return;
             if (resolved) {
               operation.current = null; setPending(null); setNotice('');
-              if (consentOperation.current === op.operationId && (op.action === 'request' || (op.action === 'respond' && op.accept))) setConsent(resolved.callId);
+              if (active(resolved) && consentOperation.current === op.operationId && (op.action === 'request' || (op.action === 'respond' && op.accept))) consentToCall(resolved.callId);
               update(resolved); setVisible(true);
             }
           }
@@ -135,7 +141,7 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
       endOnExit(); stopCurrent(); state.remove();
       if (Platform.OS === 'web') { document.removeEventListener('visibilitychange', visibility); window.removeEventListener('pagehide', hide); }
     };
-  }, [client, who, update, endOnExit, stopMedia, hasMediaRoom]);
+  }, [client, who, update, endOnExit, stopMedia, hasMediaRoom, consentToCall]);
   async function execute(action: CallAction) {
     if (!foreground.current || writing.current) return;
     writing.current = true; setBusy(true); setNotice(''); operation.current = action; setPending(action); setVisible(true);
@@ -147,7 +153,7 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
       const result = await actOnCall(client, who, action, controller.signal);
       if (foreground.current && version === generation.current) {
         operation.current = null; setPending(null); update(result);
-        if (action.action === 'request' || (action.action === 'respond' && action.accept)) setConsent(result.callId);
+        if (active(result) && (action.action === 'request' || (action.action === 'respond' && action.accept))) consentToCall(result.callId);
       }
     } catch (error) {
       if (foreground.current && version === generation.current) {
@@ -170,13 +176,13 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
   };
   return <Context.Provider value={{ busy: busy || active(call) || !!pending, start: (booking, selectedKind) => {
     if (busy || active(current.current) || operation.current) { setVisible(true); return; }
-    setKind(selectedKind); current.current = null; setCall(null); setConsent(null); setNotice('');
+    setKind(selectedKind); current.current = null; participatingCall.current = null; setCall(null); setConsent(null); setNotice('');
     void execute({ action: 'request', bookingId: booking, kind: selectedKind, operationId: uuid.v4() });
   } }}>
     {children}
     <CallModal visible={visible} call={call} kind={kind} busy={busy} pending={pending} remaining={remaining} notice={notice} media={media}
       end={end} accept={() => { if (call) void execute({ action: 'respond', callId: call.callId, accept: true, operationId: uuid.v4() }); }}
       check={() => refreshRef.current()} retry={() => { if (operation.current) void execute(operation.current); }}
-      join={() => { if (call?.status === 'accepted') setConsent(call.callId); }} />
+      join={() => { if (call?.status === 'accepted') consentToCall(call.callId); }} />
   </Context.Provider>;
 }
