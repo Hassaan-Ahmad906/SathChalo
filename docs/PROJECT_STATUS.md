@@ -1,10 +1,14 @@
 # SathChalo project status
 
-Last updated: 11 December 2026 (Asia/Karachi).
+Last updated: 13 December 2026 (Asia/Karachi).
 
 ## Current phase
 
+RESUMED on 13 December at the owner's explicit request to complete the application. The earlier break snapshot is preserved in [RESUME_CHECKPOINT.md](RESUME_CHECKPOINT.md). Current evidence is in [CURRENT_REPORT.md](CURRENT_REPORT.md).
+
 PHASE 2 - DEVELOPMENT AUTHORIZED. Portal/authentication, private student/driver verification, scoped review, rides/atomic bookings/trips, native maps, deterministic matching/calculator, private chat and in-app notifications are implemented. Calling signaling/admission/cleanup and UI exist behind a disabled gate; live media acceptance remains unfinished. FCM, feedback/minimum staff, operational checks and release acceptance remain. The 4 December amendment makes Home the signed-in destination, with applications under Requests.
+
+FCM-02B: private dispatcher, per-device receipts, expiring one-use scheduler proofs, lease-bound callbacks, retries, generic call alerts and no-idle-HTTP scheduling are implemented and deployed to development. Zero-send authenticated warmup, ten hosted metadata checks and seven public denials pass. Push remains disabled pending native controls/delivery. Backend 254/254, actual PostgreSQL races 29/29, notification browser 4/4, TypeScript/lint and Deno check/lint pass. Twenty-two additive development migrations are applied; CLI history remains unreconciled. Next: native opt-in/token lifecycle and actual delivery, then feedback/minimum staff, operational checks and final media/device acceptance.
 
 Latest approved scope and remaining-time changes are recorded in [SCOPE_UPDATES.md](SCOPE_UPDATES.md). Target universities across Pakistan; PUCIT is a sample/team institution. Dark/system appearance is required. Preserve Figma spacing in code; center caller identity.
 

@@ -1,6 +1,15 @@
 # Test report
 
-Last updated: 1 December 2026 (Asia/Karachi).
+Last updated: 13 December 2026 (Asia/Karachi). Dated entries below retain historical evidence.
+
+## FCM-02B dispatch evidence — 13 December
+
+- PASS: backend 254/254, including nine SQL dispatch, six HTTP worker and three scheduler cases. Scheduler tests execute the production tick against isolated managed-extension stand-ins; no real network or credentials.
+- PASS: independent PostgreSQL 17.12 races 29/29, including one-use competing claims, duplicate preparation and opt-out committed during preparation; observed blocking on separate connections. Disposable network-isolated test container removed.
+- PASS: notification browser 4/4 including call update → authorized chat without media admission. Fixture assertions passed; scoped process cleanup was needed for Windows web-server teardown, then runner exited zero.
+- PASS: TypeScript/lint, Deno worker entry check and two-file lint; scheduler cold-start-proof regression also passes after review.
+- PASS: additive development migration, private secret upload and worker deployment; scheduler metadata 10/10, anonymous/function denials 7/7 and bounded disabled warmup. Google OAuth authenticated; zero delivery receipts, zero messages sent.
+- NOT RUN: native FCM permission/token lifecycle or device receipt. Push remains disabled; no physical-media, HD, p95 or release-ready claim.
 
 ## Evidence rules
 

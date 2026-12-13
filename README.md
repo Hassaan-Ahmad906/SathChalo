@@ -1,5 +1,12 @@
 # SathChalo
 
+Current development state (13 December): private FCM dispatch is deployed and
+passes zero-send warmup; native push and delivery acceptance are next. Core
+feedback/staff/operations and final device/media checks remain. This is not a
+release-ready build. See [current report](docs/CURRENT_REPORT.md),
+[push setup](docs/PUSH_SETUP.md) and [preview APK guide](docs/ANDROID_PREVIEW.md)
+for current evidence; dated development notes below are historical.
+
 Verified carpooling for university students across Pakistan. The PUCIT team is building student/driver review, shared rides, private booking-linked messaging and foreground voice/video calling.
 
 The UI was approved on **30 November 2026**. The repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo); its owner made it public on 4 December. See the [credential review](docs/SECURITY_REVIEW.md). Implemented: welcome/sign-in, account support with Supabase provisioned-password authentication and password change, Light/Dark/System appearance, reusable components and local brand assets. Student verification onboarding and its private backend have a successful synthetic native submission. Staff student/driver review and private driver applications are implemented; ride publication/discovery and atomic booking have tested backend foundations. Mobile ride publication, discovery, bookings and trip management are connected; real communication remains unfinished and authentication does not grant those permissions. Current scope amendments are in [SCOPE_UPDATES.md](docs/SCOPE_UPDATES.md).

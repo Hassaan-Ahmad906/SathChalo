@@ -1,29 +1,40 @@
 # SathChalo current development report
 
-Updated 13 December 2026 (Asia/Karachi). Deadline work resumed after interruption. The application is not release ready.
-
-PC preview: http://localhost:8083 is running in stable, non-watching review mode after the reported unknown-module SSR error. Use npm run web:review -- -ClearCache to reproduce; restart for code changes. Home/sign-in/notifications return 200 and the labelled test window renders without that error. Browser sign-in was cleared by the reload; owner is restoring Student2 privately for paired calling. The standalone ARM64 phone preview independently passes signed-in Home with native Metro off and app data preserved. See ANDROID_PREVIEW.md for its checksum/installation/limits.
+Updated 13 December 2026 (Asia/Karachi). Work resumed at the owner's request.
+The application is not release ready.
 
 | Area | Implemented and tested | Remaining |
 | --- | --- | --- |
-| UI/account | Approved Figma baseline, Home/Requests/Account portal, readable spacing, centered controls, light/dark/system, provisioned sign-in and secure native restoration | Google OAuth or documented provisioned fallback; final device/account regression |
-| Verification | Encrypted private student and separate driver/vehicle applications; campus isolation; signed-TOTP reviewer decisions and inline resume; real synthetic student approval | Broader rejection/renewal/revocation/retention acceptance |
-| Rides/booking | Publish/search/public pickups, request/accept/reject/cancel, start/complete/history, atomic seats and exact retries; live Android/web lifecycle | Physical-device and final regression |
-| Matching/cost | Eligible deterministic ranking and explanations, optional pickup/time/budget preferences, list fallback and driver-inclusive contribution calculator | Connect eligible feedback aggregates; ratings currently neutral |
-| Maps | Native Free public pins/search, authorized map previews, attribution and manual/web fallback | Optional road directions; dashed waypoints are accurately labelled |
-| Chat/notifications | Private chat, unread/reconnect/block/read-only; actual five-message Android/web exchange; minimal notification inbox/outbox; private account-safe FCM device registry deployed disabled | Native push module/permission/token lifecycle, dispatch/retries/delivery and physical-device latency measurements |
-| Calls | Native SDK/protected signaling/admission/cleanup and centered UI; paired emulator/browser voice reached Connected with remote audio attached and mute/unmute/end; provider observed both video participants publishing audio/video | Decoded remote video has not passed. Native routing/denial/weak-network/live revocation/cap and physical-device quality/performance remain open. Calling stays disabled outside controlled QA. |
-| Feedback/staff | Verification workspaces and scoped assignment/audit foundations | Ratings, reports/moderation, coordinator/system-admin and suspension screens |
-| Operations | Local Android toolchain, development APK, free stack, incremental Git/pushes and credential scans | Retention/quota/reconciliation, integration/privacy/performance tests, signed release APK and demo |
+| UI/account | Approved portal, readable spacing, light/dark/system, provisioned sign-in and native secure restoration | Google OAuth or documented provisioned fallback; final account/device regression |
+| Verification | Encrypted private student and separate driver/vehicle applications, scoped signed-TOTP review and progress restoration; live synthetic approval | Broader renewal/revocation/retention acceptance |
+| Rides/bookings | Publish/search/public pickups, atomic request/accept/reject/cancel, start/complete/history and exact retries; live Android/web lifecycle | Final physical-device regression |
+| Matching/maps | Eligible deterministic ranking/explanations, fuel-share calculator, native Free public map pins and list fallback | Rating aggregates; no road-routing or live GPS claim |
+| Chat/inbox | Private booking messages, unread/reconnect/block/read-only history; actual Android/web exchange; minimal notifications | Physical-device delivery/latency measurements |
+| Push | Private account-safe device registry and FCM HTTP v1 worker deployed; per-device retries, current ownership/eligibility, expiring call alerts, bounded private scheduling and zero-send warmup | Native permission/token lifecycle, actual sends/receipt and updated native build. Push remains disabled |
+| Calls | Protected signaling/admission/cleanup and centered UI; paired emulator/browser voice Connected, remote audio attached and browser mute/unmute/end; both peers observed publishing video | Decoded remote video, native routing/denial/weak-network/revocation/cap and physical-device quality/performance. Calling remains disabled outside controlled QA |
+| Feedback/staff | Verification workspaces and scoped assignment/audit foundations | Ratings, reports/moderation, coordinator/system-admin screens and rating aggregates |
+| Operations | Local toolchain, standalone preview APK, free stack, incremental Git/pushes and credential scans | Retention/quota/history reconciliation, recovery, final integration/security/performance checks, updated APK/demo |
 
-Validation: backend 221/221; client unit 67/67; final call/chat/notification/portal browser regression 27/27; three offline Deno SDK tests and both calling endpoint type checks pass. TypeScript/lint pass. Twenty-three real PostgreSQL races passed in the admission task; no lock-writing SQL changed in the client context migration. Hosted client metadata 6/6 and seventeen public denials pass, alongside prior admission/worker checks. Twenty additive development migrations are applied; reconcile CLI history before db push.
+Latest validation: **254/254 backend**, **29/29 real PostgreSQL concurrency**
+cases, **4/4 notification browser** cases, TypeScript/lint and Deno worker
+check/lint pass. Browser assertions passed; the fixture server required scoped
+Windows process cleanup to finish teardown, after which Playwright exited zero.
+Hosted push: **10/10 metadata checks**, **7/7 public authorization denials** and
+authenticated zero-message warmup pass. These do not prove delivery or HD media.
 
-The real scheduled worker is healthy when explicitly awakened, with no idle Edge keepalive dispatch. Only thirty-second proofs enter the managed HTTP queue; the permanent seed stays in Vault. The queue's managed ACL is not sealed, and its schema is confirmed unavailable through the app API. Calling was enabled only for controlled synthetic QA and disabled afterward because live connection acceptance did not pass. Cleanup remains scheduled. Details: [CALLING_SETUP.md](CALLING_SETUP.md).
+Twenty-two additive development migrations are applied; reconcile CLI history
+before `db push`. The dedicated FCM server credential is in Supabase secrets,
+never the app. Firebase Spark/no billing, MapTiler Free and LiveKit Build/free
+were confirmed. [Push setup](PUSH_SETUP.md) records pilot limits and fallback.
 
-Earlier native and browser evidence includes private verification, approved review, two-public-pin map rendering/credits, paired booking/trip completion, five unique bidirectional messages, unread recovery, block/unblock, active-driver restriction, completed read-only history and minimal notification links. Aggregate audit leaves zero open synthetic rides. These tests do not establish physical-phone performance or working voice/video.
+The existing `SathChalo-0.1.0-preview-arm64.apk` is the earlier internal preview:
+32,911,487 bytes; SHA256
+`6D782E3308C5CCC6852111AA3272F607F47BB4CF06861ACB7E764E614EDE050B`.
+It contains the `ff8a9f7` client, not the latest call ownership fix or native
+push. See [ANDROID_PREVIEW.md](ANDROID_PREVIEW.md). Do not call it final.
+Localhost availability has not been re-established this session.
 
-Installed standalone ARM64 preview: 32,911,487 bytes, SHA256 6D782E3308C5CCC6852111AA3272F607F47BB4CF06861ACB7E764E614EDE050B. It contains the CALL-03 code from ff8a9f7 and a 5,085,412-byte app bundle; non-debuggable release variant signed with the generated test certificate. Signature/alignment, known LiveKit/FCM private-key absence and camera/microphone with no location/storage-read checks pass. Data-preserving installation and signed-in Home launch pass without Metro. Full client unit is now 75/75 and the focused calling browser regression 6/6, with static checks passing. Physical phones, live media, HD, p95 and production release readiness remain unverified.
-
-Current work: continue FCM with its private registry deployed disabled and its server-only HTTP v1 transport tested. Backend 236/236 (seven new transport cases), prior real PostgreSQL races 26/26, nine hosted registry metadata checks and three anonymous denials pass. Final package restriction rerun passes 7/7; Deno check/lint pass. Google OAuth accepted the local server credential; zero messages were sent. Twenty-one additive development migrations are applied; reconcile CLI history before db push. Native registration, worker leases/dispatch/retries and actual delivery remain unfinished, and the server credential has not been uploaded. Owner confirms Spark/no billing and FCM V1 enabled. Full setup is in FIREBASE_SETUP.md. Fresh paired calls, feedback/minimum staff and operational/release work remain. Keep develop and draft PR #1 into main; preserve the owner's SUPABASE_VERIFICATION_SETUP.md edit. No completion percentage, billing or production change.
-
-8 December closeout audit: calling disabled, zero active calls, test ride/booking cancelled and all scoped LiveKit rooms absent. Three synthetic call records remain for diagnosis; no history was rewritten. On 11 December the emulator is on standalone Home; localhost development servers were off for APK validation.
+Next: complete Android opt-in alerts/account lifecycle and actual delivery;
+finish required feedback and staff flows; then integration, operational and
+physical-media acceptance and an updated APK. No stretch features or paid
+services. The owner's unrelated SUPABASE_VERIFICATION_SETUP.md edit is preserved.

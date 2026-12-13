@@ -276,6 +276,32 @@ try{
     success(results[0]);denied(results[1],'54000');
     assert.equal(Number(await sql('select count(*) from sathchalo_private.push_devices where enabled')),2);
   });
+  const pushProof='cd'.repeat(32);
+  async function pushReady(){
+    await requested(t.alice,id(100));
+    await sql("update sathchalo_private.push_control set enabled=true,worker_lease=null,worker_lease_until=null,worker_key_hash=sha256(convert_to('"+pushProof+"','UTF8')),worker_key_expires_at=clock_timestamp()+interval '30 seconds'");
+    await session('sc-setup',t.driver,"select public.register_push_device('"+id(601)+"','synthetic_fcm_dispatch_token_0000000000000001')");
+  }
+  const parsed=value=>JSON.parse(value.split('\n').find(line=>line.startsWith('{')));
+  await check('push_single_use_dispatch_proof_serializes_concurrent_claims',async()=>{
+    await pushReady();const body="set local role service_role;select public.claim_push_work('"+pushProof+"')";
+    const results=await overlap(()=>session('sc-race-a',null,body,true),()=>session('sc-race-b',null,body));
+    success(results[0]);denied(results[1],'42501');assert.equal(parsed(results[0].value).jobs.length,1);
+  });
+  await check('push_device_preparation_cannot_lease_the_same_delivery_twice',async()=>{
+    await pushReady();const work=parsed(await session('sc-setup',null,"set local role service_role;select public.claim_push_work('"+pushProof+"')")),job=work.jobs[0];
+    const body="set local role service_role;select public.prepare_push_delivery('"+pushProof+"','"+work.lease+"','"+job.notificationId+"',"+job.revision+",'"+job.devices[0]+"')";
+    const results=await overlap(()=>session('sc-race-a',null,body,true),()=>session('sc-race-b',null,body));
+    results.forEach(success);assert.equal(parsed(results[0].value).urgent,false);assert.equal(results[1].value.trim(),'');
+    assert.equal(Number(await sql('select max(attempts) from sathchalo_private.push_deliveries')),1);
+  });
+  await check('push_opt_out_committed_during_preparation_prevents_a_send',async()=>{
+    await pushReady();const work=parsed(await session('sc-setup',null,"set local role service_role;select public.claim_push_work('"+pushProof+"')")),job=work.jobs[0];
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.unregister_push_device('"+id(601)+"')",true),
+      ()=>session('sc-race-b',null,"set local role service_role;select public.prepare_push_delivery('"+pushProof+"','"+work.lease+"','"+job.notificationId+"',"+job.revision+",'"+job.devices[0]+"')"));
+    results.forEach(success);assert.equal(results[1].value.trim(),'');
+    assert.equal(Number(await sql('select max(attempts) from sathchalo_private.push_deliveries')),0);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;

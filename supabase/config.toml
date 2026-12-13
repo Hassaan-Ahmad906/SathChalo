@@ -29,3 +29,7 @@ verify_jwt = false
 # No client JWT is worker authority; dispatch uses a thirty-second opaque proof.
 [functions.call-worker]
 verify_jwt = false
+
+# Single-use scheduler proof and service-only lease callbacks, no user JWT authority.
+[functions.push-worker]
+verify_jwt = false

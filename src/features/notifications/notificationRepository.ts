@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { sequence } from '@/features/chat/chatRepository';
 export const notificationTitles = { booking_requested: 'New seat request', booking_confirmed: 'Seat confirmed', booking_rejected: 'Seat request declined',
-  booking_cancelled: 'Booking cancelled', booking_expired: 'Seat request expired', ride_cancelled: 'Ride cancelled', ride_started: 'Trip started', ride_completed: 'Trip completed', message_received: 'New message' } as const;
+  booking_cancelled: 'Booking cancelled', booking_expired: 'Seat request expired', ride_cancelled: 'Ride cancelled', ride_started: 'Trip started', ride_completed: 'Trip completed', message_received: 'New message', incoming_call: 'Call update' } as const;
 export type Notification = { id: string; type: keyof typeof notificationTitles; bookingId: string; rideId: string; createdAt: string; readAt: string | null; revision: string };
 export type NotificationPage = { items: Notification[]; unread: number; hasMore: boolean };
 export class NotificationError extends Error { constructor(message: string, public code?: string) { super(message); } }
