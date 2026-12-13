@@ -45,6 +45,16 @@ and seat restoration. Disposable network-isolated data removed. This is
 synthetic application recovery, not hosted Auth/Vault or Storage-binary backup.
 See RECOVERY.md. Student2 Home is now confirmed for paired QA.
 
+APK-02 / FCM live (13 December): source bf3cf39 standalone ARM64 rebuild passes
+in 3m9s; signature/alignment/known-secret checks and matching-certificate update
+pass, data retained. Current download is 33,618,861 bytes, SHA256
+6B5F498012C79B35FBD7A75B36B5395C81737A2302C6B3458E04041636DAFB41.
+One genuine Student2 booking produced a successful FCM receipt and background
+OS notification. Generic body and authenticated Notifications-only tap pass.
+Fresh paired video connects and remote audio plays, but decoded remote video
+still fails; test ended after 46 seconds. Codec/EGL flags are diagnostic leads,
+not a confirmed cause. Software emulator graphics/physical testing is next.
+
 ## UI approval record
 
 - User approval: `sure design is approved startdvelopemnt`

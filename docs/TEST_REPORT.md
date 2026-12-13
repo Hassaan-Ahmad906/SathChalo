@@ -654,3 +654,30 @@ denial, one exact acceptance/audit and cancellation seat restoration pass. No
 host ports/mounts/network, .env, provider secrets or hosted access; only its
 labelled container/tmpfs data were removed. This does not back up hosted Auth,
 Vault/encryption keys or Storage binary files. JS syntax check passes.
+
+## APK-02 and live push acceptance - 13 December 2026
+
+Incremental standalone ARM64 rebuild succeeds in 3m9s (933 tasks, 25 executed).
+APK bytes 33,618,861; SHA256 6B5F498012C79B35FBD7A75B36B5395C81737A2302C6B3458E04041636DAFB41;
+JS bundle 5,271,264 bytes, source bf3cf39 (feedback/staff/filters/calls/push).
+Signature, 16KB alignment, non-debuggable/test certificate, minSDK24, ABI,
+package, camera/microphone, absent GPS/storage-read, and three known server-key
+checks pass. Prior preview retained; installed certificate matches and install
+-r preserves the approved driver session. Missing emulator Android services
+required a non-wiping cold boot; activity/input readiness then passed.
+
+Student2 privately signed in to the separate synthetic-media browser. A genuine
+zero-PKR ride publication/request through native/web UI produced one successful
+private FCM delivery receipt, zero pending/failed receipts and a SathChalo OS
+notification while Android was backgrounded. The generic body was observed;
+tapping opened authenticated Notifications/Phone alerts with no media controls
+or sign-in form. Tokens, private content and provider responses were suppressed.
+No physical delivery, denial or opt-out acceptance is inferred.
+
+Paired video: native Connected true, no permission/interruption state and remote
+audio ready. Decoded remote video wait failed; protected end succeeded, actual
+terminal record shows caller end 46 seconds after acceptance and two issued
+tickets. No HD or receiving-video pass. App-scoped logs report codec/EGL flags,
+including a goldfish VP8 decoder, but not a proven root cause. A documented
+SwiftShader retry and physical USB device check remain. Google documents the
+software-rendering option: https://developer.android.com/studio/run/emulator-acceleration .

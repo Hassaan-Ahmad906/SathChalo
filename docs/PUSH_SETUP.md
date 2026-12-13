@@ -73,6 +73,14 @@ alerts can still arrive; tapping always opens the current authorized inbox.
 Native permission, actual provider send and OS receipt need separate evidence.
 The local build/install and controller tests alone do not establish delivery.
 
+13 December live acceptance: one genuine synthetic Student2 booking request
+produced one successful private delivery receipt, zero pending/failed receipts,
+and an Android OS notification with the driver app backgrounded. Its body was
+the fixed generic text; tapping opened the authenticated Notifications/Phone
+alerts screen, with no sign-in prompt or media controls. No token, private
+content or provider response was printed. Physical delivery, opt-out and OS
+denial remain separate acceptance checks. Push is enabled only during QA.
+
 ## Provider references
 
 Checked 13 December 2026: [Expo notifications SDK 58](https://docs.expo.dev/versions/latest/sdk/notifications/)

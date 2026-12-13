@@ -21,9 +21,9 @@ Expo Go, Metro and a connection to this PC are unnecessary. This package contain
 | Property | Verified result |
 | --- | --- |
 | Package / app version | `pk.edu.sathchalo.app` / `0.1.0` |
-| Size | 33,543,037 bytes (about 34 MB) |
-| SHA256 | `AD2166351795F13CD666D13B9189A1595CB99E728BF3BB31CD22DB1148105C3A` |
-| Bundled app code | 5,195,440 bytes; includes call ownership fix and FCM-03 client |
+| Size | 33,618,861 bytes (about 34 MB) |
+| SHA256 | `6B5F498012C79B35FBD7A75B36B5395C81737A2302C6B3458E04041636DAFB41` |
+| Bundled app code | 5,271,264 bytes; source bf3cf39 includes feedback, staff workspaces, filters and the call/push client |
 | Build / signing | Release variant, non-debuggable, generated test certificate |
 | Permissions | Camera/microphone; no fine/coarse location or storage-read |
 | Known server-key check | Configured LiveKit API key/secret and FCM private key absent from bundled code |
@@ -34,7 +34,16 @@ Signature and `zipalign -c -P 16 4` checks pass. This alignment check does not r
 
 The first uncompressed-library APK built successfully but failed to open on the x86 emulator's ARM translation: SoLoader searched the wrong direct-APK ABI. Preview builds now use compressed/extracted native libraries. The corrected package passes standalone launch and its Home screenshot was inspected. The original failed artifact was replaced; use the checksum above.
 
-Calling remains disabled because paired media acceptance is incomplete. The APK includes native push opt-in/registration controls; actual permission/send/receipt acceptance remains in progress. Ratings/reports, remaining staff/operational work and release acceptance remain unfinished. See [CURRENT_REPORT.md](CURRENT_REPORT.md).
+Calling is enabled only during controlled synthetic QA; receiving-video and
+physical-media acceptance remain incomplete. Actual FCM delivery/OS receipt
+and a generic tap opening the authenticated notification screen passed on this
+APK. Opt-out/denial and physical delivery checks remain. Feedback/staff/filters
+are included; operational and release checks remain. See [CURRENT_REPORT.md](CURRENT_REPORT.md).
+
+The final incremental build took 3m9s (933 tasks, 25 executed). Signature,
+16KB alignment, three known server-credential checks and install-over-existing
+pass; the previous preview is retained in ignored cache. An emulator cold boot
+recovered missing Android activity/input services without wiping userdata.
 
 ## Rebuild locally
 
