@@ -83,12 +83,14 @@ MapTiler Free, LiveKit Build and Firebase Spark/no billing confirmed. No new cos
 role or production operation. Calls/push enabled only for owner-controlled
 synthetic pilot testing; disable outside it. Evidence deletion stays disabled.
 
-Full-history scan before CALL-08: **82 commits, zero leaks** with existing exact
-reviewed prose fingerprints; staged source scan also passes. Dependency audit:
+Full-history scan at **13f925a: 84 commits, zero leaks** with existing exact
+reviewed prose fingerprints; staged source/docs scans also pass. Dependency audit:
 six moderate SVG/tooling advisories, zero high/critical. Trusted bundled SVG only;
 no incompatible forced upgrade.
 
 Completed tasks are committed/pushed to `develop`; `main` unchanged, PR #1 draft.
+Verified remote develop at 13f925a; main remains 254408e. The draft PR description
+has been updated with this APK, tests and remaining acceptance.
 Preserve the unrelated owner edit in `docs/SUPABASE_VERIFICATION_SETUP.md`.
 Finish live reviewer and remaining physical/performance/operational acceptance
 before approving a release.

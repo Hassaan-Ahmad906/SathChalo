@@ -996,3 +996,11 @@ objects / 281,091 bytes, database 18,970,291 bytes, no active calls/devices;
 deletion disabled. All three original media/notification grants and UI flags
 restored, stay-awake 1 verified, host mic off and driver Home open. Physical
 phone network/routing/fallback and live new staff moderation remain separate.
+
+Final credential scan at 13f925a: 84 commits across all refs, zero leaks using
+existing exact reviewed fingerprints. Artifact SHA256 rechecked and unchanged.
+Remote develop matches 13f925a, main remains 254408e; PR #1 remains draft with
+updated source/validation/remaining acceptance. Only the owner's unrelated
+setup-guide edit is excluded from these task commits. No reviewer sign-in/MFA
+was observed in the prepared window; the live synthetic dismissal/summary check
+is pending rather than passed. No password, authenticator code or token read.

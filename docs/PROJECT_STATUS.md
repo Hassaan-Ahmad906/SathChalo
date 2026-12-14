@@ -10,7 +10,7 @@ PHASE 2 - DEVELOPMENT AUTHORIZED. Portal/authentication, verification, rides,
 maps/matching, chat/inbox, FCM, feedback and minimum staff workflows are
 implemented. Standalone APK and actual push receipt/tap pass. Evidence retention
 is deployed, deletion disabled. Phone/browser reception is demonstrated;
-remaining physical controls/network/cap integration,
+remaining physical controls/network/performance acceptance,
 operational and release acceptance remain. Home is the signed-in destination;
 applications are under Requests. CURRENT_REPORT.md is the current snapshot;
 dated checkpoints below preserve their evidence at the time.
@@ -94,6 +94,16 @@ capture retry, and server gates are unchanged. The new test failed before the
 fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
+
+Final handoff check (14 December): 13f925a pushed/remote-verified; main remains
+254408e, draft PR #1 description updated. All-ref credential scan at this head:
+84 commits, zero leaks. New APK is available at the project-root preview name;
+driver Home is open on the emulator, localhost:8083 retained. Reviewer sign-in/
+MFA is still pending in the labelled isolated acceptance window; no staff action
+was performed without it. Exact synthetic report reference is in ignored cache,
+and the planned dismissal/summary helper is guarded to that report. Resume this
+check after private reviewer sign-in, then physical fallback/routing/network and
+operational acceptance. Do not mark those unobserved checks passed or merge main.
 
 APK-05 / JOURNEY-01 (14 December): source 8ba5107 standalone preview rebuilt
 in 2m36s, 33,621,737 bytes, SHA256
