@@ -2,6 +2,21 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+AUTH-08 client/beta candidate: Google PKCE system-browser flow, exact callback
+validation, same-origin PC popup return, cancellation/denial and account-only
+Home entry implemented. Google accounts see Google password guidance, while
+provisioned password management is retained. Pinned expo-web-browser58.1.0 and
+explicit plugin; app version0.1.0-beta.1 / Android versionCode2. Full client118/118,
+static checks, eight configured-auth browser scenarios, two final account-support
+scenarios and ten entry/layout scenarios pass. Owner enabled both hooks/provider
+and exact redirects. Live check confirms Google and password enabled; direct
+synthetic non-Google signup rejected403 by the intended hook, no session. App
+gate enabled only after that check. Actual private Google sign-in/native APK and
+beta publication remain acceptance steps; do not claim them from fixtures.
+Compatibility check recommends eight newer baseline patch/minor versions;
+retain the previously tested locked SDK baseline for this beta and record the
+advisory, not an untested force-upgrade. New browser module matches installed SDK.
+
 AUTH-08 server: owner requests Google .edu.pk-only sign-in and a checked beta.
 Additive migration 20261215000100 is installed in development, Google gate OFF.
 Before-create and access-token hooks reject personal/deceptive domains,

@@ -1,5 +1,30 @@
 # Test report
 
+## AUTH-08 client and beta candidate - 15 December
+
+Full client118/118, TypeScript/lint pass. Configured-auth browser8/8 (1.0m),
+then two affected Google/password support scenarios2/2 (33.2s), entry/layout
+10/10 (51.1s) pass. Actual SDK generates S256 challenge; fixture token exchange
+must present its matching verifier. Popup denial, disabled gate, standalone
+callback rejection/scrubbing and in-memory-only browser tokens tested. Google
+account support omits the current-password form; provisioned management works.
+
+Owner confirms hooks, redirects and provider setup. First live check still
+reported Google off; no gate change occurred. After owner saved the toggle,
+public settings show Google/password enabled. Direct synthetic password signup
+returns403 with the intended hook message and no session; application Google
+gate then enables. This proves actual rejection wiring, not a successful real
+Google login. No real credential or callback code was read/exported.
+
+Expo browser module58.1.0 matches the installed SDK's bundled module map. Online
+expo install --check recommends newer versions for eight existing baseline
+packages (Expo, dev-client, file-system, router, SecureStore, status-bar, RN and
+screens). Preserve the tested baseline at feature freeze; record this advisory
+and verify the actual native build. Earlier sandboxed compatibility request
+failed with EACCES; network-enabled check returned the recommendations. No
+incompatible upgrade or billing change. Native beta build/launch/live private
+Google acceptance and release are pending.
+
 ## AUTH-08 server - 15 December 2026
 
 University Google policy: ten focused SQL cases and full backend304/304 pass

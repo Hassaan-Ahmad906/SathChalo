@@ -18,7 +18,7 @@ import { useAuth } from './AuthProvider';
 export function SignInScreen() {
   const { colors: palette } = useTheme();
   const router = useRouter();
-  const { account, ready, signIn: signInAccount } = useAuth();
+  const { account, ready, signIn: signInAccount, signInGoogle, googlePending, googleNotice } = useAuth();
   const [busy, setBusy] = useState(false);
   const pending = useRef(false);
   const [email, setEmail] = useState('');
@@ -44,6 +44,13 @@ export function SignInScreen() {
     } finally { pending.current = false; setBusy(false); }
   }
 
+  async function google() {
+    if (pending.current || !ready || googlePending) return;
+    pending.current = true; setBusy(true); setNotice(null); setPassword('');
+    try { const result = await signInGoogle(); if (!result.ok) setNotice(result.message); }
+    finally { pending.current = false; setBusy(false); }
+  }
+
   return (
     <Screen
       testID="screen-sign-in"
@@ -52,7 +59,8 @@ export function SignInScreen() {
       footer={<Button label={busy ? 'Signing in…' : 'Sign in'} onPress={() => void signIn()} disabled={busy || !ready} />}
     >
       <View style={styles.intro}><AppText variant="title">Welcome back</AppText><AppText tone="muted">Sign in to your campus community.</AppText></View>
-      <GoogleSignInButton onPress={() => setNotice('Google sign-in is temporarily unavailable. Use your provisioned account or contact your university reviewer.')} disabled={busy || !ready} />
+      <GoogleSignInButton onPress={() => void google()} disabled={busy || !ready || googlePending} />
+      <AppText variant="caption" tone="muted">Use your university .edu.pk Google account.</AppText>
       <View style={styles.divider}><View style={[styles.line, { backgroundColor: palette.line }]} /><AppText variant="caption" tone="muted">or</AppText><View style={[styles.line, { backgroundColor: palette.line }]} /></View>
       <FormCard>
         <Field label="Account email" placeholder="student.demo@example.edu" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" editable={!busy} />
@@ -67,7 +75,7 @@ export function SignInScreen() {
         <ShieldCheck size={24} color={palette.brandDark} strokeWidth={1.8} aria-hidden />
         <AppText tone="muted" style={styles.rowCopy}>Your private details stay protected.</AppText>
       </View>
-      {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
+      {(notice || googleNotice) && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice || googleNotice}</AppText>}
     </Screen>
   );
 }

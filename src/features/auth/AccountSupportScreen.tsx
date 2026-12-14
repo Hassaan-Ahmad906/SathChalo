@@ -13,6 +13,7 @@ import { validateNewPassword } from './passwordPolicy';
 export function AccountSupportScreen() {
   const router = useRouter();
   const { account, ready, changePassword, signOut } = useAuth();
+  const passwordAccount = account && account.provider !== 'google';
   const [currentPassword, setCurrentPassword] = useState('');
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
@@ -48,22 +49,21 @@ export function AccountSupportScreen() {
   }
 
   return <Screen testID="screen-account-support" title={account ? 'Password & sign-in' : 'Account support'} onBack={() => router.replace(account ? '/account' : '/sign-in')} footer={<>
-    {account && <Button label={busy ? 'Please wait…' : 'Change temporary password'} onPress={() => void updatePassword()} disabled={busy || !ready} />}
+    {passwordAccount && <Button label={busy ? 'Please wait…' : 'Change temporary password'} onPress={() => void updatePassword()} disabled={busy || !ready} />}
     <Button label={account ? 'Sign out' : 'Return to sign in'} kind="secondary" onPress={() => void returnToSignIn()} disabled={busy || !ready} />
   </>}>
     <InfoBanner
       title={account ? 'Account signed in' : 'Contact your university reviewer'}
       detail={account ? account.email : 'Use the official university support channel supplied by your project coordinator.'}
     >
-      {account ? 'Manage your password here.' : 'Your university support team can help you get an account or recover access.'}
+      {account ? passwordAccount ? 'Manage your password here.' : 'You signed in with Google. Manage that password in your Google account.' : 'Your university support team can help you get an account or recover access.'}
     </InfoBanner>
-    {account && <FormCard>
+    {passwordAccount && <FormCard>
       <AppText variant="heading">Change password</AppText>
       <Field label="Current password" value={currentPassword} onChangeText={setCurrentPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" editable={!busy} error={submitted && !currentPassword ? 'Enter your current password.' : undefined} />
       <Field label="New password" placeholder="Use at least 12 characters" value={password} onChangeText={setPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" maxLength={128} editable={!busy} error={submitted ? errors.passwordError : undefined} />
       <Field label="Confirm new password" placeholder="Repeat your new password" value={confirmation} onChangeText={setConfirmation} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="new-password" textContentType="newPassword" maxLength={128} editable={!busy} error={submitted ? errors.confirmationError : undefined} onSubmitEditing={() => void updatePassword()} />
-      {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
     </FormCard>}
-    {!account && notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
+    {notice && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice}</AppText>}
   </Screen>;
 }

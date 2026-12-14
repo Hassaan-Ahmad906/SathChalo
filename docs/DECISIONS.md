@@ -424,3 +424,13 @@ reservations under an advisory lock because upstream Auth invokes before-create
 outside its user insertion transaction. Pending attempts consume pilot capacity;
 expired/committed reservations are reclaimed. No managed Auth trigger/table
 modification, paid hook, secret in app or new institutional endorsement.
+
+AUTH-08 client: use Expo SDK58 system browser with Supabase PKCE, never implicit
+access/refresh tokens in a redirect or a client OAuth secret. Validate the exact
+authorize host and callback scheme/host/path, require one code, and refuse
+standalone/interrupted callbacks without the initiating flow. PC auth stays in
+memory; native verifier/session use existing SecureStore. Hold account UI until
+Google completion is validated; Google metadata grants no student/staff role.
+Use a separate provider hint only for password-management copy, never authority.
+Code candidate is0.1.0-beta.1/versionCode2; generated test certificate and
+controlled-beta limitations must accompany distribution.
