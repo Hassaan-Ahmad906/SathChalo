@@ -369,3 +369,15 @@ bounded headroom. Keep failover off, no automatic admission retry, twenty-second
 tickets/final authorization, unattended cleanup and five-minute cap unchanged.
 This server-only correction needs no APK rebuild. Four offline adapter and
 thirteen HTTP tests, both endpoint type checks and focused Deno lint pass.
+
+AUTH-07 (14 December): use the pinned Supabase SDK's built-in refresh
+coordination instead of its deprecated custom process lock, following the
+[upstream migration guide](https://github.com/supabase/supabase-js/blob/master/packages/core/auth-js/migrations/lockless-coordination.md).
+Real SDK regressions with synthetic transport reproduce local logout waiting
+behind a delayed refresh and duplicate parallel refresh requests. Default
+coordination lets logout finish and rejects a late rotated-session write.
+Retain native SecureStore, web memory-only storage, explicit foreground refresh,
+PKCE, bounded fetch and online restored-account validation. No dependency,
+credential, provider, role or server-policy change. All 100 client and four
+affected auth browser tests, TypeScript/lint pass. Use one Metro worker in UI
+test configurations to bound memory on this PC. Final APK must include this fix.

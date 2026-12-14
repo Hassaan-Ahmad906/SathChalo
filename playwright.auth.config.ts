@@ -9,7 +9,7 @@ export default {
   use: { ...base.use, baseURL: 'http://127.0.0.1:8092' },
   webServer: {
     ...server,
-    command: 'npm run web -- --port 8092',
+    command: 'npm run web -- --port 8092 --max-workers 1',
     url: 'http://127.0.0.1:8092',
     env: {
       ...server?.env,

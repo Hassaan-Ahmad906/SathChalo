@@ -15,7 +15,7 @@ not a release-ready application.
 | Feedback/staff | Ratings/reports, scoped moderation/appeals, suppressed campus summaries and staff/audit workspaces deployed | Live signed staff and final native integration |
 | Operations | Synthetic PostgreSQL export/restore; private 30-day evidence worker, holds, bounded proofs/leases and pause guard deployed | Deletion disabled; approved operational policy, quota/history and provider/binary recovery acceptance |
 
-Latest completed full regression: **294/294 backend**, **98/98 client**.
+Latest completed full regression: **294/294 backend**, **100/100 client**.
 All **9/9 focused retention SQL/HTTP** cases
 and **38/38 combined actual PostgreSQL races** pass. TypeScript, lint and Deno
 checks pass. All **10/10 call UI** cases pass after fixing recovery from a
@@ -38,6 +38,8 @@ Source c092a29 includes feedback, staff, filters, call/push and availability
 recovery. Later server/test/documentation tasks do not change this mobile bundle. Build 4m2s,
 signature/alignment/known-secret checks and matching-certificate install-r pass.
 Existing sign-in/data were preserved. See ANDROID_PREVIEW.md.
+The new AUTH-07 client correction is tested in source and awaits the final APK
+rebuild; the checksum above still identifies the installed earlier client.
 
 Live QA: Student2 and the native driver produced a genuine booking push; generic
 OS receipt/tap passed. Two successful receipts now exist for this booking

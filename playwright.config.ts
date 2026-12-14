@@ -21,7 +21,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `npm run web -- --port ${port}`,
+    command: `npm run web -- --port ${port} --max-workers 1`,
     url: baseURL,
     reuseExistingServer: false,
     timeout: 180_000,

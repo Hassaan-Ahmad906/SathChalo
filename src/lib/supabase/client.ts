@@ -1,5 +1,5 @@
 import 'react-native-url-polyfill/auto';
-import { createClient, processLock } from '@supabase/supabase-js';
+import { createClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 
@@ -29,7 +29,9 @@ export function createAppAuthClient() {
     finally { clearTimeout(timeout); init?.signal?.removeEventListener('abort', forwardAbort); }
   };
   return createClient(config.url, config.publishableKey, {
-    auth: { storage, persistSession: true, autoRefreshToken: false, detectSessionInUrl: false, flowType: 'pkce', lock: processLock },
+    // The pinned SDK deduplicates refreshes and guards late writes itself.
+    // A legacy process lock queues logout behind an unrelated refresh request.
+    auth: { storage, persistSession: true, autoRefreshToken: false, detectSessionInUrl: false, flowType: 'pkce' },
     global: { fetch: boundedFetch },
   });
 }

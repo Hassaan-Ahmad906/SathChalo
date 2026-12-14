@@ -95,6 +95,14 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+AUTH-07 (14 December): fixed logout waiting behind a pending refresh and
+duplicate parallel refresh requests by using the pinned SDK's supported default
+coordination. Two actual-SDK tests fail before/pass after; full client 100/100,
+auth browser 4/4 and TypeScript/lint pass. SecureStore/web memory/PKCE/online
+validation unchanged. APK rebuild follows final client changes. Isolated
+driver test window is open for private sign-in; live cap/block/permission and
+end-to-end trip/feedback tests follow. Owner guide edit remains excluded.
+
 CALL-06 (14 December): actual Redmi-to-PC video/audio reception passes with
 46 decoded remote video frames at 360 x 640, PC mute/unmute and protected end;
 both provider identities connected and scoped rooms were subsequently absent.

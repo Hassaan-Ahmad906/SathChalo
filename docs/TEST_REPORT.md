@@ -860,3 +860,20 @@ all review/pause thresholds. Calling/push remain enabled for the owner's
 controlled synthetic pilot testing; evidence deletion is disabled. The fresh
 open test ride/pending booking and all history are preserved. No provider
 usage/billing dashboard or production-release approval is inferred.
+
+## AUTH-07 refresh/logout coordination - 14 December 2026
+
+Two tests against the actual pinned Supabase SDK and app client factory failed
+before the change: local logout did not complete while a synthetic refresh
+response was held, and parallel refreshes made two requests. Both pass using
+the SDK default coordination. A late successful rotated response does not
+restore the logged-out account; parallel refreshes share one request. Only
+synthetic credentials and an in-memory fake SecureStore/fetch were used.
+
+Full client 100/100 (26.8s), TypeScript/lint and all four affected auth browser
+scenarios (56.9s) pass, including offline local logout. No hosted credentials,
+account or policy changed. Browser fixtures use an isolated mocked project;
+the test server stopped its own tree. Test configs now bound Metro to one worker.
+The live synthetic client's inspected coordination flags showed no held lock;
+this fix is not claimed as the cause of every earlier loading problem.
+Final APK rebuild remains pending after the remaining acceptance work.
