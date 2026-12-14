@@ -95,6 +95,24 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+CALL-11: proactive audio choice implemented in connected video, preserving the
+same in-place switch and security deadlines. Full client 111/111, TypeScript/
+lint and focused accepted/small-screen call browser 2/2 pass; latest complete
+call suite remains 10/10. An actual render test fails before/pass after.
+Final bundles must be refreshed to include this action.
+
+Latest live acceptance: final source73 matching-ABI camera denial/Continue with
+audio connects BOTH clients; two tickets, caller ends at 31 seconds. Original
+camera grants/flags restored. New native video also connects with both provider
+identities; 128 kbps/80-400ms measurement ends safely without confirming the
+SDK warning/fallback, so weak-network quality is not yet marked passed.
+All network settings restored. Native missed-message recovery is observed once
+and hosted exact-body count is one; wrong-RPC observer failure retained, no
+resend or latency claim. Actual private-MFA reviewer dismisses ONLY the exact
+synthetic report and opens campus overview; low-count demand suppressed.
+Hosted audit verifies reviewer76e47362, dismissal/audit and unchanged target
+status with no warning/restriction. No role assignment or raw secret access.
+
 Driver guidance fix (14 December): removed the obsolete approved-driver
 "publication is coming soon" sentence; approved drivers are directed to Offer
 a ride from Home. No layout/authorization change. Existing pending/rejected/

@@ -1066,3 +1066,44 @@ with the real Home entry point. Lint and the existing pending/rejected/approved
 status browser test pass (1/1, 50.8 seconds total). No new test or layout/access
 change for this copy edit. Source scan finds no remaining coming-soon or
 not-implemented text in src/app. Rebuild latest phone/emulator bundles next.
+
+## Final live integration and proactive audio choice
+
+73eadf3 matching-ABI camera-denied trial passes: native Permission needed before
+capture, explicit Continue with audio connects native and browser. Two issued
+tickets, caller end, 31 seconds after acceptance. Original OS grants/flags and
+screen state restored. This supersedes the earlier inconclusive AVD fallback;
+physical-phone routing/quality remain distinct.
+
+Cellular default transport was verified before network testing because modern
+emulator Wi-Fi uses netsim; console profiles cover cellular/Ethernet only
+([Android console](https://developer.android.com/studio/run/emulator-console)).
+The named EDGE profile actually reports 473600 bits/s each direction on this
+installation, not the documented older values. A numeric 128000 bits/s profile
+with 80-400ms latency was calibrated and verified. Early helper failures stopped
+before profile/quality observation even though native and provider connections
+were confirmed; no app-establishment failure is inferred. A generated silent/
+720p peer avoids the stalled fake-camera path and starts both UIs connected;
+browser decodes 16 native frames at 180x320. Under verified 128 kbps the call ends
+safely before the SDK poor-quality warning; no adaptive-quality/fallback or HD
+target pass claimed. No recordings or real microphone/camera sources used.
+First Wi-Fi restoration required a bounded follow-up for route validation;
+final Wi-Fi/mobile data on, full speed/zero delay and screen1 verified.
+
+Native outage: Wi-Fi/mobile data off, no default route verified. PC sends one
+synthetic reconnect checkpoint; original observer expected send_message instead
+of actual send_chat_message and times out. No resend. After restore, native
+shows exactly one message and read-only database count is one. This is functional
+missed-message recovery with follow-up, not a successful original observer run
+or measured recovery/chat latency.
+
+Actual existing reviewer/private MFA: exact synthetic Something else report
+dismissed, campus summary read and small geographic groups suppressed. Hosted
+audit confirms authorized reviewer, dated decision, moderation.dismiss audit,
+unchanged target status and no warning/restriction. No new privilege assignment.
+
+CALL-11 makes the existing explicit audio choice available before the SDK warns.
+Actual component-render test fails before/pass after; ringing/voice/already-audio
+remain excluded. Existing in-place media behavior reused, no deadline or server
+gate relaxation. Full client111/111, TypeScript/lint and focused browser2/2 pass
+(31.1 seconds); latest full call browser10/10 remains recorded. Rebuild follows.

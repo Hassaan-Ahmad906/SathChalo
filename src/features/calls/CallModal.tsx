@@ -82,7 +82,7 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
           {Platform.OS !== 'web' && <Control icon={Volume2} label="Speaker" selected={media.speaker} disabled={busy || media.phase !== 'connected'} onPress={media.toggleSpeaker} />}
           <Control icon={PhoneOff} label="End call" danger disabled={busy} onPress={end} />
         </View>}
-        {accepted && live && video && media.weak && <Action label="Continue with audio" secondary disabled={busy || media.phase !== 'connected'} onPress={media.audioOnly} />}
+        {accepted && live && video && <Action label="Continue with audio" secondary disabled={busy || media.phase !== 'connected'} onPress={media.audioOnly} />}
         {accepted && live && media.audioBlocked && <Action label="Play call audio" onPress={media.resumeAudio} />}
         {!incoming && !(accepted && live) && <Action label={terminal || (!call && !pending) ? 'Back to messages' : 'End call'} danger={!terminal && !!call} disabled={busy} onPress={end} />}
         {!incoming && (ringing || accepted) && <AppText style={styles.secondary}>Pull over before interacting. Calls are not recorded.</AppText>}

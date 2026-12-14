@@ -403,3 +403,11 @@ its no-room-only permission exception. Abort still revokes that exception
 immediately. Four race/deadline/denial cases fail before/pass after; no backend
 policy, quota, room authority or time limit is relaxed. This fixes independently
 reproduced defects, not a proven explanation for every earlier native failure.
+
+CALL-11: expose the existing Continue with audio action throughout a connected
+video call, rather than waiting for the SDK's poor-quality event. The calibrated
+128 kbps test safely ended before that warning appeared, leaving no opportunity
+for an explicit data-saving choice. Existing in-place audio subscription/camera
+shutdown is reused; consent, disabled reconnecting state and all authorization/
+timeouts remain unchanged. An actual component-render regression fails before
+and passes after, including absence on ringing/voice/already-audio calls.
