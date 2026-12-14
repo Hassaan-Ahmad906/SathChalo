@@ -33,18 +33,22 @@ export async function prepareMedia(video: boolean, signal?: AbortSignal) {
     if (AppState.currentState !== 'active') throw new Error('background');
     const setup = Symbol(); permissionSetups.set(setup, signal);
     try {
-      if (await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO) !== PermissionsAndroid.RESULTS.GRANTED) throw new Error('microphone');
+      const microphone = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO);
       await waitForForeground(signal);
+      if (microphone !== PermissionsAndroid.RESULTS.GRANTED) throw new Error('microphone');
       if (video) {
-        if (await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA) !== PermissionsAndroid.RESULTS.GRANTED) throw new Error('camera');
+        const camera = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.CAMERA);
         await waitForForeground(signal);
+        if (camera !== PermissionsAndroid.RESULTS.GRANTED) throw new Error('camera');
       }
     } finally { permissionSetups.delete(setup); }
   }
 }
-export async function startAudio(speaker: boolean) {
+export async function startAudio(speaker: boolean, signal?: AbortSignal) {
+  if (signal?.aborted) throw new Error('aborted');
   await AudioSession.configureAudio({ android: { audioTypeOptions: AndroidAudioTypePresets.communication,
     preferredOutputList: speaker ? ['headset', 'bluetooth', 'speaker', 'earpiece'] : ['headset', 'bluetooth', 'earpiece', 'speaker'] } });
+  if (signal?.aborted) throw new Error('aborted');
   await AudioSession.startAudioSession();
 }
 export async function stopAudio() { await AudioSession.stopAudioSession(); }

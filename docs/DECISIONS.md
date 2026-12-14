@@ -391,3 +391,15 @@ Denied-camera fallback still needs an explicit action and microphone permission.
 The voice layout hides video/camera controls; a weak video connection exposes
 the same explicit fallback. No automatic capture or new server entitlement.
 This follows [LiveKit selective subscription](https://docs.livekit.io/transport/media/subscribe/).
+
+CALL-09 (14 December): cleanup is idempotent and stops audio only after that
+attempt requested it. Wait for previous audio shutdown before new admission;
+denied-camera cleanup must not stop the next explicit audio fallback. The same
+twenty-second setup deadline now disconnects immediately, stops present/late
+tracks and shows an error even if a media promise stalls. Native audio startup
+checks cancellation before/after configuration. Initial permission denial,
+like grant, waits at most two seconds for Android foreground before releasing
+its no-room-only permission exception. Abort still revokes that exception
+immediately. Four race/deadline/denial cases fail before/pass after; no backend
+policy, quota, room authority or time limit is relaxed. This fixes independently
+reproduced defects, not a proven explanation for every earlier native failure.

@@ -207,3 +207,9 @@ and closed native chat pass; audit confirms one rating/completed states. Exact
 synthetic report awaits existing reviewer's private MFA for moderation/summary
 acceptance. New-APK camera fallback remains inconclusive; no new call retries.
 Original OS settings restored. Final physical/network/policy gates remain.
+
+CALL-09: reproduced cleanup/deadline/denied-dialog ordering defects fixed;
+focused tests 17/17, call UI 10/10 and static checks pass. Native hard-filter and
+dark/light visual checks pass; System restored. Commit fix, rebuild emulator
+and phone previews, then finish bounded live media/staff acceptance when the
+two private test sign-ins are ready. Do not relax gates or add stretch scope.

@@ -95,6 +95,20 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+CALL-09 (14 December, late session): reproduced/fixed denied-attempt audio
+cleanup stopping the next fallback, setup deadline not immediately closing
+pending capture, and both Android denied-dialog foreground ordering cases.
+Idempotent owned cleanup, awaited prior shutdown, cancellation-aware audio
+startup and late-track stopping added. Seventeen focused media/permission
+regressions, TypeScript/lint and ten call browser cases pass (1.7 minutes).
+Final full client suite passes 110/110 in 17.3 seconds. Native origin/price/seat/rating filters and
+dark/light visual review pass, original System appearance restored. Fresh
+synthetic ride published through native UI; completed history retained.
+Reviewer and Student2 private sign-ins are pending in reopened labelled windows.
+Next: commit/push fix, architecture-matched emulator build and updated ARM64 APK,
+then bounded live fallback/network and scoped synthetic staff acceptance.
+Owner setup-guide edit and independent ABI-verifier change remain excluded.
+
 Final handoff check (14 December): 13f925a pushed/remote-verified; main remains
 254408e, draft PR #1 description updated. All-ref credential scan at this head:
 84 commits, zero leaks. New APK is available at the project-root preview name;

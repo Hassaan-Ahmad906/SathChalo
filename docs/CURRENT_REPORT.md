@@ -4,6 +4,13 @@ Updated 14 December 2026 (Asia/Karachi). Approved MVP features are implemented;
 this is an internal Android preview. Final device/performance and operational
 acceptance remain. See [acceptance matrix](ACCEPTANCE.md) and [test report](TEST_REPORT.md).
 
+Latest CALL-09 fixes denied-attempt audio cleanup, stalled setup cancellation
+and Android denied-dialog foreground ordering. Full client 110/110, focused
+media 17/17, call browser 10/10 and static checks pass. Native hard-filter and
+dark/light visual checks pass, System restored. Rebuilding the phone APK next;
+the artifact below still precedes CALL-09. Private reviewer/Student2 sign-ins
+are pending in reopened labelled tabs. No server gates were relaxed.
+
 | Area | Implemented and observed | Remaining acceptance |
 | --- | --- | --- |
 | Account/UI | Home portal, approved spacing, light/dark/system, secure restoration and refresh/logout fix | Final phone regression; Google OAuth unconfigured, provisioned fallback available |
@@ -33,9 +40,9 @@ See [ANDROID_PREVIEW.md](ANDROID_PREVIEW.md).
 
 ## Completed checks
 
-- Full client **103/103**, call browser **10/10**, TypeScript/lint pass. Initial
-  browser run 8/10 had two conversation-loading timeouts; complete rerun with
-  emulator closed passes in 2.9 minutes.
+- Full client **110/110**, focused media **17/17**, call browser **10/10** and
+  TypeScript/lint pass. Latest call browser run takes 1.7 minutes with the
+  emulator closed; earlier failed runs remain recorded in TEST_REPORT.md.
 - Previously completed backend **294/294**, actual PostgreSQL races **38/38**,
   four offline media-adapter cases and affected staff/ride/feedback suites are
   recorded. CALL-08 changes no backend code.

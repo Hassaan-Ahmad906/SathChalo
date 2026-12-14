@@ -4,7 +4,7 @@ Updated 14 December 2026. This index supersedes early design/scaffold notes
 saying that all T01–T27 are unrun. It does not turn automated fixtures into
 physical-device or production acceptance. See TEST_REPORT.md for dated results.
 
-Latest complete suites: 294 backend cases, 103 client cases, 38 actual local
+Latest complete suites: 294 backend cases, 110 client cases, 38 actual local
 PostgreSQL concurrency cases, four offline media-adapter cases and four
 affected sign-in/logout browser scenarios. Earlier affected ride/staff/chat/
 feedback/call browser suites remain recorded in TEST_REPORT.md. Hosted schema
@@ -37,7 +37,7 @@ matches 982 contracts and all 28 migration versions are recorded.
 | T23 Participant/block denial | Current-party room tickets, RLS/private channels, block/tenant expiry cases; actual PostgreSQL races and hosted anonymous denials | Fresh live blocked-room exercise |
 | T24 Call lifecycle/controls | Real phone/browser voice/video reception, owner-confirmed phone tone/video, PC mute/unmute/end, actual missed/terminal records; native emulator/browser automatic cutoff at 270 seconds after acceptance, backend reason limit and provider cleanup | Remaining physical controls and repeated measurements |
 | T25 Media/network targets | Received phone video 360 x 640, playable audio, zero packet loss in the recorded short sample; 720p synthetic local source | Repeated setup p95/received-HD and real weak-network quality/fallback measurements; no target pass claimed |
-| T26 Permissions/background | Eight native permission-adapter cases; actual AVD microphone/camera denial shows Permission needed without capture; original OS flags restored; three audio-subscription/hook regressions; safe missed/setup expiry and session-owned background tests | New APK audio-fallback integration and physical phone routing/permission regression |
+| T26 Permissions/background | Twelve native permission/audio-adapter cases, five media-hook and one audio-subscription case; actual AVD denials show Permission needed without capture; original OS flags restored; denied-dialog ordering and immediate setup cancellation regressions; safe expiry/session-owned background tests | New APK audio-fallback integration and physical phone routing/permission regression |
 | T27 Live communication revocation | SQL block/suspension triggers/races; actual authenticated block during an accepted two-party provider room retires the call with eligibility reason, native/browser revocation UI and provider cleanup; explicit unblock does not restore the call | Physical in-call interaction and broader staff-suspension regression; live block used a programmatic event on the existing chat control under the modal |
 
 The read-only hosted schema audit verifies deployment agreement, not every

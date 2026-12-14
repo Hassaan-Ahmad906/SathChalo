@@ -1004,3 +1004,33 @@ updated source/validation/remaining acceptance. Only the owner's unrelated
 setup-guide edit is excluded from these task commits. No reviewer sign-in/MFA
 was observed in the prepared window; the live synthetic dismissal/summary check
 is pending rather than passed. No password, authenticator code or token read.
+
+## CALL-09 cleanup and permission ordering - 14 December, late session
+
+Four new actual-hook/platform regressions fail before correction: delayed
+denied-attempt cleanup stops a subsequent audio fallback; setup timeout leaves
+pending capture/room alive until its promise returns; microphone/camera denial
+settles while Android still owns the permission dialog. Fixed owned/idempotent
+cleanup, previous audio-shutdown wait before admission, immediate setup-deadline
+disconnect and late-track stop, guarded native audio activation, and the same
+bounded foreground wait for denials as grants. No extra background capture,
+deadline extension, automatic retry or server authorization change.
+
+Seventeen focused media/permission cases and TypeScript/lint pass. All ten call
+browser cases pass in 1.7 minutes with the emulator closed. Full client suite is
+recorded below when complete. These regressions prove the specific defects;
+they do not identify the cause of every earlier physical/emulator failure.
+
+Existing ARM64 preview on API37 x86 AVD: native origin + zero-price + two-seat +
+4.5-rating filters reach labelled filtered empty results. Initial helper order
+looked above the viewport and was corrected; no product failure claimed. Actual
+dark/light Home screenshots inspected for contrast, text, spacing and centered
+icons; both selection states verified and original System restored. First ADB
+pull copied a screenshot but its progress-on-stderr interrupted the helper;
+corrected progress handling completes both modes. No private screen captured.
+One fresh zero-contribution synthetic ride published natively for remaining
+media testing; prior completed ride/feedback unchanged, new reference read-only.
+
+Final full client suite passes 110/110 in 17.3 seconds after the denied-dialog
+changes. Focused rerun 17/17, TypeScript/lint and call browser 10/10 pass. Phone
+and emulator APK rebuilds follow; the existing distributed artifact is 8ba5107.

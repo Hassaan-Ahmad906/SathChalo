@@ -19,6 +19,7 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
   const audioOnlyRef = useRef(audioOnly);
   useEffect(() => { audioOnlyRef.current = audioOnly; }, [audioOnly]);
   const audioSubscriptions = useRef<{ room: Room; stop: () => void } | null>(null);
+  const audioStopped = useRef<Promise<void>>(Promise.resolve());
   // Latest DTO is used for one admission attempt, never stored persistently.
   const currentCall = useRef(call);
   useEffect(() => { currentCall.current = call; }, [call]);
@@ -26,18 +27,24 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
   const hasRoom = useCallback(() => roomRef.current !== null, []);
   useEffect(() => {
     if (!callKey || !kind) return;
-    let stopped = false, activeRoom: Room | null = null; const abort = new AbortController();
+    let stopped = false, audioRequested = false, activeRoom: Room | null = null; const abort = new AbortController();
     const audioOnly = audioOnlyRef.current;
-    const deadline = setTimeout(() => abort.abort(), 20000);
+    const stopTracks = () => activeRoom?.localParticipant.trackPublications.forEach(p => p.track?.stop());
+    const deadline = setTimeout(() => {
+      if (stopped) return;
+      release(); setOwner(callKey); setPhase('error');
+      setNotice('The call could not connect. Check your connection and try again.');
+    }, 20000);
     const release = () => {
+      if (stopped) return;
       stopped = true; abort.abort(); clearTimeout(deadline);
       setRoom(null);
       const previous = activeRoom;
       if (audioSubscriptions.current?.room === previous) { audioSubscriptions.current.stop(); audioSubscriptions.current = null; }
       if (roomRef.current === previous) roomRef.current = null;
-      previous?.localParticipant.trackPublications.forEach(p => p.track?.stop());
+      stopTracks();
       if (previous) void previous.disconnect(true).catch(() => {});
-      void stopAudio().catch(() => {});
+      if (audioRequested) audioStopped.current = stopAudio().catch(() => {});
     };
     cleanupRef.current = release;
     const changed = () => { if (!stopped) setVersion(v => v + 1); };
@@ -48,6 +55,8 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
         setOwner(callKey); setPhase('connecting'); setNotice(''); setWeak(false); setAudioBlocked(false); setCamera(false); setMicrophone(true); setSpeaker(kind === 'video');
         const selected = currentCall.current;
         if (!selected || selected.callId !== callKey) return;
+        await audioStopped.current;
+        if (stopped || abort.signal.aborted) return;
         const admission = await joinCall(client, who, selected, abort.signal);
         if (stopped || abort.signal.aborted) return;
         setLogLevel(LogLevel.silent);
@@ -67,16 +76,17 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
         next.on(RoomEvent.ConnectionQualityChanged, () => { if (!stopped) setWeak([next.localParticipant, ...next.remoteParticipants.values()]
           .some(p => p.connectionQuality === ConnectionQuality.Poor || p.connectionQuality === ConnectionQuality.Lost)); });
         next.on(RoomEvent.AudioPlaybackStatusChanged, () => { if (!stopped) setAudioBlocked(!next.canPlaybackAudio); });
-        await startAudio(kind === 'video'); if (stopped || abort.signal.aborted) { release(); return; }
+        audioRequested = true;
+        await startAudio(kind === 'video', abort.signal); if (stopped || abort.signal.aborted) { release(); return; }
         await next.connect(admission.url, admission.token, { autoSubscribe: !audioOnly, peerConnectionTimeout: 10000, websocketTimeout: 10000 });
         if (stopped || abort.signal.aborted) { release(); return; }
         await next.localParticipant.setMicrophoneEnabled(true);
-        if (stopped || abort.signal.aborted) { release(); return; }
+        if (stopped || abort.signal.aborted) { stopTracks(); release(); return; }
         if (kind === 'video' && !audioOnly) await next.localParticipant.setCameraEnabled(true);
-        if (stopped || abort.signal.aborted) { release(); return; }
+        if (stopped || abort.signal.aborted) { stopTracks(); release(); return; }
         clearTimeout(deadline); setRoom(next); setCamera(kind === 'video' && !audioOnly); setPhase('connected');
       } catch (error) {
-        if (stopped) return;
+        if (stopped) { stopTracks(); return; }
         release(); setRoom(null);
         setOwner(callKey);
         const denied = error instanceof Error && (['microphone', 'camera'].includes(error.message) || ['NotAllowedError', 'PermissionDeniedError'].includes(error.name));
