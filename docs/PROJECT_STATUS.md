@@ -95,6 +95,16 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+Driver guidance fix (14 December): removed the obsolete approved-driver
+"publication is coming soon" sentence; approved drivers are directed to Offer
+a ride from Home. No layout/authorization change. Existing pending/rejected/
+approved status browser case passes (50.8 seconds overall), lint passes, source
+scan finds no remaining coming-soon/not-implemented copy. Final APK rebuilds
+must include this text. x86_64 e840fe0 install-r passes, primary CPU ABI confirmed
+x86_64 and driver Home restores with data retained. Initial certificate inspection
+was interrupted by a system-Java warning; pinned Java17 resolves it before any
+install. Reviewer/Student2 private sign-ins remain pending; no live call started.
+
 APK-06 build (14 December): e840fe0 ARM64 preview built in 1m41s, 33,622,389
 bytes, SHA256 A20AF1BDD6D7D7CF6622BBF0A428DD5F41F3640C42D63E7F43D1320811404969.
 Signature/alignment/three known-secret checks and same-certificate comparison

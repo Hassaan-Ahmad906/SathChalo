@@ -1055,3 +1055,14 @@ ARM64/x86 and deliberately wrong-ABI rejection pass. The root phone artifact is
 unchanged; emulator-only copy is ignored cache. Native C++ cold compilation
 continued while AVD was closed to free its 3.6 GB working set; no userdata wipe.
 Matching-ABI install/media acceptance follows; compilation alone is not media QA.
+
+Same-certificate install-r of e840fe0 x86_64 succeeds; package primaryCpuAbi is
+x86_64, driver Home/Find/Offer restore with existing account data. A system-Java
+warning interrupted the first signature check before install; explicitly using
+the pinned Java17 resolves it. This validates native ABI/restoration, not media.
+
+Driver status guidance: replaced obsolete "Ride publication is coming soon"
+with the real Home entry point. Lint and the existing pending/rejected/approved
+status browser test pass (1/1, 50.8 seconds total). No new test or layout/access
+change for this copy edit. Source scan finds no remaining coming-soon or
+not-implemented text in src/app. Rebuild latest phone/emulator bundles next.
