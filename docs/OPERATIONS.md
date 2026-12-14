@@ -31,14 +31,14 @@ Do not reapply the current baseline merely to populate the history table.
 ## Pilot budget inventory
 
 `npm run check:pilot` reads aggregate counts only. Snapshot: 3 accounts, 2 student
-profiles, 8 retained rides, 5 bookings, 14 evidence objects / 281,091 bytes and
-18,970,291 database bytes. No active calls or push devices were present at that
+profiles, 9 retained rides, 6 bookings, 14 evidence objects / 281,091 bytes and
+19,076,787 database bytes. No active calls or push devices were present at that
 snapshot. Nothing crossed the 50% review or 80% discretionary-pause thresholds.
 
-Media is tracked separately: 32/60 monthly invitations after final QA reaches
-the 50% review threshold, below 80% discretionary pause. All 24 synthetic fixture
-rooms are absent. No more optional calls planned; provider usage/downstream
-dashboards still need owner review. No billing was enabled.
+Media is tracked separately: 37/60 monthly invitations after final QA reaches
+the 50% review threshold, below 80% discretionary pause. All 29 scoped synthetic
+rooms across both fixtures are absent. No more optional calls planned;
+provider usage/downstream dashboards still need owner review. No billing was enabled.
 
 The targets are 30 accounts, 50 rides, 100 bookings, 120 MB evidence and a
 conservative 500 MB database budget. These are approved pilot controls, not a
@@ -64,7 +64,7 @@ bounded proof/lease, final authorization and approval before a concrete purge.
 The verified standalone APK and deployed implementation are for assessment QA.
 Bidirectional phone/browser reception now has observed/owner-confirmed samples.
 Physical-device controls/permissions/weak-network/revocation/
-cap measurements, repeated latency/resolution evidence, and live new staff
-workflows remain acceptance tasks. A generated test certificate is not a store
-release certificate. Keep the GitHub PR draft and main stable until critical
+cap measurements and repeated latency/resolution evidence remain acceptance
+tasks. Live private-MFA report dismissal and campus overview pass. A generated
+test certificate is not a store release certificate. Keep the GitHub PR draft and main stable until critical
 checks and the owner's release approval are complete.

@@ -1,104 +1,113 @@
 # SathChalo current development report
 
-Updated 14 December 2026 (Asia/Karachi). Approved MVP features are implemented;
-this is an internal Android preview. Final device/performance and operational
-acceptance remain. See [acceptance matrix](ACCEPTANCE.md) and [test report](TEST_REPORT.md).
+Updated 15 December 2026 (Asia/Karachi). All approved MVP modules are implemented.
+This is a test-signed internal Android preview; final physical-device,
+performance and institutional deployment acceptance remain. See
+[acceptance matrix](ACCEPTANCE.md) and [test report](TEST_REPORT.md).
 
-Latest CALL-09 fixes denied-attempt audio cleanup, stalled setup cancellation
-and Android denied-dialog foreground ordering. Full client 110/110, focused
-media 17/17, call browser 10/10 and static checks pass. Native hard-filter and
-dark/light visual checks pass, System restored. Phone APK rebuilt and verified; architecture-matched
-emulator acceptance is in progress. Private reviewer/Student2 sign-ins
-are pending in reopened labelled tabs. No server gates were relaxed.
+## Completed application
 
 | Area | Implemented and observed | Remaining acceptance |
 | --- | --- | --- |
-| Account/UI | Home portal, approved spacing, light/dark/system, secure restoration and refresh/logout fix | Final phone regression; Google OAuth unconfigured, provisioned fallback available |
-| Verification | Private encrypted student evidence, separate driver/vehicle approval, signed-TOTP scoped review; synthetic native approval | Broader renewal/revocation and final phone review |
-| Rides/maps/matching | Public landmarks/pins, hard filters, eligible explainable ranking/fuel estimate, atomic booking and trip history | Final native filters/feedback integration; no routing/live-GPS claim |
-| Chat | Authorized private messages, unread/reconnect/block/history; actual Android/browser exchange, driving/closed read-only states | Repeated physical delivery/reconnect measurements |
-| Push | Actual FCM background receipt and authenticated generic tap; Android denial preserves inbox; native opt-in/opt-out pass | Physical rotation/logout and quota-outage regression |
-| Calls | Phone/browser reception, native 270-second cap, live block revocation, safe AVD denials; true audio-only subscription and in-place switch | New-APK denied-camera fallback remains inconclusive; actual phone routing/permissions/weak-network and repeated HD/setup measurements |
-| Feedback/staff | Ratings/reports, moderation/appeals, suppressed campus summaries and staff/audit workspaces | Final live reviewer moderation/summary check needs private reviewer sign-in |
-| Operations | Synthetic recovery; deployed private 30-day evidence worker/holds/leases/pause guard, deletion disabled | Institutional policy, provider quota dashboards and hosted Auth/Vault/Storage-binary recovery |
+| Account/UI | Home after sign-in, comfortable spacing, readable controls, hidden scroll indicators, light/dark/system, secure native restoration/logout | Final phone accessibility/regression; Google OAuth unconfigured, approved provisioned-account fallback works |
+| Verification | Encrypted private student evidence; separate driver/licence/vehicle approval; scoped signed-TOTP review and synthetic native approvals | Broader renewal/revocation and rejection/resubmission rehearsal |
+| Rides/maps/matching | Public landmarks/pins, map/list fallback, hard filters, explainable ranking/fuel estimate, atomic seats and trip history | Final two-account phone regression; no live GPS/road-routing claim |
+| Chat | Private authorized messages, unread/history/block; actual Android/browser exchange and driving/closed read-only states | Repeated physical delivery/recovery latency measurements |
+| Push | Actual FCM background receipt and generic authenticated tap; native denial/inbox fallback and explicit opt-in/opt-out | Physical rotation/logout and quota-outage regression |
+| Calls | Real Redmi/browser audio/video reception; native automatic cap and live revocation; matching-ABI camera-denied audio fallback; proactive in-place audio choice | Final phone routing/permissions/weak-network and repeated setup/received-HD measurements |
+| Feedback/staff | Completed-trip rating/report, moderation/appeals and staff/audit screens; actual private-MFA report dismissal and privacy-preserving campus overview | Broader physical negative/restriction cases |
+| Operations | Synthetic recovery, deployed private 30-day evidence worker/holds/leases/pause guard; deletion disabled | Institutional policy, provider dashboards and hosted Auth/Vault/Storage-binary recovery |
 
-## Current APK
+## Current phone APK
 
-`SathChalo-0.1.0-preview-arm64.apk`, **33,622,389 bytes**. SHA256:
+`SathChalo-0.1.0-preview-arm64.apk`, **33,622,361 bytes**. SHA256:
 
 ```text
-A20AF1BDD6D7D7CF6622BBF0A428DD5F41F3640C42D63E7F43D1320811404969
+4C51E8C95969CCBC19C48108E707B91FA09984C0DED578FE41B43C6D08B9D878
 ```
 
-Source **e840fe0** includes AUTH-07/CALL-08/CALL-09, feedback, staff, filters and
-call/push recovery. Build **1m41s**, 933 tasks / 25 executed. Signature,
-16 KB alignment and three configured server-credential absence checks pass.
-Same certificate as the preceding preview is verified; install over it to
-preserve data. New matching-ABI emulator acceptance is in progress. Generated
-test certificate only.
-The owner's Redmi has the earlier C7BE911A preview; update it with this APK.
-See [ANDROID_PREVIEW.md](ANDROID_PREVIEW.md).
+Source **d4e0368** includes all MVP modules and AUTH-07/CALL-08/CALL-09/CALL-11.
+Latest fix exposes the existing explicit audio choice throughout connected
+video, before a network warning. Build **2m12s**, 933 tasks / 58 executed;
+bundled code **5,274,764 bytes**. Signature, 16 KB ZIP alignment, expected ARM64
+package/API24/permissions and absence of three configured server credentials
+pass. This is a generated test certificate, with the same certificate used
+for earlier data-preserving updates. The root artifact is exclusively ARM64;
+the emulator package is separate. Current phone installation is not confirmed.
+See [installation/rebuild guide](ANDROID_PREVIEW.md).
 
-## Completed checks
+## Tests and live evidence
 
-- Full client **110/110**, focused media **17/17**, call browser **10/10** and
-  TypeScript/lint pass. Latest call browser run takes 1.7 minutes with the
-  emulator closed; earlier failed runs remain recorded in TEST_REPORT.md.
-- Previously completed backend **294/294**, actual PostgreSQL races **38/38**,
-  four offline media-adapter cases and affected staff/ride/feedback suites are
-  recorded. CALL-08 changes no backend code.
-- Hosted schema **982/982** contracts and **28/28** migration versions match;
-  no DDL replay. Synthetic recovery preserves 49 identical tables.
-- Fresh journey: Android driver accepts Student2, starts and completes the trip;
-  passenger sees Seat confirmed then Completed in History. Driver chat/calls are
-  disabled during the trip. One 5-star rating and clearly labelled synthetic
-  private report are saved. Read-only audit confirms completed ride/booking,
-  one matching rating and exact report. Completed native chat is read-only.
-- Android notification denial retains inbox and shows settings guidance. Native
-  opt-in then opt-out passes without sending another alert; active devices zero.
-  Original camera/microphone/notification grants and UI flags restored, stay-awake
-  setting restored to 1, host mic off. Driver Home left open.
-- Inventory: 3 accounts, 2 profiles, 8 retained rides, 5 bookings, 14 evidence
-  objects / 281,091 bytes, database 18,970,291 bytes; zero active calls and push
-  registrations. All **24** fixture provider rooms absent. Latest trip completed.
-- Media allowance **32/60 invitations** this UTC month: 50% review reached, below
-  80% pause. No more optional calls planned; provider usage dashboards still needed.
+- Full client **111/111**, TypeScript/lint and latest focused call browser
+  **2/2** pass. Latest complete call browser suite is **10/10**. The new
+  component-render regression fails before the proactive-choice fix and passes
+  after it; ringing, voice and already-audio states remain excluded.
+- Latest complete backend **294/294**, real PostgreSQL races **38/38**, hosted
+  schema **982/982**, migration history **28/28**, and synthetic recovery with
+  **49 identical tables** pass. Latest UI change alters no backend authorization.
+- Genuine Android driver accepts, starts and completes a trip; passenger sees
+  confirmation, Completed in History, saves one 5-star rating and a clearly
+  synthetic private report. Driving pauses communication; completed chat is
+  read-only. Read-only audit confirms one rating and the completed records.
+- Existing reviewer completes MFA privately, dismisses only that synthetic
+  report and opens campus overview. Seven hosted audit flags confirm reviewer,
+  decision/audit, unchanged account status and no warning/restriction. Small
+  demand groups are suppressed. No new role or account privilege was assigned.
+- Matching-ABI native camera denial shows Permission needed without capture;
+  explicit Continue with audio connects **both** clients. Two tickets issued,
+  caller ends at 31 seconds. Original permission grants/flags restored. This
+  supersedes the earlier inconclusive AVD fallback.
+- During a verified native outage, PC sends one synthetic checkpoint. Original
+  observer used the wrong RPC name and timed out; no resend. After restoration,
+  native UI and database each show exactly one message. Functional recovery is
+  observed; no recovery/chat latency is inferred from that follow-up.
+- Native notification denial retains inbox; explicit On then Off leaves zero
+  active registrations. No new push was needed for the final call UI change.
 
-## Media evidence and limits
+## Media limits
 
-Actual Redmi/browser sample received 46 decoded frames at **360 x 640**, playable
-audio and zero packet loss. PC mute/unmute/end and provider cleanup pass. Owner
-confirms phone-side video and later hearing the PC tone in a connected voice
-trial. This is one phone/browser pair, not two physical Android devices, HD or p95.
+Actual Redmi/browser sample receives 46 frames at **360 x 640**, playable audio
+and zero packet loss. Owner confirms phone video and later hearing the PC tone
+in a voice call. PC mute/unmute/end and provider cleanup pass. These are short
+phone/browser samples, not two physical Android devices, received HD or p95.
 
-Native emulator/browser cutoff occurs **270 seconds after acceptance** (263 from
-connected UI), reason limit, two tickets and cleanup. A client end receipt also
-exists; no worker-only claim. Authenticated block revokes both clients/provider
-room; explicit unblock does not resurrect media. It used a programmatic event on
-an existing chat control beneath the modal, not a reachable physical call control.
+Native/browser cutoff occurs **270 seconds after acceptance** (263 from
+connected UI), backend reason limit, two tickets and cleanup. A client end
+receipt also exists; no worker-only claim. Live authenticated block revokes both
+clients/provider room; explicit unblock does not resurrect media. The block
+used a programmatic event on an existing chat control under the call modal,
+not a reachable physical in-call control.
 
-Both AVD media denials show Permission needed without capture. Final new-APK
-camera-to-audio trial connected both provider identities/tickets but ended after
-28 seconds before native connected UI was confirmed. It is unresolved acceptance,
-not a passed fallback or proven root cause. Three policy/hook regressions cover
-no incoming video, microphone-only retry and no room replacement during a live
-switch. Actual phone weak-network/fallback and routing remain separate.
+Earlier numeric AVD **128 kbps / 80–400 ms** test starts both UIs connected and
+decodes 16 native frames at 180 x 320, then ends safely before the SDK warning.
+It is not a passed adaptive-quality/fallback or HD target. CALL-11 makes audio
+choice available proactively without changing room authorization or deadlines.
+Final rebuilt integration outcome is recorded in TEST_REPORT.md.
+
+Final d4e0368 trial issues two tickets and confirms both provider identities;
+it ends safely at 21 seconds before native Connected confirmation. The test
+stops before applying the weak profile, so proactive fallback under bandwidth
+loss is **unverified**. No more optional call attempts. All **29** rooms across
+both synthetic fixtures are absent, with zero active calls. Wi-Fi/mobile data
+on, full speed/zero delay, original grants and screen1 restored; host mic off.
+
+Final aggregate snapshot: **3 accounts, 2 profiles, 9 rides, 6 bookings, 14
+evidence objects / 281,091 bytes**, database 19,076,787 bytes; zero active push
+devices. Calls use **37/60** monthly invitations, above 50% review and below the
+48-invitation discretionary pause. Provider downstream dashboards still need
+owner review; no billing or resource plan changed.
 
 ## Handoff controls
 
-Stable review: **http://localhost:8083**; web auth is memory-only. Supabase Free,
-MapTiler Free, LiveKit Build and Firebase Spark/no billing confirmed. No new cost,
-role or production operation. Calls/push enabled only for owner-controlled
-synthetic pilot testing; disable outside it. Evidence deletion stays disabled.
+Stable PC review: **http://localhost:8083**. Web authentication is memory-only;
+native sessions use SecureStore. Supabase Free, MapTiler Free, LiveKit Build and
+Firebase Spark/no billing remain confirmed. Calls/push are for controlled
+synthetic pilot testing only; disable outside it. Evidence deletion stays off.
 
-Full-history scan at **13f925a: 84 commits, zero leaks** with existing exact
-reviewed prose fingerprints; staged source/docs scans also pass. Dependency audit:
-six moderate SVG/tooling advisories, zero high/critical. Trusted bundled SVG only;
-no incompatible forced upgrade.
+Full-history credential scan at **d4e0368: 89 commits, zero leaks**, using only
+the existing exact reviewed prose fingerprints. Six moderate SVG/tooling
+advisories remain; zero high/critical, trusted bundled SVG only.
 
-Completed tasks are committed/pushed to `develop`; `main` unchanged, PR #1 draft.
-Verified remote develop at 13f925a; main remains 254408e. The draft PR description
-has been updated with this APK, tests and remaining acceptance.
-Preserve the unrelated owner edit in `docs/SUPABASE_VERIFICATION_SETUP.md`.
-Finish live reviewer and remaining physical/performance/operational acceptance
-before approving a release.
+Completed work is pushed to `develop`; `main` remains **254408e**, PR #1 remains
+draft. Preserve the owner's unrelated `docs/SUPABASE_VERIFICATION_SETUP.md`
+edit. Do not label this a production release or claim unmeasured HD/p95 targets.

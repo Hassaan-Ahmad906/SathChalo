@@ -1,6 +1,6 @@
 # Test report
 
-Last updated: 13 December 2026 (Asia/Karachi). Dated entries below retain historical evidence.
+Last updated: 15 December 2026 (Asia/Karachi). Dated entries below retain historical evidence.
 
 ## FCM-02B dispatch evidence — 13 December
 
@@ -1107,3 +1107,41 @@ Actual component-render test fails before/pass after; ringing/voice/already-audi
 remain excluded. Existing in-place media behavior reused, no deadline or server
 gate relaxation. Full client111/111, TypeScript/lint and focused browser2/2 pass
 (31.1 seconds); latest full call browser10/10 remains recorded. Rebuild follows.
+
+## Final Android handoff - 15 December 2026 (Asia/Karachi)
+
+CALL-11 source d4e03681c126af7f9cc9bcdbf2fe66b508e4e659 is pushed and matches
+origin/develop. ARM64 build passes in 2m12s (933 tasks, 58 executed):
+33,622,361 bytes, SHA256
+4C51E8C95969CCBC19C48108E707B91FA09984C0DED578FE41B43C6D08B9D878.
+Separate x86_64 build passes in 1m21s (933 tasks, 55 executed): 34,995,582
+bytes, SHA256 E6AAE9C1DF9CB15D9803E9BB6065F0F4927594BF56CF73F0F97C1CD133F84D9B.
+Both standalone bundles are 5,274,764 bytes and hash identically. Signature,
+16KB ZIP alignment, non-debuggable/test certificate, requested single ABI,
+package/API24/permissions and absence of three known server credentials pass.
+Previous verified artifacts retained in ignored cache. Same-certificate
+emulator install-r succeeds; native x86_64 and restored driver Home confirmed.
+No current-phone installation or physical 16KB-page pass claimed.
+
+One final proactive-audio network test stops BEFORE throttling: invitation200,
+two tickets and both provider identities confirmed; call ends at 21 seconds
+before native Connected UI is observed. It does not prove weak-network quality,
+fallback success or a root cause. No repeated invitation/retry. Original Wi-Fi
+and mobile data on, full-speed/zero-delay profile and screen1 restored; host
+microphone off, no pending permission/network test state. Read-only cleanup
+confirms zero active calls and all 29 rooms across both synthetic fixtures
+absent. Fresh fixture remains open for owner testing; completed history and
+moderation decision are retained. Monthly invitations37/60, 50% review reached,
+below 48 discretionary pause. Stop further optional media trials.
+
+Final pilot snapshot: 3 accounts, 2 profiles, 9 rides, 6 bookings, 14 objects /
+281,091 bytes, database19,076,787 bytes, zero active push devices; deletion off.
+Installed d4e0368 native UI still restores driver Home. Full-history Gitleaks
+at source d4e0368 scans89 commits with zero leaks, existing reviewed fingerprints
+only. Scanner was initially absent from PATH; the installed pinned executable
+was used successfully. No key material appears in output or Git.
+
+Latest source validation remains111/111 client, TypeScript/lint and2/2 focused
+call browser; latest complete call browser10/10, backend294/294 and SQL races
+38/38 remain recorded. No new backend/dependency change. Physical phone routing,
+permissions/network/HD and repeated setup/delivery p95 remain unverified.

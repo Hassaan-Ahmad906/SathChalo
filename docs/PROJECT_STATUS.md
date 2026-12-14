@@ -1,6 +1,23 @@
 # SathChalo project status
 
-Last updated: 14 December 2026 (Asia/Karachi).
+Last updated: 15 December 2026 (Asia/Karachi).
+
+Final handoff: source d4e0368 is pushed/origin-verified. Current ARM64 phone
+APK is 33,622,361 bytes, SHA256
+4C51E8C95969CCBC19C48108E707B91FA09984C0DED578FE41B43C6D08B9D878.
+Separate x86_64 package installs with the same certificate and retained driver
+Home; both 5,274,764-byte bundles match. Signature, alignment and three known
+server-key checks pass. Current phone installation is not yet confirmed.
+All MVP modules are implemented; feature freeze remains. Live private-MFA
+report resolution/campus overview, denied-camera audio fallback and native
+missed-message recovery pass as detailed in CURRENT_REPORT.md. Final proactive
+audio integration attempt has both provider identities/tickets but ends after
+21 seconds before native Connected confirmation; no weak profile was applied.
+No network-quality pass or root-cause claim. Zero active calls; all 29 scoped
+synthetic rooms absent. Network/permissions/screen1 restored, host mic off.
+37/60 monthly invitations, below 48 pause; no further optional trials planned.
+Final physical routing/permission/network/HD/p95 and institutional operating
+acceptance remain. Older pending-sign-in/rebuild notes below are historical.
 
 ## Current phase
 
@@ -99,7 +116,7 @@ CALL-11: proactive audio choice implemented in connected video, preserving the
 same in-place switch and security deadlines. Full client 111/111, TypeScript/
 lint and focused accepted/small-screen call browser 2/2 pass; latest complete
 call suite remains 10/10. An actual render test fails before/pass after.
-Final bundles must be refreshed to include this action.
+Final source d4e0368 phone/emulator bundles include this action; see handoff above.
 
 Latest live acceptance: final source73 matching-ABI camera denial/Continue with
 audio connects BOTH clients; two tickets, caller ends at 31 seconds. Original
