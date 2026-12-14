@@ -95,6 +95,17 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+APK-06 build (14 December): e840fe0 ARM64 preview built in 1m41s, 33,622,389
+bytes, SHA256 A20AF1BDD6D7D7CF6622BBF0A428DD5F41F3640C42D63E7F43D1320811404969.
+Signature/alignment/three known-secret checks and same-certificate comparison
+pass. Verified APK-only private-LAN transfer: byte hash matches, private paths
+404 and unsupported method 405. Owner phone installation remains pending.
+Separate x86_64 preview built in 10m55s, 34,995,610 bytes, SHA256
+B44998225223F9EB5809704CE1E043AB1E61E6E9BF2CB400DFA46C554DE40B54;
+same strict checks pass. ABI-aware verifier defaults ARM64 and rejects wrong
+ABI; separate inspection/cache prevents replacing the phone download. AVD
+starting for same-certificate update. Source tests 110/110, call browser 10/10.
+
 CALL-09 (14 December, late session): reproduced/fixed denied-attempt audio
 cleanup stopping the next fallback, setup deadline not immediately closing
 pending capture, and both Android denied-dialog foreground ordering cases.

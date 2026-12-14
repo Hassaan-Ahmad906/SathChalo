@@ -1034,3 +1034,24 @@ media testing; prior completed ride/feedback unchanged, new reference read-only.
 Final full client suite passes 110/110 in 17.3 seconds after the denied-dialog
 changes. Focused rerun 17/17, TypeScript/lint and call browser 10/10 pass. Phone
 and emulator APK rebuilds follow; the existing distributed artifact is 8ba5107.
+
+## APK-06 matching architectures - 14 December
+
+e840fe0 ARM64 build passes in 1m41s, 933 tasks / 25 executed; bundle 5,274,792
+bytes, APK 33,622,389 bytes, SHA256
+A20AF1BDD6D7D7CF6622BBF0A428DD5F41F3640C42D63E7F43D1320811404969.
+Signature/16KB alignment/non-debuggable API24/ARM64/package/permissions and three
+known-server-key absence checks pass. Certificate equals prior preview; prior
+APK retained in ignored cache. Native phone installation remains unconfirmed.
+APK-only private-LAN transfer: HEAD200, private-path404, POST405 and actual
+download SHA256 matches. No project directory or credentials served.
+
+Separate x86_64 preview passes in 10m55s, 933 tasks / 55 executed, same bundle
+size; 34,995,610-byte APK, SHA256
+B44998225223F9EB5809704CE1E043AB1E61E6E9BF2CB400DFA46C554DE40B54.
+Strict signature/alignment/known-key/permission checks pass. Added explicit ABI
+selection to verifier, preserving default ARM64 and separate metadata. Positive
+ARM64/x86 and deliberately wrong-ABI rejection pass. The root phone artifact is
+unchanged; emulator-only copy is ignored cache. Native C++ cold compilation
+continued while AVD was closed to free its 3.6 GB working set; no userdata wipe.
+Matching-ABI install/media acceptance follows; compilation alone is not media QA.

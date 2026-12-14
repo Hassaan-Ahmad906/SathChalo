@@ -7,8 +7,8 @@ acceptance remain. See [acceptance matrix](ACCEPTANCE.md) and [test report](TEST
 Latest CALL-09 fixes denied-attempt audio cleanup, stalled setup cancellation
 and Android denied-dialog foreground ordering. Full client 110/110, focused
 media 17/17, call browser 10/10 and static checks pass. Native hard-filter and
-dark/light visual checks pass, System restored. Rebuilding the phone APK next;
-the artifact below still precedes CALL-09. Private reviewer/Student2 sign-ins
+dark/light visual checks pass, System restored. Phone APK rebuilt and verified; architecture-matched
+emulator acceptance is in progress. Private reviewer/Student2 sign-ins
 are pending in reopened labelled tabs. No server gates were relaxed.
 
 | Area | Implemented and observed | Remaining acceptance |
@@ -24,17 +24,18 @@ are pending in reopened labelled tabs. No server gates were relaxed.
 
 ## Current APK
 
-`SathChalo-0.1.0-preview-arm64.apk`, **33,621,737 bytes**. SHA256:
+`SathChalo-0.1.0-preview-arm64.apk`, **33,622,389 bytes**. SHA256:
 
 ```text
-574C5924177B29727AE4DA110C5FC15FACE2C2A645B34D2195DDC7ADC3F403AA
+A20AF1BDD6D7D7CF6622BBF0A428DD5F41F3640C42D63E7F43D1320811404969
 ```
 
-Source **8ba5107** includes AUTH-07/CALL-08, feedback, staff, filters and
-call/push recovery. Build **2m36s**, 933 tasks / 25 executed. Signature,
+Source **e840fe0** includes AUTH-07/CALL-08/CALL-09, feedback, staff, filters and
+call/push recovery. Build **1m41s**, 933 tasks / 25 executed. Signature,
 16 KB alignment and three configured server-credential absence checks pass.
-Matching-certificate install-r retains data and restores signed-in driver Home
-on the emulator, with Metro 8084 off. Generated test certificate only.
+Same certificate as the preceding preview is verified; install over it to
+preserve data. New matching-ABI emulator acceptance is in progress. Generated
+test certificate only.
 The owner's Redmi has the earlier C7BE911A preview; update it with this APK.
 See [ANDROID_PREVIEW.md](ANDROID_PREVIEW.md).
 
