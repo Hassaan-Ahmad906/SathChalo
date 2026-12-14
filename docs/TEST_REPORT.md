@@ -752,3 +752,29 @@ RLS, cross-campus/private identity denial, exact retry and restored seats.
 Only its network-isolated temporary container/data were removed. No hosted
 export, Auth/Vault or binary Storage backup is claimed. Operator-script syntax
 and actual live read-only runs pass.
+
+## APK-03 and final credential audit - 14 December 2026
+
+Source c092a29 standalone ARM64 build passes in 4m2s (933 tasks, 25 executed).
+The current APK is 33,620,065 bytes, SHA256
+C7BE911A16277FADA60C7E2CE1684AB7AF4065FC9C799C48A6D02DAA0854378B;
+bundled app code is 5,272,468 bytes. Signature, 16KB ZIP alignment, release
+non-debuggable/package/permissions, three known server-credential checks and
+matching-certificate install-r pass. Existing emulator data were retained.
+
+USB exposed no ADB interface and owner wireless pairing was unsuccessful.
+A temporary 15-minute local Wi-Fi server served only the immutable, SHA-checked
+APK; project/credential paths returned 404. The owner confirms installation
+and approved driver Home on Redmi Note 13. This is owner-confirmed installation,
+not an automated physical-media result. No phone credentials/UI were extracted.
+The old fixture is now past departure; preserve it and use a fresh normal-UI
+synthetic booking for phone calls. The emulator's restored session currently
+needs private sign-in; no test write or approval bypass was made to fix it.
+
+Full-history Gitleaks scanned 76 commits / about 2.97 MB: zero remaining
+findings after inspecting one recovery-limits prose match in historical
+16b2fc1. An exact fingerprint records the reviewed English sentence about
+backup exclusions, with no assigned credential; no path-wide exclusion or
+history rewrite. Final npm audit reports six moderate SVG/toolchain entries,
+zero high/critical. Do not force incompatible upgrades; only trusted bundled
+SVGs are accepted, and dependency remediation remains documented.

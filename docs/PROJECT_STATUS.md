@@ -72,6 +72,19 @@ Dry run: zero due/held/completed requests, no hosted deletion. See EVIDENCE_RETE
 Final backend 294/294 and client 98/98 pass. The combined concurrency run is ongoing.
 Final combined PostgreSQL concurrency now passes 38/38; test-owned data removed.
 
+APK-03 (14 December): current source c092a29 ARM64 preview rebuilt in 4m2s,
+33,620,065 bytes, SHA256
+C7BE911A16277FADA60C7E2CE1684AB7AF4065FC9C799C48A6D02DAA0854378B.
+Signature/alignment/known-secret checks and data-preserving emulator install
+pass. Owner confirms installation and driver Home on Redmi Note 13 through an
+APK-only temporary Wi-Fi transfer; wireless debugging is unnecessary. Physical
+media acceptance remains open. Existing call fixture is past departure; the
+owner is preparing a fresh synthetic ride in the phone UI. Emulator restoration
+currently needs private sign-in. Full-history credential scan: 76 commits, zero
+remaining findings after one exact reviewed recovery-prose fingerprint.
+Dependency audit: six moderate SVG/toolchain entries, zero high/critical.
+See DEMO.md for the assessment flow and remaining actual device acceptance.
+
 CALL-05 (14 December): reproduced a separate availability-read defect: one
 failed get_call_setup read hid call controls until navigation. Foreground
 availability now retries after five seconds and refreshes successful checks

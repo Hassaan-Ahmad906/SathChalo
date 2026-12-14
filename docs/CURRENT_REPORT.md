@@ -32,10 +32,10 @@ history verification matches 28/28. See OPERATIONS.md. The FCM credential remain
 Firebase Spark/no billing, MapTiler Free and LiveKit Build/free were confirmed.
 No paid upgrade or new real staff privilege assignment was made.
 
-Current APK: SathChalo-0.1.0-preview-arm64.apk, **33,618,861 bytes**. SHA256:
-6B5F498012C79B35FBD7A75B36B5395C81737A2302C6B3458E04041636DAFB41.
-Source bf3cf39 includes feedback, staff, filters and call/push fixes. Later
-server/test/documentation tasks do not change this mobile bundle. Build 3m9s,
+Current APK: SathChalo-0.1.0-preview-arm64.apk, **33,620,065 bytes**. SHA256:
+C7BE911A16277FADA60C7E2CE1684AB7AF4065FC9C799C48A6D02DAA0854378B.
+Source c092a29 includes feedback, staff, filters, call/push and availability
+recovery. Later server/test/documentation tasks do not change this mobile bundle. Build 4m2s,
 signature/alignment/known-secret checks and matching-certificate install-r pass.
 Existing sign-in/data were preserved. See ANDROID_PREVIEW.md.
 
@@ -46,7 +46,10 @@ The helper did not confirm its final UI state. Video explicitly ended after
 46 seconds; receiving video failed. Codec/EGL flags are diagnostic leads, not
 a proven cause. Software graphics required recovery of Android Launcher.
 Later automated retries did not produce new video acceptance. A physical USB
-phone has been requested and is not yet connected. The suspected busy guard
+phone initially exposed only file transfer, and wireless pairing was unavailable.
+The owner has now installed the verified APK over a temporary APK-only Wi-Fi
+link and confirms signed-in driver Home on the Redmi Note 13. Physical media
+acceptance remains pending. The suspected busy guard
 was not reproduced: its new background/exact-retry regression passes on the
 existing implementation. A separate first-availability-read failure was then
 reproduced and fixed, with a failing-before/passing-after test. Only availability
@@ -57,6 +60,13 @@ Keep its non-watching review server running during owner tests. Browser auth
 is memory-only. Calls/push are controlled synthetic QA only and must be disabled
 outside it. Evidence deletion remains disabled independently.
 
-Next: device/media and notification acceptance, quota/history checks, final
+Final dependency audit: six moderate SVG dependency/tooling entries, zero high
+or critical; no forced incompatible upgrade. Only trusted bundled SVG artwork
+is used. The full-history credential scan's recovery-prose finding was reviewed
+against the actual historical lines and excluded by its exact fingerprint;
+no path-wide exclusion or credential was added. Final scan result follows in
+TEST_REPORT.md.
+
+Next: device/media and notification acceptance, final
 security/regression and demo handoff. Preserve the owner's unrelated
 SUPABASE_VERIFICATION_SETUP.md edit. No stretch features or paid services.

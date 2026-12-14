@@ -1,6 +1,6 @@
 # Install the current Android preview
 
-Updated and launch-tested locally on 13 December 2026. This is an internal testing APK, signed with the same generated Android debug certificate as the earlier preview. It is not a production release or a store package.
+Updated 14 December 2026. The owner confirms installation and signed-in driver Home on a Redmi Note 13. This is an internal testing APK, signed with the same generated Android debug certificate as the earlier preview. It is not a production release or a store package.
 
 ## Install on your phone
 
@@ -14,21 +14,22 @@ Updated and launch-tested locally on 13 December 2026. This is an internal testi
 3. Open the APK with the phone's Files app. If prompted, allow **Install unknown apps** for that file manager and return to **Install**.
 4. Open **SathChalo**. Sign in privately with your prepared synthetic account. Internet is required for Supabase and map services.
 
-Expo Go, Metro and a connection to this PC are unnecessary. This package contains ARM64 native libraries only; its manifest minimum is Android 7/API 24. Physical-phone compatibility and media quality remain untested. If Android reports an incompatible app or a signature conflict, report the message; do not uninstall an existing app and lose its local data to work around it.
+Expo Go, Metro and a connection to this PC are unnecessary. This package contains ARM64 native libraries only; its manifest minimum is Android 7/API 24. Owner-confirmed Redmi installation is separate from physical media acceptance. If Android reports an incompatible app or a signature conflict, report the message; do not uninstall an existing app and lose its local data to work around it.
 
 ## Artifact and verification
 
 | Property | Verified result |
 | --- | --- |
 | Package / app version | `pk.edu.sathchalo.app` / `0.1.0` |
-| Size | 33,618,861 bytes (about 34 MB) |
-| SHA256 | `6B5F498012C79B35FBD7A75B36B5395C81737A2302C6B3458E04041636DAFB41` |
-| Bundled app code | 5,271,264 bytes; source bf3cf39 includes feedback, staff workspaces, filters and the call/push client |
+| Size | 33,620,065 bytes (about 34 MB) |
+| SHA256 | `C7BE911A16277FADA60C7E2CE1684AB7AF4065FC9C799C48A6D02DAA0854378B` |
+| Bundled app code | 5,272,468 bytes; source c092a29 includes feedback, staff workspaces, filters, call/push and transient call-availability recovery |
 | Build / signing | Release variant, non-debuggable, generated test certificate |
 | Permissions | Camera/microphone; no fine/coarse location or storage-read |
 | Known server-key check | Configured LiveKit API key/secret and FCM private key absent from bundled code |
 | Installation | Existing certificate matched; `adb install -r` preserved app data |
 | Standalone launch | Signed-in Home, Requests and Account visible with Metro 8084 off |
+| Physical installation | Owner confirms APK installed and driver Home open on Redmi Note 13; no ADB pairing required |
 
 Signature and `zipalign -c -P 16 4` checks pass. This alignment check does not replace a physical 16 KB-page device test. The known-key scan is not an exhaustive proof that all possible secrets are absent. Public Supabase configuration and the restricted MapTiler client key are expected in the mobile bundle.
 
@@ -40,7 +41,7 @@ and a generic tap opening the authenticated notification screen passed on this
 APK. Opt-out/denial and physical delivery checks remain. Feedback/staff/filters
 are included; operational and release checks remain. See [CURRENT_REPORT.md](CURRENT_REPORT.md).
 
-The final incremental build took 3m9s (933 tasks, 25 executed). Signature,
+The final incremental build took 4m2s (933 tasks, 25 executed). Signature,
 16KB alignment, three known server-credential checks and install-over-existing
 pass; the previous preview is retained in ignored cache. An emulator cold boot
 recovered missing Android activity/input services without wiping userdata.
