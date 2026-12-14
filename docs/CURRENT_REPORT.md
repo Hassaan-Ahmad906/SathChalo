@@ -12,7 +12,7 @@ T01–T27 to actual evidence and remaining live/physical checks.
 | Matching/maps | Eligible deterministic ranking, actual rating aggregates, explanations, fuel calculator and Free native maps/list fallback | Final native feedback integration; no road routing/live GPS claim |
 | Chat/inbox | Private messages, unread/reconnect/block/history; actual native/web exchange | Physical delivery/latency measurements |
 | Push | Bounded dispatcher, native opt-in/lifecycle; actual FCM send, background OS receipt, generic content and authenticated inbox-only tap | Denial, native opt-out UI/rotation/logout and physical checks; backend registration was revoked by opt-out |
-| Calls | Actual Redmi/browser video reception in both directions; PC audio receipt and owner-confirmed audible PC test tone on Redmi; both provider identities connected, end/cleanup demonstrated | Remaining physical routing/permission/weak-network/revocation/cap measurements; no HD/p95 claim |
+| Calls | Phone/browser reception; native/browser automatic 270-second cutoff; actual authenticated live block revokes both clients/provider room and is explicitly restored without resurrecting media | Remaining physical controls/permission/weak-network measurements and broader staff revocation; no HD/p95 claim |
 | Feedback/staff | Ratings/reports, scoped moderation/appeals, suppressed campus summaries and staff/audit workspaces deployed | Live signed staff and final native integration |
 | Operations | Synthetic PostgreSQL export/restore; private 30-day evidence worker, holds, bounded proofs/leases and pause guard deployed | Deletion disabled; approved operational policy, quota/history and provider/binary recovery acceptance |
 

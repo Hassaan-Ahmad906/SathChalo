@@ -38,7 +38,7 @@ matches 982 contracts and all 28 migration versions are recorded.
 | T24 Call lifecycle/controls | Real phone/browser voice/video reception, owner-confirmed phone tone/video, PC mute/unmute/end, actual missed/terminal records; native emulator/browser automatic cutoff at 270 seconds after acceptance, backend reason limit and provider cleanup | Remaining physical controls and repeated measurements |
 | T25 Media/network targets | Received phone video 360 x 640, playable audio, zero packet loss in the recorded short sample; 720p synthetic local source | Repeated setup p95/received-HD and real weak-network quality/fallback measurements; no target pass claimed |
 | T26 Permissions/background | Eight native permission-adapter cases; browser media states, actual safe missed/setup expiry and session-owned background tests | Actual permission-denial/fallback and phone routing regression |
-| T27 Live communication revocation | SQL block/suspension/eligibility triggers, independent transaction races, scheduled provider removal/refresh-token coverage tests | Live block/suspension during a connected room |
+| T27 Live communication revocation | SQL block/suspension triggers/races; actual authenticated block during an accepted two-party provider room retires the call with eligibility reason, native/browser revocation UI and provider cleanup; explicit unblock does not restore the call | Physical in-call interaction and broader staff-suspension regression; live block used a programmatic event on the existing chat control under the modal |
 
 The read-only hosted schema audit verifies deployment agreement, not every
 end-user journey. The concurrency/recovery runs use synthetic local PostgreSQL

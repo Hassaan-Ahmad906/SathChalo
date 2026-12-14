@@ -905,3 +905,21 @@ combined native/client/backend cutoff with the documented thirty-second cleanup
 margin, not proof that only the worker acted. Final read-only check confirms no
 active calls and all twelve retained synthetic fixture rooms absent. No clock
 or stored deadline was moved. The phone itself was not used for this cap trial.
+
+## CALL-07 connected-room blocking - 14 December 2026
+
+Actual native emulator/Student2 browser room was accepted and both provider
+identities connected with one issued ticket each. Existing authenticated chat
+block returned HTTP 200. Backend status becomes revoked, reason eligibility,
+twelve seconds after acceptance with no call-end operation. Both browser and
+native show revocation; explicit unblock restores messaging while the prior
+call remains revoked. No verification, role, ride or booking was changed.
+
+This was a programmatic DOM event on the existing chat block/confirmation
+controls underneath the call modal. It tests genuine user authentication,
+SQL revocation, client refresh and provider cleanup; it does not prove that a
+physical user can reach that background control during a call. The initial
+native connected snapshot was not affirmative, so it is not counted as a
+second UI-connected observation. Provider connected_at/two tickets and browser
+Connected establish the accepted room; later native revocation is observed.
+Final scoped cleanup/permission-state preparation is recorded with final checks.

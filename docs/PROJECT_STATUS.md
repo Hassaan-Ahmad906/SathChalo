@@ -95,6 +95,13 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+CALL-07 (14 December): genuine authenticated block during an accepted native/
+browser room returns 200 and retires it as revoked/eligibility with two issued
+tickets, both provider identities previously connected, no end action. Native
+and browser revocation observed; explicit unblock restores messaging without
+resurrecting media. Programmatic existing chat control under modal, not a
+physical in-call control demonstration. Native permission tests follow.
+
 APK-04 / CAP-01 (14 December): c197b98 preview rebuilt/verified in 1m37s,
 33,620,057 bytes, SHA256
 5FAB03FAD6E3A8ED02200B4B47BCE3D04CE7E8B182C1E73D5AC8EF75689391FE.
