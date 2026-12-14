@@ -2,7 +2,8 @@
 
 Use synthetic accounts and evidence only. The current APK is an internal
 preview; see ANDROID_PREVIEW.md for the exact checksum. Installation and driver
-Home on Redmi Note 13 are owner-confirmed. Final media acceptance remains open.
+Home on Redmi Note 13 are owner-confirmed. Actual received phone-to-browser
+video/audio now pass; remaining media acceptance is detailed below.
 
 ## Prepare
 
@@ -31,7 +32,7 @@ Home on Redmi Note 13 are owner-confirmed. Final media acceptance remains open.
 | Booking | Request a public pickup. The driver accepts once; confirmed capacity changes atomically. Cancellation restores a confirmed seat once. |
 | Communication | Open the booking conversation; exchange a synthetic message and show unread/reconnect behavior. Closed trips retain read-only history and reporting. |
 | Phone alerts | Explicitly enable Android alerts. A genuine booking/message event produces generic notification content; tapping opens the authenticated inbox. Actual emulator receipt/tap passed; physical delivery remains to be checked. |
-| Foreground call | Both participants are eligible and safely parked. Invite, accept and grant permissions privately. Verify actual remote media and controls before calling it successful; video reception is still an open acceptance item. |
+| Foreground call | Both participants are eligible and safely parked. Invite, accept and grant permissions privately. Actual phone-to-PC decoded video/audio, browser mute/unmute and end/provider cleanup pass; verify the remaining physical controls and network cases separately. |
 | Trip completion | Start and complete through explicit confirmations. Eligible participants can leave one 1–5 rating and an optional comment. Reports remain available for closed or blocked bookings. |
 | Staff workflows | Show campus-scoped reports/appeals and counts. Coordinator groups below five students are suppressed. Existing system administrators alone assign separate campus staff with a reason and expiry. |
 
@@ -43,7 +44,7 @@ reporting p95; record negotiated received resolution/frame counts before an HD
 claim. A Connected label or published video track does not prove reception.
 
 Remaining checks include physical camera/mic denial and return from permission
-UI, remote decoded video, audio routing, camera/mute controls, weak-network
+UI, phone-side reception, audio routing, camera/mute controls, weak-network
 fallback, background teardown, live block/revocation and the five-minute cap.
 Use synthetic media or point the phone at a blank test page; do not record
 personal surroundings. Keep unexpected notification contents private.

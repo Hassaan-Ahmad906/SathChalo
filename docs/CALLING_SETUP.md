@@ -1,6 +1,12 @@
 # Foreground calling setup and acceptance
 
-Updated 7 December 2026. The native SDK, signaling and trusted admission/cleanup backend are installed in development. Incoming/outgoing media screens and real paired-call acceptance remain unfinished. Calling is disabled until that integration is tested.
+Updated 14 December 2026. Signaling, trusted admission/cleanup and foreground
+screens are implemented. Actual Redmi/browser voice connection and decoded
+video reception now pass. Phone-side video is owner-confirmed; initial phone
+audio was inaudible and its later known-tone sample was missed. Remaining
+audio/permission/routing/network/revocation/cap acceptance is open. Calling is
+for controlled development QA only, not generally released. Dated notes below
+preserve earlier evidence; CURRENT_REPORT.md is the current snapshot.
 
 8 December update: incoming/outgoing/active client screens and guarded media lifecycle are implemented; backend 221/221, unit 67/67 and final browser 27/27 pass. Actual paired voice connection did not pass and video was not reached. Initiation was disabled again at session closeout; do not enable it for general use. Diagnose the live failure first. The guarded enable-development-calls.sql requires fresh real worker/scheduler health and records an operator audit; disable-development-calls.sql retires signaling while leaving cleanup scheduled. These are development operator tools, not app-role permissions or release approval.
 
@@ -38,3 +44,10 @@ Remaining acceptance: approved centered caller UI; camera/microphone denial, mut
 Initial Android permissions (11 December): a system permission dialog may temporarily move AppState out of active. Pending initial setup with no Room pauses refresh and waits for foreground before admission/capture. The wait is abortable and bounded to two seconds after a grant. Denial/timeout does not start capture. Existing media still stops immediately on background/account exit. Eight adapter tests pass; actual paired acceptance remains open and calling remains disabled.
 
 Live evidence, 11 December: synthetic emulator/browser voice reached Connected with remote audio and mute/unmute/end; provider observed both video peers publishing audio/video. Receiving video/HD/latency remain unverified. A later completed ride/expired pending booking correctly removed access; no history was reset. Its four rooms are absent and the gate disabled. See TEST_REPORT for helper failures and explicit same-reference reconciliation. Use a fresh synthetic fixture for remaining media checks; do not enable generally on publication evidence alone.
+
+14 December admission update: only room creation has a four-second provider
+timeout. Worker health/participant reads and cleanup retain 1.5 seconds per
+request; no failover, token lifetime, final authorization or cap changed.
+Four offline adapter cases include delayed room creation and unchanged short
+cleanup timeout; thirteen HTTP boundary cases and Deno check/lint pass. The
+existing APK uses the deployed server correction without reinstalling.

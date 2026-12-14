@@ -778,3 +778,60 @@ backup exclusions, with no assigned credential; no path-wide exclusion or
 history rewrite. Final npm audit reports six moderate SVG/toolchain entries,
 zero high/critical. Do not force incompatible upgrades; only trusted bundled
 SVGs are accepted, and dependency remediation remains documented.
+
+## CALL-06 physical-phone receiving - 14 December 2026
+
+Owner published a fresh future synthetic zero-PKR one-seat ride on Redmi Note
+13. Student2 requested it through the authenticated PC UI; private conversation
+loaded. The previous past-departure fixture/history was retained unchanged.
+The stalled localhost process was replaced only after ownership verification;
+stable CI review returns HTTP 200 without the unknown-module error. Stopped
+only the test AVD to free memory, retaining its data. Owner privately restored
+Student2 after reload; no authentication storage/token was extracted.
+
+First phone invitation was cancelled without acceptance. The next was accepted
+but only the driver received admission; the unattended worker ended it after
+22 seconds, with no both-connected result. A later controlled attempt observed
+request HTTP 200, one admission 503 followed by 200, and actual connection.
+These unsuccessful attempts remain recorded; no authorization/cap was relaxed.
+
+Successful phone/browser video sample: remote inbound video 46 decoded frames,
+96,931 received bytes, 360 x 640 and zero lost packets. The DOM remote element
+had 44 presented frames/readyState 4. Remote audio was playable (14,028 bytes,
+zero lost packets). Browser fake-camera local capture was 1280 x 720; outbound
+layers included 640 x 360 and 320 x 180. No host microphone or media recording.
+PC mute/unmute passed. Protected caller end succeeded; authoritative status is
+ended, two issued tickets, both provider participants connected, 17 seconds
+from acceptance to end. Scoped read-only cleanup confirms no active calls and
+all three retained fixture rooms absent. Owner phone reception confirmation
+and remaining controls/permission/weak-network/revocation/cap checks are separate.
+No received-HD, repeated setup latency, p95 or second-Android-phone claim.
+
+The final all-ref Git scan now covers 77 commits / about 2.98 MB with zero
+findings; the completed QA documentation checkpoint is dc5425e, pushed and
+remote-verified on develop. Main remains 254408e and PR 1 remains draft.
+
+Phone owner subsequently confirms receiving the PC video but not hearing its
+initial audio. Do not mark bidirectional audio passed. A known 440 Hz synthetic
+source with nonzero RMS (about 0.056) is now used to distinguish input silence
+from phone routing. No host microphone or personal recording is involved.
+
+The physical voice cap attempt connected for 114 seconds, then the callee's
+protected end was recorded 121 seconds after acceptance with two issued tickets.
+It ended before the automatic cutoff, so that acceptance is unverified. Other
+missed/partially admitted attempts remain in history; no fresh writes bypassed
+eligibility or rewrote old fixtures.
+
+Admission timing correction: read-only local provider samples at a 1.5-second
+timeout completed in 1,421 / 1,042 / 1,341 ms with one timeout at 1,503 ms.
+Four four-second samples completed in 611 / 641 / 651 / 704 ms. These local
+measurements do not identify the cause of every earlier Edge 503.
+
+A new 1.9-second synthetic provider regression fails against the old adapter
+and passes after assigning only room creation a four-second timeout. The same
+test verifies cleanup still fails at its original short 1.5-second bound.
+All four offline adapter tests, thirteen HTTP cases, both endpoint Deno checks
+and focused Deno lint pass. Corrected two existing require-await style issues;
+token-signing behavior is unchanged. Deployed only the development call-session
+endpoint after final checks. No mobile rebuild, schema/role/secret/billing
+change, failover, automatic admission retry or token/call-limit extension.

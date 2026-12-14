@@ -7,11 +7,15 @@ export function createCallMedia() {
   const key = Deno.env.get('LIVEKIT_API_KEY')!;
   const secret = Deno.env.get('LIVEKIT_API_SECRET')!;
   const service = new RoomServiceClient('https://' + url.hostname, key, secret, { requestTimeout: 1.5, failover: false });
+  // Room creation may pay the provider's cold connection cost. Give this one
+  // admission request bounded headroom inside the existing 20-second ticket;
+  // do not extend the cleanup worker's per-request budget or retry admission.
+  const admission = new RoomServiceClient('https://' + url.hostname, key, secret, { requestTimeout: 4, failover: false });
   return {
     publicUrl: 'wss://' + url.hostname,
     ping: async () => { await service.listRooms(['sc-health']); },
     createRoom: async (room: string) => {
-      const result = await service.createRoom({ name: room, maxParticipants: 2, emptyTimeout: 20, departureTimeout: 15, agents: [] });
+      const result = await admission.createRoom({ name: room, maxParticipants: 2, emptyTimeout: 20, departureTimeout: 15, agents: [] });
       if (result.name !== room || result.maxParticipants !== 2) throw new Error('Invalid room configuration');
     },
     sign: async (room: string, identity: string, kind: string, ttl: number) => {
@@ -24,7 +28,7 @@ export function createCallMedia() {
         canPublishSources: kind === 'video' ? [TrackSource.MICROPHONE, TrackSource.CAMERA] : [TrackSource.MICROPHONE],
         canUpdateOwnMetadata: false,
       });
-      return token.toJwt();
+      return await token.toJwt();
     },
     participants: async (room: string) => {
       try {

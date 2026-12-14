@@ -11,7 +11,7 @@ not a release-ready application.
 | Matching/maps | Eligible deterministic ranking, actual rating aggregates, explanations, fuel calculator and Free native maps/list fallback | Final native feedback integration; no road routing/live GPS claim |
 | Chat/inbox | Private messages, unread/reconnect/block/history; actual native/web exchange | Physical delivery/latency measurements |
 | Push | Bounded dispatcher, native opt-in/lifecycle; actual FCM send, background OS receipt, generic content and authenticated inbox-only tap | Denial, native opt-out UI/rotation/logout and physical checks; backend registration was revoked by opt-out |
-| Calls | Authorized signaling/admission/cleanup, centered UI; actual voice connection/controls; video connection and playable remote audio | Decoded remote video, physical quality, routing/permission/weak-network/revocation/cap measurements; no HD/p95 claim |
+| Calls | Authorized signaling/admission/cleanup, centered UI; actual phone/browser voice and received video; remote audio on PC, end/provider cleanup | Owner sees video on phone but did not hear initial PC audio; known-tone phone reception, routing/permission/weak-network/revocation/cap measurements remain; no HD/p95 claim |
 | Feedback/staff | Ratings/reports, scoped moderation/appeals, suppressed campus summaries and staff/audit workspaces deployed | Live signed staff and final native integration |
 | Operations | Synthetic PostgreSQL export/restore; private 30-day evidence worker, holds, bounded proofs/leases and pause guard deployed | Deletion disabled; approved operational policy, quota/history and provider/binary recovery acceptance |
 
@@ -49,7 +49,25 @@ Later automated retries did not produce new video acceptance. A physical USB
 phone initially exposed only file transfer, and wireless pairing was unavailable.
 The owner has now installed the verified APK over a temporary APK-only Wi-Fi
 link and confirms signed-in driver Home on the Redmi Note 13. Physical media
-acceptance remains pending. The suspected busy guard
+acceptance is now partially demonstrated: the browser decoded 46 video frames
+received from Redmi at 360 x 640, with remote audio playable and zero packet
+loss in that short sample. Browser mute/unmute and caller end passed; both
+provider identities connected, two tickets were issued, and the accepted-to-end
+interval was 17 seconds. No active call or scoped room remained afterward.
+This is one phone/browser trial, not two-Android-device, HD or p95 evidence.
+The owner confirms phone-side video, but reports no PC audio in that initial
+sample. A later voice call connected for about two minutes; its known-tone
+listening sample was missed and the callee ended it before the automatic cap.
+Do not mark phone audio or the live cap passed from these results.
+
+Provider-admission robustness: four-second room-creation timeout now deployed
+to development, retaining the 1.5-second cleanup budget, twenty-second tickets
+and all reauthorization/call limits. A 1.9-second offline response failed before
+and passes after the change; four adapter and thirteen HTTP cases plus Deno
+check/lint pass. A read-only local provider sample timed out once in four at
+1.5 seconds; four four-second requests succeeded. This is a timing lead, not a
+claim that every earlier 503 had the same cause. Current APK is unchanged.
+The suspected busy guard
 was not reproduced: its new background/exact-retry regression passes on the
 existing implementation. A separate first-availability-read failure was then
 reproduced and fixed, with a failing-before/passing-after test. Only availability
@@ -64,8 +82,8 @@ Final dependency audit: six moderate SVG dependency/tooling entries, zero high
 or critical; no forced incompatible upgrade. Only trusted bundled SVG artwork
 is used. The full-history credential scan's recovery-prose finding was reviewed
 against the actual historical lines and excluded by its exact fingerprint;
-no path-wide exclusion or credential was added. Final scan result follows in
-TEST_REPORT.md.
+no path-wide exclusion or credential was added. The all-ref scan covers 77
+commits with zero findings; see TEST_REPORT.md.
 
 Next: device/media and notification acceptance, final
 security/regression and demo handoff. Preserve the owner's unrelated

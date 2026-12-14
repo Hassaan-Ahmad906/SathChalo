@@ -35,8 +35,11 @@ Signature and `zipalign -c -P 16 4` checks pass. This alignment check does not r
 
 The first uncompressed-library APK built successfully but failed to open on the x86 emulator's ARM translation: SoLoader searched the wrong direct-APK ABI. Preview builds now use compressed/extracted native libraries. The corrected package passes standalone launch and its Home screenshot was inspected. The original failed artifact was replaced; use the checksum above.
 
-Calling is enabled only during controlled synthetic QA; receiving-video and
-physical-media acceptance remain incomplete. Actual FCM delivery/OS receipt
+Calling is enabled only during controlled synthetic QA. Actual Redmi-to-PC
+video reception passes: 46 decoded frames at 360 x 640, playable remote audio,
+browser mute/unmute, protected end and provider cleanup. This is a short
+adaptive phone/browser sample, not an HD or full physical acceptance claim.
+Actual FCM delivery/OS receipt
 and a generic tap opening the authenticated notification screen passed on this
 APK. Opt-out/denial and physical delivery checks remain. Feedback/staff/filters
 are included; operational and release checks remain. See [CURRENT_REPORT.md](CURRENT_REPORT.md).

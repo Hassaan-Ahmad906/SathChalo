@@ -5,13 +5,14 @@ feedback, scoped staff workspaces and hard search filters. Actual Android FCM
 send, background receipt and authenticated inbox-only tap pass. Synthetic
 database export/restore passes. Private 30-day evidence retention is deployed
 with deletion disabled. Operational and final device/media checks remain. This is not a
-release-ready build. See [current report](docs/CURRENT_REPORT.md),
+release-ready build. Actual Redmi-to-browser received video/audio now pass;
+remaining physical/control acceptance is recorded separately. See [current report](docs/CURRENT_REPORT.md),
 [push setup](docs/PUSH_SETUP.md) and [preview APK guide](docs/ANDROID_PREVIEW.md)
 for current evidence.
 
 Verified carpooling for university students across Pakistan. The PUCIT team is building student/driver review, shared rides, private booking-linked messaging and foreground voice/video calling.
 
-The UI was approved on **30 November 2026**. The public repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo). The signed-in portal, private student and separate driver/vehicle verification, campus-scoped staff review, atomic ride bookings, maps/matching, chat, alerts, feedback and minimum staff workspaces are implemented. Actual voice connection and emulator push receipt/tap are demonstrated; physical video acceptance remains open. Authentication never grants protected privileges. See [scope amendments](docs/SCOPE_UPDATES.md) and [credential review](docs/SECURITY_REVIEW.md).
+The UI was approved on **30 November 2026**. The public repository is [Hassaan-Ahmad906/SathChalo](https://github.com/Hassaan-Ahmad906/SathChalo). The signed-in portal, private student and separate driver/vehicle verification, campus-scoped staff review, atomic ride bookings, maps/matching, chat, alerts, feedback and minimum staff workspaces are implemented. Physical phone/browser voice connection and video reception now pass; phone audio, remaining controls and release acceptance remain open. Authentication never grants protected privileges. See [scope amendments](docs/SCOPE_UPDATES.md) and [credential review](docs/SECURITY_REVIEW.md).
 
 - [Approved Figma design](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=22-106)
 - [Current status and approval record](docs/PROJECT_STATUS.md)
@@ -81,7 +82,7 @@ Never put secrets or actual student documents in Git, chat, screenshots or logs.
 
 Latest complete runs: 294 backend tests, 98 client tests, 38 actual PostgreSQL concurrency cases and 10 calling UI scenarios pass. Deployed schema matches 982 contracts, all 28 migration versions are recorded, and synthetic export/restore preserves 49 tables plus authorization and booking invariants. TypeScript/lint pass. See [test evidence](docs/TEST_REPORT.md) for actual outcomes and limits.
 
-The current standalone ARM64 APK includes c092a29 and the call-availability recovery fix. Signature, alignment, known server-key checks and data-preserving emulator install pass. The owner confirms installation and driver Home on a Redmi Note 13. See [APK guide](docs/ANDROID_PREVIEW.md) for the checksum and [assessment walkthrough](docs/DEMO.md) for the demonstration steps.
+The current standalone ARM64 APK includes c092a29 and the call-availability recovery fix. Signature, alignment, known server-key checks and data-preserving emulator install pass. The owner confirms installation and driver Home on a Redmi Note 13. Actual phone-to-PC video decoding (360 x 640), remote audio, PC mute/unmute, end and provider cleanup pass. See [APK guide](docs/ANDROID_PREVIEW.md) for the checksum and [assessment walkthrough](docs/DEMO.md) for the demonstration steps.
 
 Google OAuth is unconfigured; the staff-provisioned sign-in fallback works. Required final checks include received physical video, controls/permissions/weak-network/revocation/cap measurements, live new staff workflows and provider quota review. Six moderate SVG dependency/tooling advisories remain; no high/critical entries were reported. Evidence deletion remains disabled pending operating-policy approval. Keep the PR draft and main stable until acceptance and owner release approval.
 

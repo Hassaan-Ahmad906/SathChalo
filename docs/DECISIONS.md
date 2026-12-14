@@ -360,3 +360,12 @@ transient error without reopening a conversation. Retry in five seconds after
 failure, refresh successful state each minute and cancel on background. This
 is read-only discovery; call writes/consent/server gates remain unchanged. The
 new failing-before test and complete ten-case browser run prove recovery.
+
+CALL-06 (14 December): allow four seconds for the single provider room-creation
+request, independently of the existing 1.5-second worker/cleanup budget.
+Observed partial admissions and a read-only timeout sample motivated this;
+a 1.9-second synthetic response reproduces the old failure and passes with
+bounded headroom. Keep failover off, no automatic admission retry, twenty-second
+tickets/final authorization, unattended cleanup and five-minute cap unchanged.
+This server-only correction needs no APK rebuild. Four offline adapter and
+thirteen HTTP tests, both endpoint type checks and focused Deno lint pass.

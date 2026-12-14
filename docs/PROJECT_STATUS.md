@@ -92,6 +92,21 @@ once a minute; background cancels reads/timers. No automatic invitation or
 capture retry, and server gates are unchanged. The new test failed before the
 fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
+## Latest physical-call checkpoint
+
+CALL-06 (14 December): actual Redmi-to-PC video/audio reception passes with
+46 decoded remote video frames at 360 x 640, PC mute/unmute and protected end;
+both provider identities connected and scoped rooms were subsequently absent.
+Owner confirms phone-side video, but initial PC audio was not heard; later
+known-tone sample was missed. Physical voice connected for 114 seconds before
+the callee ended it (121 seconds from acceptance). Automatic cap is unverified.
+Deployed server-only room-admission timeout correction: four seconds for room
+creation, cleanup still 1.5 seconds. Delayed-response test fails before/passes
+after; adapter 4/4, HTTP 13/13, both endpoint Deno checks/lint pass. Current APK
+is unchanged. Remaining actual device/audio/network/revocation/staff acceptance
+stays open; do not mark release-ready. Stable localhost restarted after checking
+ownership and returns 200; test AVD stopped without wiping data to free memory.
+
 ## UI approval record
 
 - User approval: `sure design is approved startdvelopemnt`
