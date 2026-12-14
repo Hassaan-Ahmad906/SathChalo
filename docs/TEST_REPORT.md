@@ -1,5 +1,29 @@
 # Test report
 
+## AUTH-08 server - 15 December 2026
+
+University Google policy: ten focused SQL cases and full backend304/304 pass
+(38.8 seconds). Two actual independent PostgreSQL races pass: concurrent final
+pilot-slot reservation and identical retry. Initial helper failed before its
+assertion because parsed was declared later; moved the existing parser before
+the first test, rerun passes and test-owned container is disposed.
+
+Applied migration20261215000100 to development with Google gate disabled.
+Thirteen hosted metadata flags pass. Initial read-only check intentionally
+could not execute the private validator; no grant was broadened. Replaced that
+probe with metadata-only checks and independently compared all999 local/remote
+schema contracts with zero differences. Official bookkeeping records29/29
+already-applied migrations, without DDL replay. Live provider check: password
+enabled, Google still disabled. Owner configures the new free Auth hooks and
+exact callbacks. No real university Google account/session created yet.
+
+Client draft:118/118 unit, TypeScript/lint and8/8 configured auth browser pass.
+The first browser run reached Home and passed actual PKCE exchange but used an
+obsolete student-verification button label; corrected to Apply for student
+access, all8 pass in1.0m. Native browser module58.1.0 is pinned; Expo install
+could not edit dynamic config, so its plugin was added explicitly. Client
+integration/native beta verification follows as a separate logical task.
+
 Last updated: 15 December 2026 (Asia/Karachi). Dated entries below retain historical evidence.
 
 ## FCM-02B dispatch evidence — 13 December

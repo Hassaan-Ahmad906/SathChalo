@@ -411,3 +411,16 @@ for an explicit data-saving choice. Existing in-place audio subscription/camera
 shutdown is reused; consent, disabled reconnecting state and all authorization/
 timeouts remain unchanged. An actual component-render regression fails before
 and passes after, including absence on ringing/voice/already-audio calls.
+
+AUTH-08 (15 December): owner authorizes all valid .edu.pk Google email domains,
+not a client-only check or a fixed PUCIT list. Use free PostgreSQL Before User
+Created and Custom Access Token hooks. Validate trusted Auth provider/identity
+data and verified email, including existing linked OAuth accounts, refresh and
+MFA. Never infer app approval from Google metadata; password/TOTP provisioning
+is preserved. Public password signup is denied when signup is opened for
+Google; authorized Admin createUser is separate. Gate Google off until both
+hooks/provider/redirects are configured. New-user capacity uses ten-minute
+reservations under an advisory lock because upstream Auth invokes before-create
+outside its user insertion transaction. Pending attempts consume pilot capacity;
+expired/committed reservations are reclaimed. No managed Auth trigger/table
+modification, paid hook, secret in app or new institutional endorsement.

@@ -2,6 +2,22 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+AUTH-08 server: owner requests Google .edu.pk-only sign-in and a checked beta.
+Additive migration 20261215000100 is installed in development, Google gate OFF.
+Before-create and access-token hooks reject personal/deceptive domains,
+unverified/mismatched linked identities and OAuth refresh bypass; preserve
+password/TOTP accounts and app verification gates. Expiring serialized signup
+reservations account for Auth invoking the hook outside its insertion
+transaction. Ten new SQL cases, full backend304/304, two new real PostgreSQL
+races, thirteen hosted metadata checks, schema999/999 and history29/29 pass.
+Initial race helper declaration order corrected; later rerun passes. Initial
+hosted helper invocation was denied by the read-only role; metadata-only checks
+and complete schema agreement validate deployment without broadening grants.
+Owner has configured Google Cloud; provider still disabled per live public
+check. Activate the two newly created Auth hooks and exact app redirects before
+enabling the Google application gate. Client PKCE integration and beta build
+are in progress; no live Google success or beta publication claimed yet.
+
 Final handoff: source d4e0368 is pushed/origin-verified. Current ARM64 phone
 APK is 33,622,361 bytes, SHA256
 4C51E8C95969CCBC19C48108E707B91FA09984C0DED578FE41B43C6D08B9D878.

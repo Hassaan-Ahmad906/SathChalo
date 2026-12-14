@@ -77,6 +77,7 @@ async function snapshot(){
 }
 function success(result){assert.equal(result.error,undefined);}
 function denied(result,code){assert.equal(result.error?.code,code);}
+const parsed=value=>JSON.parse(value.split('\n').find(line=>line.startsWith('{')));
 let passed=0;
 async function check(name,run){if(filter&&!name.includes(filter))return;await reset();await run();passed++;console.log(JSON.stringify({test:name,passed:true,independentConnections:true,blockingObserved:true}));}
 try{
@@ -93,6 +94,22 @@ try{
   }
   assert.ok(ready,'Disposable PostgreSQL did not become ready.');
   await sql(await schemaSQL());
+  async function googleReady(){
+    await sql("delete from sathchalo_private.google_signup_reservations;update sathchalo_private.google_auth_control set enabled=true;");
+    for(let n=950;n<972;n++)await sql("insert into auth.users(id,email) values('"+id(n)+"','pilot"+n+"@synthetic.edu.pk')");
+    assert.equal(Number(await sql('select count(*) from auth.users')),29);
+  }
+  const googleSignup=user=>"set local role supabase_auth_admin;select public.before_university_google_user_created('"+JSON.stringify({user:{id:user,email:'student@synthetic.edu.pk',app_metadata:{provider:'google'}}})+"'::jsonb)";
+  await check('google_concurrent_signup_reservations_cannot_exceed_pilot_capacity',async()=>{
+    await googleReady();const results=await overlap(()=>session('sc-race-a',null,googleSignup(id(980)),true),()=>session('sc-race-b',null,googleSignup(id(981))));
+    results.forEach(success);assert.deepEqual(parsed(results[0].value),{});assert.equal(parsed(results[1].value).error.http_code,403);
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.google_signup_reservations')),1);
+  });
+  await check('google_exact_signup_retry_reserves_one_pilot_slot',async()=>{
+    await googleReady();const body=googleSignup(id(980));const results=await overlap(()=>session('sc-race-a',null,body,true),()=>session('sc-race-b',null,body));
+    results.forEach(success);for(const result of results)assert.deepEqual(parsed(result.value),{});
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.google_signup_reservations')),1);
+  });
   await check('concurrent_final_seat_acceptance',async()=>{
     const a=await requested(t.alice,id(100)),b=await requested(t.bob,id(100));
     const results=await overlap(()=>session('sc-race-a',t.driver,change('accept',id(200),a),true),()=>session('sc-race-b',t.driver,change('accept',id(201),b)));
@@ -283,7 +300,6 @@ try{
     await sql("update sathchalo_private.push_control set enabled=true,worker_lease=null,worker_lease_until=null,worker_key_hash=sha256(convert_to('"+pushProof+"','UTF8')),worker_key_expires_at=clock_timestamp()+interval '30 seconds'");
     await session('sc-setup',t.driver,"select public.register_push_device('"+id(601)+"','synthetic_fcm_dispatch_token_0000000000000001')");
   }
-  const parsed=value=>JSON.parse(value.split('\n').find(line=>line.startsWith('{')));
   await check('push_single_use_dispatch_proof_serializes_concurrent_claims',async()=>{
     await pushReady();const body="set local role service_role;select public.claim_push_work('"+pushProof+"')";
     const results=await overlap(()=>session('sc-race-a',null,body,true),()=>session('sc-race-b',null,body));

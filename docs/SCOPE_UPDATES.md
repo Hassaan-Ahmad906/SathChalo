@@ -1,5 +1,16 @@
 # Approved scope updates
 
+## 15 December: university Google sign-in and beta
+
+The owner explicitly requests completing Google sign-in, restricted to ALL
+valid email domains ending in .edu.pk, then a checked installable beta.
+This replaces the earlier proposed explicit-domain list. It does not replace
+student/enrollment, driver/vehicle verification, campus isolation or staff MFA.
+Keep Google Cloud External audience in Testing for controlled beta accounts;
+no billing or store publication. A beta must disclose outstanding physical
+media/HD/performance and institutional operating acceptance. Existing
+provisioned-password accounts remain available. Preserve develop/main policy.
+
 Recorded 1 December 2026 (Asia/Karachi). These explicit user instructions amend V4 where they differ; the original source documents remain preserved.
 
 - **Universities:** SathChalo targets university students across Pakistan. PUCIT is the project team's institution and a sample context, not a hardcoded eligibility rule. University/campus identity must be represented as data, with separate authorized reviewers and isolation at the correct university/campus boundary. Selecting an institution never grants student or staff approval. Public national targeting is not a claim that every institution is already onboarded or officially endorses the service. The synthetic pilot remains capped at 30 accounts, 50 rides and 100 bookings.
