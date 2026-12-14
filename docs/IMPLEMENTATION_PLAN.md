@@ -177,3 +177,9 @@ private object binaries and policy approval remain separate recovery concerns.
 OPS-02: evidence retention deployed, disabled, zero due. Nine focused SQL/HTTP,
 two actual hold/claim races, Deno, ten hosted metadata and six public denials
 pass. Final combined regression and operational/device acceptance remain.
+
+OPS-03: migration history reconciled through the official CLI after 982 matching
+schema contracts; all 28 versions verified without replay. Pilot aggregate
+monitor and final 49-table synthetic recovery pass. Remaining work is device/
+media and live staff acceptance, final security check, APK/demo handoff and
+explicit operating/release approvals, rather than more feature expansion.

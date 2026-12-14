@@ -611,3 +611,13 @@ Later authoritative audit found the synthetic ride completed and its pending boo
 Resumed after the interruption; origin/develop is unchanged and the prior controlled media gate was explicitly disabled. Fixed a reviewed client issue: only the session that requested, accepted or explicitly joined a call owns its background/unmount end request. A passive second session stops its own media/listeners without ending another device's call. Ownership is cleared before cleanup, preventing duplicate ends from overlapping web visibility/AppState events. Terminal states and new calls clear it; uncertain-action reconciliation retains consent only for active states. Server authorization, expiry, room revocation and capture teardown remain unchanged.
 
 Validation: TypeScript/lint pass; eight calling browser cases pass (1.2m), including passive accepted-call background with no join/end and explicit join followed by failed admission/background producing exactly one end. No native dependency or backend migration changed. The shared APK still contains the earlier ff8a9f7 source; rebuild it after remaining native push integration. Decoded video/physical-device/cap/revocation acceptance remains open. Preserve the owner's SUPABASE_VERIFICATION_SETUP.md edit. Next: protected FCM outbox/worker and native registration, then feedback/minimum staff and final regression/APK. No release-ready claim.
+
+OPS-03 (14 December): 982/982 deployed metadata contracts match the ordered
+reference, including view definitions, column grants, RLS, validated constraints
+and ready indexes. After a fresh audit, official CLI bookkeeping recorded all
+28 already-applied versions. Read-only history confirms 28/28; no application
+DDL/data was reapplied. Aggregate pilot usage is below 50%/80% thresholds.
+Final synthetic PostgreSQL recovery passes 49/49 table fingerprints and retained
+authorization/seat invariants. See OPERATIONS.md; older unreconciled-history
+notes are superseded. Physical phone detected only as MTP; local APK transfer
+is provided while pairing remains unavailable.

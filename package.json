@@ -34,7 +34,10 @@
     "check:feedback": "node --env-file-if-exists=.env scripts/check-feedback.mjs",
     "check:staff": "node --env-file-if-exists=.env scripts/check-staff-workflows.mjs",
     "check:filters": "node --env-file-if-exists=.env scripts/check-ride-filters.mjs",
-    "check:retention": "node --env-file-if-exists=.env scripts/check-retention.mjs"
+    "check:retention": "node --env-file-if-exists=.env scripts/check-retention.mjs",
+    "check:schema": "node --env-file-if-exists=.env scripts/check-deployed-schema.mjs",
+    "check:history": "node --env-file-if-exists=.env scripts/reconcile-migrations.mjs",
+    "check:pilot": "node --env-file-if-exists=.env scripts/check-pilot-usage.mjs"
   },
   "dependencies": {
     "@config-plugins/react-native-webrtc": "15.0.2",

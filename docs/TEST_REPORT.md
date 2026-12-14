@@ -729,3 +729,26 @@ The read-only deployed schema audit matches 982/982 migration contracts, with
 zero changed/missing/extra entries and zero application rows read. PostgreSQL
 18's NOT NULL catalog representation is normalized through attnotnull column
 checks; three scheduler bodies remain covered by their dedicated checks.
+
+## OPS-03 schema history, budget and recovery - 14 December 2026
+
+Read-only schema comparison matches 982/982 contracts, zero missing/changed/
+extra entries and zero application rows read. Includes function definitions/
+grants, view definitions, column SELECT/write grants, constraint validation,
+index readiness, triggers/RLS/enums. Initial false differences came from
+PostgreSQL 18 NOT NULL catalog rows (already compared via attnotnull) and the
+setup-only warmup function; correcting the reference preserves checks rather
+than weakening hosted policy. Three scheduler bodies use dedicated checks.
+
+Fresh schema verification preceded official CLI migration repair: 28 applied
+versions recorded, zero application DDL reapplied/data changed. Independent
+check:history then confirms 28/28 matched, zero unrecorded. Pilot aggregates:
+3 accounts, 7 rides, 4 bookings, 281,091 evidence bytes, 17,757,875 database bytes;
+no 50%/80% threshold crossed. Provider egress/media/map billing dashboards are
+not measured by this query; no billing/permission/data change was made.
+
+Final synthetic pg_dump/restore passes with 49 identical table fingerprints,
+RLS, cross-campus/private identity denial, exact retry and restored seats.
+Only its network-isolated temporary container/data were removed. No hosted
+export, Auth/Vault or binary Storage backup is claimed. Operator-script syntax
+and actual live read-only runs pass.

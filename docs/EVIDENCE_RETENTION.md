@@ -7,8 +7,8 @@ No hosted file was deleted by implementation or public authorization tests.
 The additive migrations are `20261213000600_private_evidence_retention.sql`
 and `20261214000100_retention_delivery_guard.sql`. The second adds a final
 per-removal authorization check without rewriting the already-applied first
-migration. There are 28 applied development migrations; reconcile the existing
-CLI history before `db push`.
+migration. All 28 development migrations are recorded after a matching deployed
+schema audit. See OPERATIONS.md before future deployment; do not reapply them.
 
 The worker selects at most five final-reviewed student/driver requests per run.
 Both the final review timestamp and deletion deadline must be at least 30 days

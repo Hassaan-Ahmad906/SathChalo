@@ -1,0 +1,64 @@
+# Development operations and current handoff
+
+Updated 14 December 2026. Use the configured synthetic development project.
+Operator commands use the existing authenticated CLI; private values are never
+printed or requested in chat.
+
+## Schema and migration history
+
+`npm run check:schema` builds an isolated reference from the ordered migrations
+and compares 982 deployed metadata contracts: function definitions/authority,
+tables/views, column types/defaults/nullability/grants, constraints/index validity,
+triggers, RLS and enums. No application row or function body leaves the hosted
+database. Whitespace-normalized hashes are compared. Three scheduler function
+bodies use their dedicated worker checks; this audit is not a provider-config
+or data-integrity proof. PostgreSQL 18's extra NOT NULL catalog rows are covered
+by column attnotnull, avoiding a false difference against the hosted version.
+
+All 982 contracts matched. A fresh audit then preceded the official CLI's
+migration-history repair: **28 already-applied versions recorded**, no
+application DDL reapplied and no application data changed. `npm run check:history`
+now reports 28/28 matched. Earlier dated notes saying history is unreconciled
+are superseded by this result.
+
+For future changes, add an ordered migration and test it before applying only
+the new development change. Check source/status/history before deployment.
+The history helper is read-only by default. Its explicit `--repair` mode refuses
+unknown remote versions and requires a fresh matching schema audit; it is for
+verified manual historical applications, never a substitute for applying code.
+Do not reapply the current baseline merely to populate the history table.
+
+## Pilot budget inventory
+
+`npm run check:pilot` reads aggregate counts only. Snapshot: 3 accounts, 2 student
+profiles, 7 retained rides, 4 bookings, 14 evidence objects / 281,091 bytes and
+17,757,875 database bytes. No active calls or push devices were present at that
+snapshot. Nothing crossed the 50% review or 80% discretionary-pause thresholds.
+
+The targets are 30 accounts, 50 rides, 100 bookings, 120 MB evidence and a
+conservative 500 MB database budget. These are approved pilot controls, not a
+live billing report. Provider dashboards are still needed for egress, Realtime,
+Edge invocation, LiveKit participant-minutes/downstream and MapTiler requests.
+Keep the confirmed free plans/no billing; pause optional usage at 80% rather
+than purchasing an upgrade. Calls, push, upload and message guardrails remain
+server-enforced. The inventory command changes no billing, permissions or data.
+
+## Recovery and retention
+
+The final PostgreSQL 17.12 synthetic dump/restore passes with **49 identical
+tables**, retained RLS/tenant/private denial, exact retry and seat restoration.
+No hosted data was exported. This does not back up hosted Auth/Vault, encryption
+material or Storage binary files. See RECOVERY.md.
+
+Evidence retention is deployed/configured but **deletion is disabled**. Its dry
+run found zero due/held/completed requests. See EVIDENCE_RETENTION.md for holds,
+bounded proof/lease, final authorization and approval before a concrete purge.
+
+## Acceptance still required
+
+The verified standalone APK and deployed implementation are for assessment QA.
+Receiving video, physical-device controls/permissions/weak-network/revocation/
+cap measurements, repeated latency/resolution evidence, and live new staff
+workflows remain acceptance tasks. A generated test certificate is not a store
+release certificate. Keep the GitHub PR draft and main stable until critical
+checks and the owner's release approval are complete.

@@ -7,7 +7,7 @@ temporary filesystems, no host mounts/ports and no network. It does not load
 
 The drill installs all migrations into a new local database, creates synthetic
 users and a confirmed booking/message, exports with `pg_dump`, and restores
-into a second empty database. All 47 table-content fingerprints match. RLS,
+into a second empty database. The final schema's 49 table-content fingerprints match. RLS,
 cross-campus denial, private identity denial, exact acceptance retry and seat
 restoration after cancellation pass. The dump stays in process memory and the
 test-owned container/data are removed in `finally`.

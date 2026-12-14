@@ -26,8 +26,9 @@ scenarios, five SQL/two actual-client cases, five hosted metadata and anonymous
 denial pass. Hosted retention: ten metadata and six public denials pass.
 Dry run: zero due, held and completed requests; no hosted file was deleted.
 
-There are **28 applied additive development migrations**. Reconcile CLI history
-before db push; do not blindly reapply them. The FCM credential remains server-only.
+All **28 applied development migrations are now recorded** after a fresh
+982-contract deployed schema audit; no application DDL was reapplied. Read-only
+history verification matches 28/28. See OPERATIONS.md. The FCM credential remains server-only.
 Firebase Spark/no billing, MapTiler Free and LiveKit Build/free were confirmed.
 No paid upgrade or new real staff privilege assignment was made.
 

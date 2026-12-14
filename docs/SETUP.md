@@ -328,3 +328,9 @@ FCM-02A: npm run check:fcm-server performs a private local Android/server projec
 ## Stable localhost review after an unknown-module error
 
 Run npm.cmd run web:review -- -ClearCache from the root, then open http://localhost:8083. This Windows wrapper runs the existing local Expo CLI with CI=1, one worker and localhost host; review mode disables file watching, so restart it for source changes. It restores the calling environment when it exits. A watch-mode restart with --clear alone did not fix the reported SSR module 860/961 error; stable review mode passed fresh browser and Home/sign-in/notifications HTTP 200 checks. No dependency reinstall/update was needed. The ordinary npm run web -- --port 8083 command retains authoring/hot reload. Browser reload clears its memory-only login; sign in privately again. The standalone phone APK needs neither server.
+
+14 December operations: use npm run check:schema, check:history and check:pilot.
+All 28 current migrations are recorded after metadata verification; historical
+manual-application notes are superseded. Read OPERATIONS.md before applying
+future migrations. Current baseline must not be replayed. Final local synthetic
+recovery covers 49 identical tables; provider/binary recovery remains separate.
