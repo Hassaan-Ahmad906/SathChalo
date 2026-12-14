@@ -381,3 +381,13 @@ PKCE, bounded fetch and online restored-account validation. No dependency,
 credential, provider, role or server-policy change. All 100 client and four
 affected auth browser tests, TypeScript/lint pass. Use one Metro worker in UI
 test configurations to bound memory on this PC. Final APK must include this fix.
+
+CALL-08 (14 December): audio fallback uses selective audio subscriptions instead
+of continuing to receive the other participant's video. Subscribe audio for
+existing, new and reconnected participants; remove listeners on teardown.
+Switch a connected room in place after stopping the local camera, preserving
+the admission and room so provider departure cleanup does not end the call.
+Denied-camera fallback still needs an explicit action and microphone permission.
+The voice layout hides video/camera controls; a weak video connection exposes
+the same explicit fallback. No automatic capture or new server entitlement.
+This follows [LiveKit selective subscription](https://docs.livekit.io/transport/media/subscribe/).

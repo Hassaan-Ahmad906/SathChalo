@@ -35,7 +35,8 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
   const short = useWindowDimensions().height < 760;
   const ringing = call?.status === 'ringing', accepted = call?.status === 'accepted', terminal = !!call && !ringing && !accepted;
   const incoming = ringing && call.incoming, live = accepted && ['connected', 'reconnecting'].includes(media.phase);
-  const title = (incoming ? 'Incoming ' : '') + (kind === 'video' ? 'video call' : 'voice call');
+  const video = kind === 'video' && !media.audioOnlyMode;
+  const title = (incoming ? 'Incoming ' : '') + (video ? 'video call' : 'voice call');
   const status = !call ? busy ? 'Starting your call…' : 'Call unavailable'
     : ringing ? incoming ? 'Incoming call' : 'Ringing…'
       : terminal ? call.status === 'declined' ? 'Call declined' : call.status === 'missed' ? 'Call missed' : call.status === 'revoked' ? 'Call unavailable' : 'Call ended'
@@ -49,7 +50,7 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
       <StatusBar style="light" />
       <View style={styles.header}><AppText variant="heading" style={styles.text}>{title.charAt(0).toUpperCase() + title.slice(1)}</AppText></View>
       <ScrollView showsVerticalScrollIndicator={false} persistentScrollbar={false} bounces={false} contentContainerStyle={styles.body}>
-        {kind === 'video' && live && media.room ? <>
+        {video && live && media.room ? <>
           <AppText variant="title" style={styles.name}>{name}</AppText>
           <AppText style={styles.secondary}>{status}</AppText><CallVideo room={media.room} version={media.version} />
         </> : <>
@@ -64,7 +65,7 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
         {incoming && <View style={styles.info}><AppText variant="label" style={styles.infoText}>Answer only when safe</AppText>
           <AppText style={styles.infoText}>{kind === 'video' ? 'Camera and microphone start after acceptance.' : 'Microphone starts after you accept.'}</AppText></View>}
         {(notice || media.notice) && <AppText accessibilityRole="alert" style={styles.secondary}>{notice || media.notice}</AppText>}
-        {media.weak && <View style={styles.info}><AppText style={styles.infoText}>Connection is weak. Turn off the camera to use less data.</AppText></View>}
+        {media.weak && <View style={styles.info}><AppText style={styles.infoText}>{video ? 'Connection is weak. Continue with audio to use less data.' : 'Connection is weak. Audio may be interrupted.'}</AppText></View>}
         {(busy || (accepted && media.phase === 'connecting')) && <ActivityIndicator color={palette.tint} accessibilityLabel="Checking call" />}
       </ScrollView>
       <View style={styles.footer}>
@@ -77,10 +78,11 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
         </>}
         {accepted && live && <View style={styles.controls}>
           <Control icon={media.microphone ? Mic : MicOff} label={media.microphone ? 'Mute' : 'Unmute'} selected={!media.microphone} disabled={busy || media.phase !== 'connected'} onPress={media.toggleMicrophone} />
-          {kind === 'video' && <Control icon={media.camera ? Video : VideoOff} label="Camera" selected={!media.camera} disabled={busy || media.phase !== 'connected'} onPress={media.toggleCamera} />}
+          {video && <Control icon={media.camera ? Video : VideoOff} label="Camera" selected={!media.camera} disabled={busy || media.phase !== 'connected'} onPress={media.toggleCamera} />}
           {Platform.OS !== 'web' && <Control icon={Volume2} label="Speaker" selected={media.speaker} disabled={busy || media.phase !== 'connected'} onPress={media.toggleSpeaker} />}
           <Control icon={PhoneOff} label="End call" danger disabled={busy} onPress={end} />
         </View>}
+        {accepted && live && video && media.weak && <Action label="Continue with audio" secondary disabled={busy || media.phase !== 'connected'} onPress={media.audioOnly} />}
         {accepted && live && media.audioBlocked && <Action label="Play call audio" onPress={media.resumeAudio} />}
         {!incoming && !(accepted && live) && <Action label={terminal || (!call && !pending) ? 'Back to messages' : 'End call'} danger={!terminal && !!call} disabled={busy} onPress={end} />}
         {!incoming && (ringing || accepted) && <AppText style={styles.secondary}>Pull over before interacting. Calls are not recorded.</AppText>}

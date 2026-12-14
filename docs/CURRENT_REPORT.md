@@ -16,7 +16,13 @@ T01–T27 to actual evidence and remaining live/physical checks.
 | Feedback/staff | Ratings/reports, scoped moderation/appeals, suppressed campus summaries and staff/audit workspaces deployed | Live signed staff and final native integration |
 | Operations | Synthetic PostgreSQL export/restore; private 30-day evidence worker, holds, bounded proofs/leases and pause guard deployed | Deletion disabled; approved operational policy, quota/history and provider/binary recovery acceptance |
 
-Latest completed full regression: **294/294 backend**, **100/100 client**.
+Latest completed full regression: **294/294 backend**, **103/103 client**.
+CALL-08 corrects audio fallback to stop remote video and preserve a connected
+room in place. Three policy/hook regressions and all ten call browser cases
+pass, along with TypeScript/lint. Both Android emulator permission denials
+show safe Permission needed states; original OS grants/flags are restored.
+Driver seat acceptance and Student2 Seat confirmed pass. New APK fallback and
+combined trip/feedback checks follow; the artifact below precedes CALL-08.
 All **9/9 focused retention SQL/HTTP** cases
 and **38/38 combined actual PostgreSQL races** pass. TypeScript, lint and Deno
 checks pass. All **10/10 call UI** cases pass after fixing recovery from a

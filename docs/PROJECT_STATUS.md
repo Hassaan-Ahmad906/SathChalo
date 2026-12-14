@@ -95,6 +95,19 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+CALL-08 (14 December): Android emulator microphone and camera denial both show
+Permission needed without native capture. Microphone trial issued only the
+caller's ticket. The original camera-to-audio trial connected both provider
+identities but ended before connected UI was confirmed; not counted as a pass.
+Fixed a separate confirmed fallback gap: stop receiving remote video and switch
+an already-connected room to audio in place, avoiding a departure/rejoin.
+Three focused policy/hook regressions, TypeScript/lint and all ten call browser
+cases pass. Initial browser run was 8/10 with two conversation-loading timeouts;
+the complete rerun with the emulator closed passes 10/10 in 2.9 minutes.
+Native permissions/UI flags and prior stay-awake setting are restored. Driver
+accepted the genuine synthetic booking and Student2 sees Seat confirmed.
+Updated APK and combined native trip/feedback acceptance follow.
+
 CALL-07 (14 December): genuine authenticated block during an accepted native/
 browser room returns 200 and retires it as revoked/eligibility with two issued
 tickets, both provider identities previously connected, no end action. Native

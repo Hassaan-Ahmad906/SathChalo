@@ -3,6 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { ConnectionQuality, LogLevel, Room, RoomEvent, Track, VideoPresets, setLogLevel } from 'livekit-client';
 import { joinCall, type Call } from './callRepository';
 import { prepareMedia, selectSpeaker, startAudio, stopAudio } from './mediaPlatform';
+import { subscribeToCallAudio } from './audioSubscriptions';
 
 type Phase = 'idle' | 'connecting' | 'connected' | 'reconnecting' | 'permission' | 'error' | 'disconnected';
 export function useCallMedia(client: SupabaseClient, who: string, call: Call | null, consent: string | null) {
@@ -15,6 +16,9 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
   const live = call?.status === 'accepted' && consent === call.callId;
   const callKey = live ? call.callId : null, kind = call?.kind;
   const audioOnly = !!callKey && audioOnlyFor === callKey;
+  const audioOnlyRef = useRef(audioOnly);
+  useEffect(() => { audioOnlyRef.current = audioOnly; }, [audioOnly]);
+  const audioSubscriptions = useRef<{ room: Room; stop: () => void } | null>(null);
   // Latest DTO is used for one admission attempt, never stored persistently.
   const currentCall = useRef(call);
   useEffect(() => { currentCall.current = call; }, [call]);
@@ -23,11 +27,13 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
   useEffect(() => {
     if (!callKey || !kind) return;
     let stopped = false, activeRoom: Room | null = null; const abort = new AbortController();
+    const audioOnly = audioOnlyRef.current;
     const deadline = setTimeout(() => abort.abort(), 20000);
     const release = () => {
       stopped = true; abort.abort(); clearTimeout(deadline);
       setRoom(null);
       const previous = activeRoom;
+      if (audioSubscriptions.current?.room === previous) { audioSubscriptions.current.stop(); audioSubscriptions.current = null; }
       if (roomRef.current === previous) roomRef.current = null;
       previous?.localParticipant.trackPublications.forEach(p => p.track?.stop());
       if (previous) void previous.disconnect(true).catch(() => {});
@@ -51,6 +57,7 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
           publishDefaults: { videoEncoding: VideoPresets.h720.encoding, simulcast: true },
         });
         activeRoom = next; roomRef.current = next;
+        if (audioOnly) audioSubscriptions.current = { room: next, stop: subscribeToCallAudio(next) };
         next.on(RoomEvent.TrackSubscribed, changed).on(RoomEvent.TrackUnsubscribed, changed)
           .on(RoomEvent.TrackMuted, changed).on(RoomEvent.TrackUnmuted, changed)
           .on(RoomEvent.LocalTrackPublished, changed).on(RoomEvent.LocalTrackUnpublished, changed);
@@ -61,7 +68,7 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
           .some(p => p.connectionQuality === ConnectionQuality.Poor || p.connectionQuality === ConnectionQuality.Lost)); });
         next.on(RoomEvent.AudioPlaybackStatusChanged, () => { if (!stopped) setAudioBlocked(!next.canPlaybackAudio); });
         await startAudio(kind === 'video'); if (stopped || abort.signal.aborted) { release(); return; }
-        await next.connect(admission.url, admission.token, { autoSubscribe: true, peerConnectionTimeout: 10000, websocketTimeout: 10000 });
+        await next.connect(admission.url, admission.token, { autoSubscribe: !audioOnly, peerConnectionTimeout: 10000, websocketTimeout: 10000 });
         if (stopped || abort.signal.aborted) { release(); return; }
         await next.localParticipant.setMicrophoneEnabled(true);
         if (stopped || abort.signal.aborted) { release(); return; }
@@ -78,7 +85,7 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
       }
     })();
     return () => { release(); if (cleanupRef.current === release) cleanupRef.current = () => {}; };
-  }, [client, who, callKey, kind, audioOnly, retry]);
+  }, [client, who, callKey, kind, retry]);
   const control = async (action: (r: Room) => Promise<void>) => {
     const current = roomRef.current; if (!current || controlBusy.current || phase !== 'connected') return;
     controlBusy.current = true;
@@ -88,8 +95,17 @@ export function useCallMedia(client: SupabaseClient, who: string, call: Call | n
   };
   return { phase: !live ? 'idle' as const : owner !== callKey ? 'connecting' as const : phase,
     room: live && owner === callKey ? room : null, version, microphone, camera, speaker, weak: live && weak, notice: live && owner === callKey ? notice : '', stop, hasRoom,
-    audioBlocked: live && audioBlocked, resumeAudio: () => control(async r => { await r.startAudio(); setAudioBlocked(!r.canPlaybackAudio); }),
-    retry: () => setRetry(v => v + 1), audioOnly: () => { setAudioOnlyFor(callKey); setRetry(v => v + 1); },
+    audioOnlyMode: audioOnly, audioBlocked: live && audioBlocked, resumeAudio: () => control(async r => { await r.startAudio(); setAudioBlocked(!r.canPlaybackAudio); }),
+    retry: () => setRetry(v => v + 1), audioOnly: () => {
+      if (roomRef.current && phase === 'connected') void control(async r => {
+        await r.localParticipant.setCameraEnabled(false);
+        if (roomRef.current !== r) return;
+        audioSubscriptions.current?.stop();
+        audioSubscriptions.current = { room: r, stop: subscribeToCallAudio(r) };
+        setCamera(false); setAudioOnlyFor(callKey);
+      });
+      else { setAudioOnlyFor(callKey); setRetry(v => v + 1); }
+    },
     toggleMicrophone: () => control(async r => { const on = !r.localParticipant.isMicrophoneEnabled; await r.localParticipant.setMicrophoneEnabled(on); if (roomRef.current === r) setMicrophone(on); }),
     toggleCamera: () => control(async r => { const on = !r.localParticipant.isCameraEnabled; await r.localParticipant.setCameraEnabled(on); if (roomRef.current === r) setCamera(on); }),
     toggleSpeaker: () => control(async () => { if (!await selectSpeaker(!speaker)) throw new Error('route'); setSpeaker(!speaker); }),

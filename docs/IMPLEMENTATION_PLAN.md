@@ -192,3 +192,10 @@ four adapter and thirteen HTTP cases plus Deno check/lint pass. Remaining work
 is physical permission/routing/weak-network/live-revocation/automatic-cap and
 repeated measurements, live new staff acceptance and release-policy review.
 Do not add stretch features or claim a store/production release.
+
+CALL-08 (14 December): real emulator microphone/camera-denial states verified;
+original OS grants/flags and screen setting restored. True audio-only remote
+subscription and in-place connected fallback implemented, with three focused
+regressions, full client 103/103, call browser 10/10 and static checks passing.
+Genuine booking accepted natively; passenger sees Seat confirmed. Next: rebuild
+and verify the APK, native fallback, trip/feedback/report and final handoff.

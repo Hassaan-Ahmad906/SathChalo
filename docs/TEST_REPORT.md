@@ -923,3 +923,36 @@ native connected snapshot was not affirmative, so it is not counted as a
 second UI-connected observation. Provider connected_at/two tickets and browser
 Connected establish the accepted room; later native revocation is observed.
 Final scoped cleanup/permission-state preparation is recorded with final checks.
+
+## CALL-08 permission denial and true audio fallback - 14 December 2026
+
+Actual API 37 test AVD, existing approved driver and Student2 browser:
+microphone denial shows Permission needed, no native Connected/Mute and only
+the caller's issued ticket. Camera denial likewise shows Permission needed
+without native capture. OS preconditions were verified denied/user-fixed;
+original grants and user-set/user-fixed flags were subsequently restored.
+Host microphone remained off and the original stay-awake setting was restored.
+Earlier permission retries with missing OS-control matches or regained grant
+are excluded. The original camera fallback obtained two provider-connected
+identities/tickets, but ended after 34 seconds before native connected UI was
+confirmed; it is not a successful fallback acceptance result.
+
+Code review confirmed fallback still subscribed remote video. Corrected with
+selective audio subscriptions (including initial room snapshot, new publication,
+new participant and reconnect), listener cleanup, voice layout and explicit
+weak-video fallback. A connected switch stops its camera in place, retaining
+the same room/admission rather than triggering provider departure cleanup.
+Three focused policy/actual-hook tests pass, covering denied-camera admission
+without camera, no replacement room/ticket, camera off, audio subscribed and
+video unsubscribed. TypeScript/lint pass. First browser run 8/10 (two chat-load
+timeouts); complete rerun with emulator closed passes 10/10 in 2.9 minutes.
+No server authorization, call deadline, quota or automatic capture was changed.
+Read-only cleanup before rebuilding: zero active calls, all 23 fixture rooms
+absent. Monthly invitations 31/60: 50% review reached, below 80% pause; keep
+further media trials limited to the outstanding fallback check.
+
+Native driver seat acceptance and Student2 My trips Seat confirmed both pass
+against the existing genuine synthetic fixture. No direct booking-state edit.
+Final full client regression passes 103/103 in 54 seconds. All-ref credential
+scan before this commit: 82 commits, zero leaks after existing exact reviewed
+false-positive fingerprints. No new ignore rule or credential was added.
