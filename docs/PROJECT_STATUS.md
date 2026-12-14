@@ -95,6 +95,18 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+APK-04 / CAP-01 (14 December): c197b98 preview rebuilt/verified in 1m37s,
+33,620,057 bytes, SHA256
+5FAB03FAD6E3A8ED02200B4B47BCE3D04CE7E8B182C1E73D5AC8EF75689391FE.
+Matching-certificate install-r restores approved driver Home with data retained.
+Actual native emulator/browser call auto-ends at 270 seconds from acceptance
+(263 from connected UI), reason limit, two tickets, no active calls/twelve rooms
+absent. Client receipt also exists; no exclusive-worker claim. Kept only the
+test AVD awake and saved its prior setting; restore after remaining tests.
+Extra browser driver sign-in is no longer needed. Live blocking, native
+permission/fallback and combined trip/feedback checks follow. Redmi update to
+the new artifact remains pending; owner guide edit stays excluded.
+
 AUTH-07 (14 December): fixed logout waiting behind a pending refresh and
 duplicate parallel refresh requests by using the pinned SDK's supported default
 coordination. Two actual-SDK tests fail before/pass after; full client 100/100,

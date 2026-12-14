@@ -24,6 +24,7 @@ The UI was approved on **30 November 2026**. The public repository is [Hassaan-A
 - [Architecture and privacy boundaries](docs/ARCHITECTURE.md)
 - [Technical decisions](docs/DECISIONS.md)
 - [Test evidence](docs/TEST_REPORT.md)
+- [V4 T01–T27 acceptance index](docs/ACCEPTANCE.md)
 - [Synthetic recovery drill](docs/RECOVERY.md)
 - [Private evidence retention](docs/EVIDENCE_RETENTION.md)
 - [Migration history, pilot budgets and handoff operations](docs/OPERATIONS.md)

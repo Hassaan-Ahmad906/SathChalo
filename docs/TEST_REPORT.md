@@ -877,3 +877,31 @@ the test server stopped its own tree. Test configs now bound Metro to one worker
 The live synthetic client's inspected coordination flags showed no held lock;
 this fix is not claimed as the cause of every earlier loading problem.
 Final APK rebuild remains pending after the remaining acceptance work.
+
+## APK-04 / native call cap - 14 December 2026
+
+Rebuilt c197b98 ARM64 preview in 1m37s (933 tasks, 25 executed). APK size
+33,620,057 bytes, SHA256
+5FAB03FAD6E3A8ED02200B4B47BCE3D04CE7E8B182C1E73D5AC8EF75689391FE;
+Hermes bundle 5,272,460 bytes. Signature, 16KB ZIP alignment, non-debuggable /
+test certificate / ARM64 / minSDK24 / package / permission checks pass. All
+three known configured server credentials are absent. The previous C7BE911A
+APK is retained in ignored cache; the new artifact has the same certificate.
+Data-preserving install-r succeeds and approved driver Home/three portal tabs
+restore with no Metro or credential entry. This removes the need for the
+extra private driver window; no browser auth storage/token was read.
+
+Actual native emulator/browser voice connected, with native Connected/Mute
+controls observed. The test AVD alone was kept awake with its prior setting
+saved; host microphone stayed off and both cameras are emulated. The first
+helper missed incoming signaling because it checked before the cold invitation
+was confirmed. Waiting for the actual request response and a bounded native
+incoming snapshot corrects the helper; app deadlines were not extended.
+
+The resulting call ends automatically 263 seconds after connected UI. Hosted
+authoritative audit: accepted, two issued tickets, ended with reason limit,
+270 seconds after acceptance; a caller end receipt also exists. This is observed
+combined native/client/backend cutoff with the documented thirty-second cleanup
+margin, not proof that only the worker acted. Final read-only check confirms no
+active calls and all twelve retained synthetic fixture rooms absent. No clock
+or stored deadline was moved. The phone itself was not used for this cap trial.

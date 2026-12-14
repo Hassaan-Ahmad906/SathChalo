@@ -1,7 +1,8 @@
 # SathChalo current development report
 
 Updated 14 December 2026 (Asia/Karachi). This is an internal Android preview,
-not a release-ready application.
+not a release-ready application. [ACCEPTANCE.md](ACCEPTANCE.md) maps V4
+T01–T27 to actual evidence and remaining live/physical checks.
 
 | Area | Implemented / evidence | Remaining acceptance |
 | --- | --- | --- |
@@ -32,14 +33,15 @@ history verification matches 28/28. See OPERATIONS.md. The FCM credential remain
 Firebase Spark/no billing, MapTiler Free and LiveKit Build/free were confirmed.
 No paid upgrade or new real staff privilege assignment was made.
 
-Current APK: SathChalo-0.1.0-preview-arm64.apk, **33,620,065 bytes**. SHA256:
-C7BE911A16277FADA60C7E2CE1684AB7AF4065FC9C799C48A6D02DAA0854378B.
-Source c092a29 includes feedback, staff, filters, call/push and availability
-recovery. Later server/test/documentation tasks do not change this mobile bundle. Build 4m2s,
+Current APK: SathChalo-0.1.0-preview-arm64.apk, **33,620,057 bytes**. SHA256:
+5FAB03FAD6E3A8ED02200B4B47BCE3D04CE7E8B182C1E73D5AC8EF75689391FE.
+Source c197b98 includes AUTH-07, feedback, staff, filters and call/push recovery.
+Build 1m37s,
 signature/alignment/known-secret checks and matching-certificate install-r pass.
 Existing sign-in/data were preserved. See ANDROID_PREVIEW.md.
-The new AUTH-07 client correction is tested in source and awaits the final APK
-rebuild; the checksum above still identifies the installed earlier client.
+The latest APK is installed on the emulator with signed-in driver Home restored
+and data retained. The owner's Redmi still has the prior C7BE911A preview;
+phone update to this AUTH-07 artifact remains to be confirmed.
 
 Live QA: Student2 and the native driver produced a genuine booking push; generic
 OS receipt/tap passed. Two successful receipts now exist for this booking
@@ -66,7 +68,11 @@ participants connected; the owner confirms hearing the steady PC test tone.
 This completes phone audio reception for the controlled sample. The receiving
 helper missed its intended timing window, so no exact 20-second sample duration
 is claimed. Authoritative accepted-to-end was 10 seconds, ended by the PC callee.
-The automatic five-minute cutoff remains unmeasured on the physical phone.
+The automatic cutoff is now measured on the native emulator/browser pair:
+263 seconds from connected UI / 270 seconds from server acceptance, with
+backend reason `limit`, two issued tickets and provider-room cleanup. This
+confirms the existing thirty-second headroom inside the five-minute maximum;
+the physical-phone cutoff itself is not separately measured.
 Final cleanup confirms zero active calls and all ten fixture rooms absent.
 The owner's fresh open ride/pending booking remains for controlled pilot QA.
 

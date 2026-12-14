@@ -1,0 +1,58 @@
+# V4 acceptance evidence
+
+Updated 14 December 2026. This index supersedes early design/scaffold notes
+saying that all T01–T27 are unrun. It does not turn automated fixtures into
+physical-device or production acceptance. See TEST_REPORT.md for dated results.
+
+Latest complete suites: 294 backend cases, 100 client cases, 38 actual local
+PostgreSQL concurrency cases, four offline media-adapter cases and four
+affected sign-in/logout browser scenarios. Earlier affected ride/staff/chat/
+feedback/call browser suites remain recorded in TEST_REPORT.md. Hosted schema
+matches 982 contracts and all 28 migration versions are recorded.
+
+| Test | Evidence already obtained | Remaining live/physical acceptance |
+| --- | --- | --- |
+| T01 Unverified booking denial | Server eligibility/RLS and browser restricted-portal cases; authentication alone grants no booking authority | Broader final phone regression |
+| T02 Approved publication | Publication SQL/client/UI tests; actual emulator publication/cancellation and owner phone publication | Final device regression |
+| T03 Invalid publication | Seat/date/landmark validation in ride unit, SQL and UI tests | No new backend behavior outstanding |
+| T04 Final-seat concurrency | Actual independent PostgreSQL sessions block; only one acceptance commits and capacity stays nonnegative | Hosted/live workload beyond the synthetic pilot is excluded |
+| T05 Duplicate request | Unique active booking and bound exact-retry SQL/client/concurrency cases | Final two-account UI regression |
+| T06 Cancellation restores once | Actual SQL concurrency and exact-retry seat restoration, including recovery drill | Final two-account UI regression |
+| T07 Driver cancellation | Atomic cancel-all SQL cases and actual native synthetic cancellation | Final device regression |
+| T08 Unauthorized private access | RLS/RPC/storage boundaries, scoped signed-MFA viewer and anonymous hosted denials | Broader actual-device negative cases |
+| T09 Rating eligibility | Completed shared-trip/once-only SQL, actual-client/SQL and feedback UI cases | Fresh live trip-to-rating journey |
+| T10 Eligible recommendation order | Deterministic server/client scoring and explanations, hard filters before ranking/limit; ride UI cases | Final native filter/feedback integration |
+| T11 Map/push failures | Landmark/list fallback, actual native map rendering/pins; push transport/lease/retry and UI failure cases; actual emulator receipt/tap | Physical denial/rotation/logout and quota-outage checks |
+| T12 Campus staff isolation | Scoped signed-TOTP authorization, cross-campus SQL/client/HTTP denials and actual local PostgreSQL races | Live new staff workspace regression |
+| T13 Complete journey | Real verification, publication, booking, chat and trip-history slices plus automated lifecycle/feedback flows | One fresh combined live trip/feedback journey |
+| T14 Privacy/accessibility | Private identity storage, whitelisted public landmarks, map alternatives, readable type/48px targets, responsive/dark UI cases | Final real-phone accessibility pass |
+| T15 Required identity evidence | Missing/invalid identity, address and applicable document-side SQL/client/HTTP/UI cases; genuine synthetic native submission | Broader final phone regression |
+| T16 Duplicate/inconsistent identity | Keyed-digest duplicate detection, constrained submission and explicit manual-review checks; no automated approval | Live rejection/resubmission rehearsal |
+| T17 Separate student/driver authority | Separate student, licence and vehicle approvals; denied publication without current driver authority; actual synthetic driver approval | Final device regression |
+| T18 Expiry/restriction | Current-state locks, expiry/campus/vehicle/student triggers, SQL/client/race cases | Live restriction/revocation measurement |
+| T19 Private review authority | Encrypted fields/private objects, online signed-TOTP role/scope checks, audited binary preview; native live review reads/expiry | Broader live negative review cases |
+| T20 Rejection/resubmission | Atomic reasoned decisions, revision binding and resubmission SQL/client/UI cases | Live rejection/resubmission rehearsal |
+| T21 Messaging/unread | Actual Android/web five-message exchange and unread recovery; private refresh/client/UI tests | Repeated real delivery-latency measurement |
+| T22 Reconnect/deduplication | Persisted sequence/history, exact-message references, actual client/SQL and UI offline/recovery cases | Fresh paired outage measurement |
+| T23 Participant/block denial | Current-party room tickets, RLS/private channels, block/tenant expiry cases; actual PostgreSQL races and hosted anonymous denials | Fresh live blocked-room exercise |
+| T24 Call lifecycle/controls | Real phone/browser voice/video reception, owner-confirmed phone tone/video, PC mute/unmute/end, actual missed/terminal records; native emulator/browser automatic cutoff at 270 seconds after acceptance, backend reason limit and provider cleanup | Remaining physical controls and repeated measurements |
+| T25 Media/network targets | Received phone video 360 x 640, playable audio, zero packet loss in the recorded short sample; 720p synthetic local source | Repeated setup p95/received-HD and real weak-network quality/fallback measurements; no target pass claimed |
+| T26 Permissions/background | Eight native permission-adapter cases; browser media states, actual safe missed/setup expiry and session-owned background tests | Actual permission-denial/fallback and phone routing regression |
+| T27 Live communication revocation | SQL block/suspension/eligibility triggers, independent transaction races, scheduled provider removal/refresh-token coverage tests | Live block/suspension during a connected room |
+
+The read-only hosted schema audit verifies deployment agreement, not every
+end-user journey. The concurrency/recovery runs use synthetic local PostgreSQL
+17.12 and do not mutate hosted student identities. Room cleanup checks are
+scoped to genuine synthetic test calls; no provider token is exported.
+
+## Scope and handoff
+
+FR-01–09, FR-12, AI-01 and AI-04 are implemented. The approved provisioned-account
+fallback is available; Google OAuth is unconfigured. FR-10 personalization,
+FR-11 recurrence, recordings, telephony, payments, live GPS and store publication
+remain outside this MVP. Profile-photo upload was not added to the approved UI.
+
+Keep the PR draft until the critical open acceptance items are resolved. The
+generated test-signed APK is an internal preview. Evidence deletion remains
+disabled; real institutional approval/retention/recovery policy and provider
+quota dashboards require owner/stakeholder review before real deployment.
