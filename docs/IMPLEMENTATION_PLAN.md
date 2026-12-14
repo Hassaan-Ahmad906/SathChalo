@@ -199,3 +199,11 @@ subscription and in-place connected fallback implemented, with three focused
 regressions, full client 103/103, call browser 10/10 and static checks passing.
 Genuine booking accepted natively; passenger sees Seat confirmed. Next: rebuild
 and verify the APK, native fallback, trip/feedback/report and final handoff.
+
+APK-05 / JOURNEY-01: 8ba5107 preview built/verified/installed with retained Home.
+Native notification denial/inbox fallback and opt-in/opt-out pass. Genuine
+driver acceptance/start/complete, driving pause, passenger History/rating/report
+and closed native chat pass; audit confirms one rating/completed states. Exact
+synthetic report awaits existing reviewer's private MFA for moderation/summary
+acceptance. New-APK camera fallback remains inconclusive; no new call retries.
+Original OS settings restored. Final physical/network/policy gates remain.

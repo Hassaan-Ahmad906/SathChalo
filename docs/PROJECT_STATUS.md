@@ -95,6 +95,23 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 
 ## Latest physical-call checkpoint
 
+APK-05 / JOURNEY-01 (14 December): source 8ba5107 standalone preview rebuilt
+in 2m36s, 33,621,737 bytes, SHA256
+574C5924177B29727AE4DA110C5FC15FACE2C2A645B34D2195DDC7ADC3F403AA.
+Signature/alignment/three known-secret checks and matching-certificate update
+pass; driver Home/sign-in retained. Genuine synthetic booking accepted, trip
+started/completed natively, driver chat/calls paused while driving. Student2
+History/5-star rating/private synthetic report pass; hosted read confirms one
+rating and completed ride/booking. Closed native chat is read-only. Native
+notification denial/inbox fallback and explicit opt-in/opt-out pass, no send.
+Original OS permissions/flags and stay-awake 1 restored, host mic off, Home open.
+Zero active calls/devices; all 24 fixture rooms absent; 32/60 monthly invitations
+after 50% review, no more optional trials. Latest new-APK fallback connects both
+provider identities/tickets but ends at 28 seconds before UI Connected is
+confirmed; physical fallback/routing/network acceptance remains open. Reviewer
+window is prepared for private existing-account/MFA sign-in and exact synthetic
+report dismissal; no role assignment or account restriction planned.
+
 CALL-08 (14 December): Android emulator microphone and camera denial both show
 Permission needed without native capture. Microphone trial issued only the
 caller's ticket. The original camera-to-audio trial connected both provider

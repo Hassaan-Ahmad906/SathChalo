@@ -1,6 +1,6 @@
 # Install the current Android preview
 
-Updated 14 December 2026. The latest preview includes AUTH-07 and restores the
+Updated 14 December 2026. The latest preview includes AUTH-07/CALL-08 and restores the
 approved driver's signed-in Home on the Android emulator after an update that
 preserves app data. The owner installed the preceding preview on Redmi Note
 13; update that phone with the current checksum below. This is an internal
@@ -26,15 +26,15 @@ Expo Go, Metro and a connection to this PC are unnecessary. This package contain
 | Property | Verified result |
 | --- | --- |
 | Package / app version | `pk.edu.sathchalo.app` / `0.1.0` |
-| Size | 33,620,057 bytes (about 34 MB) |
-| SHA256 | `5FAB03FAD6E3A8ED02200B4B47BCE3D04CE7E8B182C1E73D5AC8EF75689391FE` |
-| Bundled app code | 5,272,460 bytes; source c197b98 includes AUTH-07, feedback, staff workspaces, filters and call/push recovery |
+| Size | 33,621,737 bytes (about 34 MB) |
+| SHA256 | `574C5924177B29727AE4DA110C5FC15FACE2C2A645B34D2195DDC7ADC3F403AA` |
+| Bundled app code | 5,274,140 bytes; source 8ba5107 includes AUTH-07/CALL-08, feedback, staff workspaces, filters and call/push recovery |
 | Build / signing | Release variant, non-debuggable, generated test certificate |
 | Permissions | Camera/microphone; no fine/coarse location or storage-read |
 | Known server-key check | Configured LiveKit API key/secret and FCM private key absent from bundled code |
 | Installation | Existing certificate matched; `adb install -r` preserved app data |
-| Standalone launch | Signed-in Home, Requests and Account visible with Metro 8084 off |
-| Physical installation | Prior C7BE911A preview is owner-confirmed on Redmi Note 13; this AUTH-07 update is verified on the emulator and awaits phone installation |
+| Standalone launch | Signed-in driver Home restored with Metro 8084 off |
+| Physical installation | Prior C7BE911A preview is owner-confirmed on Redmi Note 13; this AUTH-07/CALL-08 update awaits phone installation |
 
 Signature and `zipalign -c -P 16 4` checks pass. This alignment check does not replace a physical 16 KB-page device test. The known-key scan is not an exhaustive proof that all possible secrets are absent. Public Supabase configuration and the restricted MapTiler client key are expected in the mobile bundle.
 
@@ -49,11 +49,13 @@ voice trial, hearing the known PC test tone on Redmi. Both identities connected
 with two issued tickets. Remaining routing/permission/network/revocation/cap
 measurements are separate.
 Actual FCM delivery/OS receipt
-and a generic tap opening the authenticated notification screen passed on this
-APK. Opt-out/denial and physical delivery checks remain. Feedback/staff/filters
+and a generic authenticated notification-screen tap passed on the preceding
+preview. This build passes native denial/inbox fallback and explicit opt-in/
+opt-out with zero active registrations afterward. Physical rotation/logout and
+delivery regression remain. Feedback/staff/filters
 are included; operational and release checks remain. See [CURRENT_REPORT.md](CURRENT_REPORT.md).
 
-The final incremental build took 1m37s (933 tasks, 25 executed). Signature,
+The final incremental build took 2m36s (933 tasks, 25 executed). Signature,
 16KB alignment, three known server-credential checks and install-over-existing
 pass; the previous preview is retained in ignored cache. An emulator cold boot
 recovered missing Android activity/input services without wiping userdata.

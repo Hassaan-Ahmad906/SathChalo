@@ -956,3 +956,43 @@ against the existing genuine synthetic fixture. No direct booking-state edit.
 Final full client regression passes 103/103 in 54 seconds. All-ref credential
 scan before this commit: 82 commits, zero leaks after existing exact reviewed
 false-positive fingerprints. No new ignore rule or credential was added.
+
+## APK-05 / JOURNEY-01 / FCM acceptance - 14 December 2026
+
+Source 8ba5107 preview: successful 2m36s build, 933 tasks / 25 executed,
+5,274,140-byte standalone bundle; APK 33,621,737 bytes, SHA256
+574C5924177B29727AE4DA110C5FC15FACE2C2A645B34D2195DDC7ADC3F403AA.
+Signature, test certificate, non-debuggable ARM64/API24 manifest, 16 KB alignment
+and three known server-credential absence checks pass. Same-certificate install-r
+passes, data retained and approved driver Home restores with Metro 8084 off.
+Previous preview retained in ignored cache. Redmi still needs this update.
+
+One final camera-denied trial obtains two issued tickets and both provider
+connected_at values, then ends after 28 seconds, no explicit end operation.
+Helper taps Continue with audio but does not observe native Connected before
+the end: not a passed fallback and no root-cause claim. No further optional
+calls: 32/60 monthly invitations after 50% review, below 80% pause. Final scoped
+provider check: no active calls, all 24 fixture rooms absent.
+
+Actual new-APK notification denial retains inbox and settings guidance; first
+UI inspection was inconclusive during a transition, bounded retry succeeds.
+Original notification grant/user-set/user-fixed flags restored in finally.
+Native Enable alerts shows On, then Turn off alerts returns to Enable alerts;
+no notification sent. Hosted active registrations zero afterward.
+
+Existing genuine synthetic ride/booking, ordinary authenticated UI only:
+driver accepts Student2; passenger My trips shows Seat confirmed. Native driver
+starts with boarding confirmation; messaging pause text, no composer and no
+call actions observed. Driver completes with safely-parked confirmation.
+Student2 History shows Completed, saves 5 stars with synthetic-only comment
+and creates Something else report explicitly stating no actual incident.
+Read-only hosted audit confirms both statuses completed, one matching rating
+and exact open synthetic report (first query unavailable, read-only retry
+succeeds). Completed native conversation remains read-only, no call controls.
+No timestamp/approval/seat/booking field was changed through an operator write.
+
+Final aggregate inventory: 3 accounts, 2 profiles, 8 rides, 5 bookings, 14 private
+objects / 281,091 bytes, database 18,970,291 bytes, no active calls/devices;
+deletion disabled. All three original media/notification grants and UI flags
+restored, stay-awake 1 verified, host mic off and driver Home open. Physical
+phone network/routing/fallback and live new staff moderation remain separate.

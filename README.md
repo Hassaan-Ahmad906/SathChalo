@@ -65,7 +65,7 @@ npm.cmd run export:web
 
 UI checks use an installed Chrome browser without downloading a browser or using your personal browser profile. On this managed Windows environment, allow normal process-tree access for the test run so it can stop its own Metro helper. Exports, screenshots, dependency caches and reports are ignored by Git.
 
-For Windows Android testing, start the AVD in Android Studio's Device Manager and run `npm.cmd run android:windows`. Use `npm.cmd run android:check` to verify Java, ADB and device readiness, and `npm.cmd run android:studio` to open the generated project. The runner uses native Metro port 8084. The local debug APK has built and run on the Android 37 emulator. See [setup and current build evidence](docs/SETUP.md) for USB phone testing. Physical media quality remains unverified.
+For Windows Android testing, start the AVD in Android Studio's Device Manager and run `npm.cmd run android:windows`. Use `npm.cmd run android:check` to verify Java, ADB and device readiness, and `npm.cmd run android:studio` to open the generated project. The runner uses native Metro port 8084. The local debug APK has built and run on the Android 37 emulator. See [setup and current build evidence](docs/SETUP.md) for USB phone testing. Phone/browser reception is demonstrated; HD and repeated quality targets remain unmeasured.
 
 ## Stack and operating limits
 
@@ -83,7 +83,7 @@ Never put secrets or actual student documents in Git, chat, screenshots or logs.
 
 Latest complete runs: 294 backend tests, 98 client tests, 38 actual PostgreSQL concurrency cases and 10 calling UI scenarios pass. Deployed schema matches 982 contracts, all 28 migration versions are recorded, and synthetic export/restore preserves 49 tables plus authorization and booking invariants. TypeScript/lint pass. See [test evidence](docs/TEST_REPORT.md) for actual outcomes and limits.
 
-The current standalone ARM64 APK includes c092a29 and the call-availability recovery fix. Signature, alignment, known server-key checks and data-preserving emulator install pass. The owner confirms installation and driver Home on a Redmi Note 13. Actual phone-to-PC video decoding (360 x 640), remote audio, PC mute/unmute, end and provider cleanup pass. See [APK guide](docs/ANDROID_PREVIEW.md) for the checksum and [assessment walkthrough](docs/DEMO.md) for the demonstration steps.
+The current standalone ARM64 APK includes 8ba5107: refresh/logout recovery and true audio-only fallback, plus feedback, staff and filters. Signature, alignment and known server-key checks pass. The preceding preview is owner-confirmed on Redmi Note 13; update that phone with the current APK. Actual phone/browser video reception (360 x 640), audio, PC mute/unmute, end and cleanup pass; final physical/network acceptance remains. See [APK guide](docs/ANDROID_PREVIEW.md) for the checksum and [assessment walkthrough](docs/DEMO.md) for demonstration steps.
 
 Google OAuth is unconfigured; the staff-provisioned sign-in fallback works. Phone/browser video reception is observed/owner-confirmed, and the owner confirms an audible PC test tone on Redmi in a connected voice call. Required final checks include remaining controls/permissions/weak-network/revocation/cap measurements, live new staff workflows and provider quota review. Six moderate SVG dependency/tooling advisories remain; no high/critical entries were reported. Evidence deletion remains disabled pending operating-policy approval. Keep the PR draft and main stable until acceptance and owner release approval.
 

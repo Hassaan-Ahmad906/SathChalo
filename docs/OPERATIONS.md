@@ -31,9 +31,14 @@ Do not reapply the current baseline merely to populate the history table.
 ## Pilot budget inventory
 
 `npm run check:pilot` reads aggregate counts only. Snapshot: 3 accounts, 2 student
-profiles, 7 retained rides, 4 bookings, 14 evidence objects / 281,091 bytes and
-17,757,875 database bytes. No active calls or push devices were present at that
+profiles, 8 retained rides, 5 bookings, 14 evidence objects / 281,091 bytes and
+18,970,291 database bytes. No active calls or push devices were present at that
 snapshot. Nothing crossed the 50% review or 80% discretionary-pause thresholds.
+
+Media is tracked separately: 32/60 monthly invitations after final QA reaches
+the 50% review threshold, below 80% discretionary pause. All 24 synthetic fixture
+rooms are absent. No more optional calls planned; provider usage/downstream
+dashboards still need owner review. No billing was enabled.
 
 The targets are 30 accounts, 50 rides, 100 bookings, 120 MB evidence and a
 conservative 500 MB database budget. These are approved pilot controls, not a

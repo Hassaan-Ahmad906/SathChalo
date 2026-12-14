@@ -20,11 +20,11 @@ matches 982 contracts and all 28 migration versions are recorded.
 | T06 Cancellation restores once | Actual SQL concurrency and exact-retry seat restoration, including recovery drill | Final two-account UI regression |
 | T07 Driver cancellation | Atomic cancel-all SQL cases and actual native synthetic cancellation | Final device regression |
 | T08 Unauthorized private access | RLS/RPC/storage boundaries, scoped signed-MFA viewer and anonymous hosted denials | Broader actual-device negative cases |
-| T09 Rating eligibility | Completed shared-trip/once-only SQL, actual-client/SQL and feedback UI cases | Fresh live trip-to-rating journey |
+| T09 Rating eligibility | Completed shared-trip/once-only SQL, actual-client/SQL/UI; genuine Android completion and Student2 History/5-star rating, hosted audit confirms one rating | Broader final phone regression |
 | T10 Eligible recommendation order | Deterministic server/client scoring and explanations, hard filters before ranking/limit; ride UI cases | Final native filter/feedback integration |
-| T11 Map/push failures | Landmark/list fallback, actual native map rendering/pins; push transport/lease/retry and UI failure cases; actual emulator receipt/tap | Physical denial/rotation/logout and quota-outage checks |
+| T11 Map/push failures | Landmark/list fallback, actual native pins; transport/lease/retry cases, actual receipt/tap, Android denial preserves inbox, native explicit opt-in/opt-out with zero active devices | Physical rotation/logout and quota-outage checks |
 | T12 Campus staff isolation | Scoped signed-TOTP authorization, cross-campus SQL/client/HTTP denials and actual local PostgreSQL races | Live new staff workspace regression |
-| T13 Complete journey | Real verification, publication, booking, chat and trip-history slices plus automated lifecycle/feedback flows | One fresh combined live trip/feedback journey |
+| T13 Complete journey | Real verification/publication/chat slices; fresh Android acceptance/start/complete, driving communication pause, Student2 History/rating/private report and closed native chat; authoritative completed ride/booking/one rating audit | Final phone regression and live reviewer report resolution |
 | T14 Privacy/accessibility | Private identity storage, whitelisted public landmarks, map alternatives, readable type/48px targets, responsive/dark UI cases | Final real-phone accessibility pass |
 | T15 Required identity evidence | Missing/invalid identity, address and applicable document-side SQL/client/HTTP/UI cases; genuine synthetic native submission | Broader final phone regression |
 | T16 Duplicate/inconsistent identity | Keyed-digest duplicate detection, constrained submission and explicit manual-review checks; no automated approval | Live rejection/resubmission rehearsal |
