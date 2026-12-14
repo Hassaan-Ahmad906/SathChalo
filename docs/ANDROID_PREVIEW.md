@@ -39,6 +39,10 @@ Calling is enabled only during controlled synthetic QA. Actual Redmi-to-PC
 video reception passes: 46 decoded frames at 360 x 640, playable remote audio,
 browser mute/unmute, protected end and provider cleanup. This is a short
 adaptive phone/browser sample, not an HD or full physical acceptance claim.
+The owner also confirms receiving the PC video and, in a subsequent connected
+voice trial, hearing the known PC test tone on Redmi. Both identities connected
+with two issued tickets. Remaining routing/permission/network/revocation/cap
+measurements are separate.
 Actual FCM delivery/OS receipt
 and a generic tap opening the authenticated notification screen passed on this
 APK. Opt-out/denial and physical delivery checks remain. Feedback/staff/filters

@@ -183,3 +183,12 @@ schema contracts; all 28 versions verified without replay. Pilot aggregate
 monitor and final 49-table synthetic recovery pass. Remaining work is device/
 media and live staff acceptance, final security check, APK/demo handoff and
 explicit operating/release approvals, rather than more feature expansion.
+
+CALL-06 (14 December): real Redmi/browser video reception, PC remote audio and
+owner-confirmed PC test tone on Redmi establish controlled reception samples
+in both directions. Both provider identities/tickets and end/cleanup checked.
+Server-only room-creation timeout fix is tested/deployed/pushed as d242260;
+four adapter and thirteen HTTP cases plus Deno check/lint pass. Remaining work
+is physical permission/routing/weak-network/live-revocation/automatic-cap and
+repeated measurements, live new staff acceptance and release-policy review.
+Do not add stretch features or claim a store/production release.

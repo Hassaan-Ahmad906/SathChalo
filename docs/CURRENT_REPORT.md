@@ -11,7 +11,7 @@ not a release-ready application.
 | Matching/maps | Eligible deterministic ranking, actual rating aggregates, explanations, fuel calculator and Free native maps/list fallback | Final native feedback integration; no road routing/live GPS claim |
 | Chat/inbox | Private messages, unread/reconnect/block/history; actual native/web exchange | Physical delivery/latency measurements |
 | Push | Bounded dispatcher, native opt-in/lifecycle; actual FCM send, background OS receipt, generic content and authenticated inbox-only tap | Denial, native opt-out UI/rotation/logout and physical checks; backend registration was revoked by opt-out |
-| Calls | Authorized signaling/admission/cleanup, centered UI; actual phone/browser voice and received video; remote audio on PC, end/provider cleanup | Owner sees video on phone but did not hear initial PC audio; known-tone phone reception, routing/permission/weak-network/revocation/cap measurements remain; no HD/p95 claim |
+| Calls | Actual Redmi/browser video reception in both directions; PC audio receipt and owner-confirmed audible PC test tone on Redmi; both provider identities connected, end/cleanup demonstrated | Remaining physical routing/permission/weak-network/revocation/cap measurements; no HD/p95 claim |
 | Feedback/staff | Ratings/reports, scoped moderation/appeals, suppressed campus summaries and staff/audit workspaces deployed | Live signed staff and final native integration |
 | Operations | Synthetic PostgreSQL export/restore; private 30-day evidence worker, holds, bounded proofs/leases and pause guard deployed | Deletion disabled; approved operational policy, quota/history and provider/binary recovery acceptance |
 
@@ -58,7 +58,15 @@ This is one phone/browser trial, not two-Android-device, HD or p95 evidence.
 The owner confirms phone-side video, but reports no PC audio in that initial
 sample. A later voice call connected for about two minutes; its known-tone
 listening sample was missed and the callee ended it before the automatic cap.
-Do not mark phone audio or the live cap passed from these results.
+Those earlier results alone do not prove phone audio or the live cap. Final
+owner-initiated voice trial now has two issued tickets and both provider
+participants connected; the owner confirms hearing the steady PC test tone.
+This completes phone audio reception for the controlled sample. The receiving
+helper missed its intended timing window, so no exact 20-second sample duration
+is claimed. Authoritative accepted-to-end was 10 seconds, ended by the PC callee.
+The automatic five-minute cutoff remains unmeasured on the physical phone.
+Final cleanup confirms zero active calls and all ten fixture rooms absent.
+The owner's fresh open ride/pending booking remains for controlled pilot QA.
 
 Provider-admission robustness: four-second room-creation timeout now deployed
 to development, retaining the 1.5-second cleanup budget, twenty-second tickets
@@ -75,8 +83,10 @@ reads recover automatically; invitations and capture require explicit consent.
 
 Stable localhost:8083 returned HTTP 200 without module/resolution errors.
 Keep its non-watching review server running during owner tests. Browser auth
-is memory-only. Calls/push are controlled synthetic QA only and must be disabled
-outside it. Evidence deletion remains disabled independently.
+is memory-only. Calls/push remain enabled for the owner's controlled synthetic
+pilot testing and must be disabled outside it. Evidence deletion remains
+disabled independently. Final inventory has zero active calls/push devices;
+8 rides, 5 bookings and storage/database usage remain below budget thresholds.
 
 Final dependency audit: six moderate SVG dependency/tooling entries, zero high
 or critical; no forced incompatible upgrade. Only trusted bundled SVG artwork

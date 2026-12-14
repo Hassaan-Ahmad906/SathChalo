@@ -835,3 +835,28 @@ and focused Deno lint pass. Corrected two existing require-await style issues;
 token-signing behavior is unchanged. Deployed only the development call-session
 endpoint after final checks. No mobile rebuild, schema/role/secret/billing
 change, failover, automatic admission retry or token/call-limit extension.
+
+Final phone listening confirmation: owner initiated a voice call from Redmi
+and reports hearing the steady PC test tone. Authoritative audit confirms the
+caller is the driver, two issued admission tickets and both provider identities
+connected. The PC callee ended it ten seconds after acceptance. The receiver
+helper missed its intended invitation window; no automated exact 20-second
+sample is claimed. Owner-confirmed phone audio plus prior received phone audio
+on PC and video observations provide reception evidence in both directions.
+Physical routing/denial/weak-network/live-revocation/automatic-cap and repeated
+latency/resolution measurements remain. No HD/p95/release-ready claim.
+
+The server fix is pushed/origin-verified as d2422609afb23527bc097a9ba32f628eaec510a2.
+All-ref redacted scan now covers 78 commits / about 2.99 MB, zero findings.
+Latest pilot inventory: 3 accounts, 8 rides, 5 bookings, 281,091 evidence bytes
+and 18,159,283 database bytes; no 50%/80% threshold crossed. Its one live call
+was the owner-initiated trial during measurement; final cleanup is checked
+separately. Push registrations were zero; deletion stays disabled.
+
+Final read-only cleanup: no active calls, all ten retained synthetic fixture
+rooms absent. Final pilot inventory: zero active calls, zero push registrations,
+8 rides / 5 bookings, 281,091 evidence bytes and 18,192,051 database bytes, below
+all review/pause thresholds. Calling/push remain enabled for the owner's
+controlled synthetic pilot testing; evidence deletion is disabled. The fresh
+open test ride/pending booking and all history are preserved. No provider
+usage/billing dashboard or production-release approval is inferred.

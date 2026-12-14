@@ -43,8 +43,10 @@ outcome and observed error. Measure repeated chat/call setup trials before
 reporting p95; record negotiated received resolution/frame counts before an HD
 claim. A Connected label or published video track does not prove reception.
 
-Remaining checks include physical camera/mic denial and return from permission
-UI, phone-side reception, audio routing, camera/mute controls, weak-network
+Phone-side video and a known PC audio test tone are owner-confirmed in real
+connected calls; PC received phone video/audio automatically. Remaining checks
+include physical camera/mic denial and return from permission
+UI, audio routing modes, camera/mute controls, weak-network
 fallback, background teardown, live block/revocation and the five-minute cap.
 Use synthetic media or point the phone at a blank test page; do not record
 personal surroundings. Keep unexpected notification contents private.

@@ -2,9 +2,10 @@
 
 Updated 14 December 2026. Signaling, trusted admission/cleanup and foreground
 screens are implemented. Actual Redmi/browser voice connection and decoded
-video reception now pass. Phone-side video is owner-confirmed; initial phone
-audio was inaudible and its later known-tone sample was missed. Remaining
-audio/permission/routing/network/revocation/cap acceptance is open. Calling is
+video reception now pass. Phone-side video is owner-confirmed; after an initial
+inaudible/missed sample, the owner confirms the known PC test tone on Redmi in
+a subsequent connected voice call. Remaining
+permission/routing/network/revocation/cap acceptance is open. Calling is
 for controlled development QA only, not generally released. Dated notes below
 preserve earlier evidence; CURRENT_REPORT.md is the current snapshot.
 

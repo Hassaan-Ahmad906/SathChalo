@@ -9,7 +9,8 @@ RESUMED on 13 December at the owner's explicit request to complete the applicati
 PHASE 2 - DEVELOPMENT AUTHORIZED. Portal/authentication, verification, rides,
 maps/matching, chat/inbox, FCM, feedback and minimum staff workflows are
 implemented. Standalone APK and actual push receipt/tap pass. Evidence retention
-is deployed, deletion disabled. Receiving video, physical integration,
+is deployed, deletion disabled. Phone/browser reception is demonstrated;
+remaining physical controls/network/cap integration,
 operational and release acceptance remain. Home is the signed-in destination;
 applications are under Requests. CURRENT_REPORT.md is the current snapshot;
 dated checkpoints below preserve their evidence at the time.
@@ -97,8 +98,11 @@ fix; all ten call UI cases now pass. TypeScript/lint pass. Updated APK next.
 CALL-06 (14 December): actual Redmi-to-PC video/audio reception passes with
 46 decoded remote video frames at 360 x 640, PC mute/unmute and protected end;
 both provider identities connected and scoped rooms were subsequently absent.
-Owner confirms phone-side video, but initial PC audio was not heard; later
-known-tone sample was missed. Physical voice connected for 114 seconds before
+Owner confirms phone-side video. After an initial inaudible/missed sample, a
+final owner-initiated voice trial had two issued tickets/both identities
+connected and owner-confirmed audible PC test tone on Redmi. Its accepted-to-end
+interval was ten seconds; helper timing is not counted as a measured 20-second
+sample. Physical voice previously connected for 114 seconds before
 the callee ended it (121 seconds from acceptance). Automatic cap is unverified.
 Deployed server-only room-admission timeout correction: four seconds for room
 creation, cleanup still 1.5 seconds. Delayed-response test fails before/passes

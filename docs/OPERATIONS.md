@@ -57,7 +57,8 @@ bounded proof/lease, final authorization and approval before a concrete purge.
 ## Acceptance still required
 
 The verified standalone APK and deployed implementation are for assessment QA.
-Receiving video, physical-device controls/permissions/weak-network/revocation/
+Bidirectional phone/browser reception now has observed/owner-confirmed samples.
+Physical-device controls/permissions/weak-network/revocation/
 cap measurements, repeated latency/resolution evidence, and live new staff
 workflows remain acceptance tasks. A generated test certificate is not a store
 release certificate. Keep the GitHub PR draft and main stable until critical
