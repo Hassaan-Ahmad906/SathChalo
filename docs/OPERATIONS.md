@@ -7,7 +7,7 @@ printed or requested in chat.
 ## Schema and migration history
 
 `npm run check:schema` builds an isolated reference from the ordered migrations
-and compares 982 deployed metadata contracts: function definitions/authority,
+and compares 999 deployed metadata contracts: function definitions/authority,
 tables/views, column types/defaults/nullability/grants, constraints/index validity,
 triggers, RLS and enums. No application row or function body leaves the hosted
 database. Whitespace-normalized hashes are compared. Three scheduler function
@@ -15,11 +15,11 @@ bodies use their dedicated worker checks; this audit is not a provider-config
 or data-integrity proof. PostgreSQL 18's extra NOT NULL catalog rows are covered
 by column attnotnull, avoiding a false difference against the hosted version.
 
-All 982 contracts matched. A fresh audit then preceded the official CLI's
-migration-history repair: **28 already-applied versions recorded**, no
+On 14 December, all 982 baseline contracts matched. A fresh audit then preceded
+the official CLI's migration-history repair: **28 already-applied versions recorded**, no
 application DDL reapplied and no application data changed. `npm run check:history`
-now reports 28/28 matched. Earlier dated notes saying history is unreconciled
-are superseded by this result.
+now reports 29/29 matched after the Google policy addition. Earlier dated notes
+saying history is unreconciled are superseded by this result.
 
 For future changes, add an ordered migration and test it before applying only
 the new development change. Check source/status/history before deployment.
@@ -30,9 +30,9 @@ Do not reapply the current baseline merely to populate the history table.
 
 ## Pilot budget inventory
 
-`npm run check:pilot` reads aggregate counts only. Snapshot: 3 accounts, 2 student
+`npm run check:pilot` reads aggregate counts only. Snapshot: 4 accounts, 2 student
 profiles, 9 retained rides, 6 bookings, 14 evidence objects / 281,091 bytes and
-19,076,787 database bytes. No active calls or push devices were present at that
+19,265,203 database bytes. No active calls or push devices were present at that
 snapshot. Nothing crossed the 50% review or 80% discretionary-pause thresholds.
 
 Media is tracked separately: 37/60 monthly invitations after final QA reaches
@@ -50,7 +50,7 @@ server-enforced. The inventory command changes no billing, permissions or data.
 
 ## Recovery and retention
 
-The final PostgreSQL 17.12 synthetic dump/restore passes with **49 identical
+The final PostgreSQL 17.12 synthetic dump/restore passes with **52 identical
 tables**, retained RLS/tenant/private denial, exact retry and seat restoration.
 No hosted data was exported. This does not back up hosted Auth/Vault, encryption
 material or Storage binary files. See RECOVERY.md.

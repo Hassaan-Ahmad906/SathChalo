@@ -1,5 +1,13 @@
 # Install the current Android preview
 
+The current published build is **[beta 0.1.0-beta.1](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.1)**.
+**[Download APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.1/SathChalo-0.1.0-beta.1-arm64.apk)**;
+install over the preview below using its matching certificate. Final APK is
+33,677,024 bytes, SHA256
+5CEE5523344D9B7FF90C2A7D8497B7DBC72C735F961F426347C673C254C43D55.
+See [BETA_RELEASE.md](BETA_RELEASE.md) for exact build/launch/Google evidence.
+The remaining sections describe the retained preceding preview and tooling.
+
 Updated 15 December 2026. The latest phone preview includes AUTH-07/CALL-08/CALL-09/CALL-11.
 Its certificate matches the preceding preview for an update that preserves
 app data. The owner installed the preceding preview on Redmi Note

@@ -1,5 +1,12 @@
 # Setup and secure configuration
 
+Current addition (15 December): .edu.pk Google OAuth is configured, server
+restrictions verified and a real private PC sign-in reaches Home. Follow
+[GOOGLE_SIGN_IN_SETUP.md](GOOGLE_SIGN_IN_SETUP.md), not the historical initial
+Google-disabled checkpoints below. The checked installable beta and known
+limits are in [BETA_RELEASE.md](BETA_RELEASE.md). Keep Google External/Testing
+audience and free/no-billing plans; no OAuth client secret belongs in Expo.
+
 Last checked: 1 December 2026 (Asia/Karachi). The Expo app dependencies are installed and locked. No backend/cloud service project has been created by this setup task; the private GitHub repository is configured.
 
 ## 1. Agree the repository

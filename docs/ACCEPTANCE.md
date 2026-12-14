@@ -4,11 +4,15 @@ Updated 15 December 2026. This index supersedes early design/scaffold notes
 saying that all T01–T27 are unrun. It does not turn automated fixtures into
 physical-device or production acceptance. See TEST_REPORT.md for dated results.
 
-Latest complete suites: 294 backend cases, 111 client cases, 38 actual local
+Latest complete suites: 304 backend cases, 118 client cases, 38 prior actual local
 PostgreSQL concurrency cases, four offline media-adapter cases and four
 affected sign-in/logout browser scenarios. Earlier affected ride/staff/chat/
 feedback/call browser suites remain recorded in TEST_REPORT.md. Hosted schema
-matches 982 contracts and all 28 migration versions are recorded.
+matches 999 contracts and all 29 migration versions are recorded. Two new real
+Google signup races also pass. Current beta artifact/public download and
+translated-AVD launch pass; private university Google Home observed, without
+automatic student/staff authority. Synthetic recovery of 52 tables passes. These
+do not close remaining native-phone Google/media/HD/p95 acceptance.
 
 | Test | Evidence already obtained | Remaining live/physical acceptance |
 | --- | --- | --- |
@@ -48,7 +52,9 @@ scoped to genuine synthetic test calls; no provider token is exported.
 ## Scope and handoff
 
 FR-01–09, FR-12, AI-01 and AI-04 are implemented. The approved provisioned-account
-fallback is available; Google OAuth is unconfigured. FR-10 personalization,
+fallback is available; .edu.pk Google OAuth is configured and live PC sign-in
+passes. Android system-browser integration is built; phone acceptance remains.
+FR-10 personalization,
 FR-11 recurrence, recordings, telephony, payments, live GPS and store publication
 remain outside this MVP. Profile-photo upload was not added to the approved UI.
 

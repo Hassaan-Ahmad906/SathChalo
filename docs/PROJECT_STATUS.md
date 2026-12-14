@@ -2,6 +2,25 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+BETA-01 RELEASED: v0.1.0-beta.1, source a17b9d24c2ff0445983941d9b7c496af033d2f1e.
+https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.1
+Final ARM64 APK33,677,024 bytes, SHA256
+5CEE5523344D9B7FF90C2A7D8497B7DBC72C735F961F426347C673C254C43D55.
+Build21m40s/933 tasks901 executed. Signature/alignment/versionCode2/API24/
+permissions/three known-server-key checks and preceding-certificate match pass.
+Public asset downloaded independently, exact hash/bytes and tag source verified.
+Preserved AVD beta Home restores with data retained; stalled installer recovered
+by graceful cold start and non-streaming update. ARM translation launch only;
+no new matching-ABI/phone media claim. Real private university Google Home and
+trusted identity/no automatic approval or staff role audited. Gate on, direct
+public signup403, password retained. Synthetic recovery52/52 tables; client118,
+backend304, Google races2 alongside prior38, schema999/history29 pass. Full source
+scan92 commits/zero leaks. Latest pilot4 accounts/2 profiles/9 rides/6 bookings,
+14 objects281091 bytes, db19265203 bytes, zero active calls/push registrations;
+deletion off. Beta is not full physical/HD/p95/institutional acceptance. Owner
+requested publication; main unchanged, PR draft. Older pending-beta notes below
+are historical. Source and actual release evidence are in BETA_RELEASE.md.
+
 AUTH-08 client/beta candidate: Google PKCE system-browser flow, exact callback
 validation, same-origin PC popup return, cancellation/denial and account-only
 Home entry implemented. Google accounts see Google password guidance, while

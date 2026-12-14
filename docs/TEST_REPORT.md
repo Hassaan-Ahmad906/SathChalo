@@ -1,5 +1,45 @@
 # Test report
 
+## BETA-01 final build and publication - 15 December 2026
+
+Committed sourcea17b9d2 builds in21m40s (933 tasks,901 executed). Version
+0.1.0-beta.1/code2, ARM64 APK33,677,024 bytes; bundled code5,293,712 bytes.
+SHA256 5CEE5523344D9B7FF90C2A7D8497B7DBC72C735F961F426347C673C254C43D55.
+Signature,16KB ZIP alignment, single requested ABI, package/API24, camera/mic,
+no location/storage-read and absence of three configured server credentials
+pass. Certificate matches retained preview; no APK or key committed.
+
+Actual private Google sign-in succeeds; labelled app Home observed. Hosted
+aggregate audit confirms verified matching Google identity and no student
+auto-approval/staff assignment. No email/name/session/code retrieved. Prior
+direct public signup denial403 proves actual before-create rejection wiring.
+
+Emulator streamed install stalled with old version1 unchanged. Only its scoped
+ADB client stopped; non-streaming attempt also waited. Ordinary ADB reboot
+failed to return; stopped only those task-owned clients. Graceful console kill
+and cold start of the same AVD, no snapshots/wipe/uninstall/security bypass,
+restores installer. Same-certificate non-streaming update succeeds; version2
+and Home/Find/Offer restore with data retained. This test uses ARM64 translation
+on x86 for launch, not fresh matching-ABI media/performance acceptance. Existing
+x86 preview is retained separately. Native Google phone acceptance remains.
+
+Published GitHub prerelease v0.1.0-beta.1 at owner request, target exactlya17b9d2.
+Server asset digest matches; refreshed post-publication URL then downloaded
+publicly,33,677,024 bytes and exact SHA256 verified. Initial draft asset URL had
+an untagged placeholder; final actual tag URL is verified and used in handoff.
+No main merge, production rollout, store fee or new paid resource.
+
+Final synthetic PostgreSQL dump/restore passes52 identical tables, RLS/campus/
+private denial, exact retry and seat restoration; disposable data removed.
+This includes new Google policy/reservation tables and synthetic Auth fixture,
+not hosted Auth/Vault or Storage binary backup. Pilot aggregate4 accounts,
+2 profiles,9 rides,6 bookings,14 objects281091 bytes, db19265203 bytes; zero active
+calls/push devices, deletion off. Source history scan92 commits has zero leaks.
+Full client118/backend304, two new Google races alongside prior38, configured
+browser8/8, final account support2/2, entry10/10, static checks/schema999/history29
+remain recorded. Poor-network calling, HD/p95 and remaining physical/policy
+acceptance remain openly documented, not passed by this beta.
+
 ## AUTH-08 client and beta candidate - 15 December
 
 Full client118/118, TypeScript/lint pass. Configured-auth browser8/8 (1.0m),

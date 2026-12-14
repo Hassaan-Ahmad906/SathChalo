@@ -1,15 +1,29 @@
 # SathChalo current development report
 
 Updated 15 December 2026 (Asia/Karachi). All approved MVP modules are implemented.
-This is a test-signed internal Android preview; final physical-device,
+This is a test-signed controlled Android beta; final physical-device,
 performance and institutional deployment acceptance remain. See
 [acceptance matrix](ACCEPTANCE.md) and [test report](TEST_REPORT.md).
+
+## Published beta
+
+**[Download 0.1.0-beta.1](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.1/SathChalo-0.1.0-beta.1-arm64.apk)**
+([release notes](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.1)).
+Source a17b9d2, Android versionCode2, 33,677,024 bytes; SHA256
+5CEE5523344D9B7FF90C2A7D8497B7DBC72C735F961F426347C673C254C43D55.
+Public download hash/size match the verified local APK. Signature, alignment,
+permissions/known-server-key checks and same-certificate update pass. Native
+Home restores with data retained after recovering the emulator installer;
+this launch check uses ARM translation, not matching-ABI media/performance.
+Actual university Google sign-in reaches Home privately on the PC. Trusted
+identity/no automatic approval or staff role audited; direct signup denied403.
+Google remains External/Testing. See [beta guide](BETA_RELEASE.md).
 
 ## Completed application
 
 | Area | Implemented and observed | Remaining acceptance |
 | --- | --- | --- |
-| Account/UI | Home after sign-in, comfortable spacing, readable controls, hidden scroll indicators, light/dark/system, secure native restoration/logout | Final phone accessibility/regression; Google OAuth unconfigured, approved provisioned-account fallback works |
+| Account/UI | Home after sign-in, comfortable spacing, readable controls, hidden scroll indicators, light/dark/system, secure restoration/logout; live .edu.pk Google sign-in and provisioned fallback | Final phone Google/accessibility/regression |
 | Verification | Encrypted private student evidence; separate driver/licence/vehicle approval; scoped signed-TOTP review and synthetic native approvals | Broader renewal/revocation and rejection/resubmission rehearsal |
 | Rides/maps/matching | Public landmarks/pins, map/list fallback, hard filters, explainable ranking/fuel estimate, atomic seats and trip history | Final two-account phone regression; no live GPS/road-routing claim |
 | Chat | Private authorized messages, unread/history/block; actual Android/browser exchange and driving/closed read-only states | Repeated physical delivery/recovery latency measurements |
@@ -18,7 +32,7 @@ performance and institutional deployment acceptance remain. See
 | Feedback/staff | Completed-trip rating/report, moderation/appeals and staff/audit screens; actual private-MFA report dismissal and privacy-preserving campus overview | Broader physical negative/restriction cases |
 | Operations | Synthetic recovery, deployed private 30-day evidence worker/holds/leases/pause guard; deletion disabled | Institutional policy, provider dashboards and hosted Auth/Vault/Storage-binary recovery |
 
-## Current phone APK
+## Retained preceding preview
 
 `SathChalo-0.1.0-preview-arm64.apk`, **33,622,361 bytes**. SHA256:
 
@@ -38,13 +52,14 @@ See [installation/rebuild guide](ANDROID_PREVIEW.md).
 
 ## Tests and live evidence
 
-- Full client **111/111**, TypeScript/lint and latest focused call browser
+- Full client **118/118**, TypeScript/lint and latest focused call browser
   **2/2** pass. Latest complete call browser suite is **10/10**. The new
   component-render regression fails before the proactive-choice fix and passes
   after it; ringing, voice and already-audio states remain excluded.
-- Latest complete backend **294/294**, real PostgreSQL races **38/38**, hosted
-  schema **982/982**, migration history **28/28**, and synthetic recovery with
-  **49 identical tables** pass. Latest UI change alters no backend authorization.
+- Latest complete backend **304/304**, prior real PostgreSQL races **38/38**
+  plus two new Google races, hosted schema **999/999**, history **29/29**, and
+  synthetic recovery with **52 identical tables** pass. Google admission is
+  separate from protected student/driver/staff authorization.
 - Genuine Android driver accepts, starts and completes a trip; passenger sees
   confirmation, Completed in History, saves one 5-star rating and a clearly
   synthetic private report. Driving pauses communication; completed chat is
@@ -91,8 +106,8 @@ loss is **unverified**. No more optional call attempts. All **29** rooms across
 both synthetic fixtures are absent, with zero active calls. Wi-Fi/mobile data
 on, full speed/zero delay, original grants and screen1 restored; host mic off.
 
-Final aggregate snapshot: **3 accounts, 2 profiles, 9 rides, 6 bookings, 14
-evidence objects / 281,091 bytes**, database 19,076,787 bytes; zero active push
+Final aggregate snapshot: **4 accounts, 2 profiles, 9 rides, 6 bookings, 14
+evidence objects / 281,091 bytes**, database 19,265,203 bytes; zero active push
 devices. Calls use **37/60** monthly invitations, above 50% review and below the
 48-invitation discretionary pause. Provider downstream dashboards still need
 owner review; no billing or resource plan changed.
@@ -104,7 +119,7 @@ native sessions use SecureStore. Supabase Free, MapTiler Free, LiveKit Build and
 Firebase Spark/no billing remain confirmed. Calls/push are for controlled
 synthetic pilot testing only; disable outside it. Evidence deletion stays off.
 
-Full-history credential scan at **d4e0368: 89 commits, zero leaks**, using only
+Full-history credential scan at **a17b9d2: 92 commits, zero leaks**, using only
 the existing exact reviewed prose fingerprints. Six moderate SVG/tooling
 advisories remain; zero high/critical, trusted bundled SVG only.
 

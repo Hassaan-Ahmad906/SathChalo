@@ -5,8 +5,8 @@ Baseline date: 30 November 2026 (Asia/Karachi). UI V1.0 is approved. This is the
 Current checkpoint: all approved MVP modules are implemented. The historical
 milestone rows below preserve the evidence available at their original dates;
 [CURRENT_REPORT.md](CURRENT_REPORT.md) and [ACCEPTANCE.md](ACCEPTANCE.md) supersede
-their older not-started/pending wording. Feature freeze is in effect. Final
-work is Android artifact verification, bounded integration checks and handoff;
+their older not-started/pending wording. Feature freeze is in effect. Beta
+0.1.0-beta.1 is published after checked build/launch and live Google sign-in;
 physical-device/performance and institutional deployment acceptance remain.
 Actual private-MFA report resolution/campus summary, matching-ABI denied-camera
 audio fallback and native missed-message recovery have now been observed.
