@@ -9,6 +9,14 @@ Use the existing free Firebase/Google Cloud and Supabase development projects.
 No billing, new paid API, SMS or custom domain is required. No OAuth client
 secret belongs in Expo, `.env`, GitHub, screenshots or chat.
 
+App entry: Get started opens `/sign-up` (Create account); I have an account
+opens `/sign-in`. Registration uses Continue with Google and the existing
+university-domain policy. A first eligible Google authorization creates the
+account; an existing Google identity returns to its account. Both paths open
+Home without granting student, driver or staff approval. Password sign-in is
+for provisioned accounts. This UI correction needs no new hooks or redirects;
+the OAuth return remains `/auth/callback`.
+
 ## Google Cloud
 
 1. Open https://console.cloud.google.com/ and select the existing Firebase

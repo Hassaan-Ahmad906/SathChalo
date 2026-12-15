@@ -11,6 +11,12 @@ physical-device/performance and institutional deployment acceptance remain.
 Actual private-MFA report resolution/campus summary, matching-ABI denied-camera
 audio fallback and native missed-message recovery have now been observed.
 
+15 December entry correction: distinct `/sign-up` with university Google
+registration, existing `/sign-in` password/Google flow and reciprocal links.
+Welcome actions now have separate destinations; existing Auth policy and
+verification gates are retained. This source/preview fix is outside the
+published beta APK; see PROJECT_STATUS.md and TEST_REPORT.md for validation.
+
 Update on 1 December: the user has roughly ten days remaining. [SCOPE_UPDATES.md](SCOPE_UPDATES.md) adds Pakistan-wide institution targeting, dark/system appearance and centered caller identity. Use the existing Figma spacing; compact implementation overrides are superseded. Working plan: days 1–2 native/auth; 3–4 verification/schema/RLS; 5–6 rides/maps/atomic seats; 7–8 communication, matching and minimum staff/feedback with feature freeze; 9–10 security/integration regression, APK and synthetic demo. Dependencies and actual results determine readiness; do not claim this schedule is a delivery guarantee.
 
 ## First milestone: repository and native feasibility

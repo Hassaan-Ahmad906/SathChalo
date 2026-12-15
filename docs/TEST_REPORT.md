@@ -1,5 +1,26 @@
 # Test report
 
+## AUTH-09 distinct account entry - 15 December 2026
+
+Entry browser12/12 passes in1.5m: separate welcome destinations, back behavior,
+switch links, unconfigured Google denial on both screens, 320px dark signup,
+official Google artwork, touch targets, theme persistence and keyboard scrolling.
+Inspected signup at320px; no horizontal overflow and both actions stay visible.
+Configured-auth10/10 initially passes; after keeping attempt errors local to
+each screen, final10/10 passes in54.6s, including stale-error checks in both
+switch directions. Mocked Google PKCE success from each route reaches Home
+with no student approval; provider denial performs no exchange. Existing
+password change/sign-out, disabled Google and standalone callback cases pass.
+All browser provider requests use synthetic fixtures, not live credentials.
+
+OAuth unit7/7 and final TypeScript/lint/diff checks pass. Initial TypeScript
+check found the newly added route absent from Expo's ignored generated index;
+normal server startup regenerates it, then both static runs pass. No casts,
+manual generated-file edits or configuration bypass. Logs are ignored files
+.cache/sign-up-entry-tests.log and .cache/sign-up-auth-final.log. Existing
+OAuth/domain hooks, callback redirect and server approvals are unchanged.
+No native rebuild, new APK, live Google login or media test claimed here.
+
 ## UI-CLEANUP-02 - 15 December 2026
 
 TypeScript, lint and diff checks pass. Broad chat/portal/configured-auth/

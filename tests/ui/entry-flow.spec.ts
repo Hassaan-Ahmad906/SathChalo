@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
-test('welcome preserves the approved assets and opens sign-in', async ({ page }) => {
+test('welcome preserves the approved assets and separates account creation from sign-in', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Get started', exact: true })).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
@@ -18,6 +18,14 @@ test('welcome preserves the approved assets and opens sign-in', async ({ page })
   await mkdir('.cache/ui', { recursive: true });
   await page.screenshot({ path: '.cache/ui/welcome-393.png' });
   await page.getByRole('button', { name: 'Get started', exact: true }).click();
+  await expect(page).toHaveURL(/\/sign-up$/);
+  await expect(page.getByTestId('screen-sign-up').getByText('Create account', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue with Google', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Password', { exact: true })).toHaveCount(0);
+  await page.screenshot({ path: '.cache/ui/sign-up-393.png' });
+  await page.getByRole('button', { name: 'Go back', exact: true }).click();
+  await expect(page.getByTestId('screen-welcome')).toBeVisible();
+  await page.getByRole('button', { name: 'I have an account', exact: true }).click();
   await expect(page).toHaveURL(/\/sign-in$/);
   await expect(page.getByLabel('Account email', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'password');
@@ -61,11 +69,28 @@ test('unconfigured authentication cannot grant a local verified session', async 
   expect(externalRequests).toEqual([]);
 });
 
-test('Google entry remains restricted when authentication is unconfigured', async ({ page }) => {
-  await page.goto('/sign-in');
+for (const entry of ['/sign-in', '/sign-up']) test(`${entry} Google entry remains restricted when authentication is unconfigured`, async ({ page }) => {
+  await page.goto(entry);
   await page.getByRole('button', { name: 'Continue with Google', exact: true }).click();
   await expect(page.getByRole('alert')).toHaveText('Sign-in is temporarily unavailable. Please try again later.');
-  await expect(page).toHaveURL(/\/sign-in$/);
+  await expect(page).toHaveURL(entry);
+});
+
+test('narrow dark account creation stays readable and switches back to existing-account sign-in', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/sign-in');
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+  await expect(page).toHaveURL('/sign-up');
+  const google = page.getByRole('button', { name: 'Continue with Google', exact: true });
+  await expect(google).toBeInViewport({ ratio: 1 });
+  expect((await google.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+  await expect(page.getByRole('button', { name: 'I have an account', exact: true })).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: '.cache/ui/sign-up-320-dark.png' });
+  await page.getByRole('button', { name: 'I have an account', exact: true }).click();
+  await expect(page).toHaveURL('/sign-in');
+  await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
 });
 
 test('a smaller viewport keeps the entry actions reachable without horizontal overflow', async ({ page }) => {
@@ -86,7 +111,7 @@ test('entry screens preserve comfortable spacing and visible actions on a short 
   expect(await welcomeContent.locator(':scope > div').first().evaluate((element) => Number.parseFloat(getComputedStyle(element).rowGap))).toBeGreaterThanOrEqual(16);
   await page.screenshot({ path: '.cache/ui/welcome-320.png' });
 
-  await page.getByRole('button', { name: 'Get started', exact: true }).click();
+  await page.getByRole('button', { name: 'I have an account', exact: true }).click();
   const signInContent = page.getByTestId('screen-sign-in-content');
   const email = page.getByLabel('Account email', { exact: true });
   const password = page.getByLabel('Password', { exact: true });

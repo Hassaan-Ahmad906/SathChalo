@@ -35,9 +35,9 @@ async function mockGoogle(page: Page, options: { enabled?: boolean; denied?: boo
   return { exchanges: () => exchanges };
 }
 
-test('university Google popup exchanges the matching PKCE code and opens restricted Home', async ({ page }) => {
+for (const entry of ['/sign-in', '/sign-up']) test(`${entry} university Google popup exchanges the matching PKCE code and opens restricted Home`, async ({ page }) => {
   const observed = await mockGoogle(page);
-  await page.goto('/sign-in');
+  await page.goto(entry);
   await page.getByRole('button', { name: 'Continue with Google', exact: true }).click();
   await expect(page).toHaveURL('/home');
   await expect(page.getByTestId('screen-portal-home')).toBeVisible();
@@ -53,12 +53,15 @@ test('university Google popup exchanges the matching PKCE code and opens restric
   await expect(page.getByRole('button', { name: 'Apply for student access', exact: true })).toBeVisible();
 });
 
-test('Google provider denial returns safely without a code exchange or an account', async ({ page }) => {
-  const observed = await mockGoogle(page, { denied: true }); await page.goto('/sign-in');
+for (const entry of ['/sign-in', '/sign-up']) test(`${entry} Google provider denial returns safely without a code exchange or an account`, async ({ page }) => {
+  const observed = await mockGoogle(page, { denied: true }); await page.goto(entry);
   await page.getByRole('button', { name: 'Continue with Google', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Use your university Google account ending in .edu.pk.');
-  await expect(page).toHaveURL('/sign-in'); expect(observed.exchanges()).toBe(0);
-  await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeEnabled();
+  await expect(page).toHaveURL(entry); expect(observed.exchanges()).toBe(0);
+  await expect(page.getByRole('button', { name: 'Continue with Google', exact: true })).toBeEnabled();
+  await page.getByRole('button', { name: entry === '/sign-up' ? 'I have an account' : 'Create account', exact: true }).click();
+  await expect(page).toHaveURL(entry === '/sign-up' ? '/sign-in' : '/sign-up');
+  await expect(page.getByRole('alert')).toHaveCount(0);
 });
 
 test('disabled server policy opens no Google window and retains provisioned sign-in', async ({ page }) => {

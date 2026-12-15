@@ -1,5 +1,14 @@
 # Approved scope updates
 
+## 15 December: distinguish account creation from sign-in
+
+Owner reports both welcome actions incorrectly lead to the same login page.
+Get started must open a distinct Create account screen using the approved
+university Google registration flow; I have an account retains sign-in with
+Google or a provisioned password. Both screens offer a clear way to switch.
+Use the existing OAuth/domain policy and account-only Home entry; no public
+password signup, automatic verification or new provider configuration.
+
 ## 15 December: chat and navigation cleanup
 
 Owner requests a correctly fitted selected-tab highlight, minimal loading

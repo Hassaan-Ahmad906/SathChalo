@@ -2,6 +2,18 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+AUTH-09 entry correction: Get started now opens distinct `/sign-up` with
+Create account and the official Google button; I have an account opens the
+existing `/sign-in` password/Google flow. Reciprocal links switch paths;
+old attempt errors remain local to their screen. Uses the existing .edu.pk
+Google registration/PKCE flow and opens account-only Home. No public password
+signup, new backend configuration or change to verification/role policies.
+Entry/layout12/12, configured-auth final10/10, OAuth unit7/7 and TypeScript/
+lint pass. Reviewed 320px dark signup screenshot. First typecheck ran before
+Expo regenerated its ignored typed-route index; checks pass after normal
+server startup, without route casts or weakening types. Source/PC preview
+updated; published beta APK is unchanged. Owner setup-guide edit excluded.
+
 UI-CLEANUP-02: selected navigation uses a contained icon pill with a separate
 label and unchanged accessible touch target. Inbox cards align names, short
 previews, timestamps and unread badges; conversations keep the name above a

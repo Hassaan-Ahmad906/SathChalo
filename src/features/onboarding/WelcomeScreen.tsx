@@ -40,7 +40,7 @@ export function WelcomeScreen() {
     <Screen
       testID="screen-welcome"
       title="SathChalo"
-      footer={<><Button label="Get started" onPress={openSignIn} /><Button label="I have an account" kind="ghost" onPress={openSignIn} /></>}
+      footer={<><Button label="Get started" onPress={() => router.push('/sign-up')} /><Button label="I have an account" kind="ghost" onPress={openSignIn} /></>}
     >
       <AppText variant="display">{'A better way\nto campus.'}</AppText>
       <AppText tone="muted">Share your commute with university students across Pakistan.</AppText>
