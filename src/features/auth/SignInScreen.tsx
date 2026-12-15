@@ -4,7 +4,6 @@ import { useRouter } from 'expo-router';
 
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import CircleHelp from 'lucide-react-native/icons/circle-help';
-import ShieldCheck from 'lucide-react-native/icons/shield-check';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Field } from '@/components/Field';
@@ -63,7 +62,7 @@ export function SignInScreen() {
       <AppText variant="caption" tone="muted">Use your university .edu.pk Google account.</AppText>
       <View style={styles.divider}><View style={[styles.line, { backgroundColor: palette.line }]} /><AppText variant="caption" tone="muted">or</AppText><View style={[styles.line, { backgroundColor: palette.line }]} /></View>
       <FormCard>
-        <Field label="Account email" placeholder="student.demo@example.edu" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" editable={!busy} />
+        <Field label="Account email" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" editable={!busy} />
         <Field label="Password" value={password} onChangeText={setPassword} error={passwordError} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" onSubmitEditing={() => void signIn()} returnKeyType="go" editable={!busy} />
       </FormCard>
       <Pressable accessibilityRole="button" accessibilityLabel="Need account access?" onPress={() => router.push('/account-support')} disabled={busy} style={[styles.infoRow, styles.support]}>
@@ -71,10 +70,6 @@ export function SignInScreen() {
         <AppText variant="label" style={styles.rowCopy}>Need account access?</AppText>
         <ChevronRight size={22} color={palette.muted} strokeWidth={1.8} aria-hidden />
       </Pressable>
-      <View style={styles.infoRow}>
-        <ShieldCheck size={24} color={palette.brandDark} strokeWidth={1.8} aria-hidden />
-        <AppText tone="muted" style={styles.rowCopy}>Your private details stay protected.</AppText>
-      </View>
       {(notice || googleNotice) && <AppText accessibilityRole="alert" accessibilityLiveRegion="polite" tone="brandDark">{notice || googleNotice}</AppText>}
     </Screen>
   );

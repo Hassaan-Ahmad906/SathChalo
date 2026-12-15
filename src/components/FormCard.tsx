@@ -9,4 +9,4 @@ export function FormCard({ children }: { children: ReactNode }) {
   return <View style={[styles.card, elevation.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>{children}</View>;
 }
 
-const styles = StyleSheet.create({ card: { padding: 20, gap: 20, borderRadius: 24, borderWidth: 1 } });
+const styles = StyleSheet.create({ card: { padding: 16, gap: 20, borderRadius: 18, borderWidth: 1 } });

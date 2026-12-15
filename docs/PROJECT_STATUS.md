@@ -2,6 +2,24 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+UI-CLEANUP-01: owner authorizes a first shared visual cleanup in app and Figma.
+Inspected forward wordmark98:4478 and existing compact/transparent/launcher
+variants; preserve their artwork/proportions and mint accents. Figma semantic
+Dark surface/canvas/tint/line synchronized and read back as #101C17/#070E0C/
+#142B22/#263C32 (session4b8e1bf1-31da-4d41-866d-32dd4b7ac0af). App uses same
+palette; medium52px tabs/buttons,52px fields,16px form padding and comfortable
+20px form gaps. Phone glyph replaces desktop System icon; secondary guide is
+a fading dismissible modal. Removed sample login email and redundant Home/
+Requests/login reassurance copy; required labels, domain guidance, errors,
+verification and navigation remain. Press feedback added; existing shadows kept.
+TypeScript/lint pass. Portal11/11 and all10 entry scenarios pass across initial
+9/10 plus focused welcome rerun; initial cold-load timeout retained. Settled
+320px dark Home/Requests screenshots reviewed; fixed wrapped Offer label with
+12px button side padding and reran narrow case successfully. This is a source/
+Figma UI pass, not a rebuilt APK or a new published beta. Existing owner setup
+guide edit excluded. Logo asset replacement and broader screen-specific polish
+are not claimed by this shared first pass.
+
 BETA-01 RELEASED: v0.1.0-beta.1, source a17b9d24c2ff0445983941d9b7c496af033d2f1e.
 https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.1
 Final ARM64 APK33,677,024 bytes, SHA256

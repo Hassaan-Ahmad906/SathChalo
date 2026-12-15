@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Check from 'lucide-react-native/icons/check';
-import Monitor from 'lucide-react-native/icons/monitor';
+import Smartphone from 'lucide-react-native/icons/smartphone';
 import Moon from 'lucide-react-native/icons/moon';
 import Sun from 'lucide-react-native/icons/sun';
 import X from 'lucide-react-native/icons/x';
@@ -13,7 +13,7 @@ import { radii, spacing } from '@/theme/tokens';
 import { IconButton } from './IconButton';
 
 const choices = [
-  { value: 'system' as AppearanceChoice, label: 'System', icon: Monitor },
+  { value: 'system' as AppearanceChoice, label: 'System', icon: Smartphone },
   { value: 'light' as AppearanceChoice, label: 'Light', icon: Sun },
   { value: 'dark' as AppearanceChoice, label: 'Dark', icon: Moon },
 ];
@@ -22,7 +22,7 @@ export function AppearanceControl() {
   const [open, setOpen] = useState(false);
   const { colors, choice, setChoice, saveError } = useTheme();
   const insets = useSafeAreaInsets();
-  const activeIcon = choices.find((item) => item.value === choice)?.icon ?? Monitor;
+  const activeIcon = choices.find((item) => item.value === choice)?.icon ?? Smartphone;
   return (
     <>
       <IconButton label="Appearance" icon={activeIcon} raised onPress={() => setOpen(true)} />
@@ -54,5 +54,5 @@ const styles = StyleSheet.create({
   heading: { flexDirection: 'row', alignItems: 'center' },
   flex: { flex: 1 },
   options: { gap: spacing.md },
-  option: { minHeight: 64, paddingHorizontal: spacing.lg, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, gap: spacing.lg },
+  option: { minHeight: 56, paddingHorizontal: spacing.lg, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, gap: spacing.lg },
 });

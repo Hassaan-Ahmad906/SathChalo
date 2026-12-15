@@ -1,5 +1,16 @@
 # Approved scope updates
 
+## 15 December: first visual cleanup after beta
+
+Owner requests cleaner mobile UI, deeper black/green dark surfaces following
+their Figma logos, moderately smaller containers/navigation, less repetitive
+instructional copy, no synthetic login placeholder, mobile appearance icon,
+purposeful popups/feedback and aligned controls. Also authorizes Figma style
+updates and color synchronization. Preserve legible typography,48px minimum
+touch targets, necessary privacy/verification/error guidance and existing
+feature navigation. Logo variants have different intended placements; do not
+crop/tilt/stretch or collapse them into one universal image.
+
 ## 15 December: university Google sign-in and beta
 
 The owner explicitly requests completing Google sign-in, restricted to ALL

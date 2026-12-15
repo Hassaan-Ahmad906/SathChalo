@@ -95,9 +95,7 @@ test('entry screens preserve comfortable spacing and visible actions on a short 
   const passwordBounds = await password.boundingBox();
   expect(passwordBounds!.y - emailBounds!.y - emailBounds!.height).toBeGreaterThanOrEqual(20);
   const helpCopy = page.getByText('Need account access?', { exact: true });
-  const verificationCopy = page.getByText('Your private details stay protected.', { exact: true });
-  expect((await verificationCopy.boundingBox())!.x).toBeCloseTo((await helpCopy.boundingBox())!.x, 0);
-  expect(await verificationCopy.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(15);
+  expect(await helpCopy.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(15);
   await page.getByRole('button', { name: 'Need account access?', exact: true }).scrollIntoViewIfNeeded();
   await expect(page.getByRole('button', { name: 'Need account access?', exact: true })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeInViewport({ ratio: 1 });
@@ -124,9 +122,9 @@ test('appearance supports explicit dark/light choices and remembers the preferen
   await page.goto('/sign-in');
   await page.getByRole('button', { name: 'Appearance', exact: true }).click();
   await page.getByRole('radio', { name: 'Dark', exact: true }).click();
-  await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(7, 14, 12)');
   await page.reload();
-  await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await expect(page.getByTestId('screen-sign-in')).toHaveCSS('background-color', 'rgb(7, 14, 12)');
   await page.screenshot({ path: '.cache/ui/sign-in-dark.png' });
   await page.getByRole('button', { name: 'Appearance', exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toHaveAttribute('aria-checked', 'true');
@@ -137,7 +135,7 @@ test('appearance supports explicit dark/light choices and remembers the preferen
 test('system appearance responds to the device setting', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.goto('/');
-  await expect(page.getByTestId('screen-welcome')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await expect(page.getByTestId('screen-welcome')).toHaveCSS('background-color', 'rgb(7, 14, 12)');
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(page.getByTestId('screen-welcome')).toHaveCSS('background-color', 'rgb(244, 247, 245)');
 });

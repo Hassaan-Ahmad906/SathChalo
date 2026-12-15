@@ -42,7 +42,7 @@ export function Field({ label, error, surface = false, style, secureTextEntry, o
 
 const styles = StyleSheet.create({
   field: { gap: spacing.xs },
-  control: { minHeight: 56, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, paddingHorizontal: 4 },
+  control: { minHeight: 52, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, paddingHorizontal: 4 },
   leading: { width: 36, height: 48, alignItems: 'center', justifyContent: 'center' },
-  input: { ...typography.body, fontSize: 16, lineHeight: 24, minHeight: 54, paddingHorizontal: 4, paddingVertical: spacing.md, flex: 1, minWidth: 0, outlineWidth: 0 },
+  input: { ...typography.body, fontSize: 16, lineHeight: 24, minHeight: 50, paddingHorizontal: 4, paddingVertical: spacing.md, flex: 1, minWidth: 0, outlineWidth: 0 },
 });

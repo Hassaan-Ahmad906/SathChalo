@@ -85,7 +85,8 @@ test('narrow dark portal keeps navigation in reach, readable text and no horizon
   const screen = page.getByTestId('screen-portal-home');
   await screen.getByRole('button', { name: 'Appearance', exact: true }).click();
   await page.getByRole('radio', { name: 'Dark', exact: true }).click();
-  await expect(screen).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await expect(screen).toHaveCSS('background-color', 'rgb(7, 14, 12)');
+  await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toHaveCount(0);
   for (const label of ['Home', 'Requests', 'Account']) {
     const tab = page.getByRole('tab', { name: label, exact: true });
     await expect(tab).toBeInViewport({ ratio: 1 });
@@ -95,6 +96,8 @@ test('narrow dark portal keeps navigation in reach, readable text and no horizon
   expect(await page.getByText('Plan your next commute', { exact: true }).evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(15);
   await page.screenshot({ path: 'test-results/auth/portal-narrow-dark.png' });
   await page.getByRole('tab', { name: 'Requests', exact: true }).click();
+  await expect(page.getByTestId('screen-portal-requests')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'View student request', exact: true })).toBeVisible();
   await page.screenshot({ path: 'test-results/auth/portal-requests-dark.png' });
 });
 

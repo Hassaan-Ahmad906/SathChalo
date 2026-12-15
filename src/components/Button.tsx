@@ -42,9 +42,9 @@ export function Button({ label, onPress, kind = 'primary', disabled = false }: B
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 56,
+    minHeight: 52,
     borderRadius: radii.control,
-    paddingHorizontal: spacing.lg,
+    paddingHorizontal: spacing.md,
     paddingVertical: spacing.md,
     alignItems: 'center',
     justifyContent: 'center',
@@ -54,6 +54,6 @@ const styles = StyleSheet.create({
   secondary: { backgroundColor: colors.tint },
   ghost: { backgroundColor: colors.surface },
   disabled: { backgroundColor: colors.line },
-  pressed: { opacity: 0.8 },
+  pressed: { opacity: 0.8, transform: [{ scale: 0.985 }] },
   label: { textAlign: 'center' },
 });

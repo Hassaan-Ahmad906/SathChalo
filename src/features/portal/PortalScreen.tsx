@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, AppState, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
 import House from 'lucide-react-native/icons/house';
@@ -105,7 +105,7 @@ function PortalContent({ tab }: { tab: Tab }) {
     {tab === 'Home' && <>
       <View style={[styles.hero, { backgroundColor: colors.tint }]}>
         <AppText variant="title">Your campus.{ '\n' }Better together.</AppText>
-        <AppText tone="brandDark">A simpler way to share your daily commute.</AppText>
+
       </View>
       {snapshot && !snapshot.failed && access.approved
         ? <View style={styles.approved}><ShieldCheck size={22} color={colors.brandDark} aria-hidden /><AppText variant="label" tone="brandDark">Student approved</AppText></View>
@@ -113,18 +113,18 @@ function PortalContent({ tab }: { tab: Tab }) {
       {staffRow}
       <View style={[styles.commute, elevation.card, { backgroundColor: colors.surface, borderColor: colors.line }]}>
         <AppText variant="heading">Plan your next commute</AppText>
-        <AppText tone="muted">Find a seat or share your route.</AppText>
+
         <View style={styles.actions}><View style={styles.action}><Button label="Find a ride" onPress={() => router.push('/rides')} /></View><View style={styles.action}><Button label="Offer a ride" onPress={() => router.push('/rides/offer')} /></View></View>
         <Button label="My trips" kind="secondary" onPress={() => router.push('/rides/trips')} />
       </View>
       <ActionRow title="Messages" icon={MessageCircle} onPress={() => router.push('/inbox')} />
       <ActionRow title="How it works" icon={Route} onPress={() => setExpanded((value) => !value)} />
-      {expanded && <View style={styles.steps}><AppText>1. Apply for student access from Requests.</AppText><AppText>2. Your university reviews your documents.</AppText><AppText>3. Find a seat or apply to drive and share your commute.</AppText></View>}
+      <Modal visible={expanded} transparent animationType="fade" onRequestClose={() => setExpanded(false)}><View style={styles.overlay}><Pressable accessibilityRole="button" accessibilityLabel="Close guide" style={StyleSheet.absoluteFill} onPress={() => setExpanded(false)} /><View accessibilityViewIsModal style={[styles.guide, { backgroundColor: colors.surface, borderColor: colors.line }]}><AppText variant="heading">How it works</AppText><View style={styles.steps}><AppText>1. Apply for student access from Requests.</AppText><AppText>2. Your university reviews your documents.</AppText><AppText>3. Find a seat or apply to drive and share your commute.</AppText></View><Button label="Done" onPress={() => setExpanded(false)} /></View></View></Modal>
     </>}
     {tab === 'Requests' && <>
-      <View style={styles.intro}><AppText variant="title">Everything in one place</AppText><AppText tone="muted">Apply for access and check updates here.</AppText></View>
+
       {studentRow}
-      <ActionRow title="Become a driver" detail="Apply or check your application." icon={Car} onPress={() => router.push('/driver')} />
+      <ActionRow title="Become a driver" icon={Car} onPress={() => router.push('/driver')} />
       {staffRow}
     </>}
     {tab === 'Account' && <>
@@ -143,16 +143,18 @@ function PortalContent({ tab }: { tab: Tab }) {
 }
 
 const styles = StyleSheet.create({
-  hero: { padding: 20, borderRadius: 20, gap: 12 },
+  overlay: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#00000099' },
+  guide: { padding: 20, gap: 20, borderRadius: 20, borderWidth: 1, width: '100%', maxWidth: 440, alignSelf: 'center' },
+  hero: { padding: 16, borderRadius: 18, gap: 12 },
   intro: { gap: 8 },
-  row: { minHeight: 72, padding: 16, borderRadius: 20, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  row: { minHeight: 64, padding: 12, borderRadius: 18, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   icon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   copy: { flex: 1, minWidth: 0, gap: 4 },
-  commute: { padding: 20, gap: 12, borderRadius: 20, borderWidth: 1 },
+  commute: { padding: 16, gap: 12, borderRadius: 18, borderWidth: 1 },
   actions: { flexDirection: 'row', gap: 12 }, action: { flex: 1 },
   approved: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   steps: { gap: 12, paddingHorizontal: 4 },
   navigation: { flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 8, gap: 8, borderTopWidth: 1 },
-  tab: { flex: 1, minHeight: 64, borderRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  tab: { flex: 1, minHeight: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', gap: 4 },
   pressed: { opacity: 0.75 }, email: { flexShrink: 1 },
 });

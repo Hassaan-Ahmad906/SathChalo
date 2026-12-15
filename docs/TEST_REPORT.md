@@ -1,5 +1,28 @@
 # Test report
 
+## UI-CLEANUP-01 - 15 December 2026
+
+TypeScript/lint and diff checks pass. Portal11/11 passes in1.9m. Entry9/10
+initially, with first welcome timing out before Get started during concurrent
+cold bundling; isolated welcome rerun passes in17.2s. All10 distinct entry
+scenarios therefore pass, including centered48px icons, readable spacing,
+theme persistence/system setting and keyboard-sized scrolling. No blanket
+timeout increase. Existing palette assertions updated to rgb(7,14,12).
+
+Initial screenshots caught appearance fade still transitioning and Requests
+bundling; added explicit modal-detach/route-ready waits. Narrow dark rerun
+passes23.3s; visually found Offer label wrapping. Button side padding12px fixes
+alignment, final narrow rerun passes17.7s. Settled Home/Requests renders inspected.
+Body/label typography unchanged; tab targets52px, actions/inputs at least48px.
+Existing How it works test now exercises the modal. No backend/security change.
+
+Inspected owner forward logo and rendered Figma dark Home. Updated four existing
+Dark semantic variables only and read back exact RGBA values; brand mint/logo
+geometry preserved. Figma mutation and initial test launch each hit permission
+review timeout; their permitted single retries succeed. No new paid library,
+generated logo or inaccessible approval bypass. Shared app styles/copy updated;
+no new APK/native/media acceptance claim.
+
 ## BETA-01 final build and publication - 15 December 2026
 
 Committed sourcea17b9d2 builds in21m40s (933 tasks,901 executed). Version
