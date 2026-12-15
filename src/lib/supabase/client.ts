@@ -1,4 +1,5 @@
 import 'react-native-url-polyfill/auto';
+import './nativePkceCrypto';
 import { createClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';

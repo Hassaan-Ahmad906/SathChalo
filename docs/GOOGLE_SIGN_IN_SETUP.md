@@ -101,3 +101,8 @@ Official references checked 15 December 2026:
 - https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook
 - https://supabase.com/docs/guides/auth/auth-hooks/custom-access-token-hook
 - https://docs.expo.dev/versions/latest/sdk/webbrowser/
+
+Android beta.4 adds expo-crypto58.0.9 for missing native PKCE randomness and
+SHA-256 operations before Supabase initialization. Rebuild/install the APK;
+restarting Metro cannot update native modules in a standalone beta. Browser
+WebCrypto is preserved. The provider and server university policy are unchanged.

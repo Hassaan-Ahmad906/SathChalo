@@ -1402,3 +1402,9 @@ Latest source validation remains111/111 client, TypeScript/lint and2/2 focused
 call browser; latest complete call browser10/10, backend294/294 and SQL races
 38/38 remain recorded. No new backend/dependency change. Physical phone routing,
 permissions/network/HD and repeated setup/delivery p95 remain unverified.
+
+Google Android PKCE correction (15 December): real Supabase SDK generates S256
+with native-adapter randomness/SHA-256 and a matching stored verifier; browser
+crypto retention and unsupported-digest rejection pass. Focused9/9, full client
+120/120, TypeScript and lint pass. Hosted Google provider and public gate enabled.
+Beta.4 native build/physical Google acceptance remain pending at source commit.

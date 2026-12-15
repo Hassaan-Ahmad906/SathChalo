@@ -37,7 +37,7 @@ async function fixture(run) {
   };
   try {
     const api = load('../../src/lib/supabase/client.ts', {
-      'react-native-url-polyfill/auto': {}, '@supabase/supabase-js': sdk, './config': config,
+      'react-native-url-polyfill/auto': {}, './nativePkceCrypto': {}, '@supabase/supabase-js': sdk, './config': config,
       'react-native': { Platform: { OS: 'android' } },
       'expo-secure-store': { getItemAsync: async key => stored.get(key) ?? null, setItemAsync: async (key, value) => { stored.set(key, value); }, deleteItemAsync: async key => { stored.delete(key); } },
     });

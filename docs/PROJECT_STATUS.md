@@ -2,6 +2,18 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+GOOGLE-ANDROID-01: owner reports immediate Google sign-in failure on APK with
+Chrome enabled. Public provider and application admission gate are both enabled.
+Found no native WebCrypto bridge despite strict S256 enforcement. Added pinned
+SDK-matched expo-crypto58.0.9 and native-only missing-operation adapter before
+Supabase initialization. Browser crypto, SecureStore, PKCE/code validation and
+.edu.pk policy remain unchanged. Real SDK integration test in a Hermes-like
+runtime verifies S256 against its stored verifier; focused auth tests9/9 and
+TypeScript/lint pass. Full client regression120/120 passes; beta.4/code5
+standalone build is running. Physical Google acceptance remains pending; this
+addresses a confirmed compatibility gap, not a claimed phone sign-in pass.
+
+
 STAFF-BOOTSTRAP-02: owner supplied separate coordinator and system-admin
 account IDs and authorized the existing test-student campus. Both accounts
 are confirmed, non-anonymous, unbanned and have no student profile or previous
