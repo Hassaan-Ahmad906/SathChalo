@@ -1,5 +1,20 @@
 # SathChalo app mark
 
+Current brand assets (15 December 2026) are unchanged exports of the owner's
+mint Forward logo, inspected with Figma design context and screenshots:
+
+- `forward-wordmark.svg`: transparent full wordmark, node98:4553, 400×152;
+  startup scales the complete art proportionally on its intended dark canvas.
+- `forward-mark.png`: compact transparent mark, node98:4479, 84×84; shared
+  screen headers use22/28px, preserving its complete inset space.
+- `forward-app-icon.png`:1024×1024 app-icon export, node97:4499; launcher,
+  adaptive foreground and favicon use the complete art with matching dark
+  background. Installed launcher appearance requires the next native rebuild.
+
+File: https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv
+No asset bytes recolored, cropped, tilted or redrawn. The older SC files below
+are retained as historical assets, not referenced by current app configuration.
+
 Original project typography mark, exported from the existing SathChalo Figma primary-button component with the label `SC`, Manrope Bold and generous inset space. No third-party logo or photo is used.
 
 - Editable source: https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv?node-id=62-227

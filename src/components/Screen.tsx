@@ -8,6 +8,8 @@ import { AppText } from '@/components/AppText';
 import { colors, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 import { AppearanceControl } from '@/components/AppearanceControl';
+import { BrandMark } from './BrandMark';
+import { StepProgress, type Progress } from './StepProgress';
 
 type ScreenProps = {
   title: string;
@@ -20,9 +22,10 @@ type ScreenProps = {
   scrollable?: boolean;
   headerAction?: ReactNode;
   appearance?: boolean;
+  progress?: Progress;
 };
 
-export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID, scrollable = true, headerAction, appearance = true }: ScreenProps) {
+export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID, scrollable = true, headerAction, appearance = true, progress }: ScreenProps) {
   const { colors: palette } = useTheme();
   const [viewportHeight, setViewportHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
@@ -33,11 +36,13 @@ export function Screen({ title, subtitle, children, footer, bottomNavigation, on
       <View style={styles.header}>
         <View style={[styles.titleRow, onBack && styles.titleRowWithBack]}>
           {onBack && <IconButton label="Go back" icon={ChevronLeft} onPress={onBack} />}
+          {appearance && (!onBack || title === 'SathChalo') && <BrandMark size={title === 'SathChalo' ? 28 : 22} />}
           <AppText variant="heading" numberOfLines={1} accessibilityLabel={title} style={styles.title}>{title}</AppText>
           {headerAction}
           {appearance && <AppearanceControl />}
         </View>
         {subtitle && <AppText variant="caption" tone="muted">{subtitle}</AppText>}
+        {progress && <StepProgress {...progress} />}
       </View>
       {scrollable ? <ScrollView
         testID={testID ? `${testID}-content` : undefined}
@@ -62,7 +67,7 @@ export function Screen({ title, subtitle, children, footer, bottomNavigation, on
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.canvas },
-  header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg, gap: spacing.xs },
+  header: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.lg, gap: spacing.xs },
   titleRow: { flexDirection: 'row', alignItems: 'center', minHeight: 28, gap: spacing.xs },
   titleRowWithBack: { minHeight: 48 },
   title: { flex: 1, minWidth: 0 },

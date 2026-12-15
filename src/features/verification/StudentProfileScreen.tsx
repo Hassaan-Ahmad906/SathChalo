@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { AppText } from '@/components/AppText';
@@ -74,7 +74,7 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
       if (mounted.current) setNotice('Your profile could not be saved. Reload and try again, or contact your university reviewer.');
     } finally { pending.current = false; if (mounted.current) setBusy(false); }
   }
-  return <Screen testID="screen-student-profile" title="Your student profile" subtitle="STUDENT VERIFICATION · 1 OF 5" onBack={() => router.dismissTo('/requests')} footer={
+  return <Screen testID="screen-student-profile" title="Profile" progress={{ label: 'Student verification', current: 1, total: 5 }} onBack={() => router.dismissTo('/requests')} footer={
     loadError || campusError ? <Button label="Try again" onPress={() => {
       setNotice('');
       if (loadError) refreshProfile();
@@ -90,8 +90,8 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
       </InfoBanner>}
       {!universities.length && <InfoBanner title="University setup pending">Your university reviewer must activate the university and campus directory before you can save a profile.</InfoBanner>}
       <Field surface label="Full legal name" value={fullName} onChangeText={(value) => { setFullName(value); setNotice(''); }} maxLength={120} autoComplete="name" editable={editable && !busy} error={attempted ? errors.name : undefined} />
-      <Field surface label="University email" value={email} keyboardType="email-address" editable={false} />
-      <AppText tone="muted">Reviewed against authorized university records.</AppText>
+      <View style={{ gap: 8 }}><Field surface leadingIcon={false} label="University email" value={email} keyboardType="email-address" editable={false} />
+      <AppText tone="muted" style={{ fontSize: 14, lineHeight: 20 }}>Reviewed against authorized university records.</AppText></View>
       <Field surface label="Student / roll number" value={roll} onChangeText={(value) => { setRoll(value); setNotice(''); }} maxLength={64} autoCorrect={false} editable={editable && !busy} error={attempted ? errors.roll : undefined} />
       <SelectionField label="University" options={universities.map((row) => ({ id: row.id, label: row.name }))} value={university} onChange={(value) => { if (value === university) return; setUniversity(value); setCampus(''); setCampuses([]); setCampusError(false); setCampusLoading(true); setNotice(''); }} disabled={!editable || busy || !universities.length} error={attempted ? errors.university : undefined} />
       <SelectionField label="Campus" options={campuses.map((row) => ({ id: row.id, label: `${row.name} · ${row.city}` }))} value={campus} onChange={(value) => { setCampus(value); setNotice(''); }} disabled={!editable || busy || campusLoading || !campuses.length} error={attempted ? errors.campus : undefined} />

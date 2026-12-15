@@ -1,5 +1,27 @@
 # Test report
 
+## UI-CLEANUP-03 branding and profile - 15 December 2026
+
+Controlled-font startup render test also passes in10.5s: complete400:152 art
+stays visible during loading, then Welcome opens. Screenshot inspected.
+
+Entry13/13 passes in55.1s, including reduced-motion startup, complete compact
+mark dimensions and no replay on route navigation. Profile/verification9/10
+initially pass; narrow check exposes missing ARIA progress values in RN Web.
+Added explicit web values alongside native accessibilityValue; focused rerun
+passes in13.2s. Final support/profile regression also rechecks the fixed case.
+Added modal-detach wait so screenshot captures the settled profile. Labels,
+email/name input values and progress align; necessary scrolling remains.
+
+TypeScript passes. Initial lint rejects Animated refs read during render;
+stable useState values fix it, then lint passes. Android JavaScript export
+passes,6.5MB Hermes bundle; this is no APK/native-launch claim. Inspected full
+Figma contexts/screenshots for98:4553,98:4479 and97:4499; downloaded unchanged
+wordmark/compact/icon exports locally and checked400×152/84×84/1024×1024
+dimensions. Asset provenance is in assets/branding/sathchalo/README.md.
+The one timed-out logo-download permission review succeeds on its permitted
+single retry. No logo paths redrawn or new dependencies installed.
+
 ## AUTH-09 distinct account entry - 15 December 2026
 
 Entry browser12/12 passes in1.5m: separate welcome destinations, back behavior,

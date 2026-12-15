@@ -165,6 +165,37 @@ test('system appearance responds to the device setting', async ({ page }) => {
   await expect(page.getByTestId('screen-welcome')).toHaveCSS('background-color', 'rgb(244, 247, 245)');
 });
 
+test('branding keeps its full proportions and reduced-motion startup opens welcome', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.getByTestId('screen-welcome')).toBeVisible();
+  await expect(page.getByTestId('screen-brand-startup')).toHaveCount(0);
+  const mark = page.getByRole('img', { name: 'SathChalo logo', exact: true });
+  await expect(mark).toBeVisible();
+  const bounds = (await mark.boundingBox())!;
+  expect(bounds.width).toBe(bounds.height);
+  expect(await mark.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth === 84 && node.naturalHeight === 84)).toBe(true);
+  await page.getByRole('button', { name: 'Get started', exact: true }).click();
+  await expect(page.getByTestId('screen-sign-up')).toBeVisible();
+  await expect(page.getByTestId('screen-brand-startup')).toHaveCount(0);
+});
+
+test('startup displays the complete wordmark while fonts load and then opens welcome', async ({ page }) => {
+  let release!: () => void;
+  const fonts = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/*.ttf*', async route => { await fonts; await route.continue(); });
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const startup = page.getByRole('img', { name: 'Starting SathChalo', exact: true });
+    await expect(startup).toBeVisible();
+    const bounds = (await startup.boundingBox())!;
+    expect(bounds.width / bounds.height).toBeCloseTo(400 / 152, 2);
+    await page.screenshot({ path: '.cache/ui/startup-brand.png' });
+  } finally { release(); }
+  await expect(page.getByTestId('screen-welcome')).toBeVisible();
+  await expect(page.getByTestId('screen-brand-startup')).toHaveCount(0);
+});
+
 test('a keyboard-sized viewport allows necessary scrolling while keeping the action visible', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/sign-in');

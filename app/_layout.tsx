@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
+import { useCallback, useEffect, useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
@@ -15,12 +15,15 @@ import { StartupPrivacyGate } from '@/components/StartupPrivacyGate';
 import { initializeNativeMedia } from '@/features/calls/nativeMedia';
 import { CallProvider } from '@/features/calls/CallProvider';
 import { PushProvider } from '@/features/notifications/PushProvider';
+import { BrandStartup } from '@/components/BrandStartup';
 
 export default function RootLayout() {
   return <ThemeProvider><RootNavigator /></ThemeProvider>;
 }
 
 function RootNavigator() {
+  const [introDone, setIntroDone] = useState(false);
+  const finishIntro = useCallback(() => setIntroDone(true), []);
   useEffect(() => { void initializeNativeMedia(); }, []);
   const { colors: palette, dark } = useTheme();
   const [loaded, error] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Manrope_700Bold, GoogleSans_500Medium: require('../assets/fonts/GoogleSans-Medium.ttf') });
@@ -29,8 +32,8 @@ function RootNavigator() {
     return <View style={[styles.loading, { backgroundColor: palette.canvas }]}><AppText>Unable to load SathChalo. Please restart the app.</AppText></View>;
   }
 
-  if (!loaded) {
-    return <View style={[styles.loading, { backgroundColor: palette.canvas }]}><ActivityIndicator accessibilityLabel="Loading SathChalo" color={palette.brand} /></View>;
+  if (!loaded || !introDone) {
+    return <BrandStartup ready={loaded} onFinished={finishIntro} />;
   }
 
   return (

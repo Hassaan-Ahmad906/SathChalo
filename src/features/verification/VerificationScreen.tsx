@@ -151,7 +151,7 @@ function VerificationForm({ client, accountId }: { client: SupabaseClient; accou
     {!!notice && <AppText accessibilityRole="alert" tone="brandDark">{notice}</AppText>}
   </Screen>;
   return <>
-    <Screen key={`step-${step}`} testID="screen-private-verification" title={titles[step] ?? titles[0]} subtitle={`STUDENT VERIFICATION · ${step + 2} OF 5`} onBack={back} footer={
+    <Screen key={`step-${step}`} testID="screen-private-verification" title={titles[step] ?? titles[0]} progress={{ label: 'Student verification', current: step + 2, total: 5 }} onBack={back} footer={
       <Button label={busy ? 'Please wait…' : step === 3 ? 'Agree & submit for review' : 'Continue'} disabled={busy || (step === 3 && (!consentAccepted || !detailsAccurate || uncertain))} onPress={() => step === 3 ? void submit() : next()} />
     }>
       {profile.verification_status === 'rejected' && step === 0 && <InfoBanner title="Update your submission">{profile.review_reason || 'Check your details and add new evidence before resubmitting.'}</InfoBanner>}

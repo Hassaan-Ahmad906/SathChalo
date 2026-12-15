@@ -10,14 +10,14 @@ import { AppText } from '@/components/AppText';
 import { radii, spacing, typography } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 
-type FieldProps = TextInputProps & { label: string; error?: string; surface?: boolean };
+type FieldProps = TextInputProps & { label: string; error?: string; surface?: boolean; leadingIcon?: boolean };
 
-export function Field({ label, error, surface = false, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
+export function Field({ label, error, surface = false, leadingIcon = true, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
   const id = useId();
   const { colors: palette } = useTheme();
   const [revealed, setRevealed] = useState(false);
   const [focused, setFocused] = useState(false);
-  const LeadingIcon = secureTextEntry ? LockKeyhole : props.keyboardType === 'email-address' ? Mail : null;
+  const LeadingIcon = !leadingIcon ? null : secureTextEntry ? LockKeyhole : props.keyboardType === 'email-address' ? Mail : null;
 
   return (
     <View style={styles.field}>

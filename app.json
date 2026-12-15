@@ -3,7 +3,7 @@
     "name": "SathChalo",
     "slug": "sathchalo",
     "version": "0.1.0-beta.1",
-    "icon": "./assets/branding/sathchalo/app-icon.png",
+    "icon": "./assets/branding/sathchalo/forward-app-icon.png",
     "scheme": "sathchalo",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
@@ -18,8 +18,8 @@
       "googleServicesFile": "./google-services.json",
       "allowBackup": false,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/branding/sathchalo/adaptive-foreground.png",
-        "backgroundColor": "#087F6D"
+        "foregroundImage": "./assets/branding/sathchalo/forward-app-icon.png",
+        "backgroundColor": "#070E0C"
       },
       "blockedPermissions": [
         "android.permission.ACCESS_COARSE_LOCATION",
@@ -34,7 +34,7 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/branding/sathchalo/app-icon.png"
+      "favicon": "./assets/branding/sathchalo/forward-app-icon.png"
     },
     "plugins": [
       "expo-router",

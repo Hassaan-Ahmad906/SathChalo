@@ -2,6 +2,21 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+UI-CLEANUP-03: reused the owner's unchanged Forward Figma wordmark, compact
+mark and1024px launcher export. Primary/auth headers display the compact mark;
+conversation identity/call controls retain their space. Startup uses the full
+wordmark with a short scale/fade after fonts load, bypassed for reduced motion.
+Launcher/adaptive/favicon configuration uses the new app icon. No installed
+launcher or new APK claim. Profile text fields share a value column; attached
+email guidance and a five-segment Step n of5 indicator replace the uppercase
+subtitle across all verification steps. Header/form page margins align.
+Entry14 scenarios pass across13/13 plus startup render test; profile/verification nine initial passes plus corrected narrow
+rerun, TypeScript/lint and Android JS export pass. Initial lint caught render
+ref access; animation values now use stable state. Initial progress check
+caught absent web ARIA values; native and web progress values are supplied.
+Settled320px dark profile screenshot inspected. Current source differs from
+the published beta APK. Reviewer-contact workflow is a separate task.
+
 AUTH-09 entry correction: Get started now opens distinct `/sign-up` with
 Create account and the official Google button; I have an account opens the
 existing `/sign-in` password/Google flow. Reciprocal links switch paths;

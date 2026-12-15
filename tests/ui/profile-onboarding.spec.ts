@@ -107,7 +107,13 @@ test('narrow dark profile and searchable selection retain readable aligned contr
   await mockProfile(page); await openProfile(page);
   await page.getByRole('button', { name: /Appearance/ }).click();
   await page.getByRole('radio', { name: 'Dark', exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toHaveCount(0);
   const name = page.getByLabel('Full legal name', { exact: true });
+  await expect(page.getByRole('progressbar', { name: 'Student verification', exact: true })).toHaveAttribute('aria-valuenow', '1');
+  const progressLabel = page.getByText('Student verification', { exact: true });
+  expect((await progressLabel.boundingBox())!.x).toBeCloseTo((await page.getByText('Full legal name', { exact: true }).boundingBox())!.x, 0);
+  expect((await name.boundingBox())!.x).toBeCloseTo((await page.getByLabel('University email', { exact: true }).boundingBox())!.x, 0);
+  await page.screenshot({ path: '.cache/ui/profile-progress-dark.png' });
   expect(await name.evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(15);
   expect((await name.boundingBox())!.x).toBeGreaterThanOrEqual(24);
   const university = page.getByRole('button', { name: /^University:/ });
