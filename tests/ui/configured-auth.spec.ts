@@ -83,6 +83,8 @@ test('provisioned sign-in, password change and sign-out use the auth provider wi
   await page.getByRole('tab', { name: 'Account', exact: true }).click();
   await page.getByRole('button', { name: 'Password & sign-in', exact: true }).click();
   await expect(page.getByText('Account signed in', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Student verification', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Driver verification', exact: true })).toBeVisible();
   await expect(page.getByText('Manage your password here.', { exact: true })).toBeVisible();
   const accountTitle = page.getByText('Account signed in', { exact: true });
   const accountEmail = page.getByTestId('screen-account-support').getByText(email, { exact: true });

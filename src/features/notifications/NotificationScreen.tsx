@@ -77,14 +77,14 @@ function NotificationContent({ client, who }: { client: SupabaseClient; who: str
     else router.push({ pathname: '/rides/[id]', params: { id: item.rideId, booking: item.bookingId } });
   }
   return <Screen title="Notifications" testID="screen-notifications" scrollable={false} onBack={() => router.dismissTo('/home')} footer={more ? <Button label="Earlier updates" kind="secondary" disabled={loading || opening} onPress={() => { pageCount.current = Math.min(4, pageCount.current + 1); refreshRef.current(); }} /> : undefined}>
-    <View style={styles.header}><AppText tone="muted" style={styles.fill}>{loading ? 'Checking updates…' : !items ? 'Updates unavailable' : unread ? unread + ' unread' : 'You’re up to date'}</AppText><IconButton icon={RefreshCw} label="Refresh notifications" disabled={loading} onPress={() => refreshRef.current()} /></View>
+    <View style={styles.header}><AppText tone="muted" style={styles.fill}>{loading ? '' : !items ? 'Updates unavailable' : unread ? unread + ' unread' : 'You’re up to date'}</AppText><IconButton icon={RefreshCw} label="Refresh notifications" disabled={loading} onPress={() => refreshRef.current()} /></View>
     {!!notice && <View style={styles.header}><AppText accessibilityRole="alert" tone="red">{notice}</AppText></View>}
     <FlatList data={items ?? []} keyExtractor={item => item.id} showsVerticalScrollIndicator={false} contentContainerStyle={styles.list}
       ListHeaderComponent={<PushControls />}
       ListEmptyComponent={loading && !items ? <ActivityIndicator accessibilityLabel="Loading notifications" color={colors.brand} /> : items ? <FormCard><Bell size={32} color={colors.brandDark} aria-hidden /><AppText variant="heading">All caught up</AppText><AppText tone="muted">Booking and message updates will appear here.</AppText></FormCard> : <Button label="Check approval requests" kind="secondary" onPress={() => router.push('/requests')} />}
       renderItem={({ item }) => { const Icon = item.type === 'message_received' ? MessageCircle : item.type === 'incoming_call' ? Phone : Bell;
         return <Pressable accessibilityRole="button" accessibilityLabel={notificationTitles[item.type] + (item.readAt ? '' : ', unread')} disabled={opening} onPress={() => void open(item)} style={({ pressed }) => [styles.item, elevation.card, { backgroundColor: colors.surface, borderColor: colors.line, opacity: pressed ? 0.75 : 1 }]}>
-          <View style={styles.icon}><Icon size={24} color={colors.brandDark} aria-hidden /></View><View style={styles.fill}><AppText variant="label">{notificationTitles[item.type]}</AppText><AppText tone="muted">{new Date(item.createdAt).toLocaleString('en-PK', { timeZone: 'Asia/Karachi', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</AppText></View>
+          <View style={styles.icon}><Icon size={24} color={colors.brandDark} aria-hidden /></View><View style={styles.fill}><AppText variant="label">{notificationTitles[item.type]}</AppText><AppText tone="muted" style={styles.timestamp}>{new Date(item.createdAt).toLocaleString('en-PK', { timeZone: 'Asia/Karachi', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</AppText></View>
           {!item.readAt && <View style={[styles.dot, { backgroundColor: colors.brand }]} />}<ChevronRight size={20} color={colors.muted} aria-hidden />
         </Pressable>;
       }} />
@@ -92,5 +92,6 @@ function NotificationContent({ client, who }: { client: SupabaseClient; who: str
 }
 const styles = StyleSheet.create({ fill: { flex: 1, minWidth: 0, gap: 4 }, header: { paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', gap: 8, paddingBottom: 12 },
   list: { paddingHorizontal: 24, paddingBottom: 24, gap: 16 }, item: { minHeight: 88, borderWidth: 1, borderRadius: 20, padding: 16, flexDirection: 'row', gap: 12, alignItems: 'center' },
+  timestamp: { fontSize: 12, lineHeight: 18 },
   icon: { width: 24, height: 48, alignItems: 'center', justifyContent: 'center' }, dot: { width: 8, height: 8, borderRadius: 4 },
 });

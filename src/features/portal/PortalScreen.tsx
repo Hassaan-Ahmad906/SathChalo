@@ -38,7 +38,7 @@ function ActionRow({ title, detail, icon: Icon, onPress, disabled = false }: { t
   return <Pressable accessibilityRole={onPress || disabled ? 'button' : undefined} accessibilityLabel={onPress || disabled ? title : undefined} accessibilityState={{ disabled }} disabled={disabled || !onPress} onPress={onPress}
     style={({ pressed }) => [styles.row, { backgroundColor: colors.surface, borderColor: colors.line }, pressed && styles.pressed]}>
     <View style={[styles.icon, { backgroundColor: colors.tint }]}><Icon size={24} color={colors.brandDark} strokeWidth={1.8} aria-hidden /></View>
-    <View style={styles.copy}><AppText variant="label">{title}</AppText>{detail && <AppText tone="muted">{detail}</AppText>}</View>
+    <View style={styles.copy}><AppText variant="label">{title}</AppText>{detail && <AppText tone="brandDark" style={styles.description}>{detail}</AppText>}</View>
     {onPress && <ChevronRight size={20} color={colors.muted} aria-hidden />}
   </Pressable>;
 }
@@ -96,8 +96,8 @@ function PortalContent({ tab }: { tab: Tab }) {
   return <Screen title={tab === 'Home' ? 'SathChalo' : tab} headerAction={tab === 'Home' ? <IconButton icon={Bell} label="Notifications" onPress={() => router.push('/notifications')} /> : undefined} testID={`screen-portal-${tab.toLowerCase()}`} bottomNavigation={
     <View style={[styles.navigation, { backgroundColor: colors.surface, borderTopColor: colors.line }]}>
       {tabs.map(({ label, route, icon: Icon }) => <Pressable key={label} accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: tab === label }} onPress={() => { if (tab !== label) router.replace(route); }}
-        style={({ pressed }) => [styles.tab, { backgroundColor: tab === label ? colors.tint : 'transparent' }, pressed && styles.pressed]}>
-        <Icon size={24} strokeWidth={tab === label ? 2 : 1.8} color={tab === label ? colors.brandDark : colors.muted} aria-hidden />
+        style={({ pressed }) => [styles.tab, pressed && styles.pressed]}>
+        <View style={[styles.tabIcon, { backgroundColor: tab === label ? colors.tint : 'transparent' }]}><Icon size={22} strokeWidth={tab === label ? 2 : 1.8} color={tab === label ? colors.brandDark : colors.muted} aria-hidden /></View>
         <AppText variant="label" tone={tab === label ? 'brandDark' : 'muted'}>{label}</AppText>
       </Pressable>)}
     </View>
@@ -124,7 +124,7 @@ function PortalContent({ tab }: { tab: Tab }) {
     {tab === 'Requests' && <>
 
       {studentRow}
-      <ActionRow title="Become a driver" icon={Car} onPress={() => router.push('/driver')} />
+      <ActionRow title="Become a driver" detail="Apply or view your driver status." icon={Car} onPress={() => router.push('/driver')} />
       {staffRow}
     </>}
     {tab === 'Account' && <>
@@ -150,6 +150,8 @@ const styles = StyleSheet.create({
   row: { minHeight: 64, padding: 12, borderRadius: 18, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
   icon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   copy: { flex: 1, minWidth: 0, gap: 4 },
+  description: { fontSize: 14, lineHeight: 20 },
+  tabIcon: { width: 52, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   commute: { padding: 16, gap: 12, borderRadius: 18, borderWidth: 1 },
   actions: { flexDirection: 'row', gap: 12 }, action: { flex: 1 },
   approved: { flexDirection: 'row', alignItems: 'center', gap: 8 },

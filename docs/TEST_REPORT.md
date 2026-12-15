@@ -1,5 +1,32 @@
 # Test report
 
+## UI-CLEANUP-02 - 15 December 2026
+
+TypeScript, lint and diff checks pass. Broad chat/portal/configured-auth/
+notifications run: 29 passed, one pending-portal case ended with a missing
+trace ZIP during browser-context cleanup. A mistakenly overlapping Playwright
+invocation cleaned the shared output directory; it was refused by the occupied
+test port. This is a test-run orchestration failure, not a claimed product pass.
+After the broad run ended, a sequential focused run passes all seven cases,
+including the affected pending-portal case. Thus all 30 distinct broad scenarios
+have passing evidence across the runs. Logs: ignored .cache/ui-cleanup-chat-tests.log
+and .cache/ui-cleanup-chat-final.log.
+
+Final seven cover incoming private hints/read/send, identical-UUID uncertain
+retry, narrow chat/Inbox, password/support controls, pending Home entry,
+contained navigation pills and outgoing-call identity/cancel without media.
+Broad checks also cover blocking/revocation, reconnect recovery, notifications
+and Google/password account behavior. No live identities or media used.
+
+Inspected dark 320px chat and Inbox plus Home/Requests screenshots. Name and
+preview truncate within their column, timestamps align separately, the message
+list scrolls without indicators and the composer stays below it. Chat removes
+the appearance control to preserve name/call space. Selected icon pill stays
+inside each tab, and minimum 48px interactive targets remain tested. Student
+and driver support routes retain existing authorization. Essential errors,
+driver safety and uncertain-action recovery remain. No backend changes, APK
+rebuild, Figma mutation or new native/media acceptance claimed by this pass.
+
 ## UI-CLEANUP-01 - 15 December 2026
 
 TypeScript/lint and diff checks pass. Portal11/11 passes in1.9m. Entry9/10

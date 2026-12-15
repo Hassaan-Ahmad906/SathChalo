@@ -46,9 +46,11 @@ async function provider(page: Page) {
 }
 async function open(page: Page) { await signIn(page); await page.getByRole('button', { name: 'Messages', exact: true }).click(); await page.getByRole('button', { name: /^Conversation with Demo Driver(?:, \d+ unread)?$/ }).click(); await expect(page.getByLabel('Message', { exact: true })).toBeVisible(); }
 test('private hints fetch incoming messages, mark visible history read and do not create an acknowledgment loop', async ({ page }) => {
-  const p = await provider(page); await open(page); await expect(page.getByText('Live updates', { exact: true })).toBeVisible();
+  const p = await provider(page); await open(page); await expect(page.getByLabel('Messages connected', { exact: true })).toBeVisible();
   p.incoming('Meet at the public library entrance.'); p.hint(); await expect(page.getByText('Meet at the public library entrance.', { exact: true })).toBeVisible();
   await expect.poll(() => p.state.read).toBe('1');
+  await expect(page.getByText('Live updates', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Checking messages…', { exact: true })).toHaveCount(0);
   await page.getByLabel('Message', { exact: true }).fill('I will meet you there.'); await page.getByRole('button', { name: 'Send message', exact: true }).dblclick();
   await expect(page.getByText('I will meet you there.', { exact: true })).toBeVisible(); expect(p.state.calls.filter(c => c.name === 'send_chat_message')).toHaveLength(1);
   expect(p.state.calls.filter(c => c.name === 'mark_chat_read')).toHaveLength(1);
@@ -75,21 +77,26 @@ test('revocation removes private history and composer, while an empty inbox offe
 test('uncommitted uncertain send requires an explicit retry with the identical client UUID', async ({ page }) => {
   const p = await provider(page); p.state.dropBeforeCommit = true; await open(page);
   await page.getByLabel('Message', { exact: true }).fill('Synthetic retry message.'); await page.getByRole('button', { name: 'Send message', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Retry same message', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Retry message', exact: true })).toBeVisible();
   expect(p.state.calls.filter(c => c.name === 'send_chat_message')).toHaveLength(1); p.state.dropBeforeCommit = false;
-  await page.getByRole('button', { name: 'Retry same message', exact: true }).click(); await expect(page.getByText('Synthetic retry message.', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Retry message', exact: true }).click(); await expect(page.getByText('Synthetic retry message.', { exact: true })).toBeVisible();
   const sends = p.state.calls.filter(c => c.name === 'send_chat_message'); expect(sends).toHaveLength(2); expect(sends[0]!.args.p_client_id).toBe(sends[1]!.args.p_client_id); expect(p.state.messages).toHaveLength(1);
 });
 test('transport reconnection fetches a missed message without relying on a replayed hint', async ({ page }) => {
-  const p = await provider(page); await open(page); await expect(page.getByText('Live updates', { exact: true })).toBeVisible();
+  const p = await provider(page); await open(page); await expect(page.getByLabel('Messages connected', { exact: true })).toBeVisible();
   const joins = p.state.joins; p.disconnect(); p.incoming('Synthetic message missed while disconnected.');
   await expect.poll(() => p.state.joins).toBeGreaterThan(joins); await expect(page.getByText('Synthetic message missed while disconnected.', { exact: true })).toBeVisible();
   await expect(page.getByText('Synthetic message missed while disconnected.', { exact: true })).toHaveCount(1);
 });
 test('narrow conversation keeps touch targets and readable text with no horizontal overflow', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
   await page.setViewportSize({ width: 320, height: 740 }); const p = await provider(page); p.incoming('Meet at the public station entrance.'); await open(page);
   await page.getByLabel('Message', { exact: true }).fill('I will meet you there.'); await page.getByRole('button', { name: 'Send message', exact: true }).click(); await expect(page.getByText('I will meet you there.', { exact: true })).toBeVisible();
   const bounds = await page.getByRole('button', { name: 'Send message', exact: true }).boundingBox(); expect(bounds!.width).toBeGreaterThanOrEqual(48); expect(bounds!.height).toBeGreaterThanOrEqual(48);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await expect(page.getByTestId('screen-conversation').getByRole('button', { name: 'Appearance', exact: true })).toHaveCount(0);
   await page.screenshot({ path: '.cache/chat-thread-browser.png' });
+  await page.getByRole('button', { name: 'Go back', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Conversation with Demo Driver/ })).toBeVisible();
+  await page.screenshot({ path: '.cache/chat-inbox-browser.png' });
 });

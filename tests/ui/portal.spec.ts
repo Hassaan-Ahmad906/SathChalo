@@ -91,6 +91,8 @@ test('narrow dark portal keeps navigation in reach, readable text and no horizon
     const tab = page.getByRole('tab', { name: label, exact: true });
     await expect(tab).toBeInViewport({ ratio: 1 });
     expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+    const contained = await tab.evaluate(node => { const icon = node.firstElementChild!.getBoundingClientRect(), target = node.getBoundingClientRect(); return icon.left >= target.left && icon.right <= target.right && icon.top >= target.top && icon.bottom <= target.bottom; });
+    expect(contained).toBe(true);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await page.getByText('Plan your next commute', { exact: true }).evaluate((node) => parseFloat(getComputedStyle(node).fontSize))).toBeGreaterThanOrEqual(15);

@@ -2,6 +2,21 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+UI-CLEANUP-02: selected navigation uses a contained icon pill with a separate
+label and unchanged accessible touch target. Inbox cards align names, short
+previews, timestamps and unread badges; conversations keep the name above a
+scrolling message list, compact timestamps and separate bubbles. Technical
+refresh copy is replaced by minimal loading/status indicators; essential
+errors, safety and retry controls remain. Verification support links to the
+student and driver flows. Requests cards both have short green descriptions.
+TypeScript/lint pass. All 30 chat/portal/auth/notification browser scenarios
+pass across the broad run and focused rerun; final focused seven also include
+outgoing-call identity/cancel. The broad run had one trace-cleanup error from
+overlapping test output; the affected pending-portal case passes sequentially.
+Reviewed settled 320px dark Inbox, conversation, Home and Requests screenshots.
+No backend/security change, new APK or new release; source/PC preview only.
+Owner's unrelated Supabase setup-guide edit remains excluded.
+
 UI-CLEANUP-01: owner authorizes a first shared visual cleanup in app and Figma.
 Inspected forward wordmark98:4478 and existing compact/transparent/launcher
 variants; preserve their artwork/proportions and mint accents. Figma semantic

@@ -1,5 +1,15 @@
 # Approved scope updates
 
+## 15 December: chat and navigation cleanup
+
+Owner requests a correctly fitted selected-tab highlight, minimal loading
+instead of technical update text, aligned conversation names/previews/times,
+separate message/activity containers, verification help in account support
+and balanced student/driver request descriptions with smaller secondary text.
+Keep necessary scrolling, accessible targets, essential errors and safety
+guidance. This authorizes presentation cleanup of the existing features;
+authorization, private messaging and call policies remain unchanged.
+
 ## 15 December: first visual cleanup after beta
 
 Owner requests cleaner mobile UI, deeper black/green dark surfaces following

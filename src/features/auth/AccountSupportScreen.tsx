@@ -48,16 +48,21 @@ export function AccountSupportScreen() {
     } finally { pending.current = false; setBusy(false); }
   }
 
-  return <Screen testID="screen-account-support" title={account ? 'Password & sign-in' : 'Account support'} onBack={() => router.replace(account ? '/account' : '/sign-in')} footer={<>
+  return <Screen testID="screen-account-support" title="Account support" onBack={() => router.replace(account ? '/account' : '/sign-in')} footer={<>
     {passwordAccount && <Button label={busy ? 'Please wait…' : 'Change temporary password'} onPress={() => void updatePassword()} disabled={busy || !ready} />}
     <Button label={account ? 'Sign out' : 'Return to sign in'} kind="secondary" onPress={() => void returnToSignIn()} disabled={busy || !ready} />
   </>}>
     <InfoBanner
       title={account ? 'Account signed in' : 'Contact your university reviewer'}
-      detail={account ? account.email : 'Use the official university support channel supplied by your project coordinator.'}
+      detail={account ? account.email : undefined}
     >
-      {account ? passwordAccount ? 'Manage your password here.' : 'You signed in with Google. Manage that password in your Google account.' : 'Your university support team can help you get an account or recover access.'}
+      {account ? passwordAccount ? 'Manage your password here.' : 'You signed in with Google. Manage that password in your Google account.' : 'For verification or account access, contact your university reviewer.'}
     </InfoBanner>
+    {account && <FormCard>
+      <AppText variant="heading">Verification support</AppText>
+      <Button label="Student verification" kind="secondary" onPress={() => router.push('/requests')} />
+      <Button label="Driver verification" kind="secondary" onPress={() => router.push('/driver')} />
+    </FormCard>}
     {passwordAccount && <FormCard>
       <AppText variant="heading">Change password</AppText>
       <Field label="Current password" value={currentPassword} onChangeText={setCurrentPassword} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" editable={!busy} error={submitted && !currentPassword ? 'Enter your current password.' : undefined} />

@@ -19,9 +19,10 @@ type ScreenProps = {
   testID?: string;
   scrollable?: boolean;
   headerAction?: ReactNode;
+  appearance?: boolean;
 };
 
-export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID, scrollable = true, headerAction }: ScreenProps) {
+export function Screen({ title, subtitle, children, footer, bottomNavigation, onBack, testID, scrollable = true, headerAction, appearance = true }: ScreenProps) {
   const { colors: palette } = useTheme();
   const [viewportHeight, setViewportHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
@@ -32,9 +33,9 @@ export function Screen({ title, subtitle, children, footer, bottomNavigation, on
       <View style={styles.header}>
         <View style={[styles.titleRow, onBack && styles.titleRowWithBack]}>
           {onBack && <IconButton label="Go back" icon={ChevronLeft} onPress={onBack} />}
-          <AppText variant="heading" style={styles.title}>{title}</AppText>
+          <AppText variant="heading" numberOfLines={1} accessibilityLabel={title} style={styles.title}>{title}</AppText>
           {headerAction}
-          <AppearanceControl />
+          {appearance && <AppearanceControl />}
         </View>
         {subtitle && <AppText variant="caption" tone="muted">{subtitle}</AppText>}
       </View>
@@ -64,7 +65,7 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.lg, gap: spacing.xs },
   titleRow: { flexDirection: 'row', alignItems: 'center', minHeight: 28, gap: spacing.xs },
   titleRowWithBack: { minHeight: 48 },
-  title: { flex: 1 },
+  title: { flex: 1, minWidth: 0 },
   scroll: { flex: 1 },
   content: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.page, gap: spacing.lg },
   footer: { paddingHorizontal: spacing.page, paddingTop: spacing.md, paddingBottom: spacing.page, gap: spacing.sm },
