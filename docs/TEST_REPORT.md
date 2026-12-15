@@ -1,5 +1,19 @@
 # Test report
 
+SPLASH-01 completion: beta.3/code4 builds in23m25s; signature,16KB alignment,
+standalone bundle, ABI/API/permissions and three known credential absence
+checks pass. Full certificate matches the preceding beta. APK bytes33,717,116;
+SHA256 F986467B804CFB8ECDF3D0FAA9688AD0303E705B06EAE847AAAAA19E91D71431.
+Native background/artwork names are present in the compiled resources dump.
+Installed code4 and opened Home with retained session/data on the existing
+Android37 AVD (ARM translation launch only). Initial installer wrapper treated
+an unavailable process exit value as failure; stdout said Success and package
+metadata confirmed code4, so did not repeat installation. Initial capture was
+before launcher transition; later captures show signed-in Home. Do not claim
+frame-by-frame absence of flash or physical-device acceptance from these
+timing samples. Source theme bindings and compiled resources validate the
+replacement of the white template; user should install this new APK.
+
 ## SPLASH-01 native launch correction
 
 Confirmed generated splashscreen_logo.png is Expo's gray template and native

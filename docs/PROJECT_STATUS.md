@@ -2,6 +2,23 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+SPLASH-01 accepted for source/artifact/emulator launch: beta.3/code4 installs
+without uninstall or data wipe and restores signed-in Home on the preserved
+AVD. First installer wrapper misread the process exit code despite Success;
+checked installed version before continuing, with no duplicate installation.
+Compiled native resources contain the intended background/artwork. Generated
+theme references were inspected for legacy and API31+ paths. Timing captures
+landed on launcher/Home rather than the brief native frame, so no frame-by-frame
+or physical-phone flash measurement is claimed. The corrected APK is available
+locally; beta.2 is retained. Source6a1c1f9 and account docs815cb93 are pushed.
+
+SPLASH-01 beta.3 built: code6a1c1f9, version0.1.0-beta.3/code4;23m25s,
+33,717,116 bytes. SHA256F986467B804CFB8ECDF3D0FAA9688AD0303E705B06EAE847AAAAA19E91D71431.
+Signature/alignment/ABI/API24/standalone bundle and three known server-key
+absence checks pass, with preceding certificate match. Branded launch resources
+are present in the compiled APK. Emulator installation/Home launch pass. No phone
+acceptance or new public release claimed; see APK_BETA3_HANDOFF.md.
+
 SPLASH-01: owner reports a white screen/unknown shape before the app animation.
 Inspected generated native resource: Expo's gray template icon on white was
 still used by Theme.App.SplashScreen. New reproducible withBrandedLaunch plugin
