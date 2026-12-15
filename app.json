@@ -2,18 +2,18 @@
   "expo": {
     "name": "SathChalo",
     "slug": "sathchalo",
-    "version": "0.1.0-beta.2",
+    "version": "0.1.0-beta.3",
     "icon": "./assets/branding/sathchalo/forward-app-icon.png",
     "scheme": "sathchalo",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F4F7F5",
+    "backgroundColor": "#070E0C",
     "platforms": [
       "android",
       "web"
     ],
     "android": {
-      "versionCode": 3,
+      "versionCode": 4,
       "package": "pk.edu.sathchalo.app",
       "googleServicesFile": "./google-services.json",
       "allowBackup": false,
@@ -47,7 +47,8 @@
       ["expo-image-picker", { "photosPermission": "Choose verification photos to submit privately to your university.", "cameraPermission": "Take verification photos or use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],
       ["@livekit/react-native-expo-plugin", { "android": { "audioType": "communication", "enableScreenShareService": false } }],
       ["@config-plugins/react-native-webrtc", { "cameraPermission": "Use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],
-      "./plugins/withWindowsNativeBuild.cjs"
+      "./plugins/withWindowsNativeBuild.cjs",
+      "./plugins/withBrandedLaunch.cjs"
     ],
     "experiments": {
       "typedRoutes": true

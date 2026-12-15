@@ -1,5 +1,15 @@
 # Test report
 
+## SPLASH-01 native launch correction
+
+Confirmed generated splashscreen_logo.png is Expo's gray template and native
+splash background is white. Persistent config plugin replaces theme references
+with a dark branded layer-list on API24–30 and branded system splash attributes
+on API31+. Activity base background matches the React startup canvas. Successful
+prebuild produces both resources; copied logo SHA256 matches the original.
+TypeScript/lint and diff checks pass. Beta.3/code4 APK build and cold-launch
+acceptance follow; the existing beta.2 binary is unchanged.
+
 ## SUPPORT-01 campus reviewer contact - 15 December 2026
 
 Full backend312/312 passes (48.8s). Final focused17/17 passes after stronger

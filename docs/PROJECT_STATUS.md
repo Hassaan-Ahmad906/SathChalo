@@ -2,6 +2,39 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+SPLASH-01: owner reports a white screen/unknown shape before the app animation.
+Inspected generated native resource: Expo's gray template icon on white was
+still used by Theme.App.SplashScreen. New reproducible withBrandedLaunch plugin
+sets branded dark window/launch backgrounds, centered unchanged Forward artwork
+for API24–30 and explicit system splash icon/background for API31+. React's
+existing animation/theme controls are retained. Local prebuild could not clear
+generated Android files under sandbox permissions; authorized regeneration
+succeeded. Native XML/artwork identity verified; beta.3/code4 build is next.
+Approval access is available again for this task; older blocked notes below
+describe the prior handoff. National-directory/email follow-up remains pending.
+
+BETA-02 APK BUILT LOCALLY: source3dfe5c08e5f42038ff2a775a6c40644a503a4bc4,
+version0.1.0-beta.2/code3. Build19m33s/933 tasks;33,708,248-byte ARM64 APK.
+SHA25615D8F0EF1DD13CBDE1926AEED5D557F004BE5A1364983AE52BE1B49DDC187B54.
+Signature/alignment/package/API24/ABI, standalone bundle5,320,744 bytes and
+three known server-key absence checks pass. Certificate matches beta.1.
+Local root artifact is handed to the owner; no new native launch or public
+GitHub release is claimed. Automatic approval review stopped an emulator/status
+command with an account usage-limit failure. Further approval-dependent
+actions were not bypassed. Build/checks completed through the already started
+build and workspace-local artifact verification. See APK_BETA2_HANDOFF.md.
+
+New owner follow-up: national university/campus directory, signup institution
+selection, university/campus-bound staff, `.edu.pk` email option and account
+setup details. HEC research in .cache/directory has286 universities and487
+candidate locations; source/status/name validation and import are pending.
+No directory rows, new accounts, roles or email admission policies changed.
+No custom SMTP answer received; email confirmation remains required and
+public email registration remains off. ACCOUNT_SETUP_GUIDE.md documents the
+five capabilities/three staff roles and account preparation. These handoff/
+guide/status notes are local and uncommitted while approval-dependent Git
+operations are blocked. Preserve the separate owner setup-guide edit.
+
 BETA-02 preparation: owner explicitly prioritizes a current-version APK before
 the national directory/email-registration follow-up. Version0.1.0-beta.2 /
 Android code3 contains the already tested branding/profile/support changes.
