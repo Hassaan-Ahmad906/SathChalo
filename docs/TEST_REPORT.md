@@ -1,5 +1,21 @@
 # Test report
 
+## STAFF-BOOTSTRAP-02 - 15 December 2026
+
+Existing staff-workflows, handler and access suites pass25/25 (6.9s), covering
+signed/online MFA, role/scope boundaries, coordinator aggregates, system staff
+management and private evidence denial. Hosted preflight verified both supplied
+accounts confirmed/eligible, separate from students and without assignments.
+One active established reviewer scope matched the existing test students.
+Trusted SQL transaction rechecks/locks accounts and scope and uses the normal
+staff-role serialization lock. It creates only audited14-day staff assignments.
+Retry path does not extend expiry or duplicate audit. Independent hosted read
+confirms exactly one active/unexpired, correctly scoped and audited assignment
+per account. No passwords, emails, authenticator material or private documents
+were retrieved. User account identifiers stay in ignored local setup only.
+Live TOTP setup/workspace acceptance requires the owner's private interaction
+and has not been claimed. No client or permission-policy changes or new APK.
+
 SPLASH-01 completion: beta.3/code4 builds in23m25s; signature,16KB alignment,
 standalone bundle, ABI/API/permissions and three known credential absence
 checks pass. Full certificate matches the preceding beta. APK bytes33,717,116;

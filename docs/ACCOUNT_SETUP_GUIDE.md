@@ -1,5 +1,14 @@
 # SathChalo account setup
 
+15 December setup checkpoint: the owner-provided separate coordinator and
+system-administrator accounts are confirmed and now have audited assignments
+until29 December2026. Coordinator scope is Demo Main Campus at Demo Lahore
+University (fictional); system-admin scope is global staff management. Neither
+receives campus reviewer authority from these roles. Each must sign in, open
+Account → Staff workspace, set up its own authenticator and verify privately.
+These are staff-only test accounts; student verification is not a prerequisite
+for entering their assigned workspace. Actual IDs/passwords are not in this guide.
+
 There are five user capabilities: student passenger, approved student driver,
 university reviewer, transport coordinator and system administrator. Driver
 access is an extra approval for a student, not a staff role. Staff has exactly

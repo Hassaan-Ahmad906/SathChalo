@@ -2,6 +2,23 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+STAFF-BOOTSTRAP-02: owner supplied separate coordinator and system-admin
+account IDs and authorized the existing test-student campus. Both accounts
+are confirmed, non-anonymous, unbanned and have no student profile or previous
+staff assignment. Derived a single active scope from the established reviewer,
+with two existing student profiles: Demo Main Campus / Demo Lahore University
+(fictional). Provisioned one campus coordinator and one global system-admin
+assignment through trusted, locked, audited setup, expiring29 December2026
+at23:26:58 Asia/Karachi. Each has exactly one active, unexpired assignment;
+scope and audit verified by independent read. No account, profile approval,
+reviewer privilege, evidence access or authenticator factor was created.
+System-admin role alone grants no campus application review. Existing MFA
+verification remains mandatory; new staff must enroll/confirm their own TOTP
+privately before live workspace acceptance. Role/handler/access tests25/25
+pass. Actual account IDs remain only in ignored local setup files. This is a
+server-data task; beta.3 already contains the staff screens and needs no new
+build for these grants. Directory/email-registration follow-up remains pending.
+
 SPLASH-01 accepted for source/artifact/emulator launch: beta.3/code4 installs
 without uninstall or data wipe and restores signed-in Home on the preserved
 AVD. First installer wrapper misread the process exit code despite Success;
