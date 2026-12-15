@@ -2,6 +2,17 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+GOOGLE-ANDROID-01 artifact: beta.4/code5 built from c12417b in5m49s,
+933 tasks/62 executed. ARM64 APK33,745,420 bytes; SHA256
+82C524F1D4AA5DD4F0AC135999F771F8B8FF34EB869E87CBB5F47206F6CEE0E7.
+Signature,16KB alignment, standalone bundle, preceding certificate match and
+three known server-credential absence checks pass. Installed with -r on the
+preserved project AVD; version5 confirmed, signed-in Home restored, screenshot
+inspected, scoped crash booleans clear. No physical Google sign-in acceptance
+claimed. Owner should update the phone APK and retry privately. Local artifact:
+SathChalo-0.1.0-beta.4-arm64.apk; no new GitHub release published.
+
+
 GOOGLE-ANDROID-01: owner reports immediate Google sign-in failure on APK with
 Chrome enabled. Public provider and application admission gate are both enabled.
 Found no native WebCrypto bridge despite strict S256 enforcement. Added pinned

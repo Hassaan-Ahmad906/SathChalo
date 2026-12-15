@@ -1408,3 +1408,6 @@ with native-adapter randomness/SHA-256 and a matching stored verifier; browser
 crypto retention and unsupported-digest rejection pass. Focused9/9, full client
 120/120, TypeScript and lint pass. Hosted Google provider and public gate enabled.
 Beta.4 native build/physical Google acceptance remain pending at source commit.
+
+Beta.4 artifact checks and emulator install/restored Home pass (code5). Physical
+Google sign-in remains owner acceptance; no phone OAuth success is claimed.
