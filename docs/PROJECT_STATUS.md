@@ -2,6 +2,14 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+BETA-02 preparation: owner explicitly prioritizes a current-version APK before
+the national directory/email-registration follow-up. Version0.1.0-beta.2 /
+Android code3 contains the already tested branding/profile/support changes.
+Native prebuild/build, artifact/signature/credential checks and download handoff
+are next; no successful APK build or publication claimed at this checkpoint.
+Keep this source fixed during the first build, then implement the follow-up
+and build a separate updated artifact. The owner's setup-guide edit is excluded.
+
 SUPPORT-01: replaces the misleading parent-page verification links with the
 saved campus reviewer's explicitly published work contact, email/dialer
 actions and location/hours. Account support shows contacts first; no invented
