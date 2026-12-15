@@ -2,6 +2,26 @@
 
 Last updated: 15 December 2026 (Asia/Karachi).
 
+SUPPORT-01: replaces the misleading parent-page verification links with the
+saved campus reviewer's explicitly published work contact, email/dialer
+actions and location/hours. Account support shows contacts first; no invented
+names or silent exposure of staff Auth emails. Reviewers publish/hide their
+own contact under Staff workspace after existing signed/online TOTP checks.
+Private table and service-only writes; student RPC derives campus from the
+caller's profile and filters active, unexpired reviewer assignments. Exact
+save retries are idempotent and audited without contact payload. Uncertain
+publication requires a reload; role revocation blocks further changes.
+Migration20261215000200 and staff-workflows deployed to development; ten
+metadata flags, schema1020/1020 and migration history30/30 pass. No contact,
+staff assignment or applicant approval was created by deployment. Full backend
+312/312 plus final focused17/17 pass. Browser27/27, final8/8 and final contact
+reload3/3 pass. TypeScript/lint pass. README rewritten around actual student/
+driver verification and three staff role types, with current-beta limits.
+Brand/profile task c11199f is pushed. Contact details remain empty until the
+assigned reviewer publishes their official work details; the owner supplied
+the reviewer role, not an actual email/phone. No APK rebuild or phone mail/
+dialer acceptance is claimed. Owner's separate setup-guide edit is preserved.
+
 UI-CLEANUP-03: reused the owner's unchanged Forward Figma wordmark, compact
 mark and1024px launcher export. Primary/auth headers display the compact mark;
 conversation identity/call controls retain their space. Startup uses the full

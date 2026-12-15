@@ -1,5 +1,40 @@
 # Test report
 
+## SUPPORT-01 campus reviewer contact - 15 December 2026
+
+Full backend312/312 passes (48.8s). Final focused17/17 passes after stronger
+email/DNS/phone validation. New SQL tests cover own-campus published-only
+reads and withholding private account data. Tests deny anonymous/direct access
+and require trusted MFA with an owned assignment. They cover coordinator and
+system administrator denial, expiry/revocation,
+inactive campus, unpublished contact, idempotent audit and invalid inputs.
+HTTP tests verify signed actor derivation, forged-authority rejection and
+response field whitelisting through the existing staff endpoint.
+
+Related browser27/27 passes (3.4m): auth10, profile5, staff workflows7 and new
+support5. Final8/8 (51.6s) rechecks support5 plus narrow profile/portal/call
+identity. After contact-loading cleanup, final3/3 (1.4m) rechecks student
+contact rendering, empty state, email URI routing and explicit error reload.
+Mail opening is intercepted; no real email/call is sent. Publication/hiding,
+uncertain-write lock and revoked staff access use synthetic fixtures.
+Settled320px support/profile and complete startup logo renders inspected.
+
+Final TypeScript/lint pass. The initial focus-hook dependency warning was
+removed; the first effect refactor tripped synchronous-state lint, corrected
+by setting refresh state in the user action instead. No lint rule suppressed.
+Final Android JS export passes with6.5MB Hermes bundle after loading/layout
+cleanup. No new APK/device test claim. Deployed staff support and student
+contact RPC both return401 without a session. Initial inline smoke command
+had a Windows quoting error; a file-based script passes without logging keys.
+
+Development migration installed, ten metadata permission flags pass, complete
+schema1020/1020 and history30/30 match. Initial catalog preflight needed an
+OID-based lookup instead of private-schema name resolution; default hosted
+write required explicit CLI --yes, and function deployment uses installed
+CLI3 --remote syntax. State was checked before every retry; DDL was applied
+once. The timed-out deployment approval succeeds on its permitted single
+retry. No privileges broadened, contact published or staff assignment changed.
+
 ## UI-CLEANUP-03 branding and profile - 15 December 2026
 
 Controlled-font startup render test also passes in10.5s: complete400:152 art

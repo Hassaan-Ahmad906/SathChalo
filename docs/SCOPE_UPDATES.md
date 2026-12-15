@@ -1,5 +1,17 @@
 # Approved scope updates
 
+## 15 December: reviewer support, profile progress and branding
+
+Owner requests actual contact with the related university reviewer instead
+of links to parent application pages; clarified the contact is the campus
+reviewer. No real email/phone was supplied. Add explicit work-contact
+publication by the current assigned reviewer, preserve staff privacy/MFA and
+show students the published campus details with email/dialer actions. No
+automatic institutional endorsement, invented office or support ticket system.
+Also authorizes aligned profile/step progress, existing-logo use throughout
+appropriate app surfaces, startup animation and a concise README explaining
+the actual verification and staff workflow. Do not change approval policy.
+
 ## 15 December: distinguish account creation from sign-in
 
 Owner reports both welcome actions incorrectly lead to the same login page.

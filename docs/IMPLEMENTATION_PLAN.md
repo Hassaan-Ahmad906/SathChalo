@@ -1,5 +1,13 @@
 # Implementation plan
 
+15 December support/UI follow-up: brand/profile commit c11199f is pushed.
+Campus reviewer contact publication and student email/dialer support replace
+parent-page links. Existing campus reviewer/MFA boundaries remain authoritative.
+Migration and staff function are deployed; schema1020/history30, backend312,
+focused17 and browser27 plus final8/3 pass. README now explains the actual
+three staff roles and verification workflow. Published APK remains unchanged;
+real office details must be explicitly published by the assigned reviewer.
+
 Baseline date: 30 November 2026 (Asia/Karachi). UI V1.0 is approved. This is the 14-day execution roadmap, not a claim of completed implementation. Schedule changes must be recorded rather than silently moving acceptance gates.
 
 Current checkpoint: all approved MVP modules are implemented. The historical

@@ -132,7 +132,7 @@ function PortalContent({ tab }: { tab: Tab }) {
       <ActionRow title="My profile" detail="Your university details" icon={UserRound} onPress={() => router.push('/verification/profile')} />
       <ActionRow title="Approval requests" icon={ClipboardList} onPress={() => router.replace('/requests')} />
       <ActionRow title="Account notices" icon={Bell} onPress={() => router.push('/account-notices')} />
-      <ActionRow title="Password & sign-in" icon={KeyRound} onPress={() => router.push('/account-support')} />
+      <ActionRow title="Account support" icon={KeyRound} onPress={() => router.push('/account-support')} />
       {staffRow}
       <Button label={busy ? 'Signing out…' : 'Sign out'} kind="ghost" onPress={() => void leave()} disabled={busy} />
       {!!notice && <AppText accessibilityRole="alert">{notice}</AppText>}

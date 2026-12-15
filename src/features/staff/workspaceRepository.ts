@@ -9,15 +9,19 @@ export type Appeal = { id: string; action: 'warn' | 'suspend'; reason: string; d
 export type Assignment = { id: string; userId: string; role: 'university_admin' | 'coordinator' | 'system_admin'; campusId: string | null; active: boolean; expiresAt: string | null };
 export type Audit = { id: string; actorId: string | null; action: string; targetType: string; targetId: string | null; reason: string | null; createdAt: string };
 export type SystemView = { assignments: Assignment[]; audit: Audit[] };
+export type ReviewerContact = { assignmentId: string; campusName: string; universityName: string; name: string; email: string; phone: string; location: string; hours: string; published: boolean };
 type Inputs = {
   campuses: { role: 'university_admin' | 'coordinator' | 'system_admin' }; dashboard: { campusId: string }; reports: { campusId: string }; report: { reportId: string };
   reviewReport: { reportId: string; operationId: string; decision: 'warn' | 'suspend' | 'dismiss'; reason: string }; appeals: { campusId: string };
   reviewAppeal: { appealId: string; operationId: string; accept: boolean; reason: string }; system: Record<string, never>;
   assign: { operationId: string; userId: string; role: 'university_admin' | 'coordinator'; campusId: string; active: boolean; expiresAt: string; reason: string };
   resolve: { operationId: string; kind: 'report' | 'appeal' | 'staff' };
+  support: Record<string, never>;
+  setSupport: Omit<ReviewerContact, 'campusName' | 'universityName'>;
 };
 type Results = { campuses: Campus[]; dashboard: Dashboard; reports: CaseSummary[]; report: ReportCase; reviewReport: { reportId: string; status: string };
   appeals: Appeal[]; reviewAppeal: { id: string; status: string }; system: SystemView; assign: { id: string; active: boolean };
+  support: ReviewerContact[]; setSupport: { saved: true };
   resolve: { found: false } | { found: true; operationId: string; kind: 'report' | 'appeal' | 'staff'; id: string; status: string | null; active: boolean | null } };
 export type StaffWrite = { [K in 'reviewReport' | 'reviewAppeal' | 'assign']: { operation: K; args: Inputs[K] } }['reviewReport' | 'reviewAppeal' | 'assign'];
 export class WorkspaceError extends Error { constructor(message = 'Workspace could not be loaded. Try again.', public uncertain = false, public access = false) { super(message); } }
@@ -32,6 +36,8 @@ const nullable = <T,>(v: unknown, parse: (v: unknown) => T) => v === null ? null
 const list = <T,>(v: unknown, max: number, parse: (v: Record<string, unknown>) => T): T[] => { if (!Array.isArray(v) || v.length > max) throw new WorkspaceError(); return v.map(x => parse(obj(x))); };
 const summary = (x: Record<string, unknown>): CaseSummary => ({ id: uid(x.id), category: choice(x.category, Object.keys(reportCategories) as Category[]), createdAt: date(x.createdAt) });
 function parse(operation: keyof Inputs, value: unknown): unknown {
+  if (operation === 'support') return list(value, 120, x => ({ assignmentId: uid(x.assignmentId), campusName: txt(x.campusName, 180), universityName: txt(x.universityName, 180), name: txt(x.name, 120), email: txt(x.email, 254), phone: txt(x.phone, 24), location: txt(x.location, 180), hours: txt(x.hours, 120), published: bool(x.published) }));
+  if (operation === 'setSupport') { if (obj(value).saved !== true) throw new WorkspaceError(); return { saved: true }; }
   if (operation === 'campuses') return list(value, 120, x => ({ id: uid(x.id), universityId: uid(x.universityId), name: txt(x.name, 180), universityName: txt(x.universityName, 180) }));
   if (operation === 'reports') return list(value, 50, summary);
   if (operation === 'appeals') return list(value, 200, x => ({ id: uid(x.id), action: choice(x.action, ['warn', 'suspend']), reason: txt(x.reason), details: txt(x.details), createdAt: date(x.createdAt) }));
@@ -50,7 +56,7 @@ function parse(operation: keyof Inputs, value: unknown): unknown {
   return { found: true, operationId: uid(r.operationId), kind: choice(r.kind, ['report', 'appeal', 'staff']), id: uid(r.id), status: nullable(r.status, v => choice(v, ['resolved', 'dismissed', 'accepted', 'denied'])), active: nullable(r.active, bool) };
 }
 export async function workspace<K extends keyof Inputs>(client: SupabaseClient, who: string, operation: K, args: Inputs[K], signal: AbortSignal): Promise<{ data: Results[K]; expiresAt: number }> {
-  const started = Date.now(), write = ['reviewReport', 'reviewAppeal', 'assign'].includes(operation);
+  const started = Date.now(), write = ['reviewReport', 'reviewAppeal', 'assign', 'setSupport'].includes(operation);
   const config = readPublicSupabaseConfig(process.env.EXPO_PUBLIC_SUPABASE_URL, process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY), session = await client.auth.getSession();
   if (!config || signal.aborted || session.error || session.data.session?.user.id !== who) throw new WorkspaceError('Sign in again to continue.', false, true);
   let response: Response;

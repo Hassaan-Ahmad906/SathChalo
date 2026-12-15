@@ -1,5 +1,18 @@
 # Technical decisions
 
+## DEC-052: explicitly published campus reviewer contacts
+
+15 December 2026: verification support must connect to the related university
+reviewer rather than repeat application navigation. A current campus reviewer
+may publish their own official work contact after online/signed TOTP checks.
+Keep contact records private and expose only published work fields through a
+student RPC deriving the campus from the caller's saved profile. Never expose
+Auth emails, staff IDs or authenticator data as support details. Expiry,
+revocation, inactive campus or unpublishing removes contacts from new reads.
+Save operations are naturally idempotent, audited without contact payload,
+and reconciled by reload after transport uncertainty. No new paid messaging
+service, support-ticket system or seeded real contact is introduced.
+
 Recorded 30 November 2026 (Asia/Karachi). Decisions apply to the approved V4.0 scope; untested integrations are labelled accordingly.
 
 ## DEC-001: approved design is the implementation baseline

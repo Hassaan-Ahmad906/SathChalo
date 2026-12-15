@@ -101,6 +101,7 @@ function StaffAccessForm({ client, accountId }: { client: SupabaseClient; accoun
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review student applications" onPress={() => router.push('/staff/review')} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review driver applications" onPress={() => router.push('/staff/driver-review')} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Reports & appeals" onPress={() => router.push('/staff/moderation')} />}
+      {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Reviewer contact" onPress={() => router.push('/staff/support')} />}
       {snapshot.assignments.some((assignment) => ['university_admin', 'coordinator'].includes(assignment.role)) && <Button label="Campus overview" onPress={() => router.push('/staff/campus')} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'system_admin') && <Button label="Staff & activity" onPress={() => router.push('/staff/system')} />}
       <AppText variant="heading">Your staff assignments</AppText>

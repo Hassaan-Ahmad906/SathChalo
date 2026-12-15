@@ -45,7 +45,7 @@ for (const entry of ['/sign-in', '/sign-up']) test(`${entry} university Google p
   const persisted = await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].join(' '));
   expect(persisted).not.toContain(fakeJwt); expect(persisted).not.toContain('synthetic-google-refresh');
   await page.getByRole('tab', { name: 'Account', exact: true }).click();
-  await page.getByRole('button', { name: 'Password & sign-in', exact: true }).click();
+  await page.getByRole('button', { name: 'Account support', exact: true }).click();
   await expect(page.getByText('You signed in with Google. Manage that password in your Google account.', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Current password', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Go back', exact: true }).click();
@@ -84,10 +84,9 @@ test('provisioned sign-in, password change and sign-out use the auth provider wi
   await expect(page).toHaveURL('/home');
   await expect(page.getByTestId('screen-portal-home')).toBeVisible();
   await page.getByRole('tab', { name: 'Account', exact: true }).click();
-  await page.getByRole('button', { name: 'Password & sign-in', exact: true }).click();
+  await page.getByRole('button', { name: 'Account support', exact: true }).click();
   await expect(page.getByText('Account signed in', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Student verification', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Driver verification', exact: true })).toBeVisible();
+  await expect(page.getByText('University reviewer', { exact: true })).toBeVisible();
   await expect(page.getByText('Manage your password here.', { exact: true })).toBeVisible();
   const accountTitle = page.getByText('Account signed in', { exact: true });
   const accountEmail = page.getByTestId('screen-account-support').getByText(email, { exact: true });

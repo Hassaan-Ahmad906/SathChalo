@@ -1,5 +1,12 @@
 # Setup and secure configuration
 
+15 December reviewer support: migration20261215000200 and updated
+staff-workflows are deployed; schema1020/1020 and history30/30 match. No new
+credential or provider is needed. The assigned reviewer publishes official
+office details through Staff workspace → Reviewer contact; students see them
+under Account support. Follow [staff workflow setup](STAFF_WORKFLOWS_SETUP.md).
+No work email/phone has been invented or copied from staff login data.
+
 Current addition (15 December): .edu.pk Google OAuth is configured, server
 restrictions verified and a real private PC sign-in reaches Home. Follow
 [GOOGLE_SIGN_IN_SETUP.md](GOOGLE_SIGN_IN_SETUP.md), not the historical initial

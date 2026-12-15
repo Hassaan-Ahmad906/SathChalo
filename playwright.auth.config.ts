@@ -3,9 +3,10 @@ import base from './playwright.config';
 const server = Array.isArray(base.webServer) ? base.webServer[0] : base.webServer;
 export default {
   ...base,
-  testMatch: ['**/configured-auth.spec.ts', '**/profile-onboarding.spec.ts', '**/verification-flow.spec.ts', '**/staff-access.spec.ts', '**/staff-review.spec.ts', '**/portal.spec.ts', '**/driver-application.spec.ts', '**/driver-review.spec.ts', '**/rides.spec.ts', '**/chat.spec.ts', '**/notifications.spec.ts', '**/calls.spec.ts', '**/feedback.spec.ts', '**/staff-workflows.spec.ts'],
+  testMatch: ['**/configured-auth.spec.ts', '**/support.spec.ts', '**/profile-onboarding.spec.ts', '**/verification-flow.spec.ts', '**/staff-access.spec.ts', '**/staff-review.spec.ts', '**/portal.spec.ts', '**/driver-application.spec.ts', '**/driver-review.spec.ts', '**/rides.spec.ts', '**/chat.spec.ts', '**/notifications.spec.ts', '**/calls.spec.ts', '**/feedback.spec.ts', '**/staff-workflows.spec.ts'],
   outputDir: './test-results/auth',
   testIgnore: [],
+  // Support exercises signed-in student contacts and MFA staff publication.
   use: { ...base.use, baseURL: 'http://127.0.0.1:8092' },
   webServer: {
     ...server,

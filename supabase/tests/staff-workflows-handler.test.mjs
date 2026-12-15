@@ -13,6 +13,17 @@ function fixture({claims={},user={},rpcError=null,result={assignments:[],audit:[
   return {calls,request:(input={operation:'system'},headers={})=>handler(new Request('https://example.test/staff-workflows',{
     method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer synthetic.session',...headers},body:JSON.stringify(input)}))};
 }
+
+test('reviewer contact changes use signed identity, reject forged authority and whitelist public fields',async()=>{
+  const body={operation:'setSupport',assignmentId:id(31),name:'Synthetic office',email:'office@example.test',phone:'',location:'',hours:'',published:true};
+  const f=fixture({result:{saved:true,privateCredential:'PRIVATE'}}),r=await f.request(body);
+  assert.equal(r.status,200);assert.deepEqual((await r.json()).result,{saved:true});
+  assert.deepEqual(f.calls[0],{name:'set_reviewer_support_contact',args:{p_actor:actor,p_mfa:true,p_assignment:id(31),p_name:body.name,p_email:body.email,p_phone:'',p_location:'',p_hours:'',p_published:true}});
+  for(const change of [{actorId:id(99)},{mfa:true},{email:'office@example.test\nbcc:evil'},{published:'true'}]){
+    const g=fixture();assert.equal((await g.request({...body,...change})).status,400);assert.equal(g.calls.length,0);
+  }
+  const weak=fixture({claims:{aal:'aal1'}});assert.equal((await weak.request(body)).status,403);assert.equal(weak.calls.length,0);
+});
 test('staff operations derive actor and MFA exclusively from online account and verified signed TOTP claims',async()=>{
   for(const options of [{claims:{aal:'aal1'}},{claims:{amr:[{method:'password'}]}},{claims:{sub:id(8)}},{claims:{iss:'https://wrong.test/auth/v1'}},
     {claims:{exp:now/1000-1}},{user:{factors:[]}},{user:{is_anonymous:true}},{user:{email_confirmed_at:null}}]){

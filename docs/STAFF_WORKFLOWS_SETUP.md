@@ -1,5 +1,32 @@
 # Scoped staff workflows
 
+## Reviewer contact for verification support
+
+Migration `20261215000200_reviewer_support_contacts.sql` and the updated
+`staff-workflows` function are installed in development. An assigned campus
+reviewer confirms TOTP, opens **Reviewer contact**, enters their official
+office/name and work email or phone, optionally adds location/hours, enables
+publication and saves. The contact belongs to that reviewer's own current
+campus assignment. Each reviewer controls their own contact; coordinators and
+system administrators cannot publish as a reviewer without that assignment.
+
+Students use Account → Account support or Verification support on their
+application status. The app reads only contacts for their saved campus and
+never displays private staff login details automatically. Without a published
+contact it shows an honest empty state. Staff must supply the real office
+details; there is no seeded phone/email or automatic institutional endorsement.
+Publication can be disabled; inactive/expired assignments disappear from new
+student reads. Email/dialer actions use the device's installed apps.
+
+Read-only permissions check: `supabase/checks/reviewer-support-security.sql`.
+New staff operations `support` and `setSupport` use the existing online/signed
+MFA verifier; their SQL functions remain service-only. Student read RPC
+`get_my_verification_support` takes no campus or user ID from the client.
+Exact repeated saves do not duplicate audit entries. Reconcile an uncertain
+save by reloading before editing again. No role assignments are made by setup.
+
+## Existing reports, roles and campus views
+
 Migration `20261213000400_scoped_staff_workflows.sql` and the
 `staff-workflows` Edge Function are deployed to the development project.
 Run `npm run check:staff` and the metadata-only

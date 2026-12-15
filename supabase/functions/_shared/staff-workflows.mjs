@@ -7,12 +7,18 @@ const modes={
   reviewAppeal:['appealId','operationId','accept','reason'],system:[],
   assign:['operationId','userId','role','campusId','active','expiresAt','reason'],
   resolve:['operationId','kind'],
+  support:[],setSupport:['assignmentId','name','email','phone','location','hours','published'],
 };
 function input(value){
   if(!value||typeof value!=='object'||Array.isArray(value)||!Object.hasOwn(modes,value.operation)
     ||Object.keys(value).some(k=>k!=='operation'&&!modes[value.operation].includes(k))
     ||modes[value.operation].some(k=>!Object.hasOwn(value,k)))throw new ReviewError(400,'Check the workspace request.');
-  for(const key of ['campusId','reportId','appealId','operationId','userId'])if(Object.hasOwn(value,key)&&!uuid(value[key]))throw new ReviewError(400,'Check the selected record.');
+  for(const key of ['campusId','reportId','appealId','operationId','userId','assignmentId'])if(Object.hasOwn(value,key)&&!uuid(value[key]))throw new ReviewError(400,'Check the selected record.');
+  if(value.operation==='setSupport'){
+    for(const [key,max] of [['name',120],['email',254],['phone',24],['location',180],['hours',120]])
+      if(typeof value[key]!=='string'||value[key].length>max||/[\x00-\x1f\x7f]/.test(value[key]))throw new ReviewError(400,'Check the contact details.');
+    if(value.name.trim().length<2||typeof value.published!=='boolean'||(value.published&&!value.email.trim()&&!value.phone.trim()))throw new ReviewError(400,'Add an office name and a work contact.');
+  }
   if(Object.hasOwn(value,'reason')&&!text(value.reason))throw new ReviewError(400,'Explain the decision in 10 to 1000 characters.');
   if(value.operation==='campuses'&&!['university_admin','coordinator','system_admin'].includes(value.role))throw new ReviewError(400,'Choose an assigned staff role.');
   if(value.operation==='reviewReport'&&!['warn','suspend','dismiss'].includes(value.decision))throw new ReviewError(400,'Choose a report decision.');
@@ -34,6 +40,8 @@ function rpcFor(i,actor){
     case 'appeals':return ['get_appeal_queue',{...scope,p_campus:i.campusId}];
     case 'reviewAppeal':return ['review_moderation_appeal',{...scope,p_appeal:i.appealId,p_operation:i.operationId,p_accept:i.accept,p_reason:i.reason.trim()}];
     case 'system':return ['get_system_staff',scope];
+    case 'support':return ['get_reviewer_support_contacts',scope];
+    case 'setSupport':return ['set_reviewer_support_contact',{...scope,p_assignment:i.assignmentId,p_name:i.name,p_email:i.email,p_phone:i.phone,p_location:i.location,p_hours:i.hours,p_published:i.published}];
     case 'resolve':return ['resolve_staff_workflow',{...scope,p_operation:i.operationId,p_kind:i.kind}];
     case 'assign':return ['set_campus_staff',{...scope,p_operation:i.operationId,p_user:i.userId,p_role:i.role,p_campus:i.campusId,p_active:i.active,p_expires:i.expiresAt,p_reason:i.reason.trim()}];
   }
@@ -49,6 +57,9 @@ const count=v=>{if(!Number.isSafeInteger(v)||v<0||v>5000)throw Error('Invalid wo
 const rows=(v,max,parse)=>{if(!Array.isArray(v)||v.length>max)throw Error('Invalid workspace list');return v.map(x=>parse(object(x)));};
 function contract(operation,v){
   switch(operation){
+    case 'support':return rows(v,120,x=>({assignmentId:identifier(x.assignmentId),campusName:str(x.campusName,180),universityName:str(x.universityName,180),
+      name:str(x.name,120),email:str(x.email,254),phone:str(x.phone,24),location:str(x.location,180),hours:str(x.hours,120),published:bool(x.published)}));
+    case 'setSupport':object(v);if(v.saved!==true)throw Error('Invalid support result');return {saved:true};
     case 'campuses':return rows(v,120,x=>({id:identifier(x.id),universityId:identifier(x.universityId),name:str(x.name,180),universityName:str(x.universityName,180)}));
     case 'dashboard':object(v);return {activeRides:count(v.activeRides),completedRides:count(v.completedRides),cancelledRides:count(v.cancelledRides),
       studentQueue:count(v.studentQueue),driverQueue:count(v.driverQueue),minimumStudents:choice(v.minimumStudents,[5]),windowDays:choice(v.windowDays,[30]),
