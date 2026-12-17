@@ -1418,3 +1418,8 @@ universities/403 selectable locations, inactive entries hidden; privateRowsRead0
 Google Android sign-in accepted by owner confirmation; no new call/HD result.
 
 Directory profile/staff browser regression12/12 passes (3.3m).
+
+Signup campus: full client123/123, backend316/316, TypeScript/lint pass.
+Configured browser initial10/11 (reload timeout); final signup/denial/prefill/
+narrow/reload4/4 and unconfigured/narrow entry3/3 pass. Preferences are local
+hints, never enrollment or role grants. Staff lease test now uses a fixed clock.

@@ -4,6 +4,7 @@ import * as WebBrowser from 'expo-web-browser';
 
 import { createAppAuthClient } from '@/lib/supabase/client';
 import { googleRedirect, signInWithUniversityGoogle } from './googleOAuth';
+import { rememberCampusChoice, type CampusChoice } from './campusChoice';
 
 type Account = { id: string; email?: string; provider?: string };
 type Result = { ok: true } | { ok: false; message: string };
@@ -12,7 +13,7 @@ type Auth = {
   account: Account | null;
   ready: boolean;
   signIn: (email: string, password: string) => Promise<Result>;
-  signInGoogle: () => Promise<Result>;
+  signInGoogle: (choice?: CampusChoice) => Promise<Result>;
   googlePending: boolean;
   googleNotice: string | null;
   changePassword: (currentPassword: string, password: string) => Promise<Result>;
@@ -72,13 +73,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch { return unavailable; }
   }
 
-  async function signInGoogle(): Promise<Result> {
+  async function signInGoogle(choice?: CampusChoice): Promise<Result> {
     if (!client || !ready || account || googleAttempt.current) return unavailable;
     googleAttempt.current = true; setGooglePending(true); setGoogleNotice(null);
     try {
       const redirect = googleRedirect(Platform.OS === 'web' ? window.location.origin : undefined);
       const result = await signInWithUniversityGoogle(client, WebBrowser.openAuthSessionAsync, redirect);
-      if (result.ok) setAccount({ ...result.user, provider: 'google' });
+      if (result.ok) {
+        if (choice) await rememberCampusChoice(result.user.id, choice);
+        setAccount({ ...result.user, provider: 'google' });
+      }
       else setGoogleNotice(result.message);
       return result.ok ? { ok: true } : result;
     } catch {

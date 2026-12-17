@@ -10,13 +10,18 @@ export type ProfileDraft = Pick<Profile, 'full_name' | 'student_no' | 'universit
 const fields = 'id,university_id,campus_id,full_name,student_no,verification_status';
 export const unavailableMessage = 'Your profile could not be loaded. Please try again or contact your university reviewer.';
 
+export async function loadUniversities(client: SupabaseClient): Promise<University[]> {
+  const result = await client.from('universities').select('id,name').eq('is_active', true).order('name').limit(500);
+  if (result.error || result.data.length === 500) throw new Error(unavailableMessage);
+  return result.data as University[];
+}
 export async function loadProfile(client: SupabaseClient, accountId: string) {
   const [universities, profile] = await Promise.all([
-    client.from('universities').select('id,name').eq('is_active', true).order('name').limit(500),
+    loadUniversities(client),
     client.from('profiles').select(fields).eq('id', accountId).maybeSingle(),
   ]);
-  if (universities.error || profile.error || universities.data.length === 500) throw new Error(unavailableMessage);
-  return { universities: universities.data as University[], profile: profile.data as Profile | null };
+  if (profile.error) throw new Error(unavailableMessage);
+  return { universities, profile: profile.data as Profile | null };
 }
 export async function loadCampuses(client: SupabaseClient, universityId: string) {
   const result = await client.from('campuses').select('id,university_id,name,city')

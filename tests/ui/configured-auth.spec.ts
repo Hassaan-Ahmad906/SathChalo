@@ -1,6 +1,17 @@
 import { expect, test, type Page } from '@playwright/test';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { email, fakeJwt, mockProvider, password, signIn, user, corsHeaders } from '../support/auth-provider';
+const catalogue: { name: string; city: string; status: string }[] = JSON.parse(readFileSync('data/pakistan-universities.json', 'utf8')).universities;
+const universityOptions = catalogue.filter(u => u.status === 'listed').map((u, n) => ({ ...u, id: '00000000-0000-4000-8000-' + String(n + 1000).padStart(12, '0') }));
+async function chooseSignupCampus(page: Page) {
+  await page.getByRole('button', { name: /^University:/ }).click();
+  await page.getByLabel('Search university', { exact: true }).fill('University of the Punjab');
+  await page.getByRole('radio', { name: 'University of the Punjab', exact: true }).click();
+  await page.getByRole('button', { name: /^Campus:/ }).click();
+  await page.getByRole('radio', { name: 'Main Campus · Lahore', exact: true }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+}
 
 async function mockGoogle(page: Page, options: { enabled?: boolean; denied?: boolean } = {}) {
   let exchanges = 0, challenge = '';
@@ -29,6 +40,11 @@ async function mockGoogle(page: Page, options: { enabled?: boolean; denied?: boo
     }
     if (url.pathname.endsWith('/user')) return route.fulfill({ headers, json: googleUser });
     if (url.pathname.endsWith('/get_call_setup')) return route.fulfill({ headers, json: { canTry: false } });
+    if (url.pathname.endsWith('/universities')) return route.fulfill({ headers, json: universityOptions });
+    if (url.pathname.endsWith('/campuses')) {
+      const university = universityOptions.find(u => 'eq.' + u.id === url.searchParams.get('university_id'));
+      return route.fulfill({ headers, json: university ? [{ id: '00000000-0000-4000-8000-000000009999', university_id: university.id, name: 'Main Campus', city: university.city }] : [] });
+    }
     if (url.pathname.startsWith('/rest/v1/')) return route.fulfill({ headers, json: [] });
     return route.abort('blockedbyclient');
   });
@@ -38,6 +54,7 @@ async function mockGoogle(page: Page, options: { enabled?: boolean; denied?: boo
 for (const entry of ['/sign-in', '/sign-up']) test(`${entry} university Google popup exchanges the matching PKCE code and opens restricted Home`, async ({ page }) => {
   const observed = await mockGoogle(page);
   await page.goto(entry);
+  if (entry === '/sign-up') await chooseSignupCampus(page);
   await page.getByRole('button', { name: 'Continue with Google', exact: true }).click();
   await expect(page).toHaveURL('/home');
   await expect(page.getByTestId('screen-portal-home')).toBeVisible();
@@ -51,10 +68,17 @@ for (const entry of ['/sign-in', '/sign-up']) test(`${entry} university Google p
   await page.getByRole('button', { name: 'Go back', exact: true }).click();
   await page.getByRole('tab', { name: 'Requests', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Apply for student access', exact: true })).toBeVisible();
+  if (entry === '/sign-up') {
+    await page.getByRole('button', { name: 'Apply for student access', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'University: University of the Punjab', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Campus: Main Campus · Lahore', exact: true })).toBeVisible();
+    await expect(page.getByLabel('Full legal name', { exact: true })).toHaveValue('');
+  }
 });
 
 for (const entry of ['/sign-in', '/sign-up']) test(`${entry} Google provider denial returns safely without a code exchange or an account`, async ({ page }) => {
   const observed = await mockGoogle(page, { denied: true }); await page.goto(entry);
+  if (entry === '/sign-up') await chooseSignupCampus(page);
   await page.getByRole('button', { name: 'Continue with Google', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Use your university Google account ending in .edu.pk.');
   await expect(page).toHaveURL(entry); expect(observed.exchanges()).toBe(0);
@@ -62,6 +86,21 @@ for (const entry of ['/sign-in', '/sign-up']) test(`${entry} Google provider den
   await page.getByRole('button', { name: entry === '/sign-up' ? 'I have an account' : 'Create account', exact: true }).click();
   await expect(page).toHaveURL(entry === '/sign-up' ? '/sign-in' : '/sign-up');
   await expect(page.getByRole('alert')).toHaveCount(0);
+});
+
+test('signup requires a real campus choice and changing university clears that choice', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 }); await page.emulateMedia({ colorScheme: 'dark' });
+  const observed = await mockGoogle(page); await page.goto('/sign-up');
+  const google = page.getByRole('button', { name: 'Continue with Google', exact: true });
+  await expect(google).toBeDisabled();
+  await chooseSignupCampus(page); await expect(google).toBeEnabled();
+  await expect(google).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: '.cache/ui/national-signup-320-dark.png' });
+  await page.getByRole('button', { name: /^University:/ }).click();
+  await page.getByLabel('Search university', { exact: true }).fill('COMSATS University');
+  await page.getByRole('radio', { name: 'COMSATS University, Islamabad', exact: true }).click();
+  await expect(google).toBeDisabled(); expect(observed.exchanges()).toBe(0);
 });
 
 test('disabled server policy opens no Google window and retains provisioned sign-in', async ({ page }) => {

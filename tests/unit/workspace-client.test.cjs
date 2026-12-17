@@ -8,7 +8,8 @@ function fixture(result={reportId:id(81),status:'resolved'}){
   f.client={auth:{getSession:async()=>({data:{session:{user:{id:f.owner},access_token:'synthetic_bound_staff_session'}}})}};
   global.fetch=async(url,options)=>{f.calls.push({url,options});return new Response(JSON.stringify({result:f.result,expiresAt:new Date(Date.now()+f.skew+f.lease).toISOString()}),{status:f.status,headers:{'content-type':'application/json',date:new Date(Date.now()+f.skew).toUTCString()}});};return f;
 }
-test('workspace transport binds a checked bearer without actor/MFA fields and tolerates clock skew within one minute',async()=>{
+test('workspace transport binds a checked bearer without actor/MFA fields and tolerates clock skew within one minute',async t=>{
+  const fixedNow=Date.now();t.mock.method(Date,'now',()=>fixedNow);
   const f=fixture();f.skew=300000;f.result.privateCredential='PRIVATE';const start=Date.now();
   const r=await api.workspace(f.client,who,'reviewReport',{reportId:id(81),operationId:id(700),decision:'warn',reason:'Synthetic decision reason.'},signal());
   assert.deepEqual(r.data,{reportId:id(81),status:'resolved'});assert.ok(r.expiresAt>start&&r.expiresAt<=start+60000);

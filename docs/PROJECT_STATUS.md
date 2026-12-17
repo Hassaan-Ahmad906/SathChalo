@@ -2,6 +2,20 @@
 
 Last updated: 17 December 2026 (Asia/Karachi).
 
+SIGNUP-CAMPUS-01: account creation requires a searchable active university and
+matching campus before Google signup. Home still opens immediately after Auth;
+account-bound local preference pre-fills only a new student application. Existing
+profiles and server approvals/scopes are never overwritten. Native preference
+uses SecureStore; PC preference is memory-only, stores only two catalogue IDs,
+and corrupt/unavailable storage cannot undo authentication. Google button stays
+in the fixed footer on short phones. Full client123/123 and backend316/316 pass;
+TypeScript/lint pass. Initial configured browser10/11 had a reload timeout with
+sign-in rendered; final signup/prefill/denial/narrow/reload4/4 and entry3/3 pass.
+Earlier profile/staff12/12 pass. Deterministic clock fixes a one-millisecond test
+boundary, without changing production display leases. Email .edu.pk registration
+is requested explicitly; implementation and secure SMTP activation follow.
+
+
 DIRECTORY-01: refreshed official HEC pages17 December; parsed university/campus
 rows match the reviewed15 December snapshot. Imported286 universities and487
 campus/location records as additive deterministic-ID catalogue data. Public

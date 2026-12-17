@@ -9,6 +9,7 @@ import { InfoBanner } from '@/components/InfoBanner';
 import { Screen } from '@/components/Screen';
 import { SelectionField } from '@/components/SelectionField';
 import { useAuth } from '@/features/auth/AuthProvider';
+import { readCampusChoice } from '@/features/auth/campusChoice';
 import { useTheme } from '@/theme/ThemeProvider';
 import { type Campus, type Profile, type University, loadCampuses, loadProfile, saveProfile, unavailableMessage, validateProfile } from './profileRepository';
 
@@ -40,13 +41,15 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
     const generation = ++requestGeneration.current;
     const current = () => mounted.current && requestGeneration.current === generation;
     setLoading(true); setLoadError(false);
-    void loadProfile(client, accountId).then((data) => {
+    void loadProfile(client, accountId).then(async (data) => {
+      const choice = data.profile ? null : await readCampusChoice(accountId);
       if (!current()) return;
       setUniversities(data.universities); setProfile(data.profile);
       setFullName(data.profile?.full_name ?? ''); setRoll(data.profile?.student_no ?? '');
-      setCampusLoading(!!data.profile?.university_id);
+      const selectedUniversity = data.profile?.university_id ?? (data.universities.some(u => u.id === choice?.universityId) ? choice!.universityId : '');
+      setCampusLoading(!!selectedUniversity);
       setCampuses([]); setCampusError(false); setCampusReload((value) => value + 1);
-      setUniversity(data.profile?.university_id ?? ''); setCampus(data.profile?.campus_id ?? '');
+      setUniversity(selectedUniversity); setCampus(data.profile?.campus_id ?? (selectedUniversity ? choice?.campusId ?? '' : ''));
     }).catch(() => { if (current()) setLoadError(true); }).finally(() => { if (current()) setLoading(false); });
     return () => { requestGeneration.current += 1; };
   }, [client, accountId]);
