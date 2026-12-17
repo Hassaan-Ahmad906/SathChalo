@@ -19,9 +19,12 @@ the app `.env`, GitHub or chat.
    Enter its host, port, username and SMTP/app password directly in the dashboard.
    Save. Do not substitute your normal login password if an app password is required.
 5. Keep Confirm email enabled. Preserve Google, both existing authentication hooks,
-   current redirects and provisioned password access. SMTP alone does not enable
-   public email signup; the reviewed server admission policy must be updated too.
-6. Confirm only “SMTP saved” to the developer. Do not send its password, app
+   current redirects and provisioned password access. Under Email Templates →
+   Confirm signup, save the contents of `supabase/setup/confirm-email.html`.
+   It contains `{{ .Token }}`, which sends a code entered inside the app instead
+   of a link to localhost. Custom SMTP is needed to edit templates on newer Free
+   projects; do not upgrade plans to unlock templates.
+6. Confirm only “SMTP and code template saved” to the developer. Do not send its password, app
    password, mail contents or a confirmation link. The next acceptance step is
    one privately entered university address and receipt/confirmation in the app.
 7. Check spam and provider sending limits. If the organization blocks automated
@@ -45,6 +48,35 @@ Official references checked 17 December 2026:
 - https://support.google.com/accounts/answer/185833
 - https://support.google.com/mail/answer/7126229
 
-Current state: owner requested guidance; SMTP is not yet confirmed configured or
-tested. Public email registration remains disabled. Existing Google/provisioned
-sign-in continues to work. Never mark email delivery as accepted from settings alone.
+## App and server implementation
+
+Get started → choose University/Campus → Use university email opens the signup
+form. It accepts a `.edu.pk` email and a 12–128-character password, then asks for
+the confirmation code. Confirmation opens Home with no student/driver approval;
+the campus choice pre-fills the later application. Resend has a 60-second client
+cooldown, with provider rate limits still authoritative. Existing sign-in uses
+the confirmed email and password. Passwords/codes are not saved in preferences.
+
+Migration `20261217000100` extends the existing two hook names; no hook replacement
+in the dashboard is needed. Admission is disabled by default. It shares the
+existing 30-account reservation lock/cap with Google and records which new public
+accounts must have a confirmed, matching university email at token issuance and
+refresh. Existing provisioned staff accounts are preserved. Clients cannot alter
+the gate, invoke the hooks or write admission records. Confirmed email is account
+ownership only; student/driver/staff privileges remain separately enforced.
+
+After sender/template setup is privately confirmed, the trusted operator checks
+the public readiness and provider configuration, enables only
+`sathchalo_private.email_auth_control`, and the owner tests one real confirmation
+delivery privately. Keep the gate off outside that acceptance test if sending is
+not working. Enabling the gate grants no application approval or staff role.
+
+```powershell
+node --env-file-if-exists=.env scripts/check-email-signup.mjs
+```
+
+Current state: source and disabled server admission are implemented/tested. SMTP
+and real delivery are not yet confirmed. Public email registration remains off.
+Google/provisioned login continues to work. No new sender account is necessary:
+an existing authorized project mailbox can send the confirmations. Never mark
+email delivery as accepted from settings alone.

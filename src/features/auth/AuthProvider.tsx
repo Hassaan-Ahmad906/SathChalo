@@ -5,6 +5,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { createAppAuthClient } from '@/lib/supabase/client';
 import { googleRedirect, signInWithUniversityGoogle } from './googleOAuth';
 import { rememberCampusChoice, type CampusChoice } from './campusChoice';
+import { beginEmailSignup, confirmEmailSignup } from './emailSignup';
 
 type Account = { id: string; email?: string; provider?: string };
 type Result = { ok: true } | { ok: false; message: string };
@@ -14,6 +15,8 @@ type Auth = {
   ready: boolean;
   signIn: (email: string, password: string) => Promise<Result>;
   signInGoogle: (choice?: CampusChoice) => Promise<Result>;
+  signUpEmail: (email: string, password: string) => Promise<Result>;
+  confirmEmail: (email: string, token: string, choice: CampusChoice) => Promise<Result>;
   googlePending: boolean;
   googleNotice: string | null;
   changePassword: (currentPassword: string, password: string) => Promise<Result>;
@@ -91,6 +94,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally { googleAttempt.current = false; setGooglePending(false); }
   }
 
+  async function signUpEmail(email: string, password: string): Promise<Result> {
+    if (!client || !ready || account || googleAttempt.current) return unavailable;
+    googleAttempt.current = true;
+    try { return await beginEmailSignup(client, email, password); }
+    finally { googleAttempt.current = false; }
+  }
+  async function confirmEmail(email: string, token: string, choice: CampusChoice): Promise<Result> {
+    if (!client || !ready || account || googleAttempt.current) return unavailable;
+    googleAttempt.current = true;
+    try {
+      const result = await confirmEmailSignup(client, email, token);
+      if (result.ok) { await rememberCampusChoice(result.user.id, choice); setAccount({ ...result.user, provider: 'email' }); }
+      return result.ok ? { ok: true } : result;
+    } finally { googleAttempt.current = false; }
+  }
+
   async function changePassword(currentPassword: string, password: string): Promise<Result> {
     if (!client || !account) return { ok: false, message: 'Sign in with your temporary password before changing it.' };
     if (!currentPassword) return { ok: false, message: 'Enter your current password.' };
@@ -115,7 +134,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch { return { ok: false, message: 'Unable to finish signing out. Please try again.' }; }
   }
 
-  return <AuthContext.Provider value={{ client, account, ready, signIn, signInGoogle, googlePending, googleNotice, changePassword, signOut, beforeSignOut }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ client, account, ready, signIn, signInGoogle, signUpEmail, confirmEmail, googlePending, googleNotice, changePassword, signOut, beforeSignOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

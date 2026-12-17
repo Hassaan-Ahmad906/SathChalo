@@ -2,6 +2,26 @@
 
 Last updated: 17 December 2026 (Asia/Karachi).
 
+EMAIL-01: implemented .edu.pk email/password signup, in-app inbox code
+confirmation, password confirmation, clear-on-submit credentials, resend cooldown
+and campus prefill. Non-university addresses fail before transport and at the
+existing Auth hook. Unexpected automatic sessions are cleared. Hook extension
+keeps Google/provisioned access and signed MFA claims; new public email tokens
+require confirmed matching university email, also on refresh. Shared30-account
+reservation lock/cap remains. Migration20261217000100 is deployed DISABLED;
+SMTP/code-template setup and real inbox acceptance remain blocked on owner setup.
+No emails sent or accounts created by deployment/readiness. Public check confirms
+email provider on, confirmation required, admission off. Source/DB tests126/126
+client and319/319 backend, TypeScript/lint and complete auth browser13/13 pass;
+focused email/narrow3/3 also pass. Hosted schema1035/1035 and history31/31 match.
+Mixed Google/email real PostgreSQL race is unrun: Docker Desktop cannot start;
+local SQL shared-capacity test passes, not a concurrency claim. Setup instructions
+use an existing authorized mailbox; a new mailbox/subscription is unnecessary.
+Next: build checked beta.5; enable only after private SMTP/template setup and
+owner confirmation delivery. Remaining physical HD/performance acceptance stays
+open, with prior genuine phone voice/video and Google acceptance retained.
+
+
 SIGNUP-CAMPUS-01: account creation requires a searchable active university and
 matching campus before Google signup. Home still opens immediately after Auth;
 account-bound local preference pre-fills only a new student application. Existing

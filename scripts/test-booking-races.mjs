@@ -100,6 +100,13 @@ try{
     assert.equal(Number(await sql('select count(*) from auth.users')),29);
   }
   const googleSignup=user=>"set local role supabase_auth_admin;select public.before_university_google_user_created('"+JSON.stringify({user:{id:user,email:'student@synthetic.edu.pk',app_metadata:{provider:'google'}}})+"'::jsonb)";
+  const emailSignup=user=>"set local role supabase_auth_admin;select public.before_university_google_user_created('"+JSON.stringify({user:{id:user,email:'student@synthetic.edu.pk',app_metadata:{provider:'email'}}})+"'::jsonb)";
+  await check('mixed_google_email_reservations_share_the_final_pilot_slot',async()=>{
+    await googleReady();await sql('update sathchalo_private.email_auth_control set enabled=true');
+    const results=await overlap(()=>session('sc-race-a',null,emailSignup(id(980)),true),()=>session('sc-race-b',null,googleSignup(id(981))));
+    results.forEach(success);assert.deepEqual(parsed(results[0].value),{});assert.equal(parsed(results[1].value).error.http_code,403);
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.google_signup_reservations')),1);
+  });
   await check('google_concurrent_signup_reservations_cannot_exceed_pilot_capacity',async()=>{
     await googleReady();const results=await overlap(()=>session('sc-race-a',null,googleSignup(id(980)),true),()=>session('sc-race-b',null,googleSignup(id(981))));
     results.forEach(success);assert.deepEqual(parsed(results[0].value),{});assert.equal(parsed(results[1].value).error.http_code,403);

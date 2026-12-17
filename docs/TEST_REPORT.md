@@ -1423,3 +1423,10 @@ Signup campus: full client123/123, backend316/316, TypeScript/lint pass.
 Configured browser initial10/11 (reload timeout); final signup/denial/prefill/
 narrow/reload4/4 and unconfigured/narrow entry3/3 pass. Preferences are local
 hints, never enrollment or role grants. Staff lease test now uses a fixed clock.
+
+Email signup17 December: client126/126, backend319/319, TypeScript/lint, full
+auth browser13/13 and focused email/narrow3/3 pass. Schema1035/history31 match.
+Public readiness: confirmation required, university suffix set, email gate OFF.
+Zero test emails/accounts created remotely. Actual mixed-provider race blocked
+by unavailable Docker engine; SQL capacity/idempotency tests are not a live race.
+SMTP/template and genuine inbox/code acceptance remain pending owner setup.

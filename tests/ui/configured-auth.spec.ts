@@ -13,14 +13,24 @@ async function chooseSignupCampus(page: Page) {
   await expect(page.getByRole('dialog')).toHaveCount(0);
 }
 
-async function mockGoogle(page: Page, options: { enabled?: boolean; denied?: boolean } = {}) {
-  let exchanges = 0, challenge = '';
+async function mockGoogle(page: Page, options: { enabled?: boolean; denied?: boolean; emailEnabled?: boolean } = {}) {
+  let exchanges = 0, challenge = '', emailSignups = 0;
   const googleUser = { ...user, email: 'student@synthetic.edu.pk', app_metadata: { provider: 'google', providers: ['google'] } };
   const code = 'synthetic-google-code-for-browser-test';
   await page.context().route('https://**/*', async route => {
     const request = route.request(), url = new URL(request.url()), headers = corsHeaders;
     if (url.hostname !== 'sathchalo-browser-test.supabase.co') return route.abort('blockedbyclient');
     if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    if (url.pathname.endsWith('/get_email_sign_up_setup')) return route.fulfill({ headers, json: { enabled: options.emailEnabled ?? true, emailSuffix: '.edu.pk' } });
+    if (url.pathname.endsWith('/signup')) {
+      emailSignups++; expect(request.postDataJSON()).toMatchObject({ email: 'student@synthetic.edu.pk', password: 'synthetic-registration-password' });
+      return route.fulfill({ headers, json: { ...user, email: 'student@synthetic.edu.pk', email_confirmed_at: null } });
+    }
+    if (url.pathname.endsWith('/verify')) {
+      const body = request.postDataJSON(); expect(body.type).toBe('email');
+      if (body.token !== '654321') return route.fulfill({ status: 403, headers, json: { code: 'otp_expired', msg: 'Private upstream error' } });
+      return route.fulfill({ headers, json: { access_token: fakeJwt, refresh_token: 'synthetic-email-refresh', expires_in: 3600, token_type: 'bearer', user: { ...user, email: 'student@synthetic.edu.pk' } } });
+    }
     if (url.pathname.endsWith('/get_google_sign_in_setup')) return route.fulfill({ headers, json: { enabled: options.enabled ?? true, emailSuffix: '.edu.pk' } });
     if (url.pathname.endsWith('/authorize')) {
       expect(url.searchParams.get('provider')).toBe('google');
@@ -48,8 +58,43 @@ async function mockGoogle(page: Page, options: { enabled?: boolean; denied?: boo
     if (url.pathname.startsWith('/rest/v1/')) return route.fulfill({ headers, json: [] });
     return route.abort('blockedbyclient');
   });
-  return { exchanges: () => exchanges };
+  return { exchanges: () => exchanges, emailSignups: () => emailSignups };
 }
+
+test('university email registration waits for inbox confirmation before Home and preserves campus choice', async ({ page }) => {
+  const observed = await mockGoogle(page); await page.goto('/sign-up'); await chooseSignupCampus(page);
+  await page.getByRole('button', { name: 'Use university email', exact: true }).click();
+  await expect(page.getByTestId('screen-email-signup')).toBeVisible();
+  await page.getByLabel('University email', { exact: true }).fill('personal@gmail.com');
+  await page.getByLabel('Password', { exact: true }).fill('synthetic-registration-password');
+  await page.getByLabel('Confirm password', { exact: true }).fill('synthetic-registration-password');
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('ending in .edu.pk'); expect(observed.emailSignups()).toBe(0);
+  await page.getByLabel('University email', { exact: true }).fill('student@synthetic.edu.pk');
+  await page.getByLabel('Password', { exact: true }).fill('synthetic-registration-password');
+  await page.getByLabel('Confirm password', { exact: true }).fill('synthetic-registration-password');
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+  await expect(page.getByLabel('Confirmation code', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Resend in/ })).toBeDisabled(); expect(observed.emailSignups()).toBe(1);
+  await page.getByLabel('Confirmation code', { exact: true }).fill('111111');
+  await page.getByRole('button', { name: 'Confirm & continue', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('code could not be confirmed');
+  await page.getByLabel('Confirmation code', { exact: true }).fill('654321');
+  await page.getByRole('button', { name: 'Confirm & continue', exact: true }).click();
+  await expect(page).toHaveURL('/home');
+  const persisted = await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].join(' '));
+  expect(persisted).not.toContain('synthetic-registration-password'); expect(persisted).not.toContain('synthetic-email-refresh');
+});
+test('closed email setup prevents signup requests and keeps Google access available', async ({ page }) => {
+  const observed = await mockGoogle(page, { emailEnabled: false }); await page.goto('/sign-up'); await chooseSignupCampus(page);
+  await page.getByRole('button', { name: 'Use university email', exact: true }).click();
+  await page.getByLabel('University email', { exact: true }).fill('student@synthetic.edu.pk');
+  await page.getByLabel('Password', { exact: true }).fill('synthetic-registration-password');
+  await page.getByLabel('Confirm password', { exact: true }).fill('synthetic-registration-password');
+  await page.getByRole('button', { name: 'Create account', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Email registration is temporarily unavailable');
+  expect(observed.emailSignups()).toBe(0);
+});
 
 for (const entry of ['/sign-in', '/sign-up']) test(`${entry} university Google popup exchanges the matching PKCE code and opens restricted Home`, async ({ page }) => {
   const observed = await mockGoogle(page);

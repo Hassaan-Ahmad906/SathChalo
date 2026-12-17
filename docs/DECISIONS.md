@@ -447,3 +447,16 @@ Google completion is validated; Google metadata grants no student/staff role.
 Use a separate provider hint only for password-management copy, never authority.
 Code candidate is0.1.0-beta.1/versionCode2; generated test certificate and
 controlled-beta limitations must accompany distribution.
+
+## 17 December - national catalogue and university email signup
+
+Use reviewed HEC source data with deterministic catalogue IDs and an additive,
+repeatable data import; retain the fictional pilot IDs and all existing scopes.
+Keep conditional/historical/restricted/study-centre locations inactive. Campus
+selection is an account-bound local hint for a new profile, not authority.
+The owner explicitly requested .edu.pk email/password self-registration as well
+as Google. Use inbox OTP confirmation to avoid device-localhost redirects.
+Keep confirmation on and email admission off until an existing authorized SMTP
+sender and code template are configured/tested. Preserve the Google hook names,
+provisioned staff access, signed MFA claims, campus RLS and shared30-account cap.
+No new paid service or mailbox is required; never expose SMTP values in Expo.

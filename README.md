@@ -8,13 +8,15 @@ The published APK predates the latest UI, account-entry and reviewer-contact upd
 
 ## How a student joins and gets verified
 
-1. **Create an account:** Get started → Create account → Continue with Google. A valid university Google email ending in `.edu.pk` is required. Existing users choose I have an account; provisioned accounts can also use their password.
+1. **Create an account:** Get started → select your university and campus → Continue with Google. A university email ending in `.edu.pk` is required. The email/password signup and inbox-code flow is also implemented; live email registration awaits [sender setup](docs/EMAIL_SIGNUP_SETUP.md). Existing users choose I have an account; provisioned accounts can also use their password.
 2. **Enter Home:** Signing in opens the portal immediately. Home, Requests and Account remain available while an application is pending. Signing in never grants student, driver or staff approval.
 3. **Apply under Requests:** Save a student profile with university, campus, legal name and student number. Complete private identity details, student/CNIC document photos, address evidence and review/consent. These are the five verification steps.
 4. **Wait for university review:** Submission becomes pending. An assigned reviewer for that campus checks the evidence and current enrollment against authorized university records. The reviewer may approve, reject with a reason or request a new submission. The decision is recorded in the audit log. There is no automatic or AI approval.
 5. **Use approved features:** Current student approval unlocks eligible ride discovery and passenger bookings. Rejected applications can be corrected and resubmitted. Expired, suspended or revoked approval restricts protected actions even if Home remains accessible.
 
 Private CNIC/address evidence is available only through authorized review, never to other passengers or drivers. Document format checks do not establish authenticity or provide access to a government registry. Institutional participation and authorized enrollment records must be arranged by the operator; a university email alone is insufficient.
+
+The reviewed [Pakistan directory](docs/UNIVERSITY_DIRECTORY.md) contains 286 HEC-listed universities and 487 campus/location records. 285 universities and 403 locations are selectable; restricted, historical, conditional and study-centre entries remain inactive. Selecting a campus pre-fills a new application and grants no approval or staff role. Existing profiles take precedence over local signup preferences.
 
 ## Driver and ride workflow
 

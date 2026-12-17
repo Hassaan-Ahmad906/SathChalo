@@ -1,5 +1,13 @@
 # Implementation plan
 
+17 December authorized follow-up: national HEC catalogue imported/audited,
+searchable signup campus selection and new-profile prefill implemented. Email
+password/signup plus inbox confirmation is implemented and deployed disabled;
+SMTP/template setup and actual delivery are still required. Source suites126
+client/319 backend and complete auth browser13 pass; schema1035/history31 match.
+A checked beta.5 build follows. No production/HD/performance acceptance implied.
+
+
 15 December support/UI follow-up: brand/profile commit c11199f is pushed.
 Campus reviewer contact publication and student email/dialer support replace
 parent-page links. Existing campus reviewer/MFA boundaries remain authoritative.
