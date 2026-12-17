@@ -1411,3 +1411,10 @@ Beta.4 native build/physical Google acceptance remain pending at source commit.
 
 Beta.4 artifact checks and emulator install/restored Home pass (code5). Physical
 Google sign-in remains owner acceptance; no phone OAuth success is claimed.
+
+17 December directory: reviewed-source/RLS/parent/idempotency/tamper4/4, national
+staff DTO bounds1/1, TypeScript/lint pass. Hosted public audit matches285
+universities/403 selectable locations, inactive entries hidden; privateRowsRead0.
+Google Android sign-in accepted by owner confirmation; no new call/HD result.
+
+Directory profile/staff browser regression12/12 passes (3.3m).

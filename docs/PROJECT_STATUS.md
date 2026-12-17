@@ -1,6 +1,24 @@
 # SathChalo project status
 
-Last updated: 15 December 2026 (Asia/Karachi).
+Last updated: 17 December 2026 (Asia/Karachi).
+
+DIRECTORY-01: refreshed official HEC pages17 December; parsed university/campus
+rows match the reviewed15 December snapshot. Imported286 universities and487
+campus/location records as additive deterministic-ID catalogue data. Public
+read-only audit matches285 selectable universities and403 locations; restricted,
+historical, conditional, uncertain and study-centre records remain inactive.
+No existing synthetic-campus IDs, profiles, staff grants or approvals updated.
+Local source/RLS/relationship/idempotency/tamper tests4/4 and national staff
+response-bound test1/1 pass; TypeScript/lint pass. Profile/staff browser regression12/12 passes. No every-teaching-site completeness or institutional participation
+claim. See UNIVERSITY_DIRECTORY.md. Email signup still needs authorized SMTP;
+owner requested guidance, now in EMAIL_SIGNUP_SETUP.md. Next: signup campus
+selection/prefill and checked current APK, remaining physical acceptance.
+
+GOOGLE-ANDROID-02: owner explicitly confirms Google sign-in issue resolved on
+17 December after beta.4/native-crypto correction. Earlier localhost report is
+historical; no fresh redirect/config change is needed or claimed. This is owner
+phone confirmation, separate from automated PKCE and emulator launch evidence.
+
 
 GOOGLE-ANDROID-01 artifact: beta.4/code5 built from c12417b in5m49s,
 933 tasks/62 executed. ARM64 APK33,745,420 bytes; SHA256

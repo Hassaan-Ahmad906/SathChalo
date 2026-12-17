@@ -38,7 +38,7 @@ const summary = (x: Record<string, unknown>): CaseSummary => ({ id: uid(x.id), c
 function parse(operation: keyof Inputs, value: unknown): unknown {
   if (operation === 'support') return list(value, 120, x => ({ assignmentId: uid(x.assignmentId), campusName: txt(x.campusName, 180), universityName: txt(x.universityName, 180), name: txt(x.name, 120), email: txt(x.email, 254), phone: txt(x.phone, 24), location: txt(x.location, 180), hours: txt(x.hours, 120), published: bool(x.published) }));
   if (operation === 'setSupport') { if (obj(value).saved !== true) throw new WorkspaceError(); return { saved: true }; }
-  if (operation === 'campuses') return list(value, 120, x => ({ id: uid(x.id), universityId: uid(x.universityId), name: txt(x.name, 180), universityName: txt(x.universityName, 180) }));
+  if (operation === 'campuses') return list(value, 1000, x => ({ id: uid(x.id), universityId: uid(x.universityId), name: txt(x.name, 180), universityName: txt(x.universityName, 180) }));
   if (operation === 'reports') return list(value, 50, summary);
   if (operation === 'appeals') return list(value, 200, x => ({ id: uid(x.id), action: choice(x.action, ['warn', 'suspend']), reason: txt(x.reason), details: txt(x.details), createdAt: date(x.createdAt) }));
   const r = obj(value);
