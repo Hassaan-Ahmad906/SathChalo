@@ -1,19 +1,20 @@
 # V4 acceptance evidence
 
-Updated 15 December 2026. This index supersedes early design/scaffold notes
+Updated 17 December 2026. This index supersedes early design/scaffold notes
 saying that all T01–T27 are unrun. It does not turn automated fixtures into
 physical-device or production acceptance. See TEST_REPORT.md for dated results.
 
-Latest complete suites: 304 backend cases, 118 client cases, 38 prior actual local
-PostgreSQL concurrency cases, four offline media-adapter cases and four
-affected sign-in/logout browser scenarios. Earlier affected ride/staff/chat/
-feedback/call browser suites remain recorded in TEST_REPORT.md. Hosted schema
-matches 999 contracts and all 29 migration versions are recorded. Two new real
-Google signup races also pass. Current beta artifact/public download and
-translated-AVD launch pass; private university Google Home observed, without
-automatic student/staff authority. Synthetic recovery of 52 tables passes. These
-do not close remaining native-phone Google/media/HD/p95 acceptance.
-
+Latest complete suites:319 backend cases,126 client cases and13 affected Auth
+browser cases pass, plus final short-screen signup and earlier12 profile/staff
+cases. Hosted schema1035/1035 and migration history31/31 match. National HEC
+catalogue public audit matches285 selectable universities/403 locations; existing
+pilot scopes remain. Owner confirms Android Google sign-in resolved17 December
+following beta.4. New email/password signup and in-app confirmation are implemented
+and deployed DISABLED pending SMTP/template setup and genuine inbox acceptance.
+No emails or accounts were created remotely by these tests. The new mixed Google/
+email concurrency run is blocked by Docker Desktop startup; it is not counted as
+a pass. Earlier actual PostgreSQL races, synthetic recovery and phone media results
+remain as recorded. These do not close the physical HD/p95/weak-network targets.
 | Test | Evidence already obtained | Remaining live/physical acceptance |
 | --- | --- | --- |
 | T01 Unverified booking denial | Server eligibility/RLS and browser restricted-portal cases; authentication alone grants no booking authority | Broader final phone regression |
@@ -53,7 +54,7 @@ scoped to genuine synthetic test calls; no provider token is exported.
 
 FR-01–09, FR-12, AI-01 and AI-04 are implemented. The approved provisioned-account
 fallback is available; .edu.pk Google OAuth is configured and live PC sign-in
-passes. Android system-browser integration is built; phone acceptance remains.
+passes. Owner confirms Android Google sign-in resolved. New public .edu.pk email/password signup awaits sender/code-template setup and actual delivery acceptance.
 FR-10 personalization,
 FR-11 recurrence, recordings, telephony, payments, live GPS and store publication
 remain outside this MVP. Profile-photo upload was not added to the approved UI.

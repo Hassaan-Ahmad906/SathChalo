@@ -1430,3 +1430,11 @@ Public readiness: confirmation required, university suffix set, email gate OFF.
 Zero test emails/accounts created remotely. Actual mixed-provider race blocked
 by unavailable Docker engine; SQL capacity/idempotency tests are not a live race.
 SMTP/template and genuine inbox/code acceptance remain pending owner setup.
+
+Beta.5/code6:4m48s build; signature/16KB alignment/ARM64/API24/standalone/
+permissions/certificate/three known-server-key absence checks pass. Native -r
+update preserves account, code6/Home confirmed; screenshot inspected. GitHub
+public source,size and server digest match after reconciled empty-draft retry.
+Local welcome/register routes200 with no unknown-module error after cold bundle.
+Full public download verification did not complete; not counted as a pass.
+Public range probe returns206 with1024 bytes; server digest/size/source match.

@@ -2,6 +2,28 @@
 
 Last updated: 17 December 2026 (Asia/Karachi).
 
+BETA-05 checked and published17 December: source e983e3788e04bf964247b0c6f194364d54e64487,
+version0.1.0-beta.5/code6,33,764,760-byte ARM64 APK. SHA256
+144E42934AB9BCF231EC0B47DEE2BA05BFAC5213C6F15A366577F93AE313E904.
+Build4m48s/933 tasks,49 executed. Signature/16KB alignment/standalone bundle,
+expected API/ABI/permissions, preceding certificate and three known server-key
+absence checks pass. Data-preserving AVD update installs code6/restores Home;
+screenshot inspected. This is translated-ARM launch evidence, not new physical
+OAuth/email/media acceptance. Initial GitHub upload left an empty draft; inspected
+before one retry. Retry uploaded with matching server digest and published a
+prerelease. Public source/tag/bytes/digest match; independent full-file download verification did not complete on this
+connection. Public range probe206/1024 bytes passes; do not claim a full
+downloaded-file checksum. Older releases and main are retained.
+https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.5
+Stable current PC preview http://localhost:8083 is running; welcome/register
+return200 without unknown-module errors after cold compilation. Latest source
+and tasks42d7e0f/8e74a87/e983e37 are pushed to develop. Email admission remains
+OFF pending existing authorized SMTP/code-template setup and real delivery;
+no separate mailbox purchase needed. Physical HD/p95/weak-network and new mixed
+provider actual race remain as documented. See CURRENT_REPORT.md and
+APK_BETA5_HANDOFF.md; no100-percent/production readiness claim.
+
+
 EMAIL-01: implemented .edu.pk email/password signup, in-app inbox code
 confirmation, password confirmation, clear-on-submit credentials, resend cooldown
 and campus prefill. Non-university addresses fail before transport and at the

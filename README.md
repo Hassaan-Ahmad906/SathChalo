@@ -2,9 +2,9 @@
 
 University carpooling for students across Pakistan, built by the PUCIT project team. Android first, with student verification, separate driver/vehicle approval, shared rides, private chat, voice/video calls and campus staff workspaces.
 
-[Download beta 0.1.0-beta.1](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.1/SathChalo-0.1.0-beta.1-arm64.apk) · [Beta notes](docs/BETA_RELEASE.md) · [Figma](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv)
+[Download beta 0.1.0-beta.5](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.5/SathChalo-0.1.0-beta.5-arm64.apk) · [Beta notes](docs/APK_BETA5_HANDOFF.md) · [Figma](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv)
 
-The published APK predates the latest UI, account-entry and reviewer-contact updates on `develop`. Those updates require a new Android build. This is an academic beta; remaining physical-device, network, HD/performance and institutional acceptance is tracked in [status](docs/PROJECT_STATUS.md) and [acceptance](docs/ACCEPTANCE.md).
+Beta.5 includes the latest UI, reviewer support, national directory/campus signup and native Google fix. University email/password signup is implemented but awaits secure sender setup and delivery acceptance. This is an academic beta; remaining physical-device, network, HD/performance and institutional acceptance is tracked in [status](docs/PROJECT_STATUS.md) and [acceptance](docs/ACCEPTANCE.md).
 
 ## How a student joins and gets verified
 
