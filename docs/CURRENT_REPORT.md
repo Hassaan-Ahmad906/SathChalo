@@ -1,0 +1,70 @@
+# SathChalo current report
+
+Updated17 December2026 (Asia/Karachi). The functional MVP is implemented as a
+controlled academic beta. Sender activation and final physical/performance and
+institutional acceptance remain; this is not a production-ready declaration.
+
+## Current build
+
+[Download beta.5](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.5/SathChalo-0.1.0-beta.5-arm64.apk). Public source/size/server digest match.
+
+
+Beta.5/code6, source e983e3788e04bf964247b0c6f194364d54e64487 on develop.
+ARM64/API24+,33,764,760 bytes; SHA256
+144E42934AB9BCF231EC0B47DEE2BA05BFAC5213C6F15A366577F93AE313E904.
+Build4m48s/933 tasks,49 executed. Signature/alignment/known-secret absence and
+same-certificate update pass. Preserved AVD installs/restores Home; ARM translation
+is launch evidence, not matching-ABI media/performance. See APK_BETA5_HANDOFF.md.
+
+## Completed functionality
+
+| Area | Current implementation |
+| --- | --- |
+| Accounts | .edu.pk Google, provisioned email/password, immediate Home, native secure restoration/logout, separate signup/sign-in |
+| New email signup | .edu.pk email/password, inbox OTP confirmation, resend cooldown; implemented/deployed with admission OFF pending sender setup |
+| National directory | Reviewed HEC snapshot286 universities/487 locations;285 universities/403 locations selectable; preserved pilot IDs/scopes |
+| Signup campus | Searchable university/campus choice, account-bound local preference, new-profile prefill without automatic approval |
+| Verification | Private encrypted student evidence, separate driver/licence/vehicle review, scoped signed-TOTP reviewer decisions and official support publication |
+| Rides | Map/list/public landmarks, hard filters/explainable matching/contribution estimates, atomic bookings, cancellations, trip lifecycle/history |
+| Communication | Private authorized chat/unread/history/block, generic FCM, foreground voice/video with current eligibility, limits and revocation |
+| Feedback/staff | Completed-trip ratings/reports, campus moderation/appeals, coordinator aggregates, system staff assignments/audit |
+| UI | Dark/light/device appearance, readable mobile controls, contained navigation selection, branding, aligned profile/progress and chat blocks |
+| Operations | Least-privilege RLS/private storage, schema/history audit, synthetic recovery, bounded/disabled evidence deletion and free-tier guards |
+
+## Current validation
+
+126 client and319 backend tests pass. Complete affected Auth browser13/13,
+final short-phone signup1/1 and preceding profile/staff12/12 pass. TypeScript/lint
+pass. Hosted schema1035/1035 and history31/31 match. Public catalogue/provider/
+confirmation-readiness checks pass; email admission is OFF and no email/account
+was created remotely by these checks. Staged credential scans are clean.
+
+Follow-up QA: Docker recovered. Three independent PostgreSQL signup races pass
+(email first, Google first and duplicate email retry). Expanded dump/restore
+compares55 identical tables and retains catalogue403 selectable locations,
+email admission OFF, confirmed-email token policy, private denial and seat/retry
+invariants. Test-owned containers are disposed; hosted data is untouched.
+
+Owner confirms Android Google sign-in resolved17 December after beta.4. Prior
+real phone/browser audio/video reception, native cutoff/revocation, native
+permission fallback, actual trip/rating/report/staff review and chat recovery
+remain recorded in TEST_REPORT.md and ACCEPTANCE.md. They are not repeated
+beta.5 physical acceptance. No fresh media calls were made in this update.
+
+## Remaining activation and acceptance
+
+1. Configure an existing authorized sender and inbox-code template using
+   EMAIL_SIGNUP_SETUP.md. Enable email admission only after secure setup checks
+   and accept one genuine university-inbox/code journey privately. No separate
+   mailbox purchase is needed. Confirmation must stay on.
+2. Complete broader physical phone regression, received-HD720p/repeated p95 and
+   weak-network targets. Prior received sample was360x640, not HD acceptance.
+3. Real institutional contacts, enrollment authority, retention/recovery policy
+   and downstream provider quota dashboards need stakeholder acceptance before
+   real deployment. Evidence deletion remains disabled.
+
+PC preview: http://localhost:8083 (stable review mode; restart after edits).
+No paid service, billing, public production rollout, main merge or role weakening
+was introduced. Staff assignments remain explicitly scoped; no user can select a
+staff role. FR-10 personalization/FR-11 recurrence, payments, recordings, telephony,
+live GPS and app-store publication remain outside this approved MVP.
