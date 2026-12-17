@@ -11,10 +11,12 @@ catalogue public audit matches285 selectable universities/403 locations; existin
 pilot scopes remain. Owner confirms Android Google sign-in resolved17 December
 following beta.4. New email/password signup and in-app confirmation are implemented
 and deployed DISABLED pending SMTP/template setup and genuine inbox acceptance.
-No emails or accounts were created remotely by these tests. The new mixed Google/
-email concurrency run is blocked by Docker Desktop startup; it is not counted as
-a pass. Earlier actual PostgreSQL races, synthetic recovery and phone media results
-remain as recorded. These do not close the physical HD/p95/weak-network targets.
+No emails or accounts were created remotely by these tests. Docker recovered;
+three independent-connection Google/email races now pass, including both final-slot
+arrival orders and duplicate email retries. Expanded recovery restores55 identical
+tables, catalogue/email admission state, RLS and seat invariants. These do not close
+the physical HD/p95/weak-network targets.
+
 | Test | Evidence already obtained | Remaining live/physical acceptance |
 | --- | --- | --- |
 | T01 Unverified booking denial | Server eligibility/RLS and browser restricted-portal cases; authentication alone grants no booking authority | Broader final phone regression |

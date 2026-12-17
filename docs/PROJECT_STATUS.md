@@ -2,6 +2,20 @@
 
 Last updated: 17 December 2026 (Asia/Karachi).
 
+QA-FINAL-01: Docker now responds29.7.2 after its delayed startup. Actual independent
+PostgreSQL17.12 mixed-provider signup races3/3 pass: email-first and Google-first
+competition for the final pilot slot, plus concurrent exact email retry. Test
+fixture initially retained orphan admission markers between cases; reset those
+only in the disposable test fixture, rerun passes. No application policy change.
+Expanded local dump/restore passes55 identical tables, public directory403 active
+locations, email gate OFF, trusted confirmed-email token claims and private-table
+denial, RLS/campus boundaries, exact retry and seat restoration. Both containers
+are test-owned, network-isolated/no host ports, and disposed. No hosted Auth/data,
+email, call or billing action. Beta.5 app source/binary unchanged; no rebuild needed.
+SMTP/template confirmation and actual phone/second-account readiness requested
+privately; no answer yet, so do not enable email or claim physical HD/performance.
+
+
 BETA-05 checked and published17 December: source e983e3788e04bf964247b0c6f194364d54e64487,
 version0.1.0-beta.5/code6,33,764,760-byte ARM64 APK. SHA256
 144E42934AB9BCF231EC0B47DEE2BA05BFAC5213C6F15A366577F93AE313E904.

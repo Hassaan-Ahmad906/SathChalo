@@ -3,6 +3,7 @@ import {spawn} from 'node:child_process';
 import {setTimeout as delay} from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import {schemaSQL,fixtureSQL,ids as t,id} from '../supabase/tests/booking-fixture.mjs';
+import {readFileSync} from 'node:fs';
 const docker=process.platform==='win32'?'docker.exe':'docker';
 const image='postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73';
 let container;
@@ -25,6 +26,13 @@ try{
   assert.match(container,/^[a-f0-9]{64}$/);let ready=false;
   for(let i=0;i<40;i++){try{await command(['exec',container,'pg_isready','--host=127.0.0.1','--username=postgres'],undefined,3000);ready=true;break;}catch{await delay(200);}}assert.ok(ready);
   await sql('postgres',await schemaSQL());await sql('postgres',fixtureSQL());
+  await sql('postgres',readFileSync('supabase/setup/pakistan-directory.sql','utf8'));
+  // Synthetic confirmed email account plus an uncommitted signup reservation.
+  // Provider admission stays off across recovery; existing confirmed login works.
+  await sql('postgres',`alter table auth.users add column email_confirmed_at timestamptz;
+    insert into auth.users(id,email,email_confirmed_at) values('${id(901)}','recovery@synthetic.edu.pk',clock_timestamp());
+    insert into sathchalo_private.email_signup_admissions(user_id) values('${id(901)}');
+    insert into sathchalo_private.google_signup_reservations values('${id(902)}',clock_timestamp()+interval '30 minutes');`);
   const requested=await sql('postgres',asUser(t.alice,`select public.request_booking('${id(100)}','${t.ride}','${t.pickup}')`));
   const booking=JSON.parse(requested.split('\n').find(x=>x.startsWith('{'))).bookingId;assert.match(booking,/^[a-f0-9-]{36}$/);
   await sql('postgres',asUser(t.driver,`select public.accept_booking('${id(101)}','${booking}')`));
@@ -36,6 +44,11 @@ try{
   assert.ok(dump.includes('CREATE POLICY'));assert.ok(dump.includes('ENABLE ROW LEVEL SECURITY'));assert.ok(dump.includes('Synthetic recovery message.'));
   await sql('postgres','create database restored template template0;');await sql('restored',dump);
   assert.deepEqual(await fingerprint('restored'),before);
+  assert.equal(await sql('restored',"set role anon;select (public.get_email_sign_up_setup()->>'enabled')::boolean"),'f');
+  assert.equal(await sql('restored',"set role anon;select count(*) from public.campuses c join public.universities u on u.id=c.university_id where u.slug like 'hec-%'"),'403');
+  const emailEvent={user_id:id(901),authentication_method:'password',claims:{email:'recovery@synthetic.edu.pk',role:'authenticated',app_metadata:{provider:'email'}}};
+  assert.deepEqual(JSON.parse(await sql('restored',`set role supabase_auth_admin;select public.university_google_access_token('${JSON.stringify(emailEvent)}'::jsonb)`)),{claims:emailEvent.claims});
+  await assert.rejects(sql('restored','set role authenticated;select * from sathchalo_private.email_signup_admissions'),{code:'42501'});
   const metadata=await sql('restored',"select bool_and(relrowsecurity) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in('public','sathchalo_private') and relkind='r';");assert.equal(metadata,'t');
   await assert.rejects(sql('restored',asUser(t.otherCampus,`select public.get_ride('${t.ride}')`)),{code:'42501'});
   await assert.rejects(sql('restored',`set role authenticated;select * from sathchalo_private.private_identities;`),{code:'42501'});

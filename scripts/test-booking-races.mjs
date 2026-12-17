@@ -95,7 +95,7 @@ try{
   assert.ok(ready,'Disposable PostgreSQL did not become ready.');
   await sql(await schemaSQL());
   async function googleReady(){
-    await sql("delete from sathchalo_private.google_signup_reservations;update sathchalo_private.google_auth_control set enabled=true;");
+    await sql("delete from sathchalo_private.google_signup_reservations;delete from sathchalo_private.email_signup_admissions;update sathchalo_private.email_auth_control set enabled=false;update sathchalo_private.google_auth_control set enabled=true;");
     for(let n=950;n<972;n++)await sql("insert into auth.users(id,email) values('"+id(n)+"','pilot"+n+"@synthetic.edu.pk')");
     assert.equal(Number(await sql('select count(*) from auth.users')),29);
   }
@@ -106,6 +106,19 @@ try{
     const results=await overlap(()=>session('sc-race-a',null,emailSignup(id(980)),true),()=>session('sc-race-b',null,googleSignup(id(981))));
     results.forEach(success);assert.deepEqual(parsed(results[0].value),{});assert.equal(parsed(results[1].value).error.http_code,403);
     assert.equal(Number(await sql('select count(*) from sathchalo_private.google_signup_reservations')),1);
+  });
+  await check('mixed_google_first_blocks_email_without_leaving_an_admission',async()=>{
+    await googleReady();await sql('update sathchalo_private.email_auth_control set enabled=true');
+    const results=await overlap(()=>session('sc-race-a',null,googleSignup(id(980)),true),()=>session('sc-race-b',null,emailSignup(id(981))));
+    results.forEach(success);assert.deepEqual(parsed(results[0].value),{});assert.equal(parsed(results[1].value).error.http_code,403);
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.email_signup_admissions')),0);
+  });
+  await check('mixed_email_retry_consumes_one_reservation_and_one_admission',async()=>{
+    await googleReady();await sql('update sathchalo_private.email_auth_control set enabled=true');
+    const body=emailSignup(id(980));const results=await overlap(()=>session('sc-race-a',null,body,true),()=>session('sc-race-b',null,body));
+    results.forEach(success);for(const result of results)assert.deepEqual(parsed(result.value),{});
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.google_signup_reservations')),1);
+    assert.equal(Number(await sql('select count(*) from sathchalo_private.email_signup_admissions')),1);
   });
   await check('google_concurrent_signup_reservations_cannot_exceed_pilot_capacity',async()=>{
     await googleReady();const results=await overlap(()=>session('sc-race-a',null,googleSignup(id(980)),true),()=>session('sc-race-b',null,googleSignup(id(981))));

@@ -34,9 +34,10 @@ mailbox purchase is required. Never disable confirmation to bypass delivery.
 
 Received HD720p/repeated p95/weak-network and broader physical regression remain
 unaccepted. Prior genuine phone audio/video and Google acceptance are documented.
-Docker Desktop cannot start for the new mixed-provider live concurrency test;
-shared-capacity SQL tests pass but are not that race. Existing booking/Google
-actual race evidence remains. No production/institutional approval implied.
+Docker recovered after the build. Follow-up independent PostgreSQL tests pass
+three mixed-provider signup races, including both arrival orders and exact retry.
+Expanded recovery restores55 identical tables, catalogue/email policy and seat
+invariants. No production/institutional approval implied.
 
 Source tests:126 client,319 backend,13 auth browser plus final short-screen case,
 TypeScript/lint pass. Hosted schema1035/history31 match; public catalogue and

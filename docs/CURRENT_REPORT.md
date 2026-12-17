@@ -39,6 +39,12 @@ pass. Hosted schema1035/1035 and history31/31 match. Public catalogue/provider/
 confirmation-readiness checks pass; email admission is OFF and no email/account
 was created remotely by these checks. Staged credential scans are clean.
 
+Follow-up QA: Docker recovered. Three independent PostgreSQL signup races pass
+(email first, Google first and duplicate email retry). Expanded dump/restore
+compares55 identical tables and retains catalogue403 selectable locations,
+email admission OFF, confirmed-email token policy, private denial and seat/retry
+invariants. Test-owned containers are disposed; hosted data is untouched.
+
 Owner confirms Android Google sign-in resolved17 December after beta.4. Prior
 real phone/browser audio/video reception, native cutoff/revocation, native
 permission fallback, actual trip/rating/report/staff review and chat recovery
@@ -51,12 +57,9 @@ beta.5 physical acceptance. No fresh media calls were made in this update.
    EMAIL_SIGNUP_SETUP.md. Enable email admission only after secure setup checks
    and accept one genuine university-inbox/code journey privately. No separate
    mailbox purchase is needed. Confirmation must stay on.
-2. New mixed Google/email independent PostgreSQL race is blocked because Docker
-   Desktop cannot start. Local SQL capacity/idempotency tests pass; earlier real
-   booking/Google races remain recorded, without a new concurrency claim.
-3. Complete broader physical phone regression, received-HD720p/repeated p95 and
+2. Complete broader physical phone regression, received-HD720p/repeated p95 and
    weak-network targets. Prior received sample was360x640, not HD acceptance.
-4. Real institutional contacts, enrollment authority, retention/recovery policy
+3. Real institutional contacts, enrollment authority, retention/recovery policy
    and downstream provider quota dashboards need stakeholder acceptance before
    real deployment. Evidence deletion remains disabled.
 
