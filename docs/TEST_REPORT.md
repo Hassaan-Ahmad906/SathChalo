@@ -1507,3 +1507,13 @@ MVP and beta.6 evidence; draft/develop/main state is preserved.
 Owner-confirmed live PC recovery includes a Google-origin account; it sets the
 SathChalo password and does not change the Google password. Manual acceptance
 limits remain in APK_BETA6_HANDOFF.md. PR remains draft; no production claim.
+
+
+MAIN-HANDOFF-22: owner-authorized main promotion changes README and current
+approval/acceptance documentation only. Reuse the recorded22 December131 unit,
+320 backend and14 affected Auth browser passes plus TypeScript/lint/APK evidence;
+app/migration/dependency source is unchanged. Check local Markdown/logo targets,
+Git diff whitespace and staged credentials before commit/merge. Public GitHub
+inspection shows main unprotected, no status contexts and one completed skipped
+Supabase Preview check; this is not a CI test pass. Merge uses normal PR controls
+and preserves the branch history. Open manual acceptance remains explicit.

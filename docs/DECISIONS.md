@@ -473,3 +473,15 @@ signup, physical OTP and HD/p95/institutional acceptance. Google-origin recovery
 sets a SathChalo password, never the Google password. Do not enable unused magic
 link/email-change/invite/reauthentication flows, alter live settings, extend staff
 roles or introduce stretch scope merely to close the checklist.
+
+
+## 22 December - owner-approved main handoff
+
+The owner explicitly requests promotion to main and final project documentation.
+Finalize README and supersede historical PR-draft gates in the current acceptance
+and handoff. Use PR #1 readiness plus a normal merge commit, preserve the genuine
+incremental history, retain develop and respect existing branch/check policies.
+The merge records source consolidation for the academic beta; it does not close
+manual phone/HD/p95/institutional acceptance or authorize backend/cost changes.
+The published beta.6 source/artifact stays unchanged. Preserve the separate local
+owner setup-guide edit outside this commit.

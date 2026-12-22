@@ -1,5 +1,11 @@
 # SathChalo current report
 
+Main handoff approved22 December: README now provides the APK, installation,
+feature summary, student/driver/staff workflow, setup, validation and operating
+limits. The owner authorizes PR #1 promotion from develop to main with history
+preserved. The authoritative merge record is
+https://github.com/Hassaan-Ahmad906/SathChalo/pull/1 .
+
 Updated22 December2026 (Asia/Karachi). The functional MVP is implemented as a
 controlled academic beta. Email signup is activated with owner approval; private
 PC password recovery is owner-confirmed. Fresh signup, physical/performance and
@@ -86,7 +92,8 @@ beta.5 physical acceptance. No fresh media calls were made in this update.
    real deployment. Evidence deletion remains disabled.
 
 PC preview: http://localhost:8083 (stable review mode; restart after edits).
-No paid service, billing, public production rollout, main merge or role weakening
-was introduced. Staff assignments remain explicitly scoped; no user can select a
+The owner explicitly approved the academic source handoff to main through PR #1
+on22 December; ongoing work retains develop and normal pull requests. No paid
+service, billing, production rollout or role weakening is part of this handoff. Staff assignments remain explicitly scoped; no user can select a
 staff role. FR-10 personalization/FR-11 recurrence, payments, recordings, telephony,
 live GPS and app-store publication remain outside this approved MVP.

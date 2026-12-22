@@ -2,6 +2,17 @@
 
 Last updated: 22 December 2026 (Asia/Karachi).
 
+MAIN-HANDOFF-22: owner explicitly requests current project and finalized README
+on main. Final README covers install/current APK, features, verification and
+three staff roles, support, recovery, setup, recorded QA, operating limits and
+team. Authorizes PR #1 readiness/normal merge commit, preserving incremental
+history and develop for future work. Historical draft-only notes below are
+superseded; manual fresh-signup/phone/HD/p95/network/institutional acceptance
+remains open. No application, migration, hosted setting or APK change is part of
+this documentation/branch handoff. Use the actual Git/PR merge record:
+https://github.com/Hassaan-Ahmad906/SathChalo/pull/1 . Preserve the unrelated local
+SUPABASE_VERIFICATION_SETUP.md edit; do not stage or discard it.
+
 BETA-06-CLOSEOUT-22: published academic prerelease0.1.0-beta.6/code7 from
 source4008a3e5ae80e12df8b3f2b75fc36de7a8a65dab. Public tag/source, APK size and
 server digest match. Independent full download timed out at27,734,080 bytes/120s

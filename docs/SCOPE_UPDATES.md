@@ -1,5 +1,15 @@
 # Approved scope updates
 
+## 22 December: academic handoff on main
+
+The owner explicitly requests merging/pushing the current project to main and
+finalizing its README and project documentation there. This authorizes marking
+PR #1 ready and merging develop into main with a normal merge commit, retaining
+the genuine incremental history and both branches. It supersedes historical
+instructions to leave this PR draft. Keep remaining manual acceptance visible;
+source consolidation does not certify physical HD/p95, institutional approval,
+production signing or deployment. Do not change live Supabase settings or costs.
+
 ## 15 December: reviewer support, profile progress and branding
 
 Owner requests actual contact with the related university reviewer instead

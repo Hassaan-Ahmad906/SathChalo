@@ -1,61 +1,81 @@
+<img src="assets/branding/sathchalo/app-icon.png" width="80" height="80" alt="SathChalo logo">
+
 # SathChalo
 
-University carpooling for students across Pakistan, built by the PUCIT project team. Android first, with student verification, separate driver/vehicle approval, shared rides, private chat, voice/video calls and campus staff workspaces.
+University carpooling for students across Pakistan. Built by the PUCIT project team, SathChalo combines verified student accounts, separately approved drivers and vehicles, shared rides, private messaging and foreground voice/video calls.
 
-[Download beta 0.1.0-beta.6](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.6/SathChalo-0.1.0-beta.6-arm64.apk) · [Beta notes](docs/APK_BETA6_HANDOFF.md) · [Figma](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv)
+**[Download Android beta.6](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.6/SathChalo-0.1.0-beta.6-arm64.apk)** · [APK checks and installation](docs/APK_BETA6_HANDOFF.md) · [Figma design](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv)
 
-Beta.6 includes OTP password recovery, the current UI, reviewer support, national directory/campus signup and native Google fix. University email/password signup is enabled after owner-approved SMTP/template setup. The owner confirms live PC password recovery; fresh-account signup and phone OTP acceptance remain open. This is an academic beta; remaining physical-device, network, HD/performance and institutional acceptance is tracked in [status](docs/PROJECT_STATUS.md) and [acceptance](docs/ACCEPTANCE.md).
+This is an **academic beta**. The MVP is implemented; remaining fresh-account email, physical-device, network/performance and institutional acceptance is recorded in the [acceptance checklist](docs/ACCEPTANCE.md). `main` is the academic project handoff branch; ongoing changes use `develop` and pull requests into `main`.
 
-## How a student joins and gets verified
+## Install the app
 
-1. **Create an account:** Get started → select your university and campus → Continue with Google. A university email ending in `.edu.pk` is required. The email/password signup and inbox-code flow is also implemented; activation is approved, with fresh-account inbox confirmation still awaiting acceptance. See the [authentication audit and exact email templates](docs/AUTH_AUDIT.md). Existing users choose I have an account; provisioned accounts can also use their password.
-2. **Enter Home:** Signing in opens the portal immediately. Home, Requests and Account remain available while an application is pending. Signing in never grants student, driver or staff approval.
-3. **Apply under Requests:** Save a student profile with university, campus, legal name and student number. Complete private identity details, student/CNIC document photos, address evidence and review/consent. These are the five verification steps.
-4. **Wait for university review:** Submission becomes pending. An assigned reviewer for that campus checks the evidence and current enrollment against authorized university records. The reviewer may approve, reject with a reason or request a new submission. The decision is recorded in the audit log. There is no automatic or AI approval.
-5. **Use approved features:** Current student approval unlocks eligible ride discovery and passenger bookings. Rejected applications can be corrected and resubmitted. Expired, suspended or revoked approval restricts protected actions even if Home remains accessible.
+Download `SathChalo-0.1.0-beta.6-arm64.apk` to an ARM64 Android phone running Android 7/API 24 or newer. Open it with the phone's Files app and allow installation from that source if prompted. Install over the preceding beta to retain app data; the signing certificate matches. Internet is required. Metro, Expo Go and a connection to this PC are unnecessary.
 
-Private CNIC/address evidence is available only through authorized review, never to other passengers or drivers. Document format checks do not establish authenticity or provide access to a government registry. Institutional participation and authorized enrollment records must be arranged by the operator; a university email alone is insufficient.
+The APK is a non-debuggable release build signed with a generated test certificate for academic testing. See the [handoff](docs/APK_BETA6_HANDOFF.md) for its checksum, verified source and testing limits.
 
-The reviewed [Pakistan directory](docs/UNIVERSITY_DIRECTORY.md) contains 286 HEC-listed universities and 487 campus/location records. 285 universities and 403 locations are selectable; restricted, historical, conditional and study-centre entries remain inactive. Selecting a campus pre-fills a new application and grants no approval or staff role. Existing profiles take precedence over local signup preferences.
+## What the app includes
 
-## Driver and ride workflow
+| Area | Functionality |
+| --- | --- |
+| Accounts | University Google sign-in, `.edu.pk` email/password signup, inbox confirmation codes, password recovery and secure native sessions |
+| Universities | Searchable university/campus selection using the reviewed Pakistan directory; selection grants no approval or staff role |
+| Verification | Private student identity/address evidence, campus review, rejection/resubmission and separate licence/vehicle approval |
+| Rides | Publish, find and filter rides; maps and public landmarks; explained matching and editable contribution estimates |
+| Bookings | Driver decisions, atomic seat allocation, cancellations, trip start/completion and history |
+| Communication | Authorized private chat, unread/history recovery, notifications and bounded foreground voice/video calls |
+| Feedback | Completed-trip ratings, reports, blocking and campus moderation/appeals |
+| Staff | Campus reviewer workspaces, coordinator aggregates, system staff assignments and audit activity |
+| Appearance | Light, dark and device themes, accessible mobile controls and approved branding |
 
-An approved student chooses Requests → Become a driver and submits licence and vehicle evidence. The campus reviewer separately checks licence validity/class and vehicle identity, capacity and evidence. Passenger approval does not imply driver approval.
+The reviewed [directory](docs/UNIVERSITY_DIRECTORY.md) contains 286 universities and 487 campus/location records; 285 universities and 403 locations are selectable. Restricted, historical, conditional and study-centre entries remain inactive. Directory inclusion does not imply institutional participation.
 
-A currently approved driver with an approved vehicle publishes a ride with public pickup points, time, available seats and the agreed PKR contribution. An eligible passenger requests a seat; the driver accepts or rejects it. Acceptance updates seats atomically. My trips holds the booking/trip status. Authorized booking participants can use private chat and foreground calls; access is rechecked when approval or booking status changes. After a completed shared trip, participants can rate or report their counterpart. Payments are not collected in the app.
+## Student and driver workflow
 
-## Who the staff are
+1. **Create an account:** Choose a university and campus, then use Google or university email ending in `.edu.pk`. Email signup requires its inbox code. Existing users choose **I have an account**; provisioned staff/test accounts retain password access.
+2. **Enter Home:** Basic sign-in opens the portal immediately. Home, Requests and Account remain available while verification is pending. Authentication alone grants no ride, driver or staff authority.
+3. **Apply under Requests:** Complete the student profile, private identity/address details, required evidence and consent. The campus reviewer checks enrollment and documents against authorized university records, then approves, rejects with a reason or requests resubmission.
+4. **Use approved features:** Current student approval permits eligible ride discovery and passenger bookings. To offer rides, submit a separate driver/licence/vehicle application and obtain its approval.
+5. **Complete a shared trip:** A driver publishes public pickup points, departure, seats and the agreed PKR contribution. A passenger requests a seat; acceptance updates capacity atomically. Eligible participants can communicate, complete the trip and leave feedback.
 
-There are **three staff role types**. Staff headcount is configurable: a campus may appoint multiple reviewers and coordinators. Student passengers and student drivers are users, not staff roles.
+University email confirms account eligibility and inbox ownership; it does not establish enrollment or driver approval. CNIC/address/licence evidence stays private and is not shared with other passengers or drivers. Format checks do not authenticate documents or access a government registry. Expired, revoked or suspended approval restricts protected actions on the backend.
 
-| Role | Responsibility | Boundary |
-| --- | --- | --- |
-| University reviewer (`university_admin`) | Reviews student and driver/vehicle applications, handles campus reports/appeals and publishes official reviewer support details. | Only assigned campuses; cannot approve their own application. Private review requires confirmed TOTP MFA. |
-| Transport coordinator (`coordinator`) | Views campus transport counts and coarse demand summaries. | Aggregate information only; cannot inspect identity documents, approve applicants or assign staff. |
-| System administrator (`system_admin`) | Manages campus reviewer/coordinator assignments and views staff/audit activity. | This role alone does not grant document review or applicant approval. A separate campus reviewer assignment is required for those actions. |
+## Staff roles and verification support
 
-The university nominates trusted staff; an authorized platform operator establishes the initial system-administrator account through the documented administrative process. System administrators then use Staff workspace → Staff & activity to assign existing confirmed accounts a campus role, expiry and reason. A student cannot select or self-assign a staff role. A university head's job title does not automatically grant application access. Staff assignments can expire or be revoked, and privileged actions require server-verified MFA and scope. See [staff setup](docs/STAFF_SETUP.md) and [staff workflows](docs/STAFF_WORKFLOWS_SETUP.md).
+There are three staff role types. A campus can appoint multiple staff members; a student cannot select or grant themselves a staff role.
 
-## Verification support
+| Role | Responsibility and boundary |
+| --- | --- |
+| University reviewer (`university_admin`) | Reviews student/driver/vehicle evidence, handles reports/appeals and publishes official support contact details for assigned campuses. Cannot approve their own application. Private review requires confirmed TOTP MFA. |
+| Transport coordinator (`coordinator`) | Sees campus counts and coarse demand aggregates; cannot inspect identity evidence, approve applicants or assign staff. |
+| System administrator (`system_admin`) | Assigns existing confirmed accounts a campus role, expiry and reason; views staff/audit activity. Document review requires a separate campus reviewer assignment. |
 
-An assigned university reviewer opens **Staff workspace → Reviewer contact**, enters official work contact details, explicitly enables publication and saves. This publishes only that reviewer's chosen office details to students whose saved profile belongs to the campus. Staff login emails and authenticator details are never taken from their account and displayed automatically.
+An authorized operator establishes the first system administrator; the university nominates trusted campus staff. Assignments can expire or be revoked. See [account setup](docs/ACCOUNT_SETUP_GUIDE.md), [staff setup](docs/STAFF_SETUP.md) and [staff workflows](docs/STAFF_WORKFLOWS_SETUP.md).
 
-Students open **Account → Account support** or **Verification support** from their application status. They see the campus reviewer's published office/name, work email, phone, location and hours where supplied. Email reviewer opens a mail app; Call reviewer opens the phone dialer. These actions do not create an in-app support ticket. The same reviewer supports student and driver verification. If no contact has been published, the app says so and does not invent a name or provide a dead contact button. Revoking/expiring the reviewer assignment or hiding its contact removes it from students' support results.
+The assigned reviewer publishes work contact details under **Staff workspace → Reviewer contact**. Students see those details through **Account support** or **Verification support**, with email/dialer actions where configured. Account login emails are never automatically published. If no reviewer contact is available, the app says so rather than inventing a contact.
 
-Beta.6 includes Forgot password? with an emailed numeric code and isolated recovery session. For an account created with Google, this sets a SathChalo password; the Google password is unchanged. Continue with Google remains available. Full copy/paste email subjects and HTML are in [authentication templates](docs/AUTH_EMAIL_TEMPLATES.md); exact manual dashboard checks and artifact details are in the [audit](docs/AUTH_AUDIT.md).
+## Password recovery and email templates
 
-## Run and test
+Use **Sign in → Forgot password?** to request a numeric inbox code and set a new SathChalo password. An account created with Google can set a SathChalo password this way; its Google password is unchanged and Google sign-in remains available.
 
-Use the locked dependencies and secure configuration instructions in [Windows setup](docs/SETUP.md). Keep `.env`, server secrets, real identity documents and APKs out of Git.
+Email signup is enabled after owner-approved SMTP/template setup. The owner confirms live PC reset-code delivery, password update and new-password sign-in. Fresh unused-address signup and physical-phone OTP acceptance remain open. Complete copy-ready subjects/HTML and exact dashboard steps are in [email templates](docs/AUTH_EMAIL_TEMPLATES.md) and the [authentication audit](docs/AUTH_AUDIT.md).
+
+## Run locally
+
+Follow [Windows setup](docs/SETUP.md) and configure the ignored `.env` from `.env.example`. Keep server credentials in provider secret storage; never put SMTP passwords, service-role keys, FCM server JSON or LiveKit signing secrets in the app or Git.
 
 ```powershell
 npm.cmd ci
 npm.cmd run web:review -- -ClearCache
 ```
 
-Open **http://localhost:8083**. This is a local PC preview. Restart review mode after source changes; reloading forgets its in-memory sign-in session. Android uses secure native session storage. Light, Dark and device appearance are available, and the startup logo animation respects reduced motion.
+Open **http://localhost:8083**. Review mode does not watch source changes; restart it after edits. Browser reload clears its memory-only sign-in session. Android uses secure native session storage.
 
-For Android Studio, start an AVD or connect an authorized device, then run `npm.cmd run android:check` and `npm.cmd run android:windows`. See [Android installation/build guide](docs/ANDROID_PREVIEW.md) for standalone APK steps.
+For Android Studio, start an AVD or connect an authorized device, then run `npm.cmd run android:check` and `npm.cmd run android:windows`. Follow the [Android build guide](docs/ANDROID_PREVIEW.md) for standalone APKs. Hosted backend setup is documented separately; do not replay existing migrations or signup activation.
+
+## Validation
+
+Latest recorded checks on 22 December 2026: **131/131 unit tests**, **320/320 backend tests**, **14/14 affected authentication browser tests**, TypeScript, lint and APK signature/alignment/permissions checks pass. The recorded pre-release Git history and staged credential scans found no leaks. These results do not establish complete physical-device or production acceptance; see the [test report](docs/TEST_REPORT.md).
 
 ```powershell
 npm.cmd run typecheck
@@ -66,14 +86,18 @@ npm.cmd run test:ui
 npm.cmd run test:auth
 ```
 
-Run browser suites sequentially so they do not share or remove each other's output. Tests use synthetic identities and isolated browser profiles. Current outcomes and remaining checks belong in [test report](docs/TEST_REPORT.md), not an assumed release guarantee.
+Run browser suites sequentially to avoid shared-output collisions. Tests use synthetic accounts/providers and isolated fixtures. Never use real identity documents in demonstrations or tests.
 
-## Technology and project rules
+## Technology and operating scope
 
-React Native/TypeScript/Expo, Supabase Auth/PostgreSQL/private Storage/Realtime/Edge Functions, MapLibre/MapTiler, LiveKit and FCM. Ride ranking and contribution estimation use deterministic TypeScript; there is no paid AI service.
+React Native, TypeScript and Expo; Supabase Auth/PostgreSQL/private Storage/Realtime/Edge Functions; MapLibre/MapTiler; LiveKit; and FCM. Matching and contribution estimates use deterministic TypeScript rather than a paid AI service.
 
-Use free plans without billing. The pilot is limited to 30 synthetic accounts, 50 rides and 100 bookings; calls have a five-minute cap and are not recorded. No payments, live tracking or profile-photo upload workflow is included. The shared logo and launcher assets come from the approved Figma file.
+Keep the existing free plans without billing and the pilot limits of 30 accounts, 50 rides and 100 bookings. Calls are capped at five minutes and are not recorded. Payments, live tracking, recurring rides, personalization, profile-photo upload and store publication are outside this MVP. Evidence deletion stays disabled pending policy approval. University enrollment authority, official reviewer contacts, retention/recovery policy and provider quota review are required before real deployment.
 
-Develop on `develop`, with reviewed pull requests into `main`. Each completed task is reviewed, tested, documented, committed and pushed. Do not commit credentials or real student evidence.
+## Project team
 
-[Architecture](docs/ARCHITECTURE.md) · [Product scope](docs/PROJECT_SPEC.md) · [Decisions](docs/DECISIONS.md) · [Operations](docs/OPERATIONS.md) · [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
+Abdul Wahab Qaisar · Hassaan Ahmad · Muhammad Huzaifa
+
+Punjab University College of Information Technology (PUCIT)
+
+[Architecture](docs/ARCHITECTURE.md) · [Product scope](docs/PROJECT_SPEC.md) · [Current status](docs/PROJECT_STATUS.md) · [Decisions](docs/DECISIONS.md) · [Operations](docs/OPERATIONS.md) · [Implementation plan](docs/IMPLEMENTATION_PLAN.md)

@@ -79,6 +79,7 @@ authorization and staff MFA still protect their respective features.
 
 Keep free/no-billing plans, synthetic evidence and the 30-account/50-ride/
 100-booking pilot. Calls are capped at five minutes with no recordings. This
-prerelease does not merge `main`, mark PR #1 ready or authorize store/production
-deployment. Personalization, recurring rides, payments, live GPS, recordings and
+prerelease remains for academic testing. The owner subsequently authorized
+promoting the project to `main` through PR #1 on22 December; this does not
+authorize store/production deployment. Personalization, recurring rides, payments, live GPS, recordings and
 profile-photo upload remain outside the approved MVP.

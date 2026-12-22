@@ -68,7 +68,9 @@ FR-10 personalization,
 FR-11 recurrence, recordings, telephony, payments, live GPS and store publication
 remain outside this MVP. Profile-photo upload was not added to the approved UI.
 
-Keep the PR draft until the critical open acceptance items are resolved. The
-generated test-signed APK is an internal preview. Evidence deletion remains
-disabled; real institutional approval/retention/recovery policy and provider
-quota dashboards require owner/stakeholder review before real deployment.
+On22 December the owner explicitly authorized the academic project handoff to
+main through PR #1, superseding the earlier draft-only instruction. This source
+promotion does not close the remaining acceptance items above. The generated
+test-signed APK remains an academic beta. Evidence deletion remains disabled;
+institutional approval/retention/recovery policy and provider quota dashboards
+require owner/stakeholder review before real deployment.

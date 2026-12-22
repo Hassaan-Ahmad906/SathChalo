@@ -1,5 +1,12 @@
 # Implementation plan
 
+22 December main handoff: owner authorizes the current academic beta to be
+merged from develop through PR #1 with full history preserved. Final README and
+acceptance/handoff wording follow that instruction; retain develop for future
+changes. No new feature, migration or APK rebuild. Existing QA remains applicable
+because app source is unchanged. Remaining manual operating/device acceptance
+is tracked rather than replaced by a production-ready claim.
+
 22 December closeout: the mandatory MVP features are implemented. OTP recovery
 and six compatible email templates are complete; the narrow signup activation
 was explicitly approved/applied. Owner accepts PC numeric recovery and new-password
