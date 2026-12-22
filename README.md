@@ -2,13 +2,13 @@
 
 University carpooling for students across Pakistan, built by the PUCIT project team. Android first, with student verification, separate driver/vehicle approval, shared rides, private chat, voice/video calls and campus staff workspaces.
 
-[Download beta 0.1.0-beta.5](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.5/SathChalo-0.1.0-beta.5-arm64.apk) · [Beta notes](docs/APK_BETA5_HANDOFF.md) · [Figma](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv)
+[Download beta 0.1.0-beta.6](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.6/SathChalo-0.1.0-beta.6-arm64.apk) · [Beta notes](docs/APK_BETA6_HANDOFF.md) · [Figma](https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv)
 
-Beta.5 includes the latest UI, reviewer support, national directory/campus signup and native Google fix. University email/password signup is now enabled after explicit owner approval and the reported Gmail SMTP/template setup; real inbox delivery acceptance is still pending. This is an academic beta; remaining physical-device, network, HD/performance and institutional acceptance is tracked in [status](docs/PROJECT_STATUS.md) and [acceptance](docs/ACCEPTANCE.md).
+Beta.6 includes OTP password recovery, the current UI, reviewer support, national directory/campus signup and native Google fix. University email/password signup is enabled after owner-approved SMTP/template setup. The owner confirms live PC password recovery; fresh-account signup and phone OTP acceptance remain open. This is an academic beta; remaining physical-device, network, HD/performance and institutional acceptance is tracked in [status](docs/PROJECT_STATUS.md) and [acceptance](docs/ACCEPTANCE.md).
 
 ## How a student joins and gets verified
 
-1. **Create an account:** Get started → select your university and campus → Continue with Google. A university email ending in `.edu.pk` is required. The email/password signup and inbox-code flow is also implemented; activation is approved, with actual inbox delivery pending. See the [authentication audit and exact email templates](docs/AUTH_AUDIT.md). Existing users choose I have an account; provisioned accounts can also use their password.
+1. **Create an account:** Get started → select your university and campus → Continue with Google. A university email ending in `.edu.pk` is required. The email/password signup and inbox-code flow is also implemented; activation is approved, with fresh-account inbox confirmation still awaiting acceptance. See the [authentication audit and exact email templates](docs/AUTH_AUDIT.md). Existing users choose I have an account; provisioned accounts can also use their password.
 2. **Enter Home:** Signing in opens the portal immediately. Home, Requests and Account remain available while an application is pending. Signing in never grants student, driver or staff approval.
 3. **Apply under Requests:** Save a student profile with university, campus, legal name and student number. Complete private identity details, student/CNIC document photos, address evidence and review/consent. These are the five verification steps.
 4. **Wait for university review:** Submission becomes pending. An assigned reviewer for that campus checks the evidence and current enrollment against authorized university records. The reviewer may approve, reject with a reason or request a new submission. The decision is recorded in the audit log. There is no automatic or AI approval.
@@ -42,7 +42,7 @@ An assigned university reviewer opens **Staff workspace → Reviewer contact**, 
 
 Students open **Account → Account support** or **Verification support** from their application status. They see the campus reviewer's published office/name, work email, phone, location and hours where supplied. Email reviewer opens a mail app; Call reviewer opens the phone dialer. These actions do not create an in-app support ticket. The same reviewer supports student and driver verification. If no contact has been published, the app says so and does not invent a name or provide a dead contact button. Revoking/expiring the reviewer assignment or hiding its contact removes it from students' support results.
 
-An updated local beta.6 adds isolated OTP password recovery. The published beta.5 does not include that reset screen. Full copy/paste email subjects and HTML are in [authentication templates](docs/AUTH_EMAIL_TEMPLATES.md); exact manual dashboard checks and artifact details are in the [audit](docs/AUTH_AUDIT.md).
+Beta.6 includes Forgot password? with an emailed numeric code and isolated recovery session. For an account created with Google, this sets a SathChalo password; the Google password is unchanged. Continue with Google remains available. Full copy/paste email subjects and HTML are in [authentication templates](docs/AUTH_EMAIL_TEMPLATES.md); exact manual dashboard checks and artifact details are in the [audit](docs/AUTH_AUDIT.md).
 
 ## Run and test
 

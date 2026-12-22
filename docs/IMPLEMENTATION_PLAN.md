@@ -1,5 +1,15 @@
 # Implementation plan
 
+22 December closeout: the mandatory MVP features are implemented. OTP recovery
+and six compatible email templates are complete; the narrow signup activation
+was explicitly approved/applied. Owner accepts PC numeric recovery and new-password
+Home for a Google-origin account. Final regression:131 unit,320 backend,14 affected
+Auth browser, TypeScript/lint and APK checks pass. Beta.6/code7 is the current
+checked artifact; see APK_BETA6_HANDOFF.md for release verification. No source
+change or rebuild was needed for this closeout. Remaining work is fresh-address
+signup, physical OTP/controls/network/HD/p95 and institutional operating acceptance,
+not new MVP feature expansion. Historical milestones follow.
+
 17 December authorized follow-up: national HEC catalogue imported/audited,
 searchable signup campus selection and new-profile prefill implemented. Email
 password/signup plus inbox confirmation is implemented and deployed disabled;

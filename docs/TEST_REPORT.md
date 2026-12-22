@@ -1485,3 +1485,25 @@ collected. It supersedes the prior link-only-template blocker for this journey.
 Fresh unused-address signup, old-password rejection and physical-phone OTP/reset
 remain unverified. Existing synthetic unit/backend/browser/native evidence above
 is unchanged; no source edits, rebuild or additional live settings changes.
+
+
+BETA-06-FINAL-22: fresh full unit131/131 and backend320/320 pass; TypeScript/lint
+exit0. Complete affected authentication browser14/14 passes in3.5m with60-second
+per-test budget, superseding the earlier12/14 initial run. Synthetic cases cover
+signup/confirmation, disabled admission, both Google entry paths/denials, campus
+selection, unsolicited callback denial, restricted Home, password change, rejected
+login, reload/offline logout and isolated recovery/wrong-code/password update.
+No further source change or rebuild. Three known server keys are absent from the
+checked33,776,464-byte beta.6 APK; signature/16KB alignment/ARM64/API24/permissions
+pass. Full pre-release history scan113 commits/3.84MB has no findings. Secret
+files/APKs/cache remain ignored. No new email, call or push test was sent.
+
+Published academic beta.6 tag/source, public asset size and server digest match
+the checked local APK. Independent complete public-download verification timed
+out twice:27,734,080 bytes at120s and26,770,292 bytes at240s. No complete
+downloaded-file checksum pass is inferred from the server digest. The checked
+local APK remains available. Existing PR title/description now reflect the final
+MVP and beta.6 evidence; draft/develop/main state is preserved.
+Owner-confirmed live PC recovery includes a Google-origin account; it sets the
+SathChalo password and does not change the Google password. Manual acceptance
+limits remain in APK_BETA6_HANDOFF.md. PR remains draft; no production claim.

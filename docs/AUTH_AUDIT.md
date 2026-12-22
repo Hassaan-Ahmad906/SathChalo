@@ -147,7 +147,8 @@ Updated local Android artifact: SathChalo-0.1.0-beta.6-arm64.apk, code7, source
 4008a3e5ae80e12df8b3f2b75fc36de7a8a65dab. Build5m21s;33,776,464 bytes.
 SHA256F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A.
 Signature/alignment/standalone/permissions/known-key absence and prior certificate
-match pass. This file is local, not a newly published GitHub release. Current
+match pass. Now published as the controlled beta.6 prerelease; see
+APK_BETA6_HANDOFF.md for final publication evidence. Current
 localhost:8083 signup/reset routes return200. Reset delivery/completion now pass
 by private owner report; fresh signup and phone OTP/reset remain unverified.
 
@@ -192,3 +193,17 @@ was a historical failed template check, now superseded for this reset journey.
 No assertion is made about old-password rejection, fresh-address signup, exact
 live expiry/allowlist settings or physical-phone OTP. No further settings were
 changed by the agent; source and existing beta.6 APK are unchanged.
+
+
+Final beta closeout22 December: full unit131/131, backend320/320 and affected
+Auth browser14/14 (3.5m,60-second per-test budget) pass with TypeScript/lint.
+The complete browser rerun supersedes earlier partial-run results; no app source
+changed. Current pre-release Git history scan113 commits/3.84MB has no findings.
+Beta.6/code7 signature/alignment/standalone/known-key checks pass and the public
+prerelease tag/source/size/server digest match. Full public-file verification
+timed out twice on this connection; no downloaded-file checksum pass is claimed.
+See APK_BETA6_HANDOFF.md for exact evidence and the checked local file.
+Owner clarifies the successful recovery used a Google-origin account. Recovery
+sets its SathChalo/Supabase password; the Google password is unchanged and Google
+sign-in remains available. This does not grant student/driver/staff approval.
+No further live Supabase settings or source changes were required.

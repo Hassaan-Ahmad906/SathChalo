@@ -1,9 +1,10 @@
 # Assessment walkthrough
 
 Use synthetic accounts and evidence only. The current APK is an internal
-preview; see ANDROID_PREVIEW.md for the exact checksum. Installation and driver
-Home on Redmi Note 13 are owner-confirmed. Actual received phone-to-browser
-video/audio now pass; remaining media acceptance is detailed below.
+prerelease; use beta.6 and see APK_BETA6_HANDOFF.md for the exact checksum.
+Earlier Redmi Note13 installation and driver Home are owner-confirmed; this
+is not beta.6 phone acceptance. Actual earlier phone-to-browser video/audio
+reception is recorded; remaining media acceptance is detailed below.
 
 ## Prepare
 

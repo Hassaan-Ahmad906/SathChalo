@@ -1,16 +1,20 @@
 # V4 acceptance evidence
 
-Updated 17 December 2026. This index supersedes early design/scaffold notes
+Updated 22 December 2026. This index supersedes early design/scaffold notes
 saying that all T01–T27 are unrun. It does not turn automated fixtures into
 physical-device or production acceptance. See TEST_REPORT.md for dated results.
 
-Latest complete suites:319 backend cases,126 client cases and13 affected Auth
-browser cases pass, plus final short-screen signup and earlier12 profile/staff
-cases. Hosted schema1035/1035 and migration history31/31 match. National HEC
+Latest complete suites:320 backend cases,131 client unit cases and14 affected
+Auth browser cases pass. TypeScript/lint and the final APK checks pass; earlier
+short-screen signup and profile/staff evidence remain in the test report.
+Prior hosted schema1035/1035 and migration history31/31 match. National HEC
 catalogue public audit matches285 selectable universities/403 locations; existing
 pilot scopes remain. Owner confirms Android Google sign-in resolved17 December
 following beta.4. New email/password signup and in-app confirmation are implemented
-and deployed DISABLED pending SMTP/template setup and genuine inbox acceptance.
+and deployed, with admission enabled after explicit owner approval and private
+SMTP/template setup. The owner confirms live PC reset OTP/password update and
+new-password Home, including for a Google-origin account. Fresh unused-address
+signup, old-password rejection and phone OTP/reset remain unverified.
 No emails or accounts were created remotely by these tests. Docker recovered;
 three independent-connection Google/email races now pass, including both final-slot
 arrival orders and duplicate email retries. Expanded recovery restores55 identical
@@ -56,7 +60,10 @@ scoped to genuine synthetic test calls; no provider token is exported.
 
 FR-01–09, FR-12, AI-01 and AI-04 are implemented. The approved provisioned-account
 fallback is available; .edu.pk Google OAuth is configured and live PC sign-in
-passes. Owner confirms Android Google sign-in resolved. New public .edu.pk email/password signup awaits sender/code-template setup and actual delivery acceptance.
+passes. Owner confirms Android Google sign-in resolved. Public .edu.pk email/password
+signup is enabled after approved setup; fresh
+unused-address inbox confirmation still needs acceptance. Beta.6 adds isolated
+OTP password recovery, accepted privately on the PC by the owner.
 FR-10 personalization,
 FR-11 recurrence, recordings, telephony, payments, live GPS and store publication
 remain outside this MVP. Profile-photo upload was not added to the approved UI.

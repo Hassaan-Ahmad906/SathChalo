@@ -460,3 +460,16 @@ Keep confirmation on and email admission off until an existing authorized SMTP
 sender and code template are configured/tested. Preserve the Google hook names,
 provisioned staff access, signed MFA claims, campus RLS and shared30-account cap.
 No new paid service or mailbox is required; never expose SMTP values in Expo.
+
+
+## 22 December — beta.6 closeout
+
+Publish the checked beta.6/code7 from source4008a3e as the previously requested
+controlled academic prerelease. Reuse its verified same-certificate artifact;
+no app source changed after that build. Keep main and draft PR unchanged and
+retain prior betas. Final unit131/backend320/affected Auth browser14 and static
+checks pass. Record owner-confirmed PC recovery separately from fresh-address
+signup, physical OTP and HD/p95/institutional acceptance. Google-origin recovery
+sets a SathChalo password, never the Google password. Do not enable unused magic
+link/email-change/invite/reauthentication flows, alter live settings, extend staff
+roles or introduce stretch scope merely to close the checklist.

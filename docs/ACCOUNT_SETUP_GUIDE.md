@@ -58,12 +58,20 @@ project. No private staff/student email list is committed in this guide.
 
 ## New email registration
 
-Provisioned email/password login is supported. Public self-service email
-registration has not been enabled in beta.2. The existing before-create hook
-permits university Google registration and preserves existing provisioned
-accounts. Do not turn off email confirmation or weaken that hook to get a demo
-working. Custom SMTP/readiness and verified `.edu.pk` signup require the
-pending follow-up; credentials belong only in Supabase's secure settings.
+Public `.edu.pk` email/password signup is implemented and enabled after the
+owner-approved Gmail SMTP/template setup22 December. Select university/campus,
+use university email and confirm the emailed code. Fresh unused-address inbox
+confirmation remains an owner acceptance step; an already registered address
+may produce a generic signup response without a new code. Use Sign in for it.
+
+Beta.6 includes Forgot password? with a numeric inbox code. The owner confirms
+PC recovery, password update and new-password Home for a Google-origin account.
+That sets a SathChalo password; the Google password is unchanged. Google sign-in
+remains available. Physical-phone recovery and old-password rejection are not
+claimed passed. See AUTH_AUDIT.md and AUTH_EMAIL_TEMPLATES.md.
+
+Keep Confirm email ON, campus authorization and staff MFA intact. SMTP and
+provider secrets belong only in Supabase's secure settings, never in chat/Git.
 
 References: [staff setup](STAFF_SETUP.md), [staff workflows](STAFF_WORKFLOWS_SETUP.md),
 [Supabase SMTP restrictions](https://supabase.com/docs/guides/auth/auth-smtp).

@@ -2,6 +2,23 @@
 
 Last updated: 22 December 2026 (Asia/Karachi).
 
+BETA-06-CLOSEOUT-22: published academic prerelease0.1.0-beta.6/code7 from
+source4008a3e5ae80e12df8b3f2b75fc36de7a8a65dab. Public tag/source, APK size and
+server digest match. Independent full download timed out at27,734,080 bytes/120s
+and26,770,292 bytes/240s; no full downloaded-file checksum pass claimed.
+Final rerun:131/131 unit,320/320 backend,14/14 affected Auth browser (3.5m),
+TypeScript/lint pass. APK signature/16KB alignment/standalone/permissions and
+three known-server-key absence checks pass; current history113 commits/3.84MB
+has no credential findings. Preserved AVD Home evidence is retained separately.
+README, installation/account guides, acceptance/plan/setup and beta.6 handoff
+now identify the current artifact and separate completed features from manual
+acceptance. Owner confirms recovery on a Google-origin account; it sets a
+SathChalo password, not a Google password. No app source, live Supabase setting,
+role, billing or main/PR state changed. Updated the existing PR description
+to the final scope/evidence; it remains draft from develop into main. Keep fresh signup/phone OTP, old-password
+rejection, HD/p95/network and institutional gates open. Preserve the unrelated
+owner edit in SUPABASE_VERIFICATION_SETUP.md. See APK_BETA6_HANDOFF.md.
+
 AUTH-RECOVERY-ACCEPT-22: after replacing the live Reset Password template and
 requesting a new email, the owner reports "done succeed" for the private PC
 recovery journey: numeric code received, password updated, and new-password

@@ -5,7 +5,7 @@ controlled academic beta. Email signup is activated with owner approval; private
 PC password recovery is owner-confirmed. Fresh signup, physical/performance and
 institutional acceptance remain; this is not a production-ready declaration.
 
-## Local authentication update — beta.6
+## Latest authentication update — beta.6
 
 22 December audit/fix source4008a3e: new isolated OTP password recovery, improved
 expired-code cleanup and six complete template/subject files. Owner confirmed
@@ -15,21 +15,26 @@ settings unchanged. After replacing the Reset Password template, the owner
 confirms numeric-code receipt, password update and new-password Home on the PC.
 Fresh unused-address signup, old-password rejection and phone OTP/reset remain
 unverified.
-Unit131, full backend319 plus focused email4, browser12/14 initially then corrected
-focused2/2, layout3/3 and TypeScript/lint pass. History110 commits scanned clean.
-Beta.6/code7 is built locally; see AUTH_AUDIT.md for checksum and exact steps.
+Final release regression:131/131 unit,320/320 backend,14/14 affected authentication
+browser (3.5 minutes), TypeScript/lint pass. The complete affected browser rerun
+supersedes the earlier12/14 initial run; it used a60-second per-test budget.
+Current pre-release history scan:113 commits/3.84 MB, no findings. Beta.6/code7
+is built and rechecked; see APK_BETA6_HANDOFF.md for publication and checksum.
 
-## Published beta.5 build
+## Current Android APK
 
-[Download beta.5](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.5/SathChalo-0.1.0-beta.5-arm64.apk). Public source/size/server digest match.
-
-
-Beta.5/code6, source e983e3788e04bf964247b0c6f194364d54e64487 on develop.
-ARM64/API24+,33,764,760 bytes; SHA256
-144E42934AB9BCF231EC0B47DEE2BA05BFAC5213C6F15A366577F93AE313E904.
-Build4m48s/933 tasks,49 executed. Signature/alignment/known-secret absence and
-same-certificate update pass. Preserved AVD installs/restores Home; ARM translation
-is launch evidence, not matching-ABI media/performance. See APK_BETA5_HANDOFF.md.
+[Download beta.6](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.6/SathChalo-0.1.0-beta.6-arm64.apk).
+Published as an academic prerelease; public source/size/server digest match.
+Complete public-download verification timed out twice on this connection;
+no complete downloaded-file checksum pass is claimed. The checked local APK
+remains available with the SHA256 below.
+Version0.1.0-beta.6/code7, source4008a3e5ae80e12df8b3f2b75fc36de7a8a65dab.
+ARM64/API24+,33,776,464 bytes; SHA256
+F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A.
+Generated test signing, same certificate as prior beta. Signature/alignment/
+standalone/known-server-key absence pass; preserved AVD update/restored Home was
+verified. ARM translation is launch evidence, not phone media/performance.
+Earlier betas are retained; beta.5 has no password-recovery screen.
 
 ## Completed functionality
 
@@ -48,9 +53,9 @@ is launch evidence, not matching-ABI media/performance. See APK_BETA5_HANDOFF.md
 
 ## Current validation
 
-Latest authentication validation:131 client unit tests and full backend319/319
-plus updated email/activation4/4 pass. Browser initial12/14, corrected focused
-signup/recovery2/2 and existing narrow-phone/Google layout3/3 pass. TypeScript/lint
+Latest authentication validation:131/131 client unit,320/320 backend and full
+affected authentication browser14/14 pass. Earlier narrow-phone/Google layout3/3
+remains recorded separately. TypeScript/lint
 pass. Prior hosted schema1035/1035 and history31/31 match. Public admission is
 now ON after the approved activation; confirmation remains required. Read-only
 readiness checks created no accounts or emails. Staged credential scans are clean.

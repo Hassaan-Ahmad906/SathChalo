@@ -1,12 +1,19 @@
 # Install the current Android preview
 
-The current published build is **[beta 0.1.0-beta.1](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.1)**.
-**[Download APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.1/SathChalo-0.1.0-beta.1-arm64.apk)**;
-install over the preview below using its matching certificate. Final APK is
-33,677,024 bytes, SHA256
-5CEE5523344D9B7FF90C2A7D8497B7DBC72C735F961F426347C673C254C43D55.
-See [BETA_RELEASE.md](BETA_RELEASE.md) for exact build/launch/Google evidence.
-The remaining sections describe the retained preceding preview and tooling.
+The current published build is **[beta 0.1.0-beta.6](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.6)**.
+**[Download APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.6/SathChalo-0.1.0-beta.6-arm64.apk)**.
+Install over the existing app; its certificate matches preceding previews.
+File: `SathChalo-0.1.0-beta.6-arm64.apk`,33,776,464 bytes, Android versionCode7.
+SHA256: F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A.
+See [current checks and limitations](APK_BETA6_HANDOFF.md). Public source/size/server
+digest match. Complete public-download verification timed out on this connection;
+no downloaded-file checksum pass is claimed. The checked local APK is available.
+Beta.6 includes OTP password recovery.
+
+## Retained preview history and build tooling
+
+The15 December artifact results below describe the preceding preview, not beta.6.
+Use the current filename above when installing; earlier APKs remain available.
 
 Updated 15 December 2026. The latest phone preview includes AUTH-07/CALL-08/CALL-09/CALL-11.
 Its certificate matches the preceding preview for an update that preserves
@@ -17,7 +24,7 @@ not a production release or a store package.
 
 ## Install on your phone
 
-1. On this PC, find `SathChalo-0.1.0-preview-arm64.apk` in the project folder:
+1. On this PC, find `SathChalo-0.1.0-beta.6-arm64.apk` in the project folder:
 
    ```text
    C:\Users\User\Desktop\Sath Chalo HCI Project

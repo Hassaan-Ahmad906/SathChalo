@@ -1,5 +1,12 @@
 # Setup and secure configuration
 
+Current22 December handoff: use beta.6/code7 from APK_BETA6_HANDOFF.md. Email
+signup admission is enabled after explicit owner approval; owner-confirmed PC
+reset OTP/new-password Home passes. Follow AUTH_AUDIT.md for exact dashboard
+checks and AUTH_EMAIL_TEMPLATES.md for the six template subjects/bodies. Earlier
+dated setup notes below are historical; do not replay migrations or repeat the
+activation. Remaining inbox/phone/institutional acceptance stays documented.
+
 15 December reviewer support: migration20261215000200 and updated
 staff-workflows are deployed; schema1020/1020 and history30/30 match. No new
 credential or provider is needed. The assigned reviewer publishes official
