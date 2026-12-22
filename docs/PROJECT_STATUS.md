@@ -1,6 +1,26 @@
 # SathChalo project status
 
-Last updated: 17 December 2026 (Asia/Karachi).
+Last updated: 22 December 2026 (Asia/Karachi).
+
+AUTH-AUDIT-22: owner confirms Gmail SMTP configured and explicitly forbids live
+settings changes without approval. Audited source/server-policy/tests/history;
+read-only providers/confirmation checks pass, application signup remains OFF.
+No live templates, controls, redirects, users or credentials changed. Signup is
+.Token/type=email; Google callback is initiating PKCE only. No hardcoded3000 in
+tracked app/auth setup. Added isolated non-persisted recovery client and code+
+new-password screen (type=recovery), always logs out/disposes; main session and
+MFA remain untouched. Fixed partial signup-session cleanup and expired-code copy.
+Six full HTML/subject files prepared; four unused flows have notification-only
+notices, no broken links or claims of support. Review-only narrow activation SQL
+is tested locally, NOT applied. Unit131/131; backend complete319/319 plus updated
+email activation suite4/4 pass. Browser initial12/14: cold signup timeout and an
+incorrect SDK-payload test expectation; corrected focused signup/recovery2/2 pass.
+TypeScript/lint pass.110 historical commits/3.78MB scanned with zero findings;
+ignored credentials/public-env-name checks pass. Actual sender/TTL/redirects and
+real inbox/phone acceptance require private confirmation/approval. See
+AUTH_AUDIT.md and AUTH_EMAIL_TEMPLATES.md. New recovery requires updated app;
+beta.5 supports signup OTP but lacks recovery screen. Build beta.6 next.
+
 
 QA-FINAL-01: Docker now responds29.7.2 after its delayed startup. Actual independent
 PostgreSQL17.12 mixed-provider signup races3/3 pass: email-first and Google-first

@@ -28,7 +28,10 @@ export async function confirmEmailSignup(client: SupabaseClient, email: string, 
   if (!/^\d{6,10}$/.test(token)) return { ok: false, message: 'Enter the confirmation code from your university inbox.' };
   try {
     const r = await client.auth.verifyOtp({ email, token, type: 'email' });
-    if (r.error || !r.data.session || !r.data.user) return { ok: false, message: 'That code could not be confirmed. Check it or request a new code.' };
+    if (r.error || !r.data.session || !r.data.user) {
+      if (r.data.session) await client.auth.signOut({ scope: 'local' });
+      return { ok: false, message: r.error?.code === 'otp_expired' ? 'That code could not be confirmed: it is invalid or expired. Request a new code.' : 'That code could not be confirmed. Check it or request a new code.' };
+    }
     if (!r.data.user.email_confirmed_at || !isUniversityGoogleEmail(r.data.user.email) || r.data.user.email.toLowerCase() !== email.toLowerCase()) {
       await client.auth.signOut({ scope: 'local' }); return suffixError;
     }

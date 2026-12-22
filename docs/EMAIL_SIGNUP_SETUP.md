@@ -80,3 +80,8 @@ and real delivery are not yet confirmed. Public email registration remains off.
 Google/provisioned login continues to work. No new sender account is necessary:
 an existing authorized project mailbox can send the confirmations. Never mark
 email delivery as accepted from settings alone.
+
+22 December: owner reports Gmail SMTP saved. Detailed audit, exact subjects/HTML
+and dashboard steps are now in AUTH_AUDIT.md and AUTH_EMAIL_TEMPLATES.md.
+No live change is authorized by this report; activation remains pending explicit
+approval and controlled delivery acceptance. Reset OTP requires the updated app.

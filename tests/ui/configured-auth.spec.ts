@@ -234,3 +234,40 @@ test('local sign-out clears the account even when the revocation endpoint is off
   await page.goto('/account-support');
   await expect(page.getByText('Contact your university reviewer', { exact: true })).toBeVisible();
 });
+
+test('password recovery uses an inbox code and never opens Home with its temporary session', async ({ page }) => {
+  await mockProvider(page);
+  const recovered = { ...user, email: 'student@synthetic.edu.pk' };
+  let updates = 0, sends = 0;
+  await page.route('https://sathchalo-browser-test.supabase.co/auth/v1/recover', async route => {
+    sends++; expect(route.request().postDataJSON().email).toBe(recovered.email);
+    await route.fulfill({ headers: corsHeaders, json: {} });
+  });
+  await page.route('https://sathchalo-browser-test.supabase.co/auth/v1/verify', async route => {
+    const body = route.request().postDataJSON(); expect(body.type).toBe('recovery');
+    await route.fulfill({ headers: corsHeaders, status: body.token === '654321' ? 200 : 403,
+      json: body.token !== '654321' ? { code: 'otp_expired', msg: 'Private upstream error' } : { access_token: fakeJwt, refresh_token: 'synthetic-recovery-refresh', expires_in: 3600, token_type: 'bearer', user: recovered } });
+  });
+  await page.route('https://sathchalo-browser-test.supabase.co/auth/v1/user', async route => {
+    if (route.request().method() === 'PUT') { updates++; expect(route.request().postDataJSON()).toEqual({ password: 'synthetic-new-reset-password', code_challenge: null, code_challenge_method: null }); }
+    await route.fulfill({ headers: corsHeaders, json: recovered });
+  });
+  await page.goto('/sign-in'); await page.getByRole('button', { name: 'Forgot password?', exact: true }).click();
+  await page.getByLabel('University email', { exact: true }).fill(recovered.email);
+  await page.getByRole('button', { name: 'Send reset code', exact: true }).click();
+  await expect(page.getByLabel('Reset code', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Resend in/ })).toBeDisabled();
+  for (const token of ['111111', '654321']) {
+    await page.getByLabel('Reset code', { exact: true }).fill(token);
+    await page.getByLabel('New password', { exact: true }).fill('synthetic-new-reset-password');
+    await page.getByLabel('Confirm password', { exact: true }).fill('synthetic-new-reset-password');
+    await page.getByRole('button', { name: 'Change password', exact: true }).click();
+    if (token === '111111') { await expect(page.getByRole('alert')).toContainText('invalid or has expired'); expect(updates).toBe(0); }
+  }
+  await expect(page.getByRole('alert')).toContainText('Password changed. Sign in');
+  await expect(page).toHaveURL('/reset-password'); expect(updates).toBe(1); expect(sends).toBe(1);
+  await page.getByRole('button', { name: 'Back to sign in', exact: true }).click();
+  await expect(page).toHaveURL('/sign-in');
+  const persisted = await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].join(' '));
+  expect(persisted).not.toContain('synthetic-recovery-refresh'); expect(persisted).not.toContain('synthetic-new-reset-password');
+});

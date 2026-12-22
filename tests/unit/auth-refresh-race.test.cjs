@@ -23,7 +23,7 @@ function session(sequence) {
 }
 const response = value => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } });
 const deferred = () => { let resolve; const promise = new Promise(done => { resolve = done; }); return { promise, resolve }; };
-async function fixture(run) {
+async function fixture(run, transient = false) {
   const original = globalThis.fetch, oldUrl = process.env.EXPO_PUBLIC_SUPABASE_URL, oldKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const stored = new Map(), started = deferred(), release = deferred(); let refreshes = 0, client;
   process.env.EXPO_PUBLIC_SUPABASE_URL = 'https://synthetic.supabase.co';
@@ -41,15 +41,21 @@ async function fixture(run) {
       'react-native': { Platform: { OS: 'android' } },
       'expo-secure-store': { getItemAsync: async key => stored.get(key) ?? null, setItemAsync: async (key, value) => { stored.set(key, value); }, deleteItemAsync: async key => { stored.delete(key); } },
     });
-    client = api.createAppAuthClient(); assert.ok(client);
+    client = api.createAppAuthClient({ transient }); assert.ok(client);
     assert.equal((await client.auth.signInWithPassword({ email: user.email, password: 'synthetic-test-password' })).error, null);
-    await run({ client, started, release, refreshes: () => refreshes });
+    await run({ client, stored, started, release, refreshes: () => refreshes });
   } finally {
     release.resolve(); await client?.auth.dispose(); globalThis.fetch = original;
     if (oldUrl === undefined) delete process.env.EXPO_PUBLIC_SUPABASE_URL; else process.env.EXPO_PUBLIC_SUPABASE_URL = oldUrl;
     if (oldKey === undefined) delete process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY; else process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY = oldKey;
   }
 }
+test('transient recovery client never persists session tokens in native SecureStore',()=>fixture(async({stored,client})=>{
+  assert.equal(stored.size,0);
+  assert.ok((await client.auth.getSession()).data.session);
+  await client.auth.signOut({scope:'local'});
+  assert.equal(stored.size,0);
+},true));
 test('local sign-out completes during a pending refresh and late rotation cannot restore the account', () => fixture(async ({ client, started, release }) => {
   const refresh = client.auth.refreshSession(); await started.promise;
   const logout = client.auth.signOut({ scope: 'local' });

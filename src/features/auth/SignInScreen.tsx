@@ -65,6 +65,7 @@ export function SignInScreen() {
         <Field label="Account email" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" editable={!busy} />
         <Field label="Password" value={password} onChangeText={setPassword} error={passwordError} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" onSubmitEditing={() => void signIn()} returnKeyType="go" editable={!busy} />
       </FormCard>
+      <Button label="Forgot password?" kind="ghost" disabled={busy || googlePending} onPress={() => router.push('/reset-password')} />
       <Button label="Create account" kind="ghost" disabled={busy || googlePending} onPress={() => router.replace('/sign-up')} />
       <Pressable accessibilityRole="button" accessibilityLabel="Need account access?" onPress={() => router.push('/account-support')} disabled={busy} style={[styles.infoRow, styles.support]}>
         <CircleHelp size={24} color={palette.muted} strokeWidth={1.8} aria-hidden />

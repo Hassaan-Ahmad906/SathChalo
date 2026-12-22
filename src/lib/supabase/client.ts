@@ -6,12 +6,12 @@ import * as SecureStore from 'expo-secure-store';
 
 import { readPublicSupabaseConfig } from './config';
 
-export function createAppAuthClient() {
+export function createAppAuthClient({ transient = false }: { transient?: boolean } = {}) {
   if (Platform.OS === 'web' && typeof window === 'undefined') return null;
   const config = readPublicSupabaseConfig(process.env.EXPO_PUBLIC_SUPABASE_URL, process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
   if (!config) return null;
   const memory = new Map<string, string>();
-  const storage = Platform.OS === 'web' ? {
+  const storage = transient || Platform.OS === 'web' ? {
     getItem: (key: string) => memory.get(key) ?? null,
     setItem: (key: string, value: string) => { memory.set(key, value); },
     removeItem: (key: string) => { memory.delete(key); },
@@ -32,7 +32,7 @@ export function createAppAuthClient() {
   return createClient(config.url, config.publishableKey, {
     // The pinned SDK deduplicates refreshes and guards late writes itself.
     // A legacy process lock queues logout behind an unrelated refresh request.
-    auth: { storage, persistSession: true, autoRefreshToken: false, detectSessionInUrl: false, flowType: 'pkce' },
+    auth: { storage, persistSession: !transient, autoRefreshToken: false, detectSessionInUrl: false, flowType: 'pkce', ...(transient ? { storageKey: 'sathchalo-recovery' } : {}) },
     global: { fetch: boundedFetch },
   });
 }

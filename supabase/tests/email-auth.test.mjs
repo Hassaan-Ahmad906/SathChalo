@@ -2,9 +2,18 @@ import assert from 'node:assert/strict';
 import { before, after, test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
 import { schemaSQL, id } from './booking-fixture.mjs';
+import { readFileSync } from 'node:fs';
 const db = new PGlite(), who = id(950), email = 'student@synthetic.edu.pk';
 before(async () => { await db.exec(await schemaSQL()); await db.exec('alter table auth.users add column email_confirmed_at timestamptz'); });
 after(() => db.close());
+test('review-only activation script is narrow, audited and idempotent in an isolated database',async()=>{
+  const sql=readFileSync('supabase/setup/enable-email-signup-approved.sql','utf8');
+  await db.exec(sql);await db.exec(sql);
+  assert.equal((await db.query('select public.get_email_sign_up_setup() r')).rows[0].r.enabled,true);
+  assert.equal((await db.query("select count(*)::int n from public.audit_logs where action='auth.email_registration.enabled'")).rows[0].n,1);
+  assert.equal((await db.query('select count(*)::int n from public.staff_assignments')).rows[0].n,0);
+  await db.exec('update sathchalo_private.email_auth_control set enabled=false');
+});
 async function hook(name, event, role = 'supabase_auth_admin') {
   await db.exec('savepoint hook');
   try { await db.exec('set local role ' + role); const result = (await db.query('select public.' + name + '($1::jsonb) result', [JSON.stringify(event)])).rows[0].result;
