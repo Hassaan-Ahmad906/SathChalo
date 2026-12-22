@@ -1453,3 +1453,25 @@ SecureStore writes, expired/mismatched code denial and cleanup pass. Type/lint
 pass. Gitleaks110 commits clean. Six templates validated with no localhost/links/
 external assets; only confirm/reset carry Token. No live settings/email changed.
 Actual delivery and dashboard configuration remain manual acceptance.
+
+Owner-approved activation22 December changed only the email signup switch and
+recorded audit; public readback ON/confirmation required/suffix valid, no mail or
+account creation. Beta.6/code7 built5m21s; artifact signature/alignment/standalone/
+known-private-key absence/certificate match pass. Native launch check pending.
+Local signup/reset routes200. Actual private inbox confirmation still pending.
+
+Beta.6/code7 installs without uninstall and restores Home on preserved AVD;
+screenshot inspected. Real delivery attempt remains unresolved: code form shown
+but owner reports no mail, aggregate recent accounts/admissions/reservations0.
+Existing-account question pending; not a passed SMTP/inbox acceptance test.
+
+Live owner follow-up: signup address already registered; generic response did
+not create a user or prove SMTP failure. Reset OTP mail now received privately.
+Owner confirmation establishes delivery, not yet successful redemption/password
+login. Those outcomes remain pending; no raw email/code/password collected.
+
+Correction to live delivery report: owner clarifies the received reset email has
+a URL, not a numeric OTP. SMTP mail receipt passes; Token template activation/
+numeric delivery and password-reset completion are NOT passed. Full Reset OTP
+HTML provided inline for private dashboard save and a new request. No other live
+setting change authorized or performed. Duplicate-address signup is expected.

@@ -1,10 +1,21 @@
 # SathChalo current report
 
-Updated17 December2026 (Asia/Karachi). The functional MVP is implemented as a
+Updated22 December2026 (Asia/Karachi). The functional MVP is implemented as a
 controlled academic beta. Sender activation and final physical/performance and
 institutional acceptance remain; this is not a production-ready declaration.
 
-## Current build
+## Local authentication update — beta.6
+
+22 December audit/fix source4008a3e: new isolated OTP password recovery, improved
+expired-code cleanup and six complete template/subject files. Owner confirmed
+Gmail SMTP and signup OTP template saved, then explicitly approved only email
+signup activation. That switch is now ON, confirmation required; other live
+settings unchanged. Actual private inbox signup/reset acceptance is pending.
+Unit131, full backend319 plus focused email4, browser12/14 initially then corrected
+focused2/2, layout3/3 and TypeScript/lint pass. History110 commits scanned clean.
+Beta.6/code7 is built locally; see AUTH_AUDIT.md for checksum and exact steps.
+
+## Published beta.5 build
 
 [Download beta.5](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.5/SathChalo-0.1.0-beta.5-arm64.apk). Public source/size/server digest match.
 
@@ -21,7 +32,7 @@ is launch evidence, not matching-ABI media/performance. See APK_BETA5_HANDOFF.md
 | Area | Current implementation |
 | --- | --- |
 | Accounts | .edu.pk Google, provisioned email/password, immediate Home, native secure restoration/logout, separate signup/sign-in |
-| New email signup | .edu.pk email/password, inbox OTP confirmation, resend cooldown; implemented/deployed with admission OFF pending sender setup |
+| New email signup | .edu.pk email/password, inbox OTP confirmation, resend cooldown; implemented/deployed; admission ON after owner approval, real delivery pending |
 | National directory | Reviewed HEC snapshot286 universities/487 locations;285 universities/403 locations selectable; preserved pilot IDs/scopes |
 | Signup campus | Searchable university/campus choice, account-bound local preference, new-profile prefill without automatic approval |
 | Verification | Private encrypted student evidence, separate driver/licence/vehicle review, scoped signed-TOTP reviewer decisions and official support publication |
@@ -53,10 +64,9 @@ beta.5 physical acceptance. No fresh media calls were made in this update.
 
 ## Remaining activation and acceptance
 
-1. Configure an existing authorized sender and inbox-code template using
-   EMAIL_SIGNUP_SETUP.md. Enable email admission only after secure setup checks
-   and accept one genuine university-inbox/code journey privately. No separate
-   mailbox purchase is needed. Confirmation must stay on.
+1. Owner reports sender/template setup and approved activation; accept one genuine
+   university inbox signup and password-reset journey privately using the updated
+   app/templates. Confirmation must stay on. See AUTH_AUDIT.md.
 2. Complete broader physical phone regression, received-HD720p/repeated p95 and
    weak-network targets. Prior received sample was360x640, not HD acceptance.
 3. Real institutional contacts, enrollment authority, retention/recovery policy

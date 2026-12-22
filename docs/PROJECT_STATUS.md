@@ -2,6 +2,39 @@
 
 Last updated: 22 December 2026 (Asia/Karachi).
 
+AUTH-LIVE-22: owner confirms the earlier signup recipient was an ALREADY registered
+Google/password account, consistent with generic signup obfuscation and0 new rows.
+Owner confirms reset EMAIL arrived, subsequently clarifies it contains a URL.
+SMTP mail receipt passes; numeric OTP delivery does NOT. Supplied complete Token
+Reset Password HTML inline; owner must save that template/request a NEW email.
+Code redemption,
+password update and new-password sign-in result requested privately and pending;
+fresh unused-address signup and phone OTP acceptance still not claimed. No further
+settings changed or messages sent by tools. Beta.6/code7 native Home launch passes.
+
+
+AUTH-DELIVERY-22: beta.6/code7 built/checked locally and data-preserving AVD
+install/Home launch passes. User reports code-entry form but no email. Read-only
+recent counters0 accounts/0 admissions/0 reservations; asked whether the address
+was already used for Google/password login (existing-account obfuscation is
+recorded by the pinned SDK). No cause or delivery success claimed. No accounts
+were deleted, no confirmation bypass, no SMTP/other setting changes. Need private
+recipient test outcome/sanitized Auth error if genuinely new. Current local preview
+8083 signup/reset return200. Audit/template files and local APK are reviewable.
+
+
+AUTH-ACTIVATE-22: owner explicitly confirmed Confirm Signup OTP template saved
+and approved ONLY the existing signup switch plus audit entry. Executed reviewed
+supabase/setup/enable-email-signup-approved.sql once; public readback confirms
+registration ON, confirmation required and .edu.pk suffix. No SMTP/Google/MFA/
+redirect/other settings changed; activation sent0 emails/created0 accounts.
+Private inbox verification requested; actual receipt/confirmation/reset still
+unverified until the owner reports the result. Source4008a3e is pushed; beta.6
+native build is running. All131 unit tests, prior319 backend plus activation4,
+focused signup/recovery2 and existing layout3 pass. See AUTH_AUDIT.md for exact
+subjects/bodies/dashboard steps and supported/unused flow distinctions.
+
+
 AUTH-AUDIT-22: owner confirms Gmail SMTP configured and explicitly forbids live
 settings changes without approval. Audited source/server-policy/tests/history;
 read-only providers/confirmation checks pass, application signup remains OFF.

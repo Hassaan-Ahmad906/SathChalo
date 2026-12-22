@@ -2,8 +2,11 @@
 
 Scope: tracked application, Supabase policies/functions, setup/configuration,
 authentication tests and Git history. The separate owner edit in
-SUPABASE_VERIFICATION_SETUP.md is preserved. No live settings, templates, users,
-passwords, SMTP values or admission switches were modified by this audit.
+SUPABASE_VERIFICATION_SETUP.md is preserved. Initial audit changed no live settings. The owner then explicitly approved only
+the existing email-signup switch and audit entry, after confirming the signup OTP
+template saved. That exact activation succeeded22 December; public readiness now
+shows registration enabled and confirmation required. No SMTP credentials, Google,
+MFA, redirects, other settings, users or passwords were changed.
 
 ## Actual flows and compatible templates
 
@@ -53,7 +56,7 @@ OTP avoids mail scanners consuming links and device-localhost fallbacks.
   is `sathchalo://auth/callback`, scheme/package match app.json. The test-only
   `http://127.0.0.1:8092` origin belongs to isolated browser mocks.
 - Read-only public settings confirm password/Google providers enabled, Confirm
-  email required, application email admission OFF. Public APIs do not prove live
+  email required, application email admission ON after approval. Public APIs do not prove live
   Site URL/redirect allowlist, SMTP secret configuration, templates, exact OTP TTL
   or actual delivery; those require private dashboard/inbox verification.
 - Git history credential scan:110 commits/3.78MB, no findings. Existing `.env`, FCM
@@ -89,7 +92,8 @@ OTP avoids mail scanners consuming links and device-localhost fallbacks.
 6. After templates/redirects are privately confirmed, explicitly approve the
    narrowly scoped activation in `supabase/setup/enable-email-signup-approved.sql`.
    It changes only the application signup switch and records an audit entry. It
-   has NOT been executed. SMTP setup alone does not change this switch.
+   was executed only after explicit owner approval22 December; live readback is ON.
+   Do not repeat or change other settings without approval.
 7. Verify one synthetic university inbox privately: signup → one received code →
    confirmation → unverified Home; booking/review access must remain restricted.
    Test expired/wrong code, resend, logout/password login and password reset using
@@ -109,3 +113,60 @@ Official references checked22 December2026:
 - https://supabase.com/docs/guides/auth/auth-email-templates
 - https://supabase.com/docs/reference/javascript/auth-verifyotp
 - https://supabase.com/docs/guides/auth/passwords
+
+## Modified files and current validation
+
+Recovery: app/reset-password.tsx; src/features/auth/PasswordRecoveryScreen.tsx,
+passwordRecovery.ts, SignInScreen.tsx; src/lib/supabase/client.ts. Signup error
+handling: src/features/auth/emailSignup.ts. Templates: six .html plus matching
+.subject.txt files in supabase/email-templates; supabase/setup/confirm-email.html.
+Reviewed activation: supabase/setup/enable-email-signup-approved.sql. Tests:
+tests/unit/password-recovery.test.cjs, auth-refresh-race.test.cjs,
+auth-email-templates.test.cjs; tests/ui/configured-auth.spec.ts;
+supabase/tests/email-auth.test.mjs. app.json/package.json/lock carry beta.6/code7.
+
+131 unit tests pass; full backend319 pass plus updated email/activation4/4.
+Initial browser12/14: cold signup timeout and an incorrect null SDK payload
+expectation; corrected focused signup/recovery2/2 pass. Existing narrow-phone/
+official-Google layout3/3 pass. TypeScript/lint and staged secret scan pass.
+Real Gmail receipt, confirmation, reset/new-password login and physical phone
+acceptance remain pending private owner testing. No real delivery pass is claimed.
+
+Updated local Android artifact: SathChalo-0.1.0-beta.6-arm64.apk, code7, source
+4008a3e5ae80e12df8b3f2b75fc36de7a8a65dab. Build5m21s;33,776,464 bytes.
+SHA256F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A.
+Signature/alignment/standalone/permissions/known-key absence and prior certificate
+match pass. This file is local, not a newly published GitHub release. Current
+localhost:8083 signup/reset routes return200. No actual delivery pass claimed.
+
+## Live delivery attempt and troubleshooting
+
+Owner reports the confirmation-code form appears but no mail arrives. Read-only
+aggregate counters show zero recent accounts, zero email admissions and zero
+active reservations. This is consistent with an existing-account generic signup
+response, but does not prove the cause. The pinned Auth SDK documents this case
+in GoTrueClient.ts signUp: confirmed existing accounts can return an obfuscated
+user instead of revealing account existence. Do not disable confirmation or
+delete an existing account to bypass it.
+
+- If the address already belongs to a Google/password account, use Sign in. To
+  test new signup, use a genuinely unused eligible inbox/authorized alias.
+- If the address is new, check Spam/Junk and Supabase Auth logs for the attempt.
+  Share only the sanitized error wording/status, never the recipient, password,
+  OTP, callback URL or complete log payload. Check authorized sender/app password
+  and Gmail sending restrictions privately. No SMTP setting was changed by this
+  audit; further live changes require separate approval.
+- Code-form appearance alone is not proof of email delivery. Actual receipt,
+  confirmation and reset remain unaccepted until the private test succeeds.
+
+Native beta.6/code7 update now installs and restores the existing Home on the
+preserved AVD. Screenshot inspected; no data wipe, no new phone OTP test claimed.
+
+Live follow-up: owner confirms the signup address was ALREADY registered via
+Google/password. No new signup email is expected from that generic response;
+it is not proof of SMTP failure. Owner then confirms a reset EMAIL arrived, but clarified it contains a URL rather
+than a numeric code. SMTP transport receipt is confirmed; live Reset Password
+template is still link-based. Provided full Token HTML inline and asked the owner
+to save it in Reset Password and request a NEW email. Numeric code delivery,
+redemption/password login and fresh signup remain unaccepted.
+Reset changes the SathChalo/Supabase password, not the Google account password.
