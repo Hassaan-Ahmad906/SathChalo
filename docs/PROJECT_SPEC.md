@@ -2,6 +2,8 @@
 
 PROJECT SPECIFICATION  |  VERSION 4.0
 
+Current approved amendments: [SCOPE_UPDATES.md](SCOPE_UPDATES.md). On 1 December 2026 the user clarified Pakistan-wide university targeting, mandatory dark/system appearance, centered caller identity and preserved Figma spacing, with roughly ten days remaining. These instructions override conflicting historical scope wording below; the original V4 transcription is retained.
+
 # SathChalo
 
 ### University Carpooling & Ride-Sharing Application

@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="345" height="285" viewBox="0 0 345 285" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Editable route illustration" clip-path="url(#clip0_0_25)">
+<path id="Vector" d="M345 45H0V240H345V45Z" fill="#E3F4ED"/>
+<g id="Vector_2">
+<path d="M-10 90H360ZM-10 183H360ZM50 35V255ZM180 35V255ZM285 35V255Z" fill="black"/>
+<path d="M-10 90H360M-10 183H360M50 35V255M180 35V255M285 35V255" stroke-width="14" stroke="white"/>
+</g>
+<g id="Vector_3">
+<path d="M-10 140L370 105ZM100 25L235 265Z" fill="black"/>
+<path d="M-10 140L370 105M100 25L235 265" stroke-width="9" stroke="white"/>
+</g>
+<path id="Vector_4" d="M65 195L110 150H185L265 87" stroke-width="5" stroke-linecap="round" stroke="#087F6D"/>
+<path id="Vector_5" d="M65 203C69.4183 203 73 199.418 73 195C73 190.582 69.4183 187 65 187C60.5817 187 57 190.582 57 195C57 199.418 60.5817 203 65 203Z" fill="#087F6D" stroke-width="4" stroke="white"/>
+<path id="Vector_6" d="M265 95C269.418 95 273 91.4183 273 87C273 82.5817 269.418 79 265 79C260.582 79 257 82.5817 257 87C257 91.4183 260.582 95 265 95Z" fill="#102F2B" stroke-width="4" stroke="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_25">
+<rect width="345" height="285" fill="white"/>
+</clipPath>
+</defs>
+</svg>
