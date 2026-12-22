@@ -2,6 +2,15 @@
 
 Last updated: 22 December 2026 (Asia/Karachi).
 
+AUTH-RECOVERY-ACCEPT-22: after replacing the live Reset Password template and
+requesting a new email, the owner reports "done succeed" for the private PC
+recovery journey: numeric code received, password updated, and new-password
+sign-in opens Home. This is owner-reported acceptance, not tool-observed inbox
+or phone evidence. It supersedes the earlier link-template blocker below.
+Fresh unused-address signup, old-password rejection and physical-phone OTP/reset
+remain unverified. No further live settings, users or credentials changed.
+Beta.6/code7 remains the current local APK; no source change/rebuild is needed.
+
 AUTH-LIVE-22: owner confirms the earlier signup recipient was an ALREADY registered
 Google/password account, consistent with generic signup obfuscation and0 new rows.
 Owner confirms reset EMAIL arrived, subsequently clarifies it contains a URL.

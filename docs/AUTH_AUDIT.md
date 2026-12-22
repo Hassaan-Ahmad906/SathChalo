@@ -6,7 +6,15 @@ SUPABASE_VERIFICATION_SETUP.md is preserved. Initial audit changed no live setti
 the existing email-signup switch and audit entry, after confirming the signup OTP
 template saved. That exact activation succeeded22 December; public readiness now
 shows registration enabled and confirmation required. No SMTP credentials, Google,
-MFA, redirects, other settings, users or passwords were changed.
+MFA, redirects, other settings, users or passwords were changed by the audit.
+
+Latest acceptance: after saving the replacement Reset Password OTP template and
+requesting a new email, the owner confirms successful numeric-code recovery,
+password update and normal new-password sign-in to Home on the PC preview.
+This owner report supersedes the earlier link-template blocker recorded below.
+Fresh unused-address signup, rejection of an old app password and physical-phone
+OTP/reset are still unverified. The owner performed recovery privately; no code,
+password or email content was collected by the agent.
 
 ## Actual flows and compatible templates
 
@@ -105,9 +113,11 @@ OTP avoids mail scanners consuming links and device-localhost fallbacks.
 ## Evidence and remaining manual acceptance
 
 Unit and browser tests use synthetic providers; database tests are isolated.
-Actual Gmail delivery, deployed TTL/allowlist/templates and phone OTP/reset are
-not claimed passed. They require owner approval/private interaction. Beta.5 has
-signup OTP but no reset screen; use the updated local source/new APK for reset.
+Owner-confirmed Gmail numeric reset delivery, code redemption/password update
+and new-password Home on the PC preview pass. Fresh unused-address signup,
+old-password rejection, deployed TTL/allowlist and phone OTP/reset remain manual
+acceptance. Beta.5 has signup OTP but no reset screen; use beta.6 or the current
+local source for reset.
 
 Official references checked22 December2026:
 - https://supabase.com/docs/guides/auth/auth-email-templates
@@ -129,15 +139,17 @@ supabase/tests/email-auth.test.mjs. app.json/package.json/lock carry beta.6/code
 Initial browser12/14: cold signup timeout and an incorrect null SDK payload
 expectation; corrected focused signup/recovery2/2 pass. Existing narrow-phone/
 official-Google layout3/3 pass. TypeScript/lint and staged secret scan pass.
-Real Gmail receipt, confirmation, reset/new-password login and physical phone
-acceptance remain pending private owner testing. No real delivery pass is claimed.
+Real Gmail numeric reset receipt, password update and new-password login now
+pass by owner report on the PC preview. Fresh signup confirmation and physical
+phone acceptance remain pending; old-password rejection was not reported.
 
 Updated local Android artifact: SathChalo-0.1.0-beta.6-arm64.apk, code7, source
 4008a3e5ae80e12df8b3f2b75fc36de7a8a65dab. Build5m21s;33,776,464 bytes.
 SHA256F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A.
 Signature/alignment/standalone/permissions/known-key absence and prior certificate
 match pass. This file is local, not a newly published GitHub release. Current
-localhost:8083 signup/reset routes return200. No actual delivery pass claimed.
+localhost:8083 signup/reset routes return200. Reset delivery/completion now pass
+by private owner report; fresh signup and phone OTP/reset remain unverified.
 
 ## Live delivery attempt and troubleshooting
 
@@ -170,3 +182,13 @@ template is still link-based. Provided full Token HTML inline and asked the owne
 to save it in Reset Password and request a NEW email. Numeric code delivery,
 redemption/password login and fresh signup remain unaccepted.
 Reset changes the SathChalo/Supabase password, not the Google account password.
+
+
+Final recovery follow-up22 December: owner saved the replacement templates, then
+reported "done succeed" after the requested NEW numeric-email/password-reset and
+new-password sign-in test. Record this as owner-confirmed PC acceptance of reset
+OTP receipt, redemption/password change and Home access. Earlier link-only email
+was a historical failed template check, now superseded for this reset journey.
+No assertion is made about old-password rejection, fresh-address signup, exact
+live expiry/allowlist settings or physical-phone OTP. No further settings were
+changed by the agent; source and existing beta.6 APK are unchanged.

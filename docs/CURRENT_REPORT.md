@@ -1,7 +1,8 @@
 # SathChalo current report
 
 Updated22 December2026 (Asia/Karachi). The functional MVP is implemented as a
-controlled academic beta. Sender activation and final physical/performance and
+controlled academic beta. Email signup is activated with owner approval; private
+PC password recovery is owner-confirmed. Fresh signup, physical/performance and
 institutional acceptance remain; this is not a production-ready declaration.
 
 ## Local authentication update — beta.6
@@ -10,7 +11,10 @@ institutional acceptance remain; this is not a production-ready declaration.
 expired-code cleanup and six complete template/subject files. Owner confirmed
 Gmail SMTP and signup OTP template saved, then explicitly approved only email
 signup activation. That switch is now ON, confirmation required; other live
-settings unchanged. Actual private inbox signup/reset acceptance is pending.
+settings unchanged. After replacing the Reset Password template, the owner
+confirms numeric-code receipt, password update and new-password Home on the PC.
+Fresh unused-address signup, old-password rejection and phone OTP/reset remain
+unverified.
 Unit131, full backend319 plus focused email4, browser12/14 initially then corrected
 focused2/2, layout3/3 and TypeScript/lint pass. History110 commits scanned clean.
 Beta.6/code7 is built locally; see AUTH_AUDIT.md for checksum and exact steps.
@@ -44,11 +48,13 @@ is launch evidence, not matching-ABI media/performance. See APK_BETA5_HANDOFF.md
 
 ## Current validation
 
-126 client and319 backend tests pass. Complete affected Auth browser13/13,
-final short-phone signup1/1 and preceding profile/staff12/12 pass. TypeScript/lint
-pass. Hosted schema1035/1035 and history31/31 match. Public catalogue/provider/
-confirmation-readiness checks pass; email admission is OFF and no email/account
-was created remotely by these checks. Staged credential scans are clean.
+Latest authentication validation:131 client unit tests and full backend319/319
+plus updated email/activation4/4 pass. Browser initial12/14, corrected focused
+signup/recovery2/2 and existing narrow-phone/Google layout3/3 pass. TypeScript/lint
+pass. Prior hosted schema1035/1035 and history31/31 match. Public admission is
+now ON after the approved activation; confirmation remains required. Read-only
+readiness checks created no accounts or emails. Staged credential scans are clean.
+Owner privately confirms live PC numeric recovery and new-password sign-in.
 
 Follow-up QA: Docker recovered. Three independent PostgreSQL signup races pass
 (email first, Google first and duplicate email retry). Expanded dump/restore
@@ -64,9 +70,10 @@ beta.5 physical acceptance. No fresh media calls were made in this update.
 
 ## Remaining activation and acceptance
 
-1. Owner reports sender/template setup and approved activation; accept one genuine
-   university inbox signup and password-reset journey privately using the updated
-   app/templates. Confirmation must stay on. See AUTH_AUDIT.md.
+1. Accept fresh unused-address university signup and physical-phone OTP/reset;
+   privately check old-password rejection and live TTL/redirect allowlist. PC reset
+   OTP/password update/new-password Home are owner-confirmed. Confirmation must
+   stay on. See AUTH_AUDIT.md.
 2. Complete broader physical phone regression, received-HD720p/repeated p95 and
    weak-network targets. Prior received sample was360x640, not HD acceptance.
 3. Real institutional contacts, enrollment authority, retention/recovery policy

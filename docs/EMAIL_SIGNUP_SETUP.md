@@ -75,13 +75,18 @@ not working. Enabling the gate grants no application approval or staff role.
 node --env-file-if-exists=.env scripts/check-email-signup.mjs
 ```
 
-Current state: source and disabled server admission are implemented/tested. SMTP
-and real delivery are not yet confirmed. Public email registration remains off.
+Current state22 December: owner configured Gmail SMTP and saved templates, then
+explicitly approved the existing signup switch/audit activation. Public email
+registration is now ON; confirmation remains required. Owner confirms numeric
+reset-code delivery, password update and new-password Home on the PC preview.
+Fresh unused-address signup and physical-phone OTP/reset remain unverified.
 Google/provisioned login continues to work. No new sender account is necessary:
 an existing authorized project mailbox can send the confirmations. Never mark
 email delivery as accepted from settings alone.
 
 22 December: owner reports Gmail SMTP saved. Detailed audit, exact subjects/HTML
 and dashboard steps are now in AUTH_AUDIT.md and AUTH_EMAIL_TEMPLATES.md.
-No live change is authorized by this report; activation remains pending explicit
-approval and controlled delivery acceptance. Reset OTP requires the updated app.
+The narrow signup activation was applied only after explicit owner approval;
+no other live settings were changed by the agent. Reset OTP requires beta.6 or
+the updated PC preview. Beta.5 has no recovery screen. Check the audit for current
+acceptance limits and the earlier duplicate-address/link-template troubleshooting.

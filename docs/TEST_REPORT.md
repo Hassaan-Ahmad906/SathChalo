@@ -1475,3 +1475,13 @@ a URL, not a numeric OTP. SMTP mail receipt passes; Token template activation/
 numeric delivery and password-reset completion are NOT passed. Full Reset OTP
 HTML provided inline for private dashboard save and a new request. No other live
 setting change authorized or performed. Duplicate-address signup is expected.
+
+
+AUTH-RECOVERY-ACCEPT-22: owner saved the replacement Reset Password OTP template,
+requested a NEW email and reports "done succeed" for numeric-code receipt,
+password update and normal new-password sign-in to Home on the PC preview.
+This is owner-reported live acceptance; no inbox/code/password was inspected or
+collected. It supersedes the prior link-only-template blocker for this journey.
+Fresh unused-address signup, old-password rejection and physical-phone OTP/reset
+remain unverified. Existing synthetic unit/backend/browser/native evidence above
+is unchanged; no source edits, rebuild or additional live settings changes.
