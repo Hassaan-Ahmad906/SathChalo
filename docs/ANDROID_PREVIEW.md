@@ -6,8 +6,10 @@ Install over the existing app; its certificate matches preceding previews.
 File: `SathChalo-0.1.0-beta.6-arm64.apk`,33,776,464 bytes, Android versionCode7.
 SHA256: F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A.
 See [current checks and limitations](APK_BETA6_HANDOFF.md). Public source/size/server
-digest match. Complete public-download verification timed out on this connection;
-no downloaded-file checksum pass is claimed. The checked local APK is available.
+digest match. Complete public-download verification passes24 December: all
+33,776,464 public bytes hash to the SHA256 above. Native resume completed a
+validated public range; earlier transfer timeouts are superseded. The checked
+local APK remains available.
 Beta.6 includes OTP password recovery.
 
 ## Retained preview history and build tooling

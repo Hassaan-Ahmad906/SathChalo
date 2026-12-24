@@ -75,7 +75,18 @@ For Android Studio, start an AVD or connect an authorized device, then run `npm.
 
 ## Validation
 
-Latest recorded checks on 22 December 2026: **131/131 unit tests**, **320/320 backend tests**, **14/14 affected authentication browser tests**, TypeScript, lint and APK signature/alignment/permissions checks pass. The recorded pre-release Git history and staged credential scans found no leaks. These results do not establish complete physical-device or production acceptance; see the [test report](docs/TEST_REPORT.md).
+The 24 December PC closeout adds full authenticated-flow coverage and a complete public APK checksum. Results are recorded separately from private-inbox and physical-device acceptance.
+
+| Check | Recorded result |
+| --- | --- |
+| Unit / backend | 131/131 and 320/320 in the prior run; application/backend source is unchanged |
+| Authenticated browser scenarios | 133 exercised: initial full run 127 passed / 6 failed; corrected test fixtures and expectations, then all 13 affected checks passed, covering every initial failure |
+| Live anonymous access boundaries | 56/56 passed across verification, chat, calls, push and staff |
+| Deployment agreement | 1,035/1,035 schema contracts and 31/31 migration records match |
+| Final static checks | TypeScript, lint, documentation links and staged credential checks pass |
+| APK | Signature/alignment/permissions checks recorded; complete 33,776,464-byte public download matches the checked SHA256 |
+
+The browser results cover all 133 scenarios across the broad and targeted runs; they are not a claim of a single clean 133-test run. Details and remaining acceptance are in the [test report](docs/TEST_REPORT.md) and [checklist](docs/ACCEPTANCE.md).
 
 ```powershell
 npm.cmd run typecheck

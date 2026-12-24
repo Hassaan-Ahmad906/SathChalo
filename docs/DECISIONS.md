@@ -485,3 +485,18 @@ The merge records source consolidation for the academic beta; it does not close
 manual phone/HD/p95/institutional acceptance or authorize backend/cost changes.
 The published beta.6 source/artifact stays unchanged. Preserve the separate local
 owner setup-guide edit outside this commit.
+
+
+## 24 December - finish PC-verifiable beta acceptance
+
+The owner cannot test privately, so complete desktop checks without minting
+accounts, bypassing MFA/review or inventing phone/inbox acceptance. Validate the
+entire public APK through native resume and independent SHA256; retain beta.6
+because application source is unchanged. Broad133-case regression exposed stale
+test timing, palette and support-read fixtures. Fix those narrowly, retain app
+security/deadlines, and rerun all13 affected checks. Report127/133 initial and
+13/13 follow-up explicitly, with verified passing coverage of133 unique cases.
+Update old operations/recovery/staff milestones using current read-only metadata
+and the preserved17 December recovery log. Retain all manual acceptance gates,
+free-tier controls, staff expiry and the unrelated local owner edit. Maintain
+develop/main through normal commits, pushes and a reviewed PR handoff.

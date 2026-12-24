@@ -200,10 +200,21 @@ Auth browser14/14 (3.5m,60-second per-test budget) pass with TypeScript/lint.
 The complete browser rerun supersedes earlier partial-run results; no app source
 changed. Current pre-release Git history scan113 commits/3.84MB has no findings.
 Beta.6/code7 signature/alignment/standalone/known-key checks pass and the public
-prerelease tag/source/size/server digest match. Full public-file verification
-timed out twice on this connection; no downloaded-file checksum pass is claimed.
-See APK_BETA6_HANDOFF.md for exact evidence and the checked local file.
+prerelease tag/source/size/server digest match. Earlier public-file timeouts are
+superseded by the complete24 December resumable public download/hash match.
+See APK_BETA6_HANDOFF.md for the exact artifact evidence.
 Owner clarifies the successful recovery used a Google-origin account. Recovery
 sets its SathChalo/Supabase password; the Google password is unchanged and Google
 sign-in remains available. This does not grant student/driver/staff approval.
 No further live Supabase settings or source changes were required.
+
+
+24 December follow-up: the owner cannot perform private tests now. Broad133-case
+PC coverage plus13/13 affected follow-up resolves six stale-test failures, with
+all133 scenarios having passing evidence across the runs. Google callback test
+waits are bounded30 seconds; app/auth deadlines and security assertions are
+unchanged. Staff-support read mocking and four dark-palette goldens were brought
+up to date. Fresh TypeScript/lint and56 live anonymous boundaries pass. No
+runtime authentication source, template, sender, redirect, hook, setting or account
+was changed. Actual fresh inbox/phone acceptance remains open; prior owner PC
+recovery evidence is retained. The existing beta.6 source/artifact remains valid.

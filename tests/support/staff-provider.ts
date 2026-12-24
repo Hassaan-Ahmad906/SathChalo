@@ -15,6 +15,10 @@ export async function staffProvider(page: Page, options: { assigned?: boolean; v
       : state.enrolled ? [{ id: activeFactor, factor_type: 'totp', status: 'unverified', friendly_name: 'SathChalo staff' }] : [];
   await mockProvider(page, {}, async (route) => {
     const request = route.request(), url = new URL(request.url());
+    if (url.pathname === '/rest/v1/rpc/get_my_verification_support') {
+      expect(request.method()).toBe('POST'); expect(request.postDataJSON()).toEqual({});
+      return route.fulfill({ headers: corsHeaders, json: { campusName: null, universityName: null, contacts: [] } });
+    }
     expect(request.method()).toBe('GET');
     if (url.pathname.endsWith('/profiles')) return route.fulfill({ headers: corsHeaders, json: [] });
     if (url.pathname.endsWith('/staff_assignments')) {

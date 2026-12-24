@@ -1,6 +1,36 @@
 # SathChalo project status
 
-Last updated: 22 December 2026 (Asia/Karachi).
+Last updated: 24 December 2026 (Asia/Karachi).
+
+QA-24-PC-COMPLETE: completed broad authenticated browser coverage133 cases:
+127 passed/6 failed in27.4m. Corrected test-only Google callback waits (bounded30s),
+four stale dark palette goldens and the exact read-only staff-support mock.
+Final13/13 targeted cases pass in3.3m, covering all6 initial failures. Passing
+scenario union is133; no single clean133-case run is claimed. Fresh TypeScript/
+lint and56 live anonymous denial checks pass. Schema1035/history31 match and
+complete public beta.6 checksum passes. Existing131 unit/320 backend and native
+results remain separate; no application/backend/dependency change or new build.
+Updated stale operations/recovery/staff guide milestones using actual metadata
+and the preserved17 December55-table drill log. SDK/JDK check passes;0 authorized
+devices, and the initially stopped ADB daemon was restored after checking.
+Owner explicitly unavailable for private tests: no inbox, phone, HD/p95/network
+or institutional pass claimed; no new real account/call/push/config/role changes.
+Preserve the unrelated local SUPABASE_VERIFICATION_SETUP.md edit. Continue normal
+review/commit/push and merge the QA handoff through a PR into main.
+
+QA-24-ARTIFACT: resumed on develop from the verified22 December main merge
+5da6f93199baedd76bfc3d8b7b73cab0407f1491; both branches initially matched.
+Complete public beta.6 download now passes:33,776,464 bytes, SHA256
+F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A.
+Retained validated public range1,048,576 bytes plus native HTTP206 resume of
+32,727,888 bytes; independently hashed the complete downloaded file. No rebuild,
+asset replacement, app source or hosted configuration change. This closes the
+earlier public-download gap. Read-only schema1035/1035/history31/31 match;
+pilot aggregate below50% thresholds, deletion disabled. Full133-case authenticated
+browser regression is RUNNING, not yet accepted. No authorized Android device
+connected; preserved AVD available. Owner cannot test privately right now, so
+fresh inbox/physical-phone and institutional acceptance remain open. Preserve
+the unrelated local SUPABASE_VERIFICATION_SETUP.md edit.
 
 MAIN-HANDOFF-22: owner explicitly requests current project and finalized README
 on main. Final README covers install/current APK, features, verification and

@@ -1517,3 +1517,62 @@ Git diff whitespace and staged credentials before commit/merge. Public GitHub
 inspection shows main unprotected, no status contexts and one completed skipped
 Supabase Preview check; this is not a CI test pass. Merge uses normal PR controls
 and preserves the branch history. Open manual acceptance remains explicit.
+
+
+QA-24-ARTIFACT: public beta.6 metadata/source/size/server digest still match.
+Initial parallel range attempt retained2,097,152 complete public bytes but did
+not finish. Reused only the validated first1,048,576-byte range as the prefix
+of an independent download; native resume fetched32,727,888 bytes with HTTP206.
+The complete33,776,464-byte public file hashes to
+F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A,
+matching the checked APK. Complete public-file acceptance now passes; earlier
+incomplete transfers are superseded. No source or release asset changed.
+Read-only schema1035/1035 and migration history31/31 pass; zero missing/changed/
+extra contracts, zero DDL replay and no application rows read by schema audit.
+Aggregate pilot:9 accounts,12 rides,7 bookings,14 evidence objects/281091 bytes,
+database20985523 bytes; no active calls/push devices, calling/push enabled and
+evidence deletion disabled. Budgets remain below50%; provider dashboards are
+still separate. Full133-case authenticated browser suite remains in progress.
+
+
+QA-24-PC-COMPLETE: full authenticated browser suite exercised133 cases with2
+isolated workers and60-second per-test budget:127 passed/6 failed in27.4m.
+An earlier serial diagnostic run was interrupted and is not counted as complete.
+The full-run failures were test maintenance issues, with diagnostics preserved:
+
+- Google denial still used a10-second callback assertion; the cold popup document
+  alone took about6 seconds in the trace. Google success/denial assertions now
+  wait at most30 seconds. Production deadlines, PKCE/domain checks, one exchange,
+  rejected-provider denial and credential-storage assertions remain unchanged.
+- Four dark-screen checks still expected rgb(12,28,24), predating the approved
+  black/green canvas. They now assert rgb(7,14,12), matching the existing portal/
+  entry goldens and darkColors.canvas. Layout/48px/readability guards remain.
+- Staff recovery navigation reached the new get_my_verification_support POST,
+  but the old staff mock allowed only GET. Added only that exact empty-argument
+  read RPC with an empty support DTO; unknown-write/method checks remain strict.
+
+Final targeted follow-up:13/13 pass in3.3m (Google success/denial from both entry
+routes, all6 staff-access cases and the3 other dark-screen cases). Normalized
+case-name comparison confirms all6 failed cases have passing follow-up evidence;
+union of passing broad/focused cases is133 unique scenarios. This does NOT claim
+a single clean133-case run. Driver dark screenshot visually inspected at320x640:
+readable text, centered appearance control, contained layout and reachable footer.
+TypeScript/lint rerun after final fixture edits exit0. Earlier131 unit/320 backend
+results are retained without redundant replay because app/backend source matches
+4008a3e. No dependency/migration/runtime/UI implementation changed; beta.6 remains
+current and requires no rebuild.
+
+Hosted anonymous probes pass56/56: verification13, chat10, calls17, push7, staff9.
+Only fixed check/status values printed; no authenticated user, media room or push
+message used/created. Schema1035/1035 and history31/31 are read-only matches; no
+DDL, settings, role assignment or approval changed. Full public APK checksum
+passes as recorded above. Android check exits0 with JDK17/ADB37/AVD available and
+0 authorized devices. Its newly started ADB daemon was stopped only after again
+confirming0 devices, restoring the initial state. No emulator/phone pass is added.
+
+Owner said to continue PC checks and cannot test privately. Fresh unused-address
+signup, actual inbox expiry/resend, prior-password rejection where applicable,
+physical OTP/controls, HD/p95/weak-network and institutional/provider-dashboard
+acceptance remain unverified. Existing live PC recovery and prior phone evidence
+are not replaced by mocks. The preserved recovery log is dated17 December and
+proves55 identical synthetic tables; documentation correction is not a new drill.

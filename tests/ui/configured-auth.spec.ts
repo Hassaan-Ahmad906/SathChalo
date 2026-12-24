@@ -101,7 +101,9 @@ for (const entry of ['/sign-in', '/sign-up']) test(`${entry} university Google p
   await page.goto(entry);
   if (entry === '/sign-up') await chooseSignupCampus(page);
   await page.getByRole('button', { name: 'Continue with Google', exact: true }).click();
-  await expect(page).toHaveURL('/home');
+  // The popup cold-loads a second Expo page before the opener can exchange its
+  // code. Bound that development-server wait without changing app deadlines.
+  await expect(page).toHaveURL('/home', { timeout: 30_000 });
   await expect(page.getByTestId('screen-portal-home')).toBeVisible();
   expect(observed.exchanges()).toBe(1);
   const persisted = await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].join(' '));
@@ -125,7 +127,8 @@ for (const entry of ['/sign-in', '/sign-up']) test(`${entry} Google provider den
   const observed = await mockGoogle(page, { denied: true }); await page.goto(entry);
   if (entry === '/sign-up') await chooseSignupCampus(page);
   await page.getByRole('button', { name: 'Continue with Google', exact: true }).click();
-  await expect(page.getByRole('alert')).toContainText('Use your university Google account ending in .edu.pk.');
+  // Provider denial also returns through the cold-loaded popup callback page.
+  await expect(page.getByRole('alert')).toContainText('Use your university Google account ending in .edu.pk.', { timeout: 30_000 });
   await expect(page).toHaveURL(entry); expect(observed.exchanges()).toBe(0);
   await expect(page.getByRole('button', { name: 'Continue with Google', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: entry === '/sign-up' ? 'I have an account' : 'Create account', exact: true }).click();

@@ -1,6 +1,12 @@
 # Development reviewer account and authenticator
 
-Use the same Supabase development project as the app, with synthetic accounts and evidence only. Account creation does not assign a staff role or approve a student.
+Current 24 December guide: student and separate driver/vehicle review are
+implemented, and prior live synthetic reviews/MFA acceptance are recorded in
+TEST_REPORT.md. Use the same development project with synthetic accounts and
+evidence only. Account creation does not assign a staff role or approve a student.
+Existing account/assignment history below is not a claim that a lease remains
+active today. Check current role, exact campus and expiry in Staff workspace;
+renewal requires an authorized administrator, never a client-side bypass.
 
 ## Create the separate reviewer
 
@@ -29,4 +35,11 @@ After authenticator verification, a campus university-admin assignment exposes *
 
 Choose **Record review decision**. Approval requires all six manual review confirmations, all applicable evidence, a valid future date from university records, then **Confirm student approval**. The date ends at 23:59:59 Pakistan time. Approval grants student access only. To request corrections, choose **Request changes / reject**, select actionable guidance and send the resubmission request. This records a rejected request with guidance; the student can resubmit. No arbitrary private reason text is logged. A successful server response shows Decision recorded. A timeout or conflicting result clears private state and requires queue refresh; the app does not automatically retry or claim success.
 
-Deployed server endpoints independently verify signed AAL2 and current campus authorization regardless of what the client displays. Local browser fixtures are synthetic contracts; they do not prove live TOTP setup or a real staff decision. Real reviewer enrollment and the hosted approve/reject flow remain pending private user testing. Driver review remains a separate unfinished milestone.
+Deployed server endpoints independently verify signed AAL2 and current campus
+authorization regardless of the client display. Prior live synthetic student,
+driver and moderation decisions are recorded in TEST_REPORT.md; these features
+are implemented. Browser fixtures validate contracts but do not substitute for
+fresh private MFA, actual institutional authority or complete physical-device
+acceptance. Each real campus needs its own explicit reviewer assignment and
+published office contact. Selecting a university at signup never appoints staff.
+See ACCOUNT_SETUP_GUIDE.md for reviewer/coordinator/system-administrator boundaries.

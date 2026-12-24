@@ -42,6 +42,12 @@ authorization and staff MFA still protect their respective features.
 
 ## Validation
 
+24 December PC completion: full authenticated browser127/133 initially, then
+13/13 corrected affected checks pass, covering all6 failures and all133 unique
+scenarios across runs. Fresh TypeScript/lint and56 hosted anonymous boundaries
+pass. Changes are test fixtures/expectations and documentation only; app/backend
+source and this APK are unchanged. No new phone/inbox acceptance is claimed.
+
 - Final rerun: **131/131 unit tests**, **320/320 backend tests** and **14/14
   affected authentication browser tests**, plus TypeScript and lint. The browser
   run took 3.5 minutes with a 60-second per-test budget and supersedes the earlier
@@ -57,10 +63,12 @@ authorization and staff MFA still protect their respective features.
   new-password Home, including a Google-origin account. No code or password was
   collected by the agent.
 - Public release tag/source, asset size and GitHub server digest match the
-  checked artifact. Complete public downloads timed out on this connection:
-  27,734,080 bytes at 120 seconds, then 26,770,292 bytes at 240 seconds. No
-  complete downloaded-file checksum pass is claimed; use the checked local
-  file or compare a completed download against the SHA256 above.
+  checked artifact. On24 December, complete public-download verification also
+  passes:33,776,464 bytes and SHA256 match. A validated1,048,576-byte public
+  range was retained; native resumable download fetched the remaining32,727,888
+  bytes with HTTP206. The complete downloaded file was hashed independently.
+  This supersedes the earlier120/240-second incomplete transfer attempts;
+  no APK was rebuilt or release asset replaced.
 
 ## Remaining acceptance
 

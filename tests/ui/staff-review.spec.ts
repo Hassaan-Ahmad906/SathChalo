@@ -190,7 +190,7 @@ test('narrow dark review keeps readable copy, centered touch targets and no page
   await screen(page).getByRole('button', { name: 'Appearance', exact: true }).click();
   await page.getByRole('radio', { name: 'Dark', exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toBeHidden();
-  await expect(screen(page)).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await expect(screen(page)).toHaveCSS('background-color', 'rgb(7, 14, 12)');
   expect((await screen(page).getByRole('button', { name: 'Record review decision', exact: true }).boundingBox())!.height).toBeGreaterThanOrEqual(48);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: 'test-results/staff-review-narrow-dark.png', animations: 'disabled' });
