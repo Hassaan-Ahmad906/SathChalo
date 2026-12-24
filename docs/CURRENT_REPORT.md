@@ -1,12 +1,28 @@
 # SathChalo current report
 
+## 24 December PC closeout
+
+The owner cannot perform private inbox/phone tests now, so this session completed
+PC-verifiable work only. The authenticated browser run exercised133 scenarios:
+127 passed and6 failed in27.4m. Failures were stale test expectations/fixtures:
+Google callback wait, four old dark-color assertions and the missing staff-support
+read mock. After correction,13/13 targeted cases pass in3.3m and cover all6
+failures. All133 scenarios have passing evidence across those runs; no single
+clean133-case run is claimed. Application/backend source remains unchanged.
+
+Fresh TypeScript/lint,56/56 hosted anonymous boundaries,1,035 schema contracts and
+31 migration records pass. Complete public beta.6 download/hash now passes.
+Operations/recovery/staff guides identify the current deployment and implemented
+features. No new APK is needed. Fresh unused-address signup, phone OTP/controls,
+HD/p95/weak-network and institutional acceptance remain manual and unclaimed.
+
 Main handoff approved22 December: README now provides the APK, installation,
 feature summary, student/driver/staff workflow, setup, validation and operating
 limits. The owner authorizes PR #1 promotion from develop to main with history
 preserved. The authoritative merge record is
 https://github.com/Hassaan-Ahmad906/SathChalo/pull/1 .
 
-Updated22 December2026 (Asia/Karachi). The functional MVP is implemented as a
+Updated24 December2026 (Asia/Karachi). The functional MVP is implemented as a
 controlled academic beta. Email signup is activated with owner approval; private
 PC password recovery is owner-confirmed. Fresh signup, physical/performance and
 institutional acceptance remain; this is not a production-ready declaration.
@@ -60,10 +76,10 @@ Earlier betas are retained; beta.5 has no password-recovery screen.
 
 ## Current validation
 
-Latest authentication validation:131/131 client unit,320/320 backend and full
-affected authentication browser14/14 pass. Earlier narrow-phone/Google layout3/3
-remains recorded separately. TypeScript/lint
-pass. Prior hosted schema1035/1035 and history31/31 match. Public admission is
+Latest PC validation is the24 December broad133-case run plus13/13 targeted
+follow-up, covering every initial failure. Prior131/131 unit and320/320 backend
+passes remain applicable to unchanged application/backend source. Fresh
+TypeScript/lint pass. Earlier native/narrow-phone evidence remains separate. Prior hosted schema1035/1035 and history31/31 match. Public admission is
 now ON after the approved activation; confirmation remains required. Read-only
 readiness checks created no accounts or emails. Staged credential scans are clean.
 Owner privately confirms live PC numeric recovery and new-password sign-in.

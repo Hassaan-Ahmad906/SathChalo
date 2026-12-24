@@ -2,6 +2,22 @@
 
 Last updated: 24 December 2026 (Asia/Karachi).
 
+QA-24-PC-COMPLETE: completed broad authenticated browser coverage133 cases:
+127 passed/6 failed in27.4m. Corrected test-only Google callback waits (bounded30s),
+four stale dark palette goldens and the exact read-only staff-support mock.
+Final13/13 targeted cases pass in3.3m, covering all6 initial failures. Passing
+scenario union is133; no single clean133-case run is claimed. Fresh TypeScript/
+lint and56 live anonymous denial checks pass. Schema1035/history31 match and
+complete public beta.6 checksum passes. Existing131 unit/320 backend and native
+results remain separate; no application/backend/dependency change or new build.
+Updated stale operations/recovery/staff guide milestones using actual metadata
+and the preserved17 December55-table drill log. SDK/JDK check passes;0 authorized
+devices, and the initially stopped ADB daemon was restored after checking.
+Owner explicitly unavailable for private tests: no inbox, phone, HD/p95/network
+or institutional pass claimed; no new real account/call/push/config/role changes.
+Preserve the unrelated local SUPABASE_VERIFICATION_SETUP.md edit. Continue normal
+review/commit/push and merge the QA handoff through a PR into main.
+
 QA-24-ARTIFACT: resumed on develop from the verified22 December main merge
 5da6f93199baedd76bfc3d8b7b73cab0407f1491; both branches initially matched.
 Complete public beta.6 download now passes:33,776,464 bytes, SHA256

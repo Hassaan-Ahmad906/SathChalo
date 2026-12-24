@@ -190,7 +190,7 @@ test('narrow dark driver review keeps the decision controls in reach and type re
   await screen(page).getByRole('button', { name: 'Appearance', exact: true }).click();
   await page.getByRole('radio', { name: 'Dark', exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toBeHidden();
-  await expect(screen(page)).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await expect(screen(page)).toHaveCSS('background-color', 'rgb(7, 14, 12)');
   const button = screen(page).getByRole('button', { name: 'Record review decision', exact: true });
   await expect(button).toBeInViewport({ ratio: 1 }); expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(48);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

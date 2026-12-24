@@ -1,5 +1,13 @@
 # Implementation plan
 
+24 December PC closeout:133 authenticated scenarios exercised (127 initial passes,
+6 stale-test failures), then13/13 corrected affected checks pass and cover all
+failures. Fresh TypeScript/lint,56 anonymous hosted boundaries, schema1035 and
+history31 pass. Full public beta.6 hash now verified. No application/feature/
+backend change or rebuild; remaining private/physical/institutional acceptance
+cannot be closed while the owner is unavailable. See TEST_REPORT.md for exact
+scope and the distinction between broad/targeted runs.
+
 22 December main handoff: owner authorizes the current academic beta to be
 merged from develop through PR #1 with full history preserved. Final README and
 acceptance/handoff wording follow that instruction; retain develop for future

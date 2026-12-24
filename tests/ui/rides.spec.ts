@@ -88,7 +88,7 @@ test('narrow dark ride details retain readable spacing, hidden indicators and re
   await page.setViewportSize({width:320,height:640});await provider(page);await signIn(page);await openRide(page);
   await page.getByRole('button',{name:'Appearance',exact:true}).click();await page.getByRole('radio',{name:'Dark',exact:true}).click();
   await expect(page.getByRole('button',{name:'Done',exact:true})).toHaveCount(0);
-  await expect(page.getByTestId('screen-ride-detail')).toHaveCSS('background-color','rgb(12, 28, 24)');
+  await expect(page.getByTestId('screen-ride-detail')).toHaveCSS('background-color','rgb(7, 14, 12)');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await expect(page.getByRole('button',{name:'Choose public pickup',exact:true})).toBeInViewport({ratio:1});
   expect((await page.getByRole('button',{name:'Choose public pickup',exact:true}).boundingBox())!.height).toBeGreaterThanOrEqual(48);

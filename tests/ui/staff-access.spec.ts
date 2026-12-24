@@ -92,7 +92,7 @@ test('staff challenge retains readable touch targets in a narrow dark layout', a
   await page.getByTestId('screen-staff-access').getByRole('button', { name: 'Appearance', exact: true }).click();
   await page.getByRole('radio', { name: 'Dark', exact: true }).click();
   await expect(page.getByRole('radio', { name: 'Dark', exact: true })).toBeHidden();
-  await expect(page.getByTestId('screen-staff-access')).toHaveCSS('background-color', 'rgb(12, 28, 24)');
+  await expect(page.getByTestId('screen-staff-access')).toHaveCSS('background-color', 'rgb(7, 14, 12)');
   await expect(input).toHaveCSS('font-size', '16px');
   const submit = page.getByRole('button', { name: 'Verify & enter workspace', exact: true });
   expect((await submit.boundingBox())!.height).toBeGreaterThanOrEqual(48);

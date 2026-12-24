@@ -1,12 +1,17 @@
 # V4 acceptance evidence
 
-Updated 22 December 2026. This index supersedes early design/scaffold notes
+Updated 24 December 2026. This index supersedes early design/scaffold notes
 saying that all T01–T27 are unrun. It does not turn automated fixtures into
 physical-device or production acceptance. See TEST_REPORT.md for dated results.
 
-Latest complete suites:320 backend cases,131 client unit cases and14 affected
-Auth browser cases pass. TypeScript/lint and the final APK checks pass; earlier
-short-screen signup and profile/staff evidence remain in the test report.
+24 December PC closeout: the full authenticated browser run exercised133 cases,
+with127 passes and6 stale-test failures. Corrected callback waits, approved dark
+palette assertions and the staff-support read fixture; the final13/13 targeted
+checks pass and cover every initial failure. All133 scenarios have passing
+evidence across these runs; this is not one clean133-case run. Fresh TypeScript/
+lint and56 hosted anonymous-boundary checks pass. The complete public APK hash
+matches. Prior131 unit/320 backend passes and native evidence remain separately
+recorded; application/backend source is unchanged.
 Prior hosted schema1035/1035 and migration history31/31 match. National HEC
 catalogue public audit matches285 selectable universities/403 locations; existing
 pilot scopes remain. Owner confirms Android Google sign-in resolved17 December

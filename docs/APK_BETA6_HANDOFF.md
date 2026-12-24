@@ -42,6 +42,12 @@ authorization and staff MFA still protect their respective features.
 
 ## Validation
 
+24 December PC completion: full authenticated browser127/133 initially, then
+13/13 corrected affected checks pass, covering all6 failures and all133 unique
+scenarios across runs. Fresh TypeScript/lint and56 hosted anonymous boundaries
+pass. Changes are test fixtures/expectations and documentation only; app/backend
+source and this APK are unchanged. No new phone/inbox acceptance is claimed.
+
 - Final rerun: **131/131 unit tests**, **320/320 backend tests** and **14/14
   affected authentication browser tests**, plus TypeScript and lint. The browser
   run took 3.5 minutes with a 60-second per-test budget and supersedes the earlier
