@@ -57,10 +57,12 @@ authorization and staff MFA still protect their respective features.
   new-password Home, including a Google-origin account. No code or password was
   collected by the agent.
 - Public release tag/source, asset size and GitHub server digest match the
-  checked artifact. Complete public downloads timed out on this connection:
-  27,734,080 bytes at 120 seconds, then 26,770,292 bytes at 240 seconds. No
-  complete downloaded-file checksum pass is claimed; use the checked local
-  file or compare a completed download against the SHA256 above.
+  checked artifact. On24 December, complete public-download verification also
+  passes:33,776,464 bytes and SHA256 match. A validated1,048,576-byte public
+  range was retained; native resumable download fetched the remaining32,727,888
+  bytes with HTTP206. The complete downloaded file was hashed independently.
+  This supersedes the earlier120/240-second incomplete transfer attempts;
+  no APK was rebuilt or release asset replaced.
 
 ## Remaining acceptance
 

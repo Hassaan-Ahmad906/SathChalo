@@ -1517,3 +1517,19 @@ Git diff whitespace and staged credentials before commit/merge. Public GitHub
 inspection shows main unprotected, no status contexts and one completed skipped
 Supabase Preview check; this is not a CI test pass. Merge uses normal PR controls
 and preserves the branch history. Open manual acceptance remains explicit.
+
+
+QA-24-ARTIFACT: public beta.6 metadata/source/size/server digest still match.
+Initial parallel range attempt retained2,097,152 complete public bytes but did
+not finish. Reused only the validated first1,048,576-byte range as the prefix
+of an independent download; native resume fetched32,727,888 bytes with HTTP206.
+The complete33,776,464-byte public file hashes to
+F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A,
+matching the checked APK. Complete public-file acceptance now passes; earlier
+incomplete transfers are superseded. No source or release asset changed.
+Read-only schema1035/1035 and migration history31/31 pass; zero missing/changed/
+extra contracts, zero DDL replay and no application rows read by schema audit.
+Aggregate pilot:9 accounts,12 rides,7 bookings,14 evidence objects/281091 bytes,
+database20985523 bytes; no active calls/push devices, calling/push enabled and
+evidence deletion disabled. Budgets remain below50%; provider dashboards are
+still separate. Full133-case authenticated browser suite remains in progress.

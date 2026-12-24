@@ -31,9 +31,10 @@ is built and rechecked; see APK_BETA6_HANDOFF.md for publication and checksum.
 
 [Download beta.6](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.6/SathChalo-0.1.0-beta.6-arm64.apk).
 Published as an academic prerelease; public source/size/server digest match.
-Complete public-download verification timed out twice on this connection;
-no complete downloaded-file checksum pass is claimed. The checked local APK
-remains available with the SHA256 below.
+Complete public-download verification passes24 December:33,776,464 public bytes
+hash to the SHA256 below. Native resume completed the earlier validated public
+range; no release asset or app source changed. Earlier transfer timeouts are
+superseded. Both the public download and checked local APK are available.
 Version0.1.0-beta.6/code7, source4008a3e5ae80e12df8b3f2b75fc36de7a8a65dab.
 ARM64/API24+,33,776,464 bytes; SHA256
 F937FF952F41BAC33A5BAE9D9BB3AC7F16F3FF6F027A044355375155468E9B8A.
