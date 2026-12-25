@@ -2,6 +2,47 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+MAP-26-FINAL: integrated maps are checked and packaged in local beta.8/code9.
+Source07a950d; artifact33953079 bytes/SHA256
+B9D6A999F2207538459F0AE1A318672CA65B910D19703378032C8AE8C6EAC9FE.
+Build6m43s/933tasks/45executed passes. Signature/alignment/manifest/standalone/
+four known server-key absence/certificate checks pass. Actual restricted native
+MapTiler and server-only HeiGIT requests pass; real approved-session PC workflow
+passes forward/pins/two roads/option reuse/reverse/recalculation. Native preserved
+AVD5556 passes install/version/Home, suggestions, automatic roads and shortest;
+dark real map/route inspected and returned Home. Initial native automation
+locator/entry attempt failed; corrected helper passes without source changes.
+No ride or booking published, no vehicle chosen, no account/role/Auth/SMTP/billing
+change. Hosted schema1122/history34 match; unit146/backend350/full ride27 plus
+four focused checks and two actual PostgreSQL quota races pass. Web export passes.
+Localhost8083 and the owner's approved-session browser remain open; the emulator
+is on Home. Draft PR3/develop is retained for review; main/public beta.6 unchanged.
+Remaining: physical moving-phone/two-device GPS, native permission UX and pilot
+coverage/quotas. Pelias misses some full campus names: map selection is available.
+No live traffic/background tracking or blanket production-ready claim. Preserve
+owner's SUPABASE_VERIFICATION_SETUP.md edit. See APK_BETA8_HANDOFF.md/LIVE_MAPS.md.
+
+MAP-26-ACCEPTANCE: approved-session live PC workflow passes: forward places,
+automatic fastest/shortest roads, no extra request for preference switch, map
+reverse naming fills the field and changed pin recalculates both routes. Returned
+Home; no publication/account/booking change. Initial full university-name query
+had no Pelias match; confirmed using public Anarkali/Lahore instead. Geocoder
+coverage is not a complete campus directory; map selection remains available.
+Checked beta.8/code9 artifact33953079 bytes, SHA256
+B9D6A999F2207538459F0AE1A318672CA65B910D19703378032C8AE8C6EAC9FE.
+Four known server-key absence/signature/alignment/manifest checks pass; same beta.6
+certificate. Preserved task AVD is now console-identified as emulator-5556; install-r
+and installed code9/driver Home pass. Warm launch1092ms is one observation.
+Native selector interactive check is active. Phone GPS remains manual.
+
+MAP-26-BUILD: standalone ARM64 beta.8/code9 build succeeds in6m43s,
+933 tasks/45 executed/888 up-to-date, exit0. Source07a950d. APK verification is
+running; no accepted artifact claim yet. Native restricted MapTiler public-place
+smoke also passes (forward5, exact reverse, fastest102 points/4.677km/917.711s;
+shortest120/3.896km/1062.313s). PC gateway preflight204/exact localhost origin
+passes. Restarted only the unresponsive task AVD with preserved userdata and
+Hardware GPU; emulator acceptance is next. Only verified task-AVD processes were stopped; no userdata wipe.
+
 MAP-26-PROVIDER-LIVE: current ORS/HeiGIT host correction verified with actual
 free-plan requests. The former documented host returned410; official migration
 notice confirmed new api.heigit.org/pelias/v1 and/openrouteservice/v2 paths.

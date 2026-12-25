@@ -38,8 +38,8 @@ plan before enabling live usage. Never put this key in`.env` or Expo variables.
 the existing `VERIFICATION_ALLOWED_ORIGINS`. No wildcard. Native without Origin
 still requires a current Supabase session. Endpoint:`map-services`.
 Owner confirmed Standard free with no billing/payment method. The saved key
-is configured only in Supabase secrets. Live service-key smoke checks pass for
-forward/reverse and both road preferences; app-session PC acceptance is pending.
+is configured only in Supabase secrets. Live service-key checks and approved-session PC acceptance pass for
+forward/reverse, automatic road comparison, preference reuse and recalculation.
 Native integration does not require that additional provider.
 
 Use the current fixed hosts/paths: `api.heigit.org/pelias/v1/` for geocoding and

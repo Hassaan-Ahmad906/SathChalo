@@ -1,5 +1,14 @@
 # Setup and secure configuration
 
+Integrated maps (26 December2026): Android keeps the existing MapTiler key and
+restriction. PC uses a Standard FREE openrouteservice account (no card/billing),
+server-only`ORS_API_KEY` in Supabase secrets,`map-services` Edge function and
+migration20261225000300. Keep the key only in ignored
+`.cache/supabase/maps-secrets.env`; never in Expo variables or Git. The owner has
+confirmed the free plan and the development key is configured. See
+[LIVE_MAPS.md](LIVE_MAPS.md) for current HeiGIT endpoints, quotas and acceptance.
+Development schema1122/1122 and migration history34/34 match; no DDL replay.
+
 25 December map extension on develop: LIVE_MAPS.md. Development now has33
 recorded migrations and1,093 matching metadata contracts; do not replay the
 new migrations/expiry setup. OpenFreeMap needs no key; Android directions use

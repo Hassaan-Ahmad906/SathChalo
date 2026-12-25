@@ -1,6 +1,32 @@
 # Test report
 
-## Integrated place and road routing - 25 December2026
+## MAP-26 beta.8 artifact and native acceptance
+
+Standalone build6m43s,933 tasks/45 executed/888 up-to-date, exit0. Source
+07a950d4e91da7a28b8f185ec938bbcf61bbf28a; version0.1.0-beta.8/code9.
+APK33,953,079 bytes; SHA256
+B9D6A999F2207538459F0AE1A318672CA65B910D19703378032C8AE8C6EAC9FE.
+Signature,16KB alignment, non-debuggable5,432,856-byte standalone bundle,
+ARM64/API24/package/version and four known server-key absence checks pass.
+Certificate matches beta.6. Foreground location/camera/microphone present;
+background/location-service/storage-read absent. Production web export passes.
+
+Install-r on the console-identified Medium_Phone_API_37.0 task AVD (now5556)
+preserves the synthetic driver and opens Home; installed code9 verified. Warm
+launch1092ms is one observation. Native public start/destination suggestions,
+automatic real road summary and shortest switching pass. Dark native roads,
+labels and route inspected with Hardware GPU. Returned Home without selecting a
+vehicle or publishing. The first automation attempt did not reach the form;
+retry used actual EditText labels and passes. No application code was changed.
+
+Approved-session PC real gateway acceptance passes, including reverse naming
+and route recalculation, without publishing. One full university-name query had
+no Pelias result; a public Lahore area succeeds. Coverage is not guaranteed for
+every university; map/landmark selection remains available. No physical moving
+phone/two-device GPS, fresh permission UX, background tracking or live-traffic
+acceptance claim. Existing SVG-chain dependency advisories remain documented.
+
+## Integrated place and road routing - 25?26 December2026
 
 TypeScript/lint pass; unit146/146 and backend350/350 pass. The gateway's eight
 handler cases cover live-auth/current approval, exact CORS, request/response
@@ -20,8 +46,22 @@ corrected run is clean. A four-case follow-up also passes, including delayed
 reverse lookup versus new selection and background-before-debounce suppression. The Expo test server needed explicit task-scoped shutdown
 after all cases; runner then exited0. No physical GPS/HD/performance claim.
 
+Live service-key provider smoke tests pass on the current HeiGIT host: forward2
+results, exact-pin reverse, fastest61 road points/4.2265km/359.8s and shortest60
+points/3.8787km/579.3s. The retired ORS host first returned410; primary provider
+migration documentation confirmed its replacement. Eight handler tests/Deno and
+deployment/anonymous denial pass after the correction. Existing native MapTiler
+also passes: forward5 results, exact reverse pin, fastest102 points/4.677km/
+917.711s and shortest120/3.896km/1062.313s. Each sample uses only public Lahore
+landmarks; no user GPS/session/booking was sent. CORS preflight204 allows exactly
+localhost8083. Approved-session PC acceptance passes: suggestions select pins, automatic two-mode
+roads return200, switching reuses the comparison, map reverse fills the field
+and a moved pin recalculates both routes. Returned Home without publishing.
+History34/34 matches after guarded, schema-verified bookkeeping via SQL API;
+normal migration-repair connection failed. No DDL was replayed.
+
 Owner confirmed ORS Standard free/no billing. Server key configured privately;
-live provider acceptance and new APK/native acceptance are still in progress.
+provider, browser and native acceptance are recorded here.
 
 ## MAP-25-APK - 25 December2026
 

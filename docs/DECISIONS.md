@@ -1,5 +1,25 @@
 # Technical decisions
 
+## DEC-054: integrated places and bounded road comparison
+
+26 December2026: owner requested synchronized search/map selection and full
+shortest-road previews. Use one paired name/coordinate field, forward suggestions
+and reverse naming that preserves the exact pin; invalidate coordinates when
+search text changes. Abort stale/background work. Compare fastest and shortest
+automatically after public endpoints are selected; personal15-minute cache avoids
+requests for option/wizard switches. Draw actual road geometry and its alternative.
+
+Android retains direct MapTiler and its existing restricted public key. PC uses
+server-only openrouteservice/HeiGIT, owner-confirmed Standard free/no billing.
+Live checks caught retired ORS endpoints; the corrected fixed host is
+api.heigit.org, with pelias/v1 and openrouteservice/v2 paths. Online session and
+current approval precede serialized provider budgets. No shared lookup/route
+cache or stored queries/GPS history. Free ceilings fail closed; no paid fallback.
+Discovery intersects at most50 authorized pilot results with public endpoint/
+pickup proximity; retain all server hard filters/campus checks and label the
+proximity radius as straight-line. Road distances/ETAs remain provider estimates
+without live traffic; private GPS routing is an explicit snapshot action.
+
 ## DEC-053: free maps and private foreground trip positions
 
 25 December2026: explicit owner approval extends the old no-live-GPS MVP.
