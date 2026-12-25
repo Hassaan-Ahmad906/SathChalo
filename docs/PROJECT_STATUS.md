@@ -2,6 +2,34 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+UI-26-FINAL: modern date selection is checked in local beta.9/code10. Source
+f8bc92a0249be10dba6e4e39a502ecddb3e471d0;33965099-byte APK/SHA256
+EE12DA033BE3699AEE2976C66F3A85FF4B06FD16E7B5AD0EFD9ABF04D8E5EC08.
+Build8m18s/933tasks/45executed passes. Signature/alignment/standalone/package/
+version/permissions/four known server-key absence checks pass; same beta.6 cert.
+Preserved AVD install-r/code10/driver Home and actual next-month selection,
+confirmation and hardware Back cancellation pass. Dark calendar inspected;
+returned Home without searching/publishing. One cold launch2349ms, not p95.
+Full unit151/151,13 relevant browser cases and final six calendar cases pass;
+TypeScript/lint pass. No new dependency/native module, permission, backend/Auth/
+role/SMTP/billing setting. Date formats, server validation and90-day staff bound
+retained. Preview8083 refreshed; root/rides200 after build pressure cleared. AVD
+and preview remain open for review. Updated draft PR3 retained; main/public beta.6
+unchanged. beta.8 preserved; latest local artifact is beta.9. Phone GPS/permissions
+remain earlier project acceptance items. Owner guide edit excluded/untouched.
+
+UI-26-APK: calendar implementation cd27936 and package f8bc92a are pushed.
+beta.9/code10 standalone build succeeds8m18s,933tasks/45executed, exit0.
+Checked33965099-byte APK/SHA256
+EE12DA033BE3699AEE2976C66F3A85FF4B06FD16E7B5AD0EFD9ABF04D8E5EC08.
+Signature/alignment/manifest/non-debuggable bundle/four known server-key absence
+checks pass, same beta.6 test certificate. Actual native calendar selection and
+hardware-Back check are in progress. Preview was restarted with current source;
+initial warm requests timed out under concurrent build pressure, retrying after
+build. Closed only the verified task AVD/preview during heavy optimization and
+reopened with preserved userdata/Hardware GPU. beta.8 not overwritten. No server
+or Auth configuration change; owner guide edit remains excluded.
+
 UI-26-CALENDAR: shared modern date selector implemented for ride search/posting,
 licence expiry, reviewer validity and staff assignment expiry. Month/year jumps,
 today/selected styling, confirm/cancel, typed fallback, full date labels and48dp

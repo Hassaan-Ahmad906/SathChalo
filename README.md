@@ -19,7 +19,7 @@ The APK is a non-debuggable release build signed with a generated test certifica
 **Map upgrade on `develop`:** embedded Android/web maps, public start/destination
 pins, linked search/map selection, automatic shortest/fastest road routes and opt-in foreground locations for
 confirmed trips. See [map workflow, privacy and free limits](docs/LIVE_MAPS.md).
-The latest checked local build is [beta.8/code9](docs/APK_BETA8_HANDOFF.md);
+The latest checked local build is [beta.9/code10](docs/APK_BETA9_HANDOFF.md);
 the published beta.6 retains its earlier pickup maps. Physical two-device GPS
 acceptance remains open.
 

@@ -1,5 +1,23 @@
 # Test report
 
+## UI-26 beta.9 artifact/native acceptance
+
+Sourcef8bc92a0249be10dba6e4e39a502ecddb3e471d0; version0.1.0-beta.9/code10.
+Build8m18s,933 tasks/45 executed/888 up-to-date, exit0. APK33,965,099 bytes;
+SHA256 EE12DA033BE3699AEE2976C66F3A85FF4B06FD16E7B5AD0EFD9ABF04D8E5EC08.
+Signature/16KB alignment/non-debuggable5,444,872-byte bundle/ARM64/API24/package/
+version/four known server-key absence pass. Same beta.6 certificate; no background
+location/location-service/storage-read permissions. Existing camera/mic/location
+remain. No dependency or native-module change.
+
+Preserved task AVD5556 installs-r/code10 and retains synthetic driver Home. Native
+calendar advances month, confirms15/01/2027 and hardware Back after selecting20th
+preserves15th. Dark calendar inspected; returned Home. No ride search/publication,
+account or backend setting change. One cold launch2349ms, not p95. Initial preview
+warm requests timed out while the release optimizer and emulator competed for
+memory; task-owned preview/AVD were closed and reopened without a wipe. Final
+localhost root/rides return200. Browser/unit evidence below; no physical test claim.
+
 ## UI-26 calendar selector
 
 TypeScript/lint and full unit151/151 pass, including five date tests for leap
@@ -11,7 +29,7 @@ calendar follow-up covers confirmation/cancellation, month/year jumps,48dp targe
 320px dark list/no overflow/background close, licence selection without writes,
 ISO reviewer values without approval bypass and staff90-day bounds. No backend
 or authorization logic changed. Final visual review verifies light grid and dark
-narrow layout with persistent month navigation. Updated APK/native check next.
+narrow layout with persistent month navigation. Updated APK/native check passes as recorded above.
 
 ## MAP-26 beta.8 artifact and native acceptance
 
