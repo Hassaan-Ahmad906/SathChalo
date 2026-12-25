@@ -3,6 +3,43 @@
 Approved 25 December 2026. Implementation is incremental on develop; beta.6
 remains the released APK until the new native binary passes its checks.
 
+## Integrated place selection (25 December update)
+
+Search suggestions and the map now share one selection: choosing a suggestion
+centres its pin; tapping the map reverse-names that exact coordinate. Editing
+the text clears the old pin. Failed naming keeps manual public-name entry.
+Requests debounce650ms, cancel superseded work and use bounded personal caches.
+Offering and finding rides automatically compare true fastest/shortest driving
+routes, with distance/time, an alternative line and bounds covering road geometry.
+Changing the selected option reuses the comparison; posting wizard steps share
+a15-minute cache. No traffic-aware or guaranteed globally optimal route claim.
+
+Mapped discovery intersects the existing maximum50 eligible server results with
+their authorized public endpoint/pickup pins, within5km by default (straight-line,
+explicitly labelled). It does not use provider-formatted names as a substring
+filter. Server campus/approval/hard filters remain mandatory. Landmark-only rides
+remain discoverable through the existing text/list flow; no pins are invented.
+
+PC lookup/routing uses a separate server-only openrouteservice adapter. Android
+retains direct restricted MapTiler; its key restriction is never weakened/proxied.
+The new gateway authenticates online, checks current student approval and reserves
+serialized database budgets before fixed-host provider requests. It returns only
+bounded place/route DTOs; counters store no query, coordinates or movement trail.
+Native routing allowance is40/day/student, still5000 aggregate requests/month.
+ORS ceilings:900 lookups/day,1800 routes/day;120 of each/student/day;
+20 lookup or30 route/minute aggregate,4 total/second. No automatic retries.
+Live-GPS route-to-meeting remains an explicit action and discloses the provider.
+
+Configuration: create an openrouteservice Standard FREE account at
+https://account.heigit.org/ (no card/billing). Save its key only in ignored
+`.cache/supabase/maps-secrets.env` as `ORS_API_KEY=...`, then confirm the free
+plan before enabling live usage. Never put this key in`.env` or Expo variables.
+`MAP_ALLOWED_ORIGINS` is an exact web allowlist; the gateway otherwise inherits
+the existing `VERIFICATION_ALLOWED_ORIGINS`. No wildcard. Native without Origin
+still requires a current Supabase session. Endpoint:`map-services`.
+Owner confirmed Standard free with no billing/payment method. The saved key
+is configured only in Supabase secrets; live PC provider acceptance is pending. Native integration does not require that additional provider.
+
 ## Providers and zero-cost boundary
 
 - MapLibre Native 11.5.2 and MapLibre GL JS 5.24.2 render Android/web maps.
@@ -14,8 +51,9 @@ remains the released APK until the new native binary passes its checks.
   Android key restrictions remain unchanged. No server proxy, shared provider
   cache, automatic requests on every GPS movement or community OSM tile fallback.
   Free account limits still apply: 100,000 request units/month, eight/route.
-- Browser road requests require a separately authorized browser key; never
-  remove the existing native User-Agent restriction just to make web work.
+- Browser road requests now use the server-only ORS adapter above, or an
+  optional separately authorized browser key. Never remove the existing native
+  User-Agent restriction just to make web work.
 - Expo Location 58.0.23 is pinned to the installed SDK's compatibility manifest.
   Adding native location functionality requires rebuilding/installing the APK.
 

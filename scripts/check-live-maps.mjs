@@ -9,7 +9,7 @@ try {
 } catch { console.error('Map metadata check failed; private CLI output suppressed.'); failed = true; }
 const id = '00000000-0000-4000-8000-000000000001';
 for (const [name, body] of [
-  ['reserve_map_route', {}], ['begin_trip_location', { p_ride_id: id, p_session_id: id }], ['get_trip_locations', { p_ride_id: id }],
+  ['reserve_map_route', {}], ['reserve_map_service', { p_actor: id, p_action: 'status' }], ['begin_trip_location', { p_ride_id: id, p_session_id: id }], ['get_trip_locations', { p_ride_id: id }],
   ['stop_trip_location', { p_ride_id: id, p_session_id: id }], ['update_trip_location', { p_ride_id: id, p_session_id: id, p_latitude: 31.5, p_longitude: 74.3, p_accuracy: 10, p_sampled_at: new Date().toISOString() }],
   ['publish_mapped_ride', { p_operation_id: id, p_vehicle_id: id, p_origin: 'Synthetic public station', p_destination: 'Synthetic campus', p_departure_at: '2090-01-01T00:00:00Z', p_seats: 1, p_contribution: 0, p_pickups: [{ label: 'Synthetic public gate' }], p_route_plan: { origin: { latitude: 31.5, longitude: 74.3 }, destination: { latitude: 31.6, longitude: 74.4 }, mode: 'shortest' } }],
 ]) {

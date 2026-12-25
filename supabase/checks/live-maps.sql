@@ -14,4 +14,8 @@ select
   not has_function_privilege('anon','public.get_trip_locations(uuid)','execute') anonymous_location_read_denied,
   not has_function_privilege('service_role','public.get_trip_locations(uuid)','execute') service_location_read_denied,
   has_function_privilege('authenticated','public.get_trip_locations(uuid)','execute') authenticated_location_read_scoped,
-  not has_function_privilege('authenticated','sathchalo_private.expire_trip_locations()','execute') cleanup_helper_denied;
+  not has_function_privilege('authenticated','sathchalo_private.expire_trip_locations()','execute') cleanup_helper_denied,
+  to_regprocedure('public.reserve_map_service(uuid,text)') is not null map_service_budget_exists,
+  has_function_privilege('service_role','public.reserve_map_service(uuid,text)','execute')
+    and not has_function_privilege('authenticated','public.reserve_map_service(uuid,text)','execute')
+    and not has_function_privilege('anon','public.reserve_map_service(uuid,text)','execute') map_service_budget_service_only;

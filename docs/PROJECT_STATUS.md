@@ -2,6 +2,22 @@
 
 Last updated: 25 December 2026 (Asia/Karachi).
 
+MAP-25-INTEGRATED-BACKEND: added an online-authenticated, current-student-only
+openrouteservice gateway and serialized provider budgets; no provider keys in
+client code, no lookup/coordinate logs or stored history. Native daily routing
+cap40 supports paired comparison; original5000/month aggregate remains. Local
+full backend350/350 and unit146/146 pass; TypeScript/lint pass. Applied only
+20261225000300 to the authorized development project. Read-only schema1122/1122
+matches;15 hosted metadata flags and seven anonymous RPC denials pass. Auth,
+SMTP, staff roles and billing untouched. Deno type-check and gateway deployment pass, including anonymous Edge denial.
+Owner confirmed ORS Standard free/no billing; configured only its server key.
+Two actual PostgreSQL17 quota races pass with independent connections and
+observed locks; disposed the test-owned container. History bookkeeping and
+live web provider acceptance are being finalized. Integrated selector/client browser QA remains active;
+first run23/25 (one cold-bundle timeout, one shared-name fixture defect), corrected
+fixture and a27-case run are in progress. No beta.8 APK or final-acceptance claim.
+Owner verification-guide edit remains excluded.
+
 MAP-25-REVIEW: opened draft PR #3 from develop into main after the checked
 local beta.7 handoff: https://github.com/Hassaan-Ahmad906/SathChalo/pull/3 .
 No merge, release/tag or public APK upload. Incremental source/build/docs commits

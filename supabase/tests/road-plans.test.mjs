@@ -21,10 +21,10 @@ test('pending and foreign-campus viewers cannot publish or read planned public r
  for(const user of [t.pending,t.otherCampus,t.outsider,null])await assert.rejects(api(user,'select public.get_ride_map($1) result',[ride]),{code:'42501'});
 }));
 test('per-user day and serialized aggregate month routing caps fail closed',()=>fixture(async()=>{
- for(let i=0;i<10;i++)assert.equal(await api(t.alice,'select public.reserve_map_route() result'),true);
+ for(let i=0;i<40;i++)assert.equal(await api(t.alice,'select public.reserve_map_route() result'),true);
  assert.equal(await api(t.alice,'select public.reserve_map_route() result'),false);
  const month=(await db.query("select date_trunc('month',now())::date m")).rows[0].m;
- await db.query("insert into sathchalo_private.map_route_budget(month,user_id,day,requests) select $1,$2, date '2020-01-01'+s,10 from generate_series(1,499) s",[month,t.driver]);
+ await db.query("insert into sathchalo_private.map_route_budget(month,user_id,day,requests) select $1,$2, date '2020-01-01'+s,10 from generate_series(1,496) s",[month,t.driver]);
  assert.equal(await api(t.bob,'select public.reserve_map_route() result'),false);
 }));
 test('route-plan storage and helpers deny direct authenticated/anonymous/service access',()=>fixture(async()=>{

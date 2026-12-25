@@ -423,9 +423,16 @@ try{
     success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_locations')),0);
   });
   await check('map_route_final_daily_slot_serializes_competing_requests',async()=>{
-    await sql("insert into sathchalo_private.map_route_budget(month,user_id,day,requests) values(date_trunc('month',now() at time zone 'UTC')::date,'"+t.alice+"',(now() at time zone 'UTC')::date,9)");
+    await sql("insert into sathchalo_private.map_route_budget(month,user_id,day,requests) values(date_trunc('month',now() at time zone 'UTC')::date,'"+t.alice+"',(now() at time zone 'UTC')::date,39)");
     const results=await overlap(()=>session('sc-race-a',t.alice,'select public.reserve_map_route()',true),()=>session('sc-race-b',t.alice,'select public.reserve_map_route()'));results.forEach(success);
-    assert.equal(Number(await sql('select requests from sathchalo_private.map_route_budget')),10);
+    assert.equal(Number(await sql('select requests from sathchalo_private.map_route_budget')),40);
+  });
+  await check('map_service_final_global_slot_serializes_different_accounts',async()=>{
+    await sql("insert into sathchalo_private.map_service_day values((clock_timestamp() at time zone 'UTC')::date,0,1799)");
+    const call=user=>"set local role service_role;select public.reserve_map_service('"+user+"','route')";
+    const results=await overlap(()=>session('sc-race-a',null,call(t.alice),true),()=>session('sc-race-b',null,call(t.bob)));results.forEach(success);
+    assert.equal(Number(await sql('select routes from sathchalo_private.map_service_day')),1800);
+    assert.equal(Number(await sql('select sum(routes) from sathchalo_private.map_service_user_day')),1);
   });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,filter:filter||'all',hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
