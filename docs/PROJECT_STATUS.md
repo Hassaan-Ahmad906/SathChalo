@@ -2,6 +2,11 @@
 
 Last updated: 25 December 2026 (Asia/Karachi).
 
+MAP-25-PACKAGE-PREP: implementation834d02f is pushed. Preparing beta.7/code8
+for the new native foreground-location module. Package/app/lock versions agree;
+build/manifest/signature/launch are not yet accepted. See APK_BETA7_HANDOFF.md.
+Do not overwrite the existing beta.6 artifact or claim a published release.
+
 MAP-25-INTEGRATION: inline discovery/detail/posting maps, map/list, optional
 public route endpoints, direct shortest/fastest directions and confirmed-trip
 foreground GPS implemented. Private latest-point leases, current campus/approval/
