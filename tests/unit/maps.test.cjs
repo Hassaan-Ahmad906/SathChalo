@@ -2,6 +2,8 @@ const assert=require('node:assert/strict');
 const {test}=require('node:test');const ts=require('typescript');const fs=require('node:fs');
 const api={};new Function('exports',ts.transpileModule(fs.readFileSync('src/features/rides/mapConfig.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(api);
 test('map config rejects malformed keys and public-point bounds without inventing location',()=>{
+ assert.equal(api.freeMapStyle(false),'https://tiles.openfreemap.org/styles/liberty');
+ assert.equal(api.freeMapStyle(true),'https://tiles.openfreemap.org/styles/dark');
  assert.equal(api.publicMapStyle(''),null);assert.equal(api.publicMapStyle('bad&key=value'),null);assert.ok(api.publicMapStyle('synthetic_test_key').startsWith('https://api.maptiler.com/'));
  for(const p of [null,{}, {latitude:NaN,longitude:0},{latitude:91,longitude:0},{latitude:0,longitude:-181},{latitude:'31',longitude:74}])assert.equal(api.validPublicPoint(p),false);
  assert.equal(api.validPublicPoint({latitude:0,longitude:0}),true);

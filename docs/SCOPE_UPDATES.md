@@ -1,5 +1,18 @@
 # Approved scope updates
 
+## 25 December: embedded maps, road routes and live trip locations
+
+The owner explicitly requested maps in ride finding/posting/details, shortest
+road routing and driver/passenger live locations at zero additional cost, then
+said "proceed and implement" after reviewing the proposed approach. This amends
+the old no-live-GPS MVP boundary. Retain MapLibre; use OpenFreeMap public styles
+for Android/web basemaps and direct MapTiler Free directions where the existing
+restricted key is authorized. No proxy, billing or automatic paid fallback.
+Implement opt-in foreground sharing for confirmed participants first; background
+tracking remains a separate permission/testing decision. Exact positions are
+never public discovery data or shared between unrelated passengers. Preserve
+student/driver/vehicle approval, campus isolation, blocks and atomic seats.
+
 ## 22 December: academic handoff on main
 
 The owner explicitly requests merging/pushing the current project to main and

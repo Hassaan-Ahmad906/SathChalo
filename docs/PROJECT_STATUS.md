@@ -1,6 +1,18 @@
 # SathChalo project status
 
-Last updated: 24 December 2026 (Asia/Karachi).
+Last updated: 25 December 2026 (Asia/Karachi).
+
+MAP-25-BASE: owner approved embedded-map/road-route/private-live-GPS extension.
+Added no-key OpenFreeMap light/dark Android styles and lazy browser MapLibre
+renderer with pin/road/participant layers and list fallback. Pinned web5.24.2
+(embedded worker) and SDK-compatible Expo Location58.0.23. TypeScript/lint,
+map unit3/3 and web static export pass. One direct synthetic Lahore shortest
+route returned200/1.565km/328.454s and coordinate geometry; provider entitlement
+evidence, not user-trip/GPS acceptance. No hosted setting/schema or native
+permission changed in this foundation. npm reported seven SVG/tooling-chain
+advisories; no blind/major dependency fix applied. See LIVE_MAPS.md. Next:
+inline maps, public route plans/routing budget, private foreground sharing.
+Preserve the owner's separate SUPABASE_VERIFICATION_SETUP.md edit.
 
 QA-24-PC-COMPLETE: completed broad authenticated browser coverage133 cases:
 127 passed/6 failed in27.4m. Corrected test-only Google callback waits (bounded30s),

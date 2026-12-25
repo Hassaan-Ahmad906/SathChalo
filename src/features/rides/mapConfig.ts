@@ -1,6 +1,10 @@
 export type PublicPoint = { latitude: number; longitude: number };
 export type PublicPlace = PublicPoint & { label: string };
 export const MAP_USER_AGENT = 'SathChalo-Academic-Android/0.1';
+// No account, token, billing, proxy or OSM community tile-server dependency.
+export function freeMapStyle(dark = false): string {
+  return `https://tiles.openfreemap.org/styles/${dark ? 'dark' : 'liberty'}`;
+}
 export function validPublicPoint(value: unknown): value is PublicPoint {
   if (!value || typeof value !== 'object') return false;
   const p = value as PublicPoint;

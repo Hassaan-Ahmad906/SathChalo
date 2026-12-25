@@ -1,5 +1,16 @@
 # Test report
 
+## MAP-25-BASE - 25 December 2026
+
+TypeScript/lint, map unit3/3 and full web static export pass. Synthetic direct
+Free MapTiler shortest route200/1.565km/328.454s, one valid coordinate-array leg.
+No real GPS, hosted database, permission or physical-device pass is claimed.
+Pinned MapLibre web5.24.2 avoids a separately hosted worker; lazy import keeps
+SSR free of browser-only WebGL evaluation. Rendering acceptance follows inline
+map integration. npm reports seven existing SVG/tooling-chain advisories;
+dependency audit has no MapLibre/Expo Location advisory entry. Retain this
+limitation for security review rather than applying unrelated major upgrades.
+
 ## STAFF-BOOTSTRAP-02 - 15 December 2026
 
 Existing staff-workflows, handler and access suites pass25/25 (6.9s), covering
