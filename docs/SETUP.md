@@ -7,6 +7,12 @@ the existing restricted Free public key. Foreground GPS requires a new APK,
 device permission and explicit trip consent. No new secret/account/billing or
 Auth/SMTP setting. The public released download remains beta.6 until superseded.
 
+Checked local map APK: beta.7/code8, APK_BETA7_HANDOFF.md. Install over beta.6;
+certificate matches and the emulator update preserved Home. Native map labels
+render with Hardware GPU (`-gpu host`); this API37 AVD's SwiftShader renderer
+showed blue label blocks. No AVD data wipe is required. Localhost8083 is the
+stable final-source review server; source changes require its documented restart.
+
 Current22 December handoff: use beta.6/code7 from APK_BETA6_HANDOFF.md. Email
 signup admission is enabled after explicit owner approval; owner-confirmed PC
 reset OTP/new-password Home passes. Follow AUTH_AUDIT.md for exact dashboard

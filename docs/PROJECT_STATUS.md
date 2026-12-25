@@ -2,6 +2,28 @@
 
 Last updated: 25 December 2026 (Asia/Karachi).
 
+MAP-25-APK-FINAL: local beta.7/code8 is checked and ready for academic review.
+Source cdc49febd908ff178aee1678975264394a9b6734;33,938,099-byte ARM64 APK,
+SHA256 D6DA2B5461AB152B6A2D9F38E747B905279AA7D93795D4B49E3FDE5E11BD2472.
+Cold Gradle build36m56s/901 executed, final incremental3m43s/25 executed,933
+tasks each. Final build exits0. Signature/16KB alignment/standalone5,417,876-byte
+bundle/non-debuggable/API24/package/ABI and three known server-key absence pass.
+Certificate matches beta.6; foreground location present, background/location
+service/storage-read permissions absent. Parser adjusted for apksigner V2 prefix.
+Data-preserving AVD update confirms code8/Home; cold launch5010ms, not p95.
+Native map roads and readable labels inspected with Hardware GPU. SwiftShader
+showed blue text blocks; same APK renders correctly with Intel host graphics.
+No app workaround or AVD data wipe. No ride, booking, call or GPS sample created
+by native review; the empty offer form is discarded on returning Home.
+Final hosted13 metadata flags/six anonymous denials include an ACTUALLY successful
+minute expiry job. Schema1093/history33 match; pilot aggregate below thresholds.
+Localhost8083 restored/final source returns200 without unknown-module errors.
+Build/source and all logical tasks pushed to develop; finalize docs/draft PR.
+GitHub public release remains beta.6; beta.7 is LOCAL, no merge/publication yet.
+Physical moving-phone/two-device GPS and native permission/road-route coverage
+remain manual; foreground-only behavior and free limits are in LIVE_MAPS.md.
+Preserve the owner's SUPABASE_VERIFICATION_SETUP.md edit.
+
 MAP-25-COPY: final UI review keeps provider-allowance implementation details
 out of user errors and makes route credits a fixed safe link with a48px target.
 TypeScript/lint and eight route/location client tests pass. Include in the

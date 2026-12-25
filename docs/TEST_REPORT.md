@@ -1,5 +1,31 @@
 # Test report
 
+## MAP-25-APK - 25 December2026
+
+Final beta.7/code8 sourcecdc49fe is built successfully: cold36m56s (901 executed)
+and incremental3m43s (25 executed),933 tasks each; final wrapper exits0. APK
+33,938,099 bytes, SHA256 D6DA2B5461AB152B6A2D9F38E747B905279AA7D93795D4B49E3FDE5E11BD2472.
+Signature/16KB alignment/standalone5,417,876-byte bundle/API24/ARM64/package,
+non-debuggable and three known server-credential absence checks pass. Certificate
+matches beta.6. Foreground location present; background/location-service/storage
+read absent. Public fingerprint parser corrected for current V2 Signer output.
+
+AVD install-r preserves signed-in Home and confirms code8. Cold launch5010ms
+is one observation, not a performance distribution. Real native dark basemap
+roads/labels render correctly with Intel Hardware GPU. A comparative SwiftShader
+run showed blue label blocks, resolved by the host renderer using the same APK.
+Screenshots inspected; no private documents/codes captured, no ride published,
+no GPS shared. Physical two-device GPS/native route/permission accuracy stays
+unverified. Localhost final source returns200 without the earlier module error.
+Hosted metadata13 flags, including an actual recent expiry-job success, and six
+anonymous denials pass; existing1093 schema/33 history comparison is retained.
+
+The earlier full unit143/143 and backend336/336 pass. Final targeted location12
+includes the added public-map separation case; final route/location8 covers the
+duplicate-stop guard and plain-language/attribution correction. No new full144
+unit or337 backend run is claimed. Four real races and25 ride/two communication
+browser scenarios have passing evidence across the documented runs.
+
 ## MAP-25-INTEGRATION - 25 December 2026
 
 Full unit143/143; backend336/336 then location12/12 including an added public-map/

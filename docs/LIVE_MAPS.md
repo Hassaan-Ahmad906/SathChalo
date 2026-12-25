@@ -112,6 +112,20 @@ covers25 ride scenarios plus two communication cases across runs. A synthetic
 planner screenshot was inspected; its mocked green map is not coverage evidence.
 The public provider probe establishes routing entitlement separately.
 
+## Checked Android artifact
+
+Local beta.7/code8 is built fromcdc49fe and inspected; checksum/install details
+are in APK_BETA7_HANDOFF.md. It uses the preceding certificate, passes binary/
+permission/known-server-key checks and restores Home after an AVD update. Actual
+native dark basemap roads and readable labels render with Hardware graphics.
+The same APK showed blue label blocks under SwiftShader; explicit `-gpu host`
+resolves this on the tested Intel Iris Xe AVD. No application renderer workaround
+or AVD wipe was needed. Actual moving/two-phone GPS/native route/permission tests
+remain manual. Public release is still beta.6; no merge/release is implied.
+
+Final metadata check now has13 passing flags, adding a recent ACTUAL successful
+expiry-job run. Final localhost8083 responds200 from the current committed source.
+
 Official references checked 25 December:
 - https://openfreemap.org/quick_start/
 - https://maplibre.org/maplibre-gl-js/docs/

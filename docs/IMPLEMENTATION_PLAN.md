@@ -3,8 +3,10 @@
 25 December owner-approved map extension: inline Android/web maps, optional
 public start/end pins, shortest/fastest road routes and confirmed-trip foreground
 GPS. Backend applied/tested; browser8 focused cases and four real races pass.
-Final mapped-publication check, Android packaging/launch and physical two-device
-GPS acceptance follow. LIVE_MAPS.md records the amended scope and free limits.
+Mapped-publication/chat/call3/3 checks and Android beta.7 packaging/AVD launch
+are complete. Native basemap renders with Hardware GPU; physical two-device
+GPS/native route/permission acceptance remains. LIVE_MAPS.md records scope and
+limits; APK_BETA7_HANDOFF.md records the local artifact. Public beta.6 retained.
 
 24 December PC closeout:133 authenticated scenarios exercised (127 initial passes,
 6 stale-test failures), then13/13 corrected affected checks pass and cover all
