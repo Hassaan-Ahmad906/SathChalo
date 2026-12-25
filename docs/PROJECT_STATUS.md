@@ -2,6 +2,14 @@
 
 Last updated: 25 December 2026 (Asia/Karachi).
 
+MAP-25-REVIEW: opened draft PR #3 from develop into main after the checked
+local beta.7 handoff: https://github.com/Hassaan-Ahmad906/SathChalo/pull/3 .
+No merge, release/tag or public APK upload. Incremental source/build/docs commits
+are pushed. Final local APK hash rechecked and matches the handoff. Preview8083
+is running on final source; emulator is back on signed-in Home using Hardware
+GPU. Keep phone/GPS/route acceptance and the existing SVG-chain advisories
+visible. Owner's unrelated verification-guide edit remains unstaged/untouched.
+
 MAP-25-APK-FINAL: local beta.7/code8 is checked and ready for academic review.
 Source cdc49febd908ff178aee1678975264394a9b6734;33,938,099-byte ARM64 APK,
 SHA256 D6DA2B5461AB152B6A2D9F38E747B905279AA7D93795D4B49E3FDE5E11BD2472.

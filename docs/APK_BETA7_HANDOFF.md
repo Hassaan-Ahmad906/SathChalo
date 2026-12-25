@@ -4,6 +4,10 @@ Built and checked locally25 December2026. This academic map beta is not yet a
 published GitHub release; the public beta.6 artifact is preserved. Install the
 workspace file below on an ARM64 Android phone (Android7/API24 or newer).
 
+[Draft review PR #3](https://github.com/Hassaan-Ahmad906/SathChalo/pull/3) holds
+the incremental develop-to-main changes. Local PC preview: http://localhost:8083.
+Main/release publication awaits review; the local APK is ready to install/test.
+
 | Property | Verified value |
 | --- | --- |
 | File | `SathChalo-0.1.0-beta.7-arm64.apk` |
