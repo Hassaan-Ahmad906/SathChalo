@@ -2,6 +2,11 @@
 
 Last updated: 25 December 2026 (Asia/Karachi).
 
+MAP-25-COPY: final UI review keeps provider-allowance implementation details
+out of user errors and makes route credits a fixed safe link with a48px target.
+TypeScript/lint and eight route/location client tests pass. Include in the
+final incremental APK build; no backend or permission change.
+
 MAP-25-ROUTE-EDGE: final review found the common case where the first pickup
 shares the public start pin. Deduplicate adjacent equal stops before the direct
 provider request and reject an all-identical route locally. Four route unit

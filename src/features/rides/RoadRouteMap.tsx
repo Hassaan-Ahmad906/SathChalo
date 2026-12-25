@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Platform, View } from 'react-native';
+import { ActivityIndicator, AppState, Linking, Platform, Pressable, View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { AppText } from '@/components/AppText';
@@ -26,10 +26,10 @@ export function RoadRouteMap({ client, accountId, points, overviewPoints, mode =
     try {
       const session = await client.auth.getSession(); if (session.error || session.data.session?.user.id !== accountId || controller.signal.aborted) throw new Error();
       const budget = await client.rpc('reserve_map_route').abortSignal(controller.signal);
-      if (budget.error || budget.data !== true) throw new Error('Directions are resting for now. Your map and meeting points remain available.');
+      if (budget.error || budget.data !== true) throw new Error('Directions are temporarily unavailable.');
       const result = await requestRoadRoute(points, mode, key, controller.signal, Platform.OS !== 'web');
       if (abort.current === controller && !controller.signal.aborted) { if (cache.current.size >= 12) cache.current.delete(cache.current.keys().next().value!); cache.current.set(signature, { at: Date.now(), route: result }); setRoute({ ...result, signature }); }
-    } catch { if (abort.current === controller) setNotice('Directions are unavailable or the free allowance is resting. Your meeting points are still available.'); }
+    } catch { if (abort.current === controller) setNotice('Directions are temporarily unavailable. Your meeting points are still available.'); }
     finally { clearTimeout(timer); if (abort.current === controller) { abort.current = null; setBusy(false); } }
   }
   return <View style={{ gap: 12 }}>
@@ -39,7 +39,7 @@ export function RoadRouteMap({ client, accountId, points, overviewPoints, mode =
       <Button label={busy ? 'Finding route…' : directionsLabel ?? 'Show road route'} kind="secondary" disabled={busy} onPress={() => void calculate()} />
     </>}
     {busy && <ActivityIndicator accessibilityLabel="Finding road route" />}
-    {shown && <><AppText variant="label" tone="brandDark">{routeSummary(shown)}</AppText><AppText variant="caption" tone="muted">{shown.mode === 'shortest' ? 'Shortest distance' : 'Fastest estimate'} · no live traffic. Directions © MapTiler · © OpenStreetMap.</AppText></>}
+    {shown && <><AppText variant="label" tone="brandDark">{routeSummary(shown)}</AppText><AppText variant="caption" tone="muted">{shown.mode === 'shortest' ? 'Shortest distance' : 'Fastest estimate'} · no live traffic.</AppText><Pressable accessibilityRole="link" accessibilityLabel="MapTiler directions attribution" style={{ minHeight: 48, justifyContent: 'center' }} onPress={() => void Linking.openURL('https://www.maptiler.com/copyright/').catch(() => {})}><AppText variant="caption" tone="muted">Directions © MapTiler · © OpenStreetMap.</AppText></Pressable></>}
     {!!notice && <AppText tone="muted" accessibilityRole="alert">{notice}</AppText>}
   </View>;
 }

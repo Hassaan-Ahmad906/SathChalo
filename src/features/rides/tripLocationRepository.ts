@@ -26,7 +26,7 @@ async function call(client: SupabaseClient, who: string, name: string, args: Rec
   if (!isUuid(who) || session.error || session.data.session?.user.id !== who || signal.aborted) throw new LocationError('Sign in again to use trip locations.');
   try {
     const result = await client.rpc(name, args).abortSignal(signal);
-    if (signal.aborted || result.error) throw new LocationError(result.error?.code === '42501' ? 'Live sharing needs a confirmed trip near departure and current approvals.' : result.error?.code === '54000' ? 'Live sharing has reached its free allowance.' : 'Live locations are unavailable. Try again later.');
+    if (signal.aborted || result.error) throw new LocationError(result.error?.code === '42501' ? 'Live sharing needs a confirmed trip near departure and current approvals.' : result.error?.code === '54000' ? 'Live sharing is temporarily unavailable. Try again later.' : 'Live locations are unavailable. Try again later.');
     return result.data as unknown;
   } catch(e) { throw e instanceof LocationError ? e : new LocationError('Check your connection before sharing your location.'); }
 }
