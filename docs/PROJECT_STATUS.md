@@ -2,6 +2,13 @@
 
 Last updated: 25 December 2026 (Asia/Karachi).
 
+MAP-25-ROUTE-EDGE: final review found the common case where the first pickup
+shares the public start pin. Deduplicate adjacent equal stops before the direct
+provider request and reject an all-identical route locally. Four route unit
+tests pass, including one provider request for a duplicated first stop and zero
+requests for identical endpoints. Include this correction in the final beta.7
+build/source record; no database/auth/permission change.
+
 MAP-25-PACKAGE-PREP: implementation834d02f is pushed. Preparing beta.7/code8
 for the new native foreground-location module. Package/app/lock versions agree;
 build/manifest/signature/launch are not yet accepted. See APK_BETA7_HANDOFF.md.

@@ -26,10 +26,13 @@ export function parseRoadRoute(value: unknown, mode: RoutingMode): RoadRoute {
 }
 export async function requestRoadRoute(points: PublicPoint[], mode: RoutingMode, key: string, signal: AbortSignal, native: boolean): Promise<RoadRoute> {
   if (!publicMapStyle(key) || !['fastest', 'shortest'].includes(mode) || points.length < 2 || points.length > 10 || points.some(p => !validPublicPoint(p))) throw new Error('Choose a start and destination on the map.');
+  // Start and first pickup often share a pin. Do not request zero-length legs.
+  const stops = points.filter((p, i) => i === 0 || p.latitude !== points[i - 1]!.latitude || p.longitude !== points[i - 1]!.longitude);
+  if (stops.length < 2) throw new Error('Choose two different route locations.');
   try {
     const response = await fetch('https://api.maptiler.com/routing/v1/directions?key=' + encodeURIComponent(key), {
       method: 'POST', redirect: 'error', signal, headers: { 'Content-Type': 'application/json', ...(native ? { 'User-Agent': MAP_USER_AGENT } : {}) },
-      body: JSON.stringify({ profile: 'car', profileOptions: { mode }, locations: points.map(p => ({ lon: p.longitude, lat: p.latitude })), response: { units: 'km', language: 'en', encodePoints: false, additionalData: { detailLevel: 'legs' } } }),
+      body: JSON.stringify({ profile: 'car', profileOptions: { mode }, locations: stops.map(p => ({ lon: p.longitude, lat: p.latitude })), response: { units: 'km', language: 'en', encodePoints: false, additionalData: { detailLevel: 'legs' } } }),
     });
     if (!response.ok || Number(response.headers.get('content-length') ?? 0) > 1500000) throw new Error();
     const raw = await response.text(); if (raw.length > 1500000 || signal.aborted) throw new Error();

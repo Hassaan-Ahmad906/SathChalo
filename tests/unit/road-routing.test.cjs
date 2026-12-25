@@ -18,3 +18,7 @@ test('direct routing posts explicit shortest/fastest modes with bounded whitelis
 test('routing provider/quota failures reveal no key, URL or provider payload',async()=>{
  const old=global.fetch;global.fetch=async()=>new Response('PRIVATE_PROVIDER_DETAIL',{status:429});try{await assert.rejects(api.requestRoadRoute(points,'fastest','synthetic_test_key',new AbortController().signal,true),e=>!e.message.includes('PRIVATE')&&!e.message.includes('synthetic_test_key'));}finally{global.fetch=old;}
 });
+test('a pickup sharing the start pin creates no zero-length leg or duplicate route charge',async()=>{
+ const old=global.fetch;let calls=0;global.fetch=async(_,options)=>{calls++;assert.equal(JSON.parse(options.body).locations.length,2);return new Response(JSON.stringify(body));};
+ try{await api.requestRoadRoute([points[0],points[0],points[1]],'shortest','synthetic_test_key',new AbortController().signal,true);assert.equal(calls,1);await assert.rejects(api.requestRoadRoute([points[0],points[0]],'shortest','synthetic_test_key',new AbortController().signal,true));assert.equal(calls,1);}finally{global.fetch=old;}
+});
