@@ -36,7 +36,9 @@ if(Test-Path -LiteralPath $fcmFile){
   $candidates+=@($fcm.private_key -split '[\r\n]+'|Where-Object {$_ -match '^[A-Za-z0-9+/=]{32,}$'})
   foreach($candidate in $candidates){if($bundleText.Contains($candidate)){$secretFound=$true}}
 }
-if($secretFound){throw 'Private signing credential detected in bundled app; artifact must not be distributed.'}
+$mapsFile=Join-Path (Get-Location) '.cache/supabase/maps-secrets.env'
+if(Test-Path -LiteralPath $mapsFile){foreach($line in [IO.File]::ReadAllLines($mapsFile)){$mapMatch=[regex]::Match($line,'^\s*ORS_API_KEY\s*=\s*(.*?)\s*$');if($mapMatch.Success){$mapKey=$mapMatch.Groups[1].Value.Trim().Trim([char[]]@([char]34,[char]39));if($mapKey.Length -gt 7){$secretChecks++;if($bundleText.Contains($mapKey)){$secretFound=$true}}}}}
+if($secretFound){throw 'Private server credential detected in bundled app; artifact must not be distributed.'}
 $abis=@($zip.Entries|Where-Object {$_.FullName -match '^lib/([^/]+)/'}|ForEach-Object {$_.FullName.Split('/')[1]}|Sort-Object -Unique)
 $minSdk=[regex]::Match($badging,"sdkVersion:'(\d+)'").Groups[1].Value
 $result=[ordered]@{signatureVerified=$true;aligned16K=$true;standaloneBundle=$true;bundleBytes=$bundle.Length;debuggable=($badging -match 'application-debuggable');arm64Only=($abis.Count -eq 1 -and $abis[0] -eq 'arm64-v8a');minSdk=[int]$minSdk;packageCorrect=($badging -match "package: name='pk.edu.sathchalo.app'");knownPrivateCredentialsChecked=$secretChecks;knownPrivateCredentialsAbsent=(!$secretFound);cameraPermission=($badging -match 'android.permission.CAMERA');microphonePermission=($badging -match 'android.permission.RECORD_AUDIO');locationPermission=($badging -match 'android.permission.ACCESS_(FINE|COARSE)_LOCATION');storageReadPermission=($badging -match 'android.permission.READ_(EXTERNAL_STORAGE|MEDIA_IMAGES|MEDIA_VIDEO)');testCertificate=($signing -match 'CN=Android Debug');bytes=(Get-Item -LiteralPath $apk).Length;sha256=(Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash}
