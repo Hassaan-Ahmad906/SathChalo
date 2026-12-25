@@ -23,7 +23,7 @@ test('missing secret and quota exhaustion fail closed without any provider call'
 });
 test('place lookup uses fixed HTTPS provider, Pakistan scope and a server-only header key',async()=>{
  const f=fixture(),r=await f.request({action:'search',query:'Campus'});assert.equal(r.status,200);assert.deepEqual(await r.json(),[{latitude:31,longitude:74,label:'Public library'}]);
- const u=new URL(f.upstream[0].url);assert.equal(u.origin,'https://api.openrouteservice.org');assert.equal(u.searchParams.get('boundary.country'),'PAK');assert.equal(u.searchParams.get('size'),'5');assert.equal(u.searchParams.has('api_key'),false);assert.equal(f.upstream[0].init.headers.Authorization,'synthetic_server_key');assert.equal(f.upstream[0].init.redirect,'error');
+ const u=new URL(f.upstream[0].url);assert.equal(u.origin,'https://api.heigit.org');assert.equal(u.pathname,'/pelias/v1/autocomplete');assert.equal(u.searchParams.get('boundary.country'),'PAK');assert.equal(u.searchParams.get('size'),'5');assert.equal(u.searchParams.has('api_key'),false);assert.equal(f.upstream[0].init.headers.Authorization,'synthetic_server_key');assert.equal(f.upstream[0].init.redirect,'error');
 });
 test('reverse lookup preserves the exact tapped point instead of moving it to a geocoder centroid',async()=>{
  const f=fixture(),r=await f.request({action:'reverse',point:pin});assert.deepEqual(await r.json(),[{...pin,label:'Public library'}]);assert.equal(new URL(f.upstream[0].url).searchParams.get('point.lat'),'31.5');

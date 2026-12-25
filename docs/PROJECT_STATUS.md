@@ -2,6 +2,25 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+MAP-26-PROVIDER-LIVE: current ORS/HeiGIT host correction verified with actual
+free-plan requests. The former documented host returned410; official migration
+notice confirmed new api.heigit.org/pelias/v1 and/openrouteservice/v2 paths.
+Four public-Lahore service-key checks pass: forward2 results, exact-pin reverse,
+fastest61 road points/4.2265km/359.8s; shortest60/3.8787km/579.3s. No user GPS,
+session or booking data sent. Eight handler tests/Deno pass after correction.
+Gateway redeployment is in progress; app-session web acceptance still needs
+private approved sign-in. Web production export passes. History readback34/34
+matches after guarded bookkeeping; no DDL replay or user-data change.
+
+MAP-26-PACKAGING: client ae3830c and backend724bc2b are pushed to develop.
+Full27-case ride run and four focused timing checks pass; tested stale reverse
+response suppression and no deferred search after background. Preparing
+beta.8/code9, extending the bundled-key absence check to the server-only ORS key.
+Normal migration-repair connection failed; after another1122/1122 schema audit,
+used a reviewed guarded bookkeeping SQL through the functioning CLI query API
+to record only20261225000300, without replaying DDL. Readback is in progress.
+New APK is not yet accepted; see APK_BETA8_HANDOFF.md. Owner guide untouched.
+
 MAP-25-INTEGRATED-CLIENT: two-way place fields now replace the disconnected
 search/pin controls in offer, discovery, preferences and filters. Map taps keep
 exact coordinates and reverse-name them; text edits invalidate prior pins.

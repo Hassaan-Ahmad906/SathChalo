@@ -38,7 +38,18 @@ plan before enabling live usage. Never put this key in`.env` or Expo variables.
 the existing `VERIFICATION_ALLOWED_ORIGINS`. No wildcard. Native without Origin
 still requires a current Supabase session. Endpoint:`map-services`.
 Owner confirmed Standard free with no billing/payment method. The saved key
-is configured only in Supabase secrets; live PC provider acceptance is pending. Native integration does not require that additional provider.
+is configured only in Supabase secrets. Live service-key smoke checks pass for
+forward/reverse and both road preferences; app-session PC acceptance is pending.
+Native integration does not require that additional provider.
+
+Use the current fixed hosts/paths: `api.heigit.org/pelias/v1/` for geocoding and
+`api.heigit.org/openrouteservice/v2/directions/` for driving routes. The earlier
+ORS host returned410 in live acceptance. See the provider's
+[migration notice](https://ask.openrouteservice.org/t/deprecating-api-openrouteservice-org-in-favour-of-api-heigit-org/7912).
+Four bounded public-landmark checks pass on the new host: two suggestions,
+exact-pin reverse naming, fastest61 road points/4.2265km/359.8s and shortest60
+points/3.8787km/579.3s. These are one public Lahore example, not traffic or
+performance guarantees; no user GPS/session/booking data was sent by that check.
 
 ## Providers and zero-cost boundary
 

@@ -53,7 +53,7 @@ export function createMapServices({admin,apiKey,allowedOrigins=[],fetcher=fetch}
    if(i.action==='status')return reply(200,{available:!!apiKey,provider:'openrouteservice'});
    if(!apiKey)throw new Failure(503);
    const budget=await admin.rpc('reserve_map_service',{p_actor:user.id,p_action:i.action});if(budget.error||budget.data!==true)throw new Failure(429);
-   const route=i.action==='route',url=new URL(route?'https://api.openrouteservice.org/v2/directions/driving-car/geojson':i.action==='reverse'?'https://api.openrouteservice.org/geocode/reverse':'https://api.openrouteservice.org/geocode/autocomplete');
+   const route=i.action==='route',url=new URL(route?'https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson':i.action==='reverse'?'https://api.heigit.org/pelias/v1/reverse':'https://api.heigit.org/pelias/v1/autocomplete');
    if(!route){url.searchParams.set('size',i.action==='reverse'?'1':'5');url.searchParams.set('boundary.country','PAK');if(i.action==='reverse'){url.searchParams.set('point.lat',String(i.point.latitude));url.searchParams.set('point.lon',String(i.point.longitude));}else url.searchParams.set('text',i.query.trim());}
    const upstream=await fetcher(url.toString(),{method:route?'POST':'GET',redirect:'error',signal:AbortSignal.timeout(12000),headers:{Authorization:apiKey,'Content-Type':'application/json','User-Agent':'SathChalo-Academic/0.1'},...(route?{body:JSON.stringify({coordinates:i.points.map(p=>[p.longitude,p.latitude]),preference:i.mode,instructions:false,geometry_simplify:true})}:{})});
    if(!upstream.ok)throw new Failure(503);
