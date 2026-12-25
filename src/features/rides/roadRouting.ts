@@ -1,7 +1,7 @@
 import { MAP_USER_AGENT, publicMapStyle, validPublicPoint, type PublicPoint } from './mapConfig';
 export type RoutingMode = 'fastest' | 'shortest';
 export type RoutePlan = { origin: PublicPoint; destination: PublicPoint; mode: RoutingMode };
-export type RoadRoute = { points: PublicPoint[]; distanceKm: number; durationSeconds: number; mode: RoutingMode };
+export type RoadRoute = { points: PublicPoint[]; distanceKm: number; durationSeconds: number; mode: RoutingMode; provider?: 'maptiler' | 'openrouteservice' };
 export function validRoutePlan(value: unknown): value is RoutePlan {
   if (!value || typeof value !== 'object') return false;
   const r = value as RoutePlan;

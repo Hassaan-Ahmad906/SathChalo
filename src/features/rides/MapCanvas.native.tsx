@@ -15,7 +15,7 @@ class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }
 }
 function Unavailable({ reason = 'render' }: { reason?: string }) { return <View testID={`map-unavailable-${reason}`}><InfoBanner title="Map unavailable">Keep the public landmark name and continue. Try the map again later.</InfoBanner></View>; }
 export function MapCanvas(props: MapCanvasProps) { return <MapBoundary><NativeMap {...props} /></MapBoundary>; }
-function NativeMap({ points, waypoints, route, markers = [], onPick, center, onReady }: MapCanvasProps) {
+function NativeMap({ points, waypoints, route, alternativeRoute, markers = [], onPick, center, onReady }: MapCanvasProps) {
   const [sdk, setSdk] = useState<typeof import('@maplibre/maplibre-react-native') | null>(null), [failure, setFailure] = useState<string | null>(null), [ready, setReady] = useState(false);
   const camera = useRef<CameraRef>(null), { colors, dark } = useTheme();
   const fitted = useRef('');
@@ -36,12 +36,13 @@ function NativeMap({ points, waypoints, route, markers = [], onPick, center, onR
   useEffect(() => { if (center && validPublicPoint(center)) camera.current?.easeTo({ center: [center.longitude, center.latitude], zoom: 14, duration: 300 }); }, [center, sdk]);
   useEffect(() => {
     if (!ready || center || !points.length) return;
-    const next = markers.length ? String(points.length) : JSON.stringify(points);
+    const boundsPoints = [...points, ...(route ?? []), ...(alternativeRoute ?? [])];
+    const next = markers.length ? String(points.length) + JSON.stringify(route ?? []) : JSON.stringify(boundsPoints);
     if (next === fitted.current) return; fitted.current = next;
-    const lng = points.map(p => p.longitude), lat = points.map(p => p.latitude);
+    const lng = boundsPoints.map(p => p.longitude), lat = boundsPoints.map(p => p.latitude);
     if (points.length > 1 && (Math.min(...lng) !== Math.max(...lng) || Math.min(...lat) !== Math.max(...lat))) camera.current?.fitBounds([Math.min(...lng), Math.min(...lat), Math.max(...lng), Math.max(...lat)], { padding: { top: 40, bottom: 64, left: 32, right: 32 }, duration: 300 });
     else camera.current?.easeTo({ center: [points[0]!.longitude, points[0]!.latitude], zoom: 14, duration: 300 });
-  }, [points, ready, center, markers.length]);
+  }, [points, route, alternativeRoute, ready, center, markers.length]);
   if (!style || failure) return <Unavailable reason={!style ? 'configuration' : failure ?? 'render'} />;
   if (!sdk) return <ActivityIndicator accessibilityLabel="Preparing map" />;
   const { Map, Camera, GeoJSONSource, Layer } = sdk, first = center ?? points[0];
@@ -52,6 +53,7 @@ function NativeMap({ points, waypoints, route, markers = [], onPick, center, onR
       onDidFinishLoadingMap={() => { setReady(true); onReady?.(); }} onDidFailLoadingMap={() => setFailure('style')}
       onPress={event => { const [longitude, latitude] = event.nativeEvent.lngLat; const point = { latitude, longitude }; if (onPick && validPublicPoint(point)) onPick({ latitude: Number(latitude.toFixed(6)), longitude: Number(longitude.toFixed(6)) }); }}>
       <Camera ref={camera} initialViewState={spread && !center ? { bounds: [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)], padding: { top: 40, bottom: 64, left: 32, right: 32 } } : { center: first ? [first.longitude, first.latitude] : [69.3, 30.3], zoom: first ? 13 : 4 }} />
+      {!!alternativeRoute?.length && <GeoJSONSource id="alternative-route" data={{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: alternativeRoute.map(p => [p.longitude, p.latitude]) } }}><Layer id="alternative-route-line" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round' }} paint={{ 'line-color': '#879C96', 'line-width': 4 }} /></GeoJSONSource>}
       {!!route?.length && <GeoJSONSource id="road-route" data={{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route.map(p => [p.longitude, p.latitude]) } }}>
         <Layer id="road-route-line" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round' }} paint={{ 'line-color': colors.brand, 'line-width': 5 }} />
       </GeoJSONSource>}

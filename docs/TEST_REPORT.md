@@ -1,5 +1,28 @@
 # Test report
 
+## Integrated place and road routing - 25 December2026
+
+TypeScript/lint pass; unit146/146 and backend350/350 pass. The gateway's eight
+handler cases cover live-auth/current approval, exact CORS, request/response
+bounds, quota/no-key failure, fixed-host Pakistan lookup, exact-pin reverse
+naming, true shortest/fastest preferences and redacted errors. Five database
+budget cases cover service-only grants, current approval, burst/minute/user/day
+ceilings and private counter denial. Independent PostgreSQL17 races pass2/2,
+with observed locks and exactly one final slot consumed; isolated container
+removed. Deno check passes with pinned SDK/lock. Development schema1122/1122,
+15 metadata flags/seven anonymous RPC denials plus Edge anonymous denial pass.
+
+Corrected full ride browser run27/27 passes, including suggestion-to-pin,
+automatic fastest/shortest summaries, option-switch request reuse, editing clears
+old pins, coordinate-based authorized discovery and existing booking/GPS flows.
+Initial run23/25: one cold Metro bundle timeout and one duplicate-label fixture;
+corrected run is clean. A four-case follow-up also passes, including delayed
+reverse lookup versus new selection and background-before-debounce suppression. The Expo test server needed explicit task-scoped shutdown
+after all cases; runner then exited0. No physical GPS/HD/performance claim.
+
+Owner confirmed ORS Standard free/no billing. Server key configured privately;
+live provider acceptance and new APK/native acceptance are still in progress.
+
 ## MAP-25-APK - 25 December2026
 
 Final beta.7/code8 sourcecdc49fe is built successfully: cold36m56s (901 executed)

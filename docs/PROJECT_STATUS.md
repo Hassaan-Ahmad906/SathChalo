@@ -1,6 +1,22 @@
 # SathChalo project status
 
-Last updated: 25 December 2026 (Asia/Karachi).
+Last updated: 26 December 2026 (Asia/Karachi).
+
+MAP-25-INTEGRATED-CLIENT: two-way place fields now replace the disconnected
+search/pin controls in offer, discovery, preferences and filters. Map taps keep
+exact coordinates and reverse-name them; text edits invalidate prior pins.
+Automatic650ms driving comparison renders both routes, fits all road geometry
+and caches option/step changes. Mapped discovery intersects authorized public
+endpoints/pickups; no eligibility or campus check is bypassed. Private live-GPS
+routing still requires an explicit button. Retired the unused old picker.
+Validated: TypeScript/lint, full unit146/146, backend350/350, Deno gateway check,
+two actual isolated PostgreSQL quota races, and corrected full ride browser
+run27/27 (including new automatic comparison and spatial matching). Four focused
+follow-ups pass, including stale reverse replies and background-before-debounce. Initial
+23/25 failures were cold Metro compilation and a duplicate-name test fixture;
+both pass in the corrected run. Backend724bc2b is pushed. Live web provider
+acceptance and updated Android APK/device checks are next. Owner ORS free-plan
+confirmation received and only the server key uploaded; no client secret.
 
 MAP-25-INTEGRATED-BACKEND: added an online-authenticated, current-student-only
 openrouteservice gateway and serialized provider budgets; no provider keys in

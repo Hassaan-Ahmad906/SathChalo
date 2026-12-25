@@ -7,7 +7,7 @@ import { Field } from '@/components/Field';
 import { FormCard } from '@/components/FormCard';
 import { IconButton } from '@/components/IconButton';
 import { SelectionField } from '@/components/SelectionField';
-import { PublicPinPicker } from './PublicPinPicker';
+import { PlaceField } from './PlaceField';
 import { emptyRideFilters, hasRideFilters, type RideFilters as Filters } from './rideRepository';
 
 export function RideFilters({ value, onChange, disabled }: { value: Filters; onChange: (value: Filters) => void; disabled?: boolean }) {
@@ -24,8 +24,7 @@ export function RideFilters({ value, onChange, disabled }: { value: Filters; onC
       <Field surface label="Maximum per seat (PKR)" value={value.maxPrice} maxLength={11} editable={!disabled} onChangeText={v => update('maxPrice', v)} placeholder="Any price" keyboardType="decimal-pad" />
       <SelectionField label="Minimum driver rating" value={value.minRating} onChange={v => update('minRating', v)} disabled={disabled} options={[{ id: '', label: 'Any, including new drivers' }, ...['3', '4', '4.5', '5'].map(id => ({ id, label: `${id} stars or higher` }))]} />
       <Field surface label="Pickup within (km)" value={value.maxDistance} maxLength={6} editable={!disabled} onChangeText={v => update('maxDistance', v)} placeholder="Any distance" keyboardType="decimal-pad" />
-      {!!value.maxDistance && <><Field surface label="Public pickup landmark" value={value.pickup} editable={!disabled} maxLength={120} onChangeText={pickup => onChange({ ...value, pickup, pin: null })} placeholder="Library, station or campus gate" />
-        <PublicPinPicker label={value.pickup} value={value.pin} disabled={disabled} onChange={pin => update('pin', pin)} />
+      {!!value.maxDistance && <><PlaceField label="Public pickup landmark" value={value.pickup} point={value.pin} disabled={disabled} onChange={(pickup, pin) => onChange({ ...value, pickup, pin })} placeholder="Library, station or campus gate" />
         <AppText tone="muted">Straight-line distance to a pinned public meeting point. Rides without pins are excluded.</AppText></>}
       <Button label="Clear filters" kind="ghost" disabled={disabled} onPress={() => onChange({ ...emptyRideFilters })} />
     </FormCard>}

@@ -277,3 +277,5 @@ focused tests 17/17, call UI 10/10 and static checks pass. Native hard-filter an
 dark/light visual checks pass; System restored. Commit fix, rebuild emulator
 and phone previews, then finish bounded live media/staff acceptance when the
 two private test sign-ins are ready. Do not relax gates or add stretch scope.
+
+25 December integrated maps: paired search/map fields and automatic true shortest/fastest route comparison implemented; bounded spatial discovery retains campus authorization. Client and backend regression pass. Complete live provider and updated local APK acceptance next.

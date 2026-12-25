@@ -1,6 +1,16 @@
 const assert=require('node:assert/strict');
 const {test}=require('node:test');const ts=require('typescript');const fs=require('node:fs');
 const api={};new Function('exports',ts.transpileModule(fs.readFileSync('src/features/rides/mapConfig.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(api);
+test('reverse naming retains exact tapped coordinates and clips clean display labels',async()=>{
+ const old=global.fetch;let sent;global.fetch=async(url,options)=>{sent={url,options};return new Response(JSON.stringify({features:[{geometry:{type:'Point',coordinates:[74,31]},place_name:'Public library'}]}));};
+ try{const pin={latitude:31.555555,longitude:74.333333};assert.deepEqual(await api.reversePublicPlace(pin,'synthetic_test_key',new AbortController().signal),{...pin,label:'Public library'});assert.equal(new URL(sent.url).pathname,'/geocoding/74.333333,31.555555.json');assert.equal(sent.options.redirect,'error');assert.equal(sent.options.headers['User-Agent'],api.MAP_USER_AGENT);assert.equal(api.placeLabel('  Public   station  '),'Public station');assert.equal(api.placeLabel('x'.repeat(180)).length,120);}finally{global.fetch=old;}
+});
+const discovery={};new Function('exports','require',ts.transpileModule(fs.readFileSync('src/features/rides/mapDiscovery.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(discovery,()=>api);
+test('map discovery intersects public endpoints and pickup proximity without inventing missing pins',()=>{
+ const a={latitude:31.5,longitude:74.3},b={latitude:31.6,longitude:74.4};
+ const maps=[{rideId:'mapped',routePlan:{origin:a,destination:b},points:[]},{rideId:'landmark-only',routePlan:null,points:[]},{rideId:'far',routePlan:{origin:{latitude:24.8,longitude:67},destination:{latitude:24.9,longitude:67.1}},points:[]}];
+ assert.deepEqual([...discovery.matchingMapIds(maps,a,b)],['mapped']);assert.deepEqual([...discovery.matchingMapIds(maps,null,b)],['mapped']);assert.deepEqual([...discovery.matchingMapIds(maps,a,b,NaN)],[]);assert.equal(discovery.publicDistanceKm(a,a),0);assert.ok(discovery.publicDistanceKm(a,b)>10);assert.equal(discovery.publicDistanceKm(a,{latitude:NaN,longitude:0}),Infinity);
+});
 test('map config rejects malformed keys and public-point bounds without inventing location',()=>{
  assert.equal(api.freeMapStyle(false),'https://tiles.openfreemap.org/styles/liberty');
  assert.equal(api.freeMapStyle(true),'https://tiles.openfreemap.org/styles/dark');
