@@ -279,3 +279,5 @@ and phone previews, then finish bounded live media/staff acceptance when the
 two private test sign-ins are ready. Do not relax gates or add stretch scope.
 
 25 December integrated maps: paired search/map fields and automatic true shortest/fastest route comparison implemented; bounded spatial discovery retains campus authorization. Client and backend regression pass. Complete live provider and updated local APK acceptance next.
+
+26 December: shared touch-friendly calendar added to ride, licence and staff dates. Existing typed values and server validation retained; browser/unit validation passes. Package and check beta.9 next.

@@ -1,5 +1,18 @@
 # Test report
 
+## UI-26 calendar selector
+
+TypeScript/lint and full unit151/151 pass, including five date tests for leap
+years, invalid days, display/ISO round trips, Pakistan midnight/year boundaries,
+Monday-first month grids and inclusive limits. Relevant browser regression13/13
+passes: calendar, invalid driver dates, ride publication/request, reviewer expiry
+and approval checks, private preview expiry and bounded staff assignment. Final
+calendar follow-up covers confirmation/cancellation, month/year jumps,48dp targets,
+320px dark list/no overflow/background close, licence selection without writes,
+ISO reviewer values without approval bypass and staff90-day bounds. No backend
+or authorization logic changed. Final visual review verifies light grid and dark
+narrow layout with persistent month navigation. Updated APK/native check next.
+
 ## MAP-26 beta.8 artifact and native acceptance
 
 Standalone build6m43s,933 tasks/45 executed/888 up-to-date, exit0. Source

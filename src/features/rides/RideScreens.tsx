@@ -12,6 +12,8 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
 import { Field } from '@/components/Field';
+import { DateField } from '@/components/DateField';
+import { pakistanCalendarISO } from '@/components/calendarDates';
 import { FormCard } from '@/components/FormCard';
 import { InfoBanner } from '@/components/InfoBanner';
 import { Screen } from '@/components/Screen';
@@ -62,7 +64,7 @@ function RouteSummary({ origin, destination, departureAt, contribution }: Pick<R
 }
 function DateChoice({ value, onChange, disabled }: { value: string; onChange: (value: string) => void; disabled?: boolean }) {
   return <><View style={styles.row}><View style={styles.fill}><Button label="Today" kind="secondary" disabled={disabled} onPress={() => onChange(pakistanDate())} /></View><View style={styles.fill}><Button label="Tomorrow" kind="secondary" disabled={disabled} onPress={() => onChange(pakistanDate(Date.now() + 86400000))} /></View></View>
-    <Field surface label="Date (DD/MM/YYYY)" value={value} onChangeText={onChange} placeholder="DD/MM/YYYY" maxLength={10} autoCorrect={false} keyboardType="numbers-and-punctuation" editable={!disabled} /></>;
+    <DateField label="Date (DD/MM/YYYY)" value={value} onChange={onChange} min={pakistanCalendarISO()} disabled={disabled} /></>;
 }
 function FindRide({ client, accountId }: Props) {
   const router = useRouter();

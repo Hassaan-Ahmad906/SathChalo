@@ -28,7 +28,7 @@ acceptance remains open.
 | Accounts | University Google sign-in, `.edu.pk` email/password signup, inbox confirmation codes, password recovery and secure native sessions |
 | Universities | Searchable university/campus selection using the reviewed Pakistan directory; selection grants no approval or staff role |
 | Verification | Private student identity/address evidence, campus review, rejection/resubmission and separate licence/vehicle approval |
-| Rides | Publish, find and filter rides; maps and public landmarks; explained matching and editable contribution estimates |
+| Rides | Publish, find and filter rides; calendar date selection; maps and public landmarks; explained matching and editable contribution estimates |
 | Bookings | Driver decisions, atomic seat allocation, cancellations, trip start/completion and history |
 | Communication | Authorized private chat, unread/history recovery, notifications and bounded foreground voice/video calls |
 | Feedback | Completed-trip ratings, reports, blocking and campus moderation/appeals |

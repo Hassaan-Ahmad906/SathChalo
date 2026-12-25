@@ -5,7 +5,8 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
-import { Field } from '@/components/Field';
+import { DateField } from '@/components/DateField';
+import { pakistanCalendarISO } from '@/components/calendarDates';
 import { FormCard } from '@/components/FormCard';
 import { InfoBanner } from '@/components/InfoBanner';
 import { Screen } from '@/components/Screen';
@@ -252,7 +253,7 @@ function StaffReviewForm({ client, accountId, kind }: { client: SupabaseClient; 
       <AppText variant="title">Choose a documented decision.</AppText>
       {application && <AppText tone="muted">{application.fullName} · {application.studentNo}</AppText>}
       <FormCard>{(Object.entries(checks) as [ReviewCheck | DriverReviewCheck, string][]).map(([key, label]) => <Checkbox key={key} label={label} checked={!!checked[key]} disabled={busy} onChange={(value) => setChecked((current) => ({ ...current, [key]: value }))} />)}</FormCard>
-      {!driver && <Field surface label="Verification valid through (YYYY-MM-DD)" placeholder="YYYY-MM-DD" value={validDate} onChangeText={setValidDate} maxLength={10} autoCorrect={false} autoCapitalize="none" editable={!busy} error={validDate && !validUntil ? 'Enter a valid future date from the university records.' : undefined} />}
+      {!driver && <DateField label="Verification valid through (YYYY-MM-DD)" format="iso" value={validDate} onChange={setValidDate} min={pakistanCalendarISO()} disabled={busy} error={validDate && !validUntil ? 'Enter a valid future date from the university records.' : undefined} />}
       {driverApplication && <>
         <FormCard><AppText variant="label">Permitted vehicle types</AppText>{(['car', 'motorcycle'] as const).map(type => <Checkbox key={type} label={type === 'car' ? 'Car permitted by licence' : 'Motorcycle permitted by licence'} checked={vehicleTypes.includes(type)} disabled={busy}
           onChange={value => setVehicleTypes(current => value ? [...current.filter(item => item !== type), type] : current.filter(item => item !== type))} />)}</FormCard>

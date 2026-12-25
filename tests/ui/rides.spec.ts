@@ -55,6 +55,29 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
 async function openRide(page:Page){await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'View ride from Public library',exact:true}).click();await expect(page.getByText('Demo Driver',{exact:true})).toBeVisible({timeout:30000});}
 async function acknowledge(page:Page){await page.getByRole('checkbox').check();}
 
+test('ride calendar selects leap day, commits only on confirmation and preserves typed entry on cancel',async({page})=>{
+ await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+ const field=page.getByLabel('Date (DD/MM/YYYY)',{exact:true});await field.fill('28/02/2028');
+ await page.getByRole('button',{name:'Open calendar for Date (DD/MM/YYYY)',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Calendar for Date (DD/MM/YYYY)',exact:true});
+ await dialog.getByRole('button',{name:'Tuesday, 29 February 2028',exact:true}).click();await expect(field).toHaveValue('28/02/2028');await dialog.getByRole('button',{name:'Close calendar',exact:true}).click();await expect(field).toHaveValue('28/02/2028');
+ await page.getByRole('button',{name:'Open calendar for Date (DD/MM/YYYY)',exact:true}).click();await dialog.getByRole('button',{name:'Tuesday, 29 February 2028',exact:true}).click();await dialog.getByRole('button',{name:'Select date',exact:true}).click();await expect(field).toHaveValue('29/02/2028');await expect(dialog).toHaveCount(0);
+});
+
+test('calendar jumps month and year without typing and keeps a full-sized day grid',async({page})=>{
+ await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+ await page.getByRole('button',{name:'Open calendar for Date (DD/MM/YYYY)',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Calendar for Date (DD/MM/YYYY)',exact:true});
+ await dialog.getByRole('button',{name:'Choose month and year',exact:true}).click();await dialog.getByRole('button',{name:'Choose year',exact:true}).click();await dialog.getByRole('button',{name:'2090',exact:true}).click();await dialog.getByRole('button',{name:'Jun',exact:true}).click();
+ const day=dialog.getByRole('button',{name:/, 30 June 2090$/});const box=await day.boundingBox();expect(box!.width).toBeGreaterThanOrEqual(48);expect(box!.height).toBeGreaterThanOrEqual(48);await day.click();await page.screenshot({path:'test-results/auth/date-calendar-grid.png'});
+ await dialog.getByRole('button',{name:'Select date',exact:true}).click();await expect(page.getByLabel('Date (DD/MM/YYYY)',{exact:true})).toHaveValue('30/06/2090');
+});
+
+test('narrow dark calendar keeps touch targets and closes on background without changing the date',async({page})=>{
+ await page.setViewportSize({width:320,height:640});await page.addInitScript(()=>localStorage.setItem('sathchalo-appearance-v1','dark'));await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+ const field=page.getByLabel('Date (DD/MM/YYYY)',{exact:true});await field.fill('28/02/2028');await page.getByRole('button',{name:'Open calendar for Date (DD/MM/YYYY)',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Calendar for Date (DD/MM/YYYY)',exact:true});
+ const day=dialog.getByRole('button',{name:'Tuesday, 29 February 2028',exact:true});await day.scrollIntoViewIfNeeded();const box=await day.boundingBox();expect(box!.width).toBeGreaterThanOrEqual(48);expect(box!.height).toBeGreaterThanOrEqual(48);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(dialog).toHaveCSS('background-color','rgb(16, 28, 23)');await expect(dialog.getByRole('button',{name:'Choose month and year',exact:true})).toBeInViewport();await day.click();await page.screenshot({path:'test-results/auth/date-calendar-narrow-dark.png'});
+ await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));});await expect(dialog).toHaveCount(0);await expect(field).toHaveValue('28/02/2028');
+});
+
 test('late reverse naming cannot overwrite a newer searched selection',async({page})=>{
  await provider(page,'driver');let release!:()=>void, observed!:()=>void;
  const held=new Promise<void>(resolve=>{release=resolve;}), seen=new Promise<void>(resolve=>{observed=resolve;});

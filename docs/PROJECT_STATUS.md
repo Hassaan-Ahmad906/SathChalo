@@ -2,6 +2,18 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+UI-26-CALENDAR: shared modern date selector implemented for ride search/posting,
+licence expiry, reviewer validity and staff assignment expiry. Month/year jumps,
+today/selected styling, confirm/cancel, typed fallback, full date labels and48dp
+targets; narrow view uses a list with fixed month navigation. Uses existing
+light/dark palette and Pakistan civil dates, Gregorian leap rules, current future
+bounds and90-day staff window. No dependency/native module, backend/Auth/role/
+credential/settings change. TypeScript/lint, unit151/151,13 relevant browser
+regressions and final focused calendar checks pass. Corrected the dark test's
+preference key and kept month navigation visible while narrow dates scroll.
+Preparing beta.9/code10; beta.8 remains available. No new APK claim until checked.
+Owner verification-guide edit stays excluded.
+
 MAP-26-FINAL: integrated maps are checked and packaged in local beta.8/code9.
 Source07a950d; artifact33953079 bytes/SHA256
 B9D6A999F2207538459F0AE1A318672CA65B910D19703378032C8AE8C6EAC9FE.

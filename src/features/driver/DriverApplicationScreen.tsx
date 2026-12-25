@@ -6,6 +6,8 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
 import { Field } from '@/components/Field';
+import { DateField } from '@/components/DateField';
+import { pakistanCalendarISO } from '@/components/calendarDates';
 import { FormCard } from '@/components/FormCard';
 import { InfoBanner } from '@/components/InfoBanner';
 import { Screen } from '@/components/Screen';
@@ -177,7 +179,7 @@ function DriverApplication({ client, accountId }: { client: SupabaseClient; acco
       </> : <>
         {stage === 'licence' && <>
           <Field surface label="Licence number" value={draft.licenceNumber} onChangeText={(value) => update('licenceNumber', value)} maxLength={80} secureTextEntry autoComplete="off" autoCorrect={false} editable={!busy} error={attempted ? errors.licenceNumber : undefined} />
-          <Field surface label="Expiry date" placeholder="DD/MM/YYYY" value={draft.expiry} onChangeText={(value) => update('expiry', value)} maxLength={10} autoComplete="off" editable={!busy} error={attempted ? errors.expiry : undefined} />
+          <DateField label="Expiry date" value={draft.expiry} onChange={value => update('expiry', value)} min={pakistanCalendarISO()} disabled={busy} error={attempted ? errors.expiry : undefined} />
           <Field surface label="Permitted vehicle class" placeholder="As printed on your licence" value={draft.licenceClass} onChangeText={(value) => update('licenceClass', value)} maxLength={80} autoCorrect={false} editable={!busy} error={attempted ? errors.licenceClass : undefined} />
           {driverEvidenceKinds.slice(0, 2).map(tile)}
         </>}
