@@ -3,6 +3,17 @@
 Last updated: 25 December 2026 (Asia/Karachi).
 
 MAP-25-BASE: owner approved embedded-map/road-route/private-live-GPS extension.
+
+MAP-25-ROUTES: added the public start/destination-plan publication transaction,
+preserving the original RPC and its current approval, operation-retry and seat
+invariants. Route plans are separate from private GPS and exposed only through
+the existing authorized map DTO. Direct MapTiler shortest/fastest client validates
+bounded geometry and uses temporary personal caching; no provider proxy/shared
+cache. Server reservation caps:10 requests/account/day and5,000/pilot/month
+(40,000 routing units), provider allowance still authoritative. Local route/map/
+real-client suites26/26 pass; synthetic provider probe200. Migration prepared,
+not yet applied. Inline UI/private-location integration is still in progress;
+this commit does not claim a new APK or live GPS acceptance.
 Added no-key OpenFreeMap light/dark Android styles and lazy browser MapLibre
 renderer with pin/road/participant layers and list fallback. Pinned web5.24.2
 (embedded worker) and SDK-compatible Expo Location58.0.23. TypeScript/lint,

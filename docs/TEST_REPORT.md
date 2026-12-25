@@ -1,5 +1,14 @@
 # Test report
 
+## MAP-25-ROUTES - 25 December 2026
+
+26 route/map/client cases pass, including public plan exact retry, invalid-plan
+rollback, cross-campus/current-approval denials, direct-table/helper denial,
+daily/global quota enforcement, geometry/summary whitelist, direct request mode
+and failure redaction. Synthetic MapTiler route200 confirms current entitlement.
+No private GPS was sent. The full unit run135/135 also passes with the new
+location hint separation. Hosted migration and browser integration follow.
+
 ## MAP-25-BASE - 25 December 2026
 
 TypeScript/lint, map unit3/3 and full web static export pass. Synthetic direct
