@@ -3,7 +3,7 @@ import { corsHeaders,mockProvider,signIn } from '../support/auth-provider';
 test.setTimeout(60000);
 const rideId='00000000-0000-4000-8000-000000000041',vehicleId='00000000-0000-4000-8000-000000000031',pickupId='00000000-0000-4000-8000-000000000051',bookingId='00000000-0000-4000-8000-000000000061';
 async function provider(page:Page,role:'driver'|'visitor'='visitor'){
-  const state={role:role as 'driver'|'visitor'|'passenger',status:'open',bookingStatus:role==='driver'?'pending':'',remaining:1,lost:false,denied:false,recommendationsUnavailable:false,mapsMissing:false,mapPins:false,empty:false,eligible:true,operation:'',calls:[] as {name:string;args:Record<string,unknown>}[]};
+  const state={role:role as 'driver'|'visitor'|'passenger',status:'open',bookingStatus:role==='driver'?'pending':'',remaining:1,lost:false,denied:false,recommendationsUnavailable:false,mapsMissing:false,mapPins:false,empty:false,eligible:true,operation:'',livePoint:null as {latitude:number;longitude:number}|null,liveSharing:false,liveAt:null as string|null,routePlan:null as unknown,calls:[] as {name:string;args:Record<string,unknown>}[]};
   let summary={id:rideId,origin:'Public library',destination:'Demo campus gate',departureAt:'2090-01-02T06:00:00.000Z',seatsRemaining:1,contribution:125.5,
     driverName:'Demo Driver',vehicle:{type:'car',model:'Demo Car',color:'White'},pickupPoints:[{id:pickupId,label:'Public library entrance',sequence:1}]};
   await mockProvider(page,{},async route=>{
@@ -16,7 +16,11 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
     if(name==='get_my_driver_eligibility')return reply(true);
     if(name==='recommend_rides_with_feedback'||name==='search_filtered_rides')return state.recommendationsUnavailable?reply({code:'PGRST202',message:'PRIVATE SQL DETAIL'},404):reply(state.empty?[]:[{...summary,match:{version:'waypoints-v2',score:95,route:1,time:1,budget:1,rating:.5,ratingBasis:'neutral_unavailable',routeBasis:'waypoint_words',waypointDistanceKm:null,reasons:['pickup_words_match','departure_fits','within_budget','neutral_rating']}}]);
     if(name==='search_rides')return reply(state.empty?[]:[{...summary,seatsRemaining:state.remaining}]);
-    if(name==='get_ride_map'||name==='get_discovery_map'){const data={rideId,points:[{id:pickupId,label:'Public library entrance',sequence:1,latitude:state.mapPins?31.5:null,longitude:state.mapPins?74.3:null}]};return reply(name==='get_ride_map'?data:state.mapsMissing?[]:[data]);}
+    if(name==='get_ride_map'||name==='get_discovery_map'){const data={rideId,routePlan:state.routePlan,points:[{id:pickupId,label:'Public library entrance',sequence:1,latitude:state.mapPins?31.5:null,longitude:state.mapPins?74.3:null}]};return reply(name==='get_ride_map'?data:state.mapsMissing?[]:[data]);}
+    if(name==='get_trip_locations')return reply({rideId,role:state.role==='driver'?'driver':'passenger',serverTime:new Date().toISOString(),participants:[{key:'driver',name:'Demo Driver',role:'driver',mine:state.role==='driver',point:state.livePoint,updatedAt:state.liveAt,expiresAt:state.liveAt?new Date(Date.parse(state.liveAt)+60000).toISOString():null},{key:'passenger:'+bookingId,name:'Demo Passenger',role:'passenger',mine:state.role!=='driver',point:null,updatedAt:null,expiresAt:null}]});
+    if(name==='begin_trip_location'){state.liveSharing=true;return reply(true);}
+    if(name==='stop_trip_location'){state.liveSharing=false;state.livePoint=null;state.liveAt=null;return reply(true);}
+    if(name==='update_trip_location'){state.livePoint={latitude:Number(args.p_latitude),longitude:Number(args.p_longitude)};state.liveAt=new Date().toISOString();return reply(true);}
     if(name==='get_ride')return reply({...summary,seatsRemaining:state.remaining,seatsTotal:1,role:state.role,status:state.status,
       startedAt:state.status==='in_progress'||state.status==='completed'?'2090-01-02T06:00:00Z':null,completedAt:state.status==='completed'?'2090-01-02T07:00:00Z':null,
       bookings:state.bookingStatus?[{id:bookingId,status:state.bookingStatus,pickupId,agreedContribution:125.5,displayName:state.role==='driver'?'Demo Passenger':'Student'}]:[]});
@@ -27,8 +31,8 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
     }
     if(name==='resolve_ride_operation')return reply(state.operation?{operationId:args.p_operation_id,kind:args.p_kind,rideId,status:state.bookingStatus,bookingId}:null);
     state.operation=String(args.p_operation_id);expect(state.operation).toMatch(/^[0-9a-f-]{36}$/);
-    if(name==='publish_ride'){
-      summary={...summary,origin:String(args.p_origin),destination:String(args.p_destination),departureAt:String(args.p_departure_at)};state.role='driver';state.bookingStatus='';return reply(rideId);
+    if(name==='publish_ride'||name==='publish_mapped_ride'){
+      summary={...summary,origin:String(args.p_origin),destination:String(args.p_destination),departureAt:String(args.p_departure_at)};state.routePlan=args.p_route_plan??null;state.role='driver';state.bookingStatus='';return reply(rideId);
     }
     if(name==='request_booking'){expect(args.p_pickup_id).toBe(pickupId);state.role='passenger';state.bookingStatus='pending';if(state.lost)return reply({code:'XX000',message:'PRIVATE SQL DETAIL'},503);}
     else if(name==='accept_booking'){state.bookingStatus='confirmed';state.remaining=0;}
@@ -39,9 +43,11 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
     else if(name==='cancel_ride'){state.status='cancelled';state.bookingStatus='cancelled';state.remaining=1;}
     else throw Error(`Unexpected RPC ${name}`);
     return reply({operationId:args.p_operation_id,rideId,...(name.endsWith('_booking')?{bookingId,status:state.bookingStatus}:{status:state.status})});
-  });return state;
+  });
+  await page.route('https://tiles.openfreemap.org/**',route=>route.fulfill({headers:corsHeaders,json:{version:8,sources:{},layers:[{id:'background',type:'background',paint:{'background-color':'#E3F4ED'}}]}}));
+  return state;
 }
-async function openRide(page:Page){await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'View ride from Public library',exact:true}).click();await expect(page.getByText('Demo Driver',{exact:true})).toBeVisible();}
+async function openRide(page:Page){await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'View ride from Public library',exact:true}).click();await expect(page.getByText('Demo Driver',{exact:true})).toBeVisible({timeout:30000});}
 async function acknowledge(page:Page){await page.getByRole('checkbox').check();}
 
 test('student searches real-shaped results, confirms a public pickup, requests one seat and cancels it',async({page})=>{
@@ -159,26 +165,57 @@ test('unavailable recommendations show departure-ordered list, while revocation 
 });
 
 
-test('browser map fallback keeps manual public landmarks and never loads tiles',async({page})=>{
+test('embedded search map switches to list without changing eligible results',async({page})=>{
+ const state=await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();
+ await expect(page.getByTestId('interactive-web-map')).toBeVisible();await page.getByRole('button',{name:'List only',exact:true}).click();await expect(page.getByTestId('interactive-web-map')).toHaveCount(0);await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Map and rides',exact:true}).click();await expect(page.getByTestId('interactive-web-map')).toBeVisible();expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(1);
+});
+test('public start and destination pins publish as one shortest route without changing seat logic',async({page})=>{
+ const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car · White',exact:true}).click();
+ await page.getByLabel('From (public area)',{exact:true}).fill('Public station');await page.getByLabel('To (public destination)',{exact:true}).fill('Demo campus');
+ for(const [button,x] of [['Choose start on map',110],['Choose destination on map',200]] as const){await page.getByRole('button',{name:button,exact:true}).click();const canvas=page.getByTestId('screen-public-pin').locator('canvas');await expect(canvas).toBeVisible({timeout:20000});await canvas.click({position:{x,y:150}});await page.getByRole('button',{name:'Use this public pin',exact:true}).click();}
+ await page.getByRole('button',{name:'Shortest',exact:true}).click();await page.screenshot({path:'test-results/auth/public-route-planner.png'});await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station public entrance');await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByLabel('Date (DD/MM/YYYY)',{exact:true}).fill('02/01/2090');await page.getByLabel('Contribution per seat (PKR)',{exact:true}).fill('0');await page.getByRole('button',{name:'Continue',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Publish ride',exact:true}).click();await expect(page.getByTestId('screen-ride-detail')).toBeVisible();
+ const request=state.calls.find(c=>c.name==='publish_mapped_ride');expect(request?.args.p_route_plan).toMatchObject({mode:'shortest',origin:{latitude:expect.any(Number),longitude:expect.any(Number)},destination:{latitude:expect.any(Number),longitude:expect.any(Number)}});expect(state.calls.filter(c=>c.name==='publish_ride')).toHaveLength(0);expect(request?.args.p_seats).toBe(1);
+});
+test('foreground GPS needs explicit consent, publishes a real browser-shaped sample and stops on close',async({page,context})=>{
+ await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:31.5,longitude:74.3,accuracy:10});
+ const state=await provider(page,'driver');state.bookingStatus='confirmed';await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();await page.getByRole('button',{name:'Live trip map',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Share my live location',exact:true})).toBeDisabled();expect(state.calls.filter(c=>c.name==='begin_trip_location')).toHaveLength(0);
+ await page.getByRole('checkbox',{name:'Share my location with confirmed trip participants',exact:true}).check();await page.getByRole('button',{name:'Share my live location',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Stop sharing my location',exact:true})).toBeVisible();await expect.poll(()=>state.calls.filter(c=>c.name==='update_trip_location').length).toBe(1);
+ expect(state.calls.find(c=>c.name==='update_trip_location')?.args).toMatchObject({p_latitude:31.5,p_longitude:74.3,p_accuracy:10});
+ await page.getByTestId('screen-live-trip-map').getByRole('button',{name:'Go back',exact:true}).click();await expect(page.getByTestId('screen-live-trip-map')).toHaveCount(0);await expect.poll(()=>state.liveSharing).toBe(false);
+});
+test('backgrounding the live map stops foreground GPS and removes displayed positions',async({page,context})=>{
+ await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:31.5,longitude:74.3,accuracy:10});const state=await provider(page,'driver');state.bookingStatus='confirmed';
+ await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();await page.getByRole('button',{name:'Live trip map',exact:true}).click();await page.getByRole('checkbox',{name:'Share my location with confirmed trip participants',exact:true}).check();await page.getByRole('button',{name:'Share my live location',exact:true}).click();await expect(page.getByRole('button',{name:'Stop sharing my location',exact:true})).toBeVisible();
+ await page.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));});await expect.poll(()=>state.liveSharing).toBe(false);await expect(page.getByText('Your location is shared · keep this screen open',{exact:true})).toHaveCount(0);
+});
+test('live approval denial clears GPS and presents no private provider details',async({page,context})=>{
+ await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:31.5,longitude:74.3,accuracy:10});const state=await provider(page,'driver');state.bookingStatus='confirmed';
+ await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();await page.getByRole('button',{name:'Live trip map',exact:true}).click();await page.getByRole('checkbox',{name:'Share my location with confirmed trip participants',exact:true}).check();await page.getByRole('button',{name:'Share my live location',exact:true}).click();await expect(page.getByRole('button',{name:'Stop sharing my location',exact:true})).toBeVisible();
+ state.denied=true;await page.getByRole('button',{name:'Refresh locations',exact:true}).click();await expect(page.getByText('Live sharing needs a confirmed trip near departure and current approvals.',{exact:true})).toBeVisible();await expect(page.getByText('Your location is shared · keep this screen open',{exact:true})).toHaveCount(0);await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
+});
+test('browser pin picker retains manual landmarks without using the Android-only provider key',async({page})=>{
  const calls=[] as string[];page.on('request',r=>{if(r.url().includes('api.maptiler.com'))calls.push('map-request');});
  await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car \u00b7 White',exact:true}).click();
  await page.getByLabel('From (public area)',{exact:true}).fill('Public station');await page.getByLabel('To (public destination)',{exact:true}).fill('Demo campus');await page.getByRole('button',{name:'Continue',exact:true}).click();
  await expect(page.getByRole('button',{name:'Choose public map pin',exact:true})).toBeDisabled();await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station public entrance');await page.getByRole('button',{name:'Choose public map pin',exact:true}).click();
- await expect(page.getByTestId('screen-public-pin')).toBeVisible();await expect(page.getByText('Use the landmark list',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Use this public pin',exact:true})).toBeDisabled();
+ await expect(page.getByTestId('screen-public-pin')).toBeVisible();await expect(page.getByTestId('screen-public-pin').getByTestId('interactive-web-map')).toBeVisible();await expect(page.getByRole('button',{name:'Use this public pin',exact:true})).toBeDisabled();
  await page.getByRole('button',{name:'Keep landmark without a pin',exact:true}).click();await expect(page.getByLabel('Public meeting point 1',{exact:true})).toHaveValue('Station public entrance');expect(calls).toHaveLength(0);
 });
 
 
 test('ride map rechecks access, preserves public landmark fallback and does not expose stale controls',async({page})=>{
  const state=await provider(page);await signIn(page);await openRide(page);await page.getByRole('button',{name:'View pickup map',exact:true}).click();
- await expect(page.getByTestId('screen-ride-map')).toBeVisible();await expect(page.getByText('The driver has not added map pins. All meeting points are listed below.',{exact:true})).toBeVisible();await expect(page.getByText('1. Public library entrance \u00b7 no map pin',{exact:true})).toBeVisible();
+ await expect(page.getByTestId('screen-ride-map')).toBeVisible();await expect(page.getByText('The driver has shared landmark names without map pins.',{exact:true})).toBeVisible();await expect(page.getByText('1. Public library entrance',{exact:true}).last()).toBeVisible();
  await page.getByRole('button',{name:'Back to trip',exact:true}).click();state.denied=true;await page.getByRole('button',{name:'View pickup map',exact:true}).click();await expect(page.getByText('Current university or driver approval is needed for this action. Check Requests for your status.',{exact:true})).toBeVisible();await expect(page.getByText('1. Public library entrance \u00b7 no map pin',{exact:true})).toHaveCount(0);await expect(page.getByText('PRIVATE SQL DETAIL')).toHaveCount(0);
- expect(state.calls.filter(c=>c.name==='get_ride_map')).toHaveLength(2);
+ expect(state.calls.filter(c=>c.name==='get_ride_map').length).toBeGreaterThanOrEqual(2);
 });
 
 test('ranked search maps use only current result IDs and return to the selected ride without browser tiles',async({page})=>{
  const state=await provider(page);state.mapPins=true;let requests=0;page.on('request',r=>{if(r.url().includes('api.maptiler.com'))requests++;});await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'Explore pickup maps',exact:true}).click();
- await expect(page.getByTestId('screen-ride-map')).toBeVisible();await expect(page.getByText('Public waypoints only. Lines connect pinned stops; they are not road directions or live tracking.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'View this ride',exact:true}).click();await expect(page.getByTestId('screen-ride-detail')).toBeVisible();expect(state.calls.find(c=>c.name==='get_discovery_map')?.args.p_ride_ids).toEqual([rideId]);expect(requests).toBe(0);
+ await expect(page.getByTestId('screen-ride-map')).toBeVisible();await expect(page.getByTestId('screen-ride-map').getByTestId('interactive-web-map')).toBeVisible();await page.getByRole('button',{name:'View this ride',exact:true}).click();await expect(page.getByTestId('screen-ride-detail')).toBeVisible();expect(state.calls.find(c=>c.name==='get_discovery_map')?.args.p_ride_ids).toEqual([rideId]);expect(requests).toBe(0);
 });
 
 test('discovery map drops changed rides and backgrounding closes the public preview',async({page})=>{

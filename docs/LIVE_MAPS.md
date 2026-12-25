@@ -32,6 +32,86 @@ remains the released APK until the new native binary passes its checks.
 Initial basemap slice changes no hosted schema/settings, grants or live data.
 No route/GPS acceptance is implied by a successful basemap render.
 
+## Implemented workflow and privacy
+
+Find a ride has an inline overview of currently authorized public result pins,
+Map and rides/List only, selected-ride road preview and an expanded map. Offer
+a ride accepts optional PUBLIC start/destination pins, ordered meeting points
+and a fastest/shortest preference. Mapped publication wraps the existing RPC;
+exact operation retries, approval and seat invariants remain enforced. Old rides
+work without endpoint pins. No live GPS enters discovery or public map DTOs.
+
+Show road route makes a DIRECT request only on explicit action, with a15-minute,
+12-entry personal memory cache. Geometry is never cached/shared by our server.
+Reserve at most10 calls/account/day and5,000 calls/pilot/month (40,000 routing
+units); failures consume a reservation. An extracted PUBLIC key can bypass app
+reservations, so the provider Free limit remains authoritative. No paid fallback.
+Car-profile routes give estimates, not live traffic or vehicle-specific driving
+instructions; observe road restrictions. Live route-to-person captures an
+explicit snapshot for a manual estimate, never a new route on each GPS update.
+
+Live trip map requires a confirmed booking, current approvals and explicit
+checkbox/button consent. Available from one hour before departure (15-minute
+late-start allowance) and during trips started within six hours. Driver sees
+eligible accepted passengers; passengers see driver/self, never one another.
+Each account has one ride/session-bound latest-point lease. No movement-history
+table. Freshness<=30s, future tolerance5s, accuracy<=200m, server10s/client15s
+minimum updates. Lease expires60s after an accepted update; consent lasts2h max.
+Client stops after50s without an acknowledged update. Forty thousand accepted
+updates/month cap pilot transport; stopping remains available after quota or
+approval expiry. Expired samples are unreadable; the free minute cron physically
+purges them normally within the following minute, without an availability SLA.
+Provider logs/database backups require institutional retention review as well.
+
+Reads/writes reauthorize current student/campus/university, driver licence and
+vehicle, confirmed booking, ride time/state and blocks. Revocation triggers
+erase invalid samples; reads never rely on triggers alone. Private tables/helpers
+deny all app roles. Realtime owner channels send EMPTY `location` hints only;
+existing chat/call listeners ignore them. Poll/rejoin fetches reauthorize.
+Session-bound Stop cannot delete another device's newer lease. Leaving the map,
+backgrounding, unmount/logout or authorization failure stops capture immediately;
+server cleanup is best effort and expiry bounds offline/unknown outcomes.
+
+The live modal survives parent detail loading/OS permission UI while its own
+data clears/revalidates. Existing detail privacy guards are unchanged. Camera
+centering resolves current eligible shared points. Precise GPS is used only
+after consent; no IP fallback. Android background permission/service are disabled.
+Map tiles come from OpenFreeMap (viewport visible to that provider); optional
+road directions disclose the selected positions to MapTiler before calculation.
+This is TLS/private authorization, not end-to-end encrypted GPS. Do not interact
+with the app while driving.
+
+PC maps/browser GPS work without a MapTiler key. Native restricted keys are never
+sent from browsers. MapTiler Free currently permits one key: leave browser road
+routing unconfigured unless a separately authorized key already exists without
+cost. Do not weaken native restrictions or enable billing for the optional
+EXPO_PUBLIC_MAPTILER_WEB_API_KEY. Android uses the existing Free public key.
+
+## Deployment and evidence
+
+Both25 December migrations and the existing-free minute expiry job are applied
+in development. Auth/SMTP/Google, billing, real approvals and the released APK
+were unchanged. Metadata12 flags/six anonymous denials pass; schema1,093/1,093
+and history33/33 match. Recheck with `node --env-file-if-exists=.env
+scripts/check-live-maps.mjs`; it reads metadata, not application locations.
+
+Full backend336/336 passes, followed by an extra public-map/GPS separation case.
+Four independent PostgreSQL races pass and dispose isolated containers. Initial
+ride browser20 cases:17 passed/3 failed (cold route wait and two modal failures).
+After fixes, focused8/8 passes covering all failures plus map/list and GPS consent,
+publication/close/background/revocation. Passing union24 scenarios, not one clean
+24-case run. Native permission/watch adapter4/4 and client/location-hint8/8 pass.
+Mapped pin publication and chat/call smoke checks follow; report their actual
+outcome in PROJECT_STATUS.md. Actual moving-phone GPS accuracy, permission UX,
+two-device sharing and Android road coverage remain manual acceptance on the new
+APK. Synthetic browser/native-adapter checks do not prove physical behavior.
+
+Final checks: mapped canvas pin publication and chat/call smoke pass3/3;
+full unit143/143 and final location12/12 pass. Passing browser evidence now
+covers25 ride scenarios plus two communication cases across runs. A synthetic
+planner screenshot was inspected; its mocked green map is not coverage evidence.
+The public provider probe establishes routing entitlement separately.
+
 Official references checked 25 December:
 - https://openfreemap.org/quick_start/
 - https://maplibre.org/maplibre-gl-js/docs/

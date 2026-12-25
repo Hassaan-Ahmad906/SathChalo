@@ -16,6 +16,12 @@ The APK is a non-debuggable release build signed with a generated test certifica
 
 ## What the app includes
 
+**Map upgrade on `develop`:** embedded Android/web maps, public start/destination
+pins, shortest/fastest Android road routes and opt-in foreground locations for
+confirmed trips. See [map workflow, privacy and free limits](docs/LIVE_MAPS.md).
+These additions need the new map beta; the published beta.6 retains its earlier
+pickup maps. Physical two-device GPS acceptance remains open.
+
 | Area | Functionality |
 | --- | --- |
 | Accounts | University Google sign-in, `.edu.pk` email/password signup, inbox confirmation codes, password recovery and secure native sessions |

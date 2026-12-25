@@ -1,6 +1,7 @@
 param(
   [string]$ApkPath='android/app/build/outputs/apk/release/app-release.apk',
-  [ValidateSet('arm64-v8a','x86_64')][string]$Architecture='arm64-v8a'
+  [ValidateSet('arm64-v8a','x86_64')][string]$Architecture='arm64-v8a',
+  [switch]$ExpectForegroundLocation
 )
 $ErrorActionPreference='Stop'
 $apk=(Resolve-Path -LiteralPath $ApkPath).Path
@@ -41,7 +42,9 @@ $minSdk=[regex]::Match($badging,"sdkVersion:'(\d+)'").Groups[1].Value
 $result=[ordered]@{signatureVerified=$true;aligned16K=$true;standaloneBundle=$true;bundleBytes=$bundle.Length;debuggable=($badging -match 'application-debuggable');arm64Only=($abis.Count -eq 1 -and $abis[0] -eq 'arm64-v8a');minSdk=[int]$minSdk;packageCorrect=($badging -match "package: name='pk.edu.sathchalo.app'");knownPrivateCredentialsChecked=$secretChecks;knownPrivateCredentialsAbsent=(!$secretFound);cameraPermission=($badging -match 'android.permission.CAMERA');microphonePermission=($badging -match 'android.permission.RECORD_AUDIO');locationPermission=($badging -match 'android.permission.ACCESS_(FINE|COARSE)_LOCATION');storageReadPermission=($badging -match 'android.permission.READ_(EXTERNAL_STORAGE|MEDIA_IMAGES|MEDIA_VIDEO)');testCertificate=($signing -match 'CN=Android Debug');bytes=(Get-Item -LiteralPath $apk).Length;sha256=(Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash}
 $result.architecture=$Architecture
 $result.requestedArchitectureOnly=($abis.Count -eq 1 -and $abis[0] -eq $Architecture)
-if($result.debuggable -or !$result.requestedArchitectureOnly -or !$result.packageCorrect -or $result.locationPermission -or $result.storageReadPermission -or !$result.testCertificate){throw 'APK configuration differs from the requested standalone architecture test build.'}
+$result.backgroundLocationPermission=($badging -match 'android.permission.ACCESS_BACKGROUND_LOCATION')
+$result.locationForegroundServicePermission=($badging -match 'android.permission.FOREGROUND_SERVICE_LOCATION')
+if($result.debuggable -or !$result.requestedArchitectureOnly -or !$result.packageCorrect -or ($result.locationPermission -ne [bool]$ExpectForegroundLocation) -or $result.backgroundLocationPermission -or $result.locationForegroundServicePermission -or $result.storageReadPermission -or !$result.testCertificate){throw 'APK configuration differs from the requested standalone architecture test build.'}
 $inspection=if($Architecture -eq 'arm64-v8a'){'.cache/android/phone-preview-inspection.json'}else{'.cache/android/emulator-preview-inspection.json'}
 $result|ConvertTo-Json -Compress|Set-Content $inspection -Encoding utf8
 $result|ConvertTo-Json -Compress

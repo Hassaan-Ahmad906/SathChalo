@@ -14,6 +14,7 @@ export function MapCanvas(props: MapCanvasProps) {
 }
 function WebCanvas(props: MapCanvasProps & { dark: boolean }) {
   const host = useRef<HTMLDivElement>(null), map = useRef<WebMap | null>(null), latest = useRef(props);
+  const fitted = useRef('');
   const [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
   const { dark } = props;
   useEffect(() => { latest.current = props; }, [props]);
@@ -29,7 +30,7 @@ function WebCanvas(props: MapCanvasProps & { dark: boolean }) {
       instance.addControl(new sdk.NavigationControl({ showCompass: false }), 'top-right');
       instance.on('click', e => { if (validPublicPoint({ latitude: e.lngLat.lat, longitude: e.lngLat.lng })) latest.current.onPick?.({ latitude: Number(e.lngLat.lat.toFixed(6)), longitude: Number(e.lngLat.lng.toFixed(6)) }); });
       instance.on('load', () => {
-        if (disposed) return;
+        if (disposed || map.current !== instance) return;
         clearTimeout(timeout);
         for (const id of ['stops', 'road', 'people']) instance.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         instance.addLayer({ id: 'road-line', type: 'line', source: 'road', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#087F6D', 'line-width': 5 } });
@@ -41,11 +42,17 @@ function WebCanvas(props: MapCanvasProps & { dark: boolean }) {
       });
       // Do not forward provider errors/resource URLs into application logs.
       instance.on('error', () => {});
-    }).catch(() => { if (!disposed) setFailed(true); });
+    }).catch(() => { if (!disposed) { clearTimeout(timeout); map.current?.remove(); map.current = null; setFailed(true); } });
     return () => { disposed = true; clearTimeout(timeout); map.current?.remove(); map.current = null; };
   }, [dark]);
   useEffect(() => {
     const instance = map.current; if (!instance || !ready || failed) return;
+    const fitKey = props.markers?.length ? String(props.points.length) : JSON.stringify(props.points);
+    if (!props.center && props.points.length && fitKey !== fitted.current) {
+      fitted.current = fitKey; const lng = props.points.map(p => p.longitude), lat = props.points.map(p => p.latitude);
+      if (props.points.length > 1 && (Math.min(...lng) !== Math.max(...lng) || Math.min(...lat) !== Math.max(...lat))) instance.fitBounds([[Math.min(...lng), Math.min(...lat)], [Math.max(...lng), Math.max(...lat)]], { padding: 50, maxZoom: 15, duration: 300 });
+      else instance.easeTo({ center: [props.points[0]!.longitude, props.points[0]!.latitude], zoom: 14, duration: 300 });
+    }
     const features = (points: typeof props.points) => points.filter(validPublicPoint).map(p => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'Point' as const, coordinates: [p.longitude, p.latitude] } }));
     (instance.getSource('stops') as GeoJSONSource).setData({ type: 'FeatureCollection', features: features(props.points) });
     (instance.getSource('people') as GeoJSONSource).setData({ type: 'FeatureCollection', features: (props.markers ?? []).map(p => ({ type: 'Feature', properties: { kind: p.kind }, geometry: { type: 'Point', coordinates: [p.longitude, p.latitude] } })) });

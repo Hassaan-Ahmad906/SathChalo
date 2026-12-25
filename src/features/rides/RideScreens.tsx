@@ -25,6 +25,10 @@ import type { FuelEstimate } from './fuelEstimate';
 import { PublicPinPicker } from './PublicPinPicker';
 import { RideMapPreview } from './RideMapPreview';
 import { RideFilters } from './RideFilters';
+import { RoadRouteMap } from './RoadRouteMap';
+import type { PublicPoint } from './mapConfig';
+import type { RoutingMode } from './roadRouting';
+import { LiveTripMap } from './LiveTripMap';
 import { actOnRide, departureISO, displayDeparture, displayPKR, eligibleVehicles, getRide, listTrips, pakistanDate,
   publishErrors, publishRide, resolveOperation, RideError, searchRides, findRecommendedRides, findFilteredRides, emptyRideFilters, hasRideFilters, matchReasonText, type RideFilters as Filters, type MatchPreferences, type MatchedRide, type Action, type Booking, type PublishDraft, type Ride, type RideDetail, type Trip, type Vehicle } from './rideRepository';
 type Props = { client: SupabaseClient; accountId: string };
@@ -61,6 +65,7 @@ function DateChoice({ value, onChange, disabled }: { value: string; onChange: (v
 }
 function FindRide({ client, accountId }: Props) {
   const router = useRouter();
+  const [showMap, setShowMap] = useState(true);
   const [day, setDay] = useState(pakistanDate), [destination, setDestination] = useState(''), [filters, setFilters] = useState<Filters>({ ...emptyRideFilters }), [filter, setFilter] = useState<{ day: string; destination: string; preferences: MatchPreferences | null; filters: Filters } | null>(null);
   const [preferences, setPreferences] = useState<MatchPreferences>({ pickup: '', time: '', budget: '' }), [more, setMore] = useState(false), [why, setWhy] = useState(false), [fallback, setFallback] = useState(false);
   const [rides, setRides] = useState<MatchedRide[] | null>(null); const clear = useCallback(() => { setRides(null); setFallback(false); }, []), task = useRideTask(clear), { run, revision } = task;
@@ -85,7 +90,7 @@ function FindRide({ client, accountId }: Props) {
     {!!task.notice && <AppText accessibilityRole="alert" tone="red">{task.notice}</AppText>}
     {!!task.notice && <Button label="View approval requests" kind="secondary" onPress={() => router.push('/requests')} />}
     {rides?.length === 0 && <InfoBanner title="No rides found">Try another date, public destination or fewer filters.</InfoBanner>}
-    {!!rides?.length && filter && <RideMapPreview client={client} accountId={accountId} rides={rides} search={filter} onOpenRide={id => router.push({ pathname: '/rides/[id]', params: { id } })} />}
+    {!!rides?.length && filter && <><View style={styles.row}><View style={styles.fill}><Button label="Map and rides" kind={showMap ? 'primary' : 'secondary'} onPress={() => setShowMap(true)} /></View><View style={styles.fill}><Button label="List only" kind={showMap ? 'secondary' : 'primary'} onPress={() => setShowMap(false)} /></View></View>{showMap && <RideMapPreview client={client} accountId={accountId} rides={rides} search={filter} onOpenRide={id => router.push({ pathname: '/rides/[id]', params: { id } })} />}</>}
     {fallback && <InfoBanner title="Showing available rides">Recommendations are temporarily unavailable. Rides are ordered by departure.</InfoBanner>}
     {!!rides?.length && rides.some(r => r.match) && <><Button label={why ? 'Hide match explanation' : 'How matches work'} kind="ghost" onPress={() => setWhy(v => !v)} />
       {why && <FormCard><AppText variant="heading">Your commute preferences</AppText><AppText>Public pickup 45%, departure time 30%, budget 15% and rating 10%. Without a budget, the remaining weights increase proportionally.</AppText>
@@ -101,14 +106,22 @@ function OfferRide({ client, accountId }: Props) {
   const router = useRouter(); const [vehicles, setVehicles] = useState<Vehicle[] | null>(null), [step, setStep] = useState(0), [consent, setConsent] = useState(false), [error, setError] = useState('');
   const [draft, setDraft] = useState<PublishDraft>(() => ({ vehicleId: '', origin: '', destination: '', date: pakistanDate(Date.now() + 86400000), time: '08:00', seats: '1', contribution: '', pickups: [''] }));
   const [estimate, setEstimate] = useState<FuelEstimate | null>(null);
+  const [routePins, setRoutePins] = useState<{ origin: PublicPoint | null; destination: PublicPoint | null }>({ origin: null, destination: null }), [routeMode, setRouteMode] = useState<RoutingMode>('fastest');
   const clear = useCallback(() => { setVehicles(null); setConsent(false); }, []), task = useRideTask(clear), { run, revision } = task;
   useEffect(() => { void run(async (signal, current) => { if (current()) { setVehicles(null); setConsent(false); } const result = await eligibleVehicles(client, accountId, signal); if (current()) setVehicles(result); }); }, [client, accountId, revision, run]);
   const vehicle = vehicles?.find(v => v.id === draft.vehicleId), blocked = task.busy || !!task.uncertain;
   function update<K extends keyof PublishDraft>(key: K, value: PublishDraft[K]) { setDraft(previous => ({ ...previous, [key]: value, ...(key === 'pickups' ? { pins: undefined } : {}) })); setError(''); setConsent(false); if (['vehicleId', 'origin', 'destination', 'seats', 'pickups', 'pins'].includes(key)) setEstimate(null); }
+  function setRoutePin(which: 'origin' | 'destination', point: PublicPoint | null) {
+    const next = { ...routePins, [which]: point }; setRoutePins(next);
+    update('routePlan', next.origin && next.destination ? { origin: next.origin, destination: next.destination, mode: routeMode } : null);
+  }
+  function setMode(mode: RoutingMode) { setRouteMode(mode); if (draft.routePlan) update('routePlan', { ...draft.routePlan, mode }); }
+  const routePoints = [...(routePins.origin ? [routePins.origin] : []), ...(draft.pins?.filter((p): p is PublicPoint => p !== null) ?? []), ...(routePins.destination ? [routePins.destination] : [])];
   const check = () => publishErrors(draft, vehicle?.capacity ?? 0);
   function next() {
     const issue = step === 0 ? (!vehicle || draft.origin.trim().length < 2 || draft.destination.trim().length < 2 || draft.origin.trim().toLowerCase() === draft.destination.trim().toLowerCase() ? 'Choose your vehicle and two different public areas.' : null)
       : step === 1 ? (draft.pickups.some(p => p.trim().length < 2) || new Set(draft.pickups.map(p => p.trim().toLowerCase())).size !== draft.pickups.length ? 'Choose distinct public meeting landmarks.' : null) : check();
+    if (step === 0 && Boolean(routePins.origin) !== Boolean(routePins.destination)) { setError('Choose both route pins, or remove the selected pin to use landmark names.'); return; }
     if (issue) setError(issue); else { setError(''); setStep(value => value + 1); }
   }
   async function reconcile() { if (!task.uncertain) return; const operation = task.uncertain; await task.run(async (signal, current) => {
@@ -129,13 +142,17 @@ function OfferRide({ client, accountId }: Props) {
     {vehicles?.length === 0 && <><InfoBanner title="Driver approval needed">Apply with your driving licence and vehicle, or check your existing application.</InfoBanner><Button label="View driver application" onPress={() => router.push('/driver')} /><Button label="My trips" kind="secondary" onPress={() => router.push('/rides/trips')} /></>}
     {available && <><AppText tone="muted">Step {step + 1} of 4</AppText>
       {step === 0 && <><SelectionField label="Vehicle" value={draft.vehicleId} onChange={v => update('vehicleId', v)} disabled={blocked} options={vehicles!.map(v => ({ id: v.id, label: `${v.model} · ${v.color}` }))} />
-        <Field surface label="From (public area)" value={draft.origin} onChangeText={v => update('origin', v)} maxLength={120} editable={!blocked} />
-        <Field surface label="To (public destination)" value={draft.destination} onChangeText={v => update('destination', v)} maxLength={120} editable={!blocked} />
+        <Field surface label="From (public area)" value={draft.origin} onChangeText={v => { update('origin', v); setRoutePin('origin', null); }} maxLength={120} editable={!blocked} />
+        <PublicPinPicker label={draft.origin} value={routePins.origin} disabled={blocked} title="Choose public start" buttonLabel={routePins.origin ? 'Edit start on map' : 'Choose start on map'} onChange={p => setRoutePin('origin', p)} />
+        <Field surface label="To (public destination)" value={draft.destination} onChangeText={v => { update('destination', v); setRoutePin('destination', null); }} maxLength={120} editable={!blocked} />
+        <PublicPinPicker label={draft.destination} value={routePins.destination} disabled={blocked} title="Choose public destination" buttonLabel={routePins.destination ? 'Edit destination on map' : 'Choose destination on map'} onChange={p => setRoutePin('destination', p)} />
+        <RoadRouteMap client={client} accountId={accountId} points={routePoints} mode={routeMode} onMode={setMode} />
         <AppText tone="muted">Use public areas and landmarks. Keep your home address private.</AppText></>}
       {step === 1 && <>{draft.pickups.map((value, index) => <View key={index} style={styles.section}><Field surface label={`Public meeting point ${index + 1}`} value={value} onChangeText={v => update('pickups', draft.pickups.map((p, i) => i === index ? v : p))} maxLength={120} editable={!blocked} />
         <PublicPinPicker label={value} value={draft.pins?.[index] ?? null} disabled={blocked} onChange={point => update('pins', draft.pickups.map((_, i) => i === index ? point : draft.pins?.[i] ?? null))} />
         {draft.pickups.length > 1 && <Button label={`Remove meeting point ${index + 1}`} kind="ghost" disabled={blocked} onPress={() => update('pickups', draft.pickups.filter((_, i) => i !== index))} />}</View>)}
         {draft.pickups.length < 8 && <Button label="Add meeting point" kind="secondary" disabled={blocked} onPress={() => update('pickups', [...draft.pickups, ''])} />}
+        <RoadRouteMap client={client} accountId={accountId} points={routePoints} mode={routeMode} onMode={setMode} />
         <InfoBanner title="Public landmarks">Choose a safe, easy-to-find meeting place along your commute.</InfoBanner></>}
       {step === 2 && <><DateChoice value={draft.date} onChange={v => update('date', v)} disabled={blocked} /><Field surface label="Departure time (24-hour)" placeholder="08:00" value={draft.time} onChangeText={v => update('time', v)} maxLength={5} editable={!blocked} keyboardType="numbers-and-punctuation" />
         <SelectionField label="Passenger seats" value={draft.seats} onChange={v => update('seats', v)} disabled={blocked} options={Array.from({ length: vehicle?.capacity ?? 0 }, (_, i) => ({ id: String(i + 1), label: `${i + 1} ${i === 0 ? 'passenger' : 'passengers'}` }))} />
@@ -143,6 +160,7 @@ function OfferRide({ client, accountId }: Props) {
         <FuelCalculator maximumOccupants={Math.min(vehicle?.capacity ?? 1, Number(draft.seats)) + 1} previous={estimate} disabled={blocked} onApply={value => { update('contribution', value.perPersonPkr.toFixed(2)); setEstimate(value); }} />
         <AppText tone="muted">Pakistan time. The driver is not counted as a passenger seat.</AppText></>}
       {step === 3 && <><RouteSummary origin={draft.origin} destination={draft.destination} departureAt={departureISO(draft.date, draft.time) ?? ''} contribution={Number(draft.contribution)} />
+        <RoadRouteMap client={client} accountId={accountId} points={routePoints} mode={routeMode} />
         <FormCard><AppText variant="label">{vehicle?.model} · {draft.seats} passenger seats</AppText>{draft.pickups.map((point, i) => <AppText key={i}>{i + 1}. {point}{draft.pins?.[i] ? ' · public map pin' : ''}</AppText>)}</FormCard>
         {estimate && <FuelAssumptions estimate={estimate} />}
         <AppText tone="muted">The contribution is agreed before booking. Payment is outside the app. Changing the route, time or price requires cancellation and a new ride.</AppText>
@@ -217,6 +235,7 @@ function Detail({ client, accountId, rideId, selectedBooking }: Props & { rideId
             <Button label={`Feedback for ${b.displayName}`} kind="secondary" onPress={() => router.push({ pathname: '/feedback/[booking]', params: { booking: b.id } })} /></FormCard>)}
         </>}
     </>}
+    <LiveTripMap client={client} accountId={accountId} rideId={rideId} available={!!ride && ['open', 'in_progress'].includes(ride.status) && (ride.role === 'driver' ? ride.bookings.some(b => b.status === 'confirmed') : ownBooking?.status === 'confirmed')} />
     {!!task.notice && <AppText accessibilityRole="alert" tone="red">{task.notice}</AppText>}
   </Screen>;
 }

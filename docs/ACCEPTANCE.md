@@ -1,5 +1,11 @@
 # V4 acceptance evidence
 
+25 December map extension: LIVE_MAPS.md records implementation/privacy evidence.
+Foreground GPS has synthetic SQL/browser/native-adapter coverage and four real
+PostgreSQL race passes. Android moving-phone accuracy, permission UX, two-device
+sharing and road coverage remain manual acceptance on the new APK. No background
+tracking, traffic-aware ETA or navigation certification is claimed.
+
 Updated 24 December 2026. This index supersedes early design/scaffold notes
 saying that all T01–T27 are unrun. It does not turn automated fixtures into
 physical-device or production acceptance. See TEST_REPORT.md for dated results.

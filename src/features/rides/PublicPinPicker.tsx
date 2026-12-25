@@ -7,7 +7,7 @@ import { Field } from '@/components/Field';
 import { Screen } from '@/components/Screen';
 import { MapCanvas } from './MapCanvas';
 import { publicMapStyle, searchPublicPlaces, type PublicPlace, type PublicPoint } from './mapConfig';
-export function PublicPinPicker({ label, value, disabled, onChange }: { label: string; value: PublicPoint | null; disabled?: boolean; onChange: (point: PublicPoint | null) => void }) {
+export function PublicPinPicker({ label, value, disabled, onChange, title = 'Choose public pickup', buttonLabel }: { label: string; value: PublicPoint | null; disabled?: boolean; onChange: (point: PublicPoint | null) => void; title?: string; buttonLabel?: string }) {
   const [open, setOpen] = useState(false), [point, setPoint] = useState<PublicPoint | null>(value), [center, setCenter] = useState<PublicPoint | undefined>(), [query, setQuery] = useState('');
   const [places, setPlaces] = useState<PublicPlace[]>([]), [busy, setBusy] = useState(false), [notice, setNotice] = useState('');
   const abort = useRef<AbortController | null>(null);
@@ -23,10 +23,10 @@ export function PublicPinPicker({ label, value, disabled, onChange }: { label: s
     catch { if (abort.current === request) setNotice('Place search is unavailable. You can choose a public pin instead.'); }
     finally { clearTimeout(timer); if (abort.current === request) { abort.current = null; setBusy(false); } }
   }
-  return <><Button label={value ? 'Edit public map pin' : 'Choose public map pin'} kind="secondary" disabled={disabled || label.trim().length < 2} onPress={() => { setPoint(value); setCenter(value ?? undefined); setOpen(true); }} />
+  return <><Button label={buttonLabel ?? (value ? 'Edit public map pin' : 'Choose public map pin')} kind="secondary" disabled={disabled || label.trim().length < 2} onPress={() => { setPoint(value); setCenter(value ?? undefined); setOpen(true); }} />
     {value && <Button label="Remove map pin" kind="ghost" disabled={disabled} onPress={() => onChange(null)} />}
     <Modal visible={open} animationType="slide" onRequestClose={close}>
-      <Screen title="Choose public pickup" testID="screen-public-pin" onBack={close} footer={<Button label="Use this public pin" disabled={!point || disabled} onPress={() => { if (point) onChange(point); close(); }} />}>
+      <Screen title={title} testID="screen-public-pin" onBack={close} footer={<Button label="Use this public pin" disabled={!point || disabled} onPress={() => { if (point) onChange(point); close(); }} />}>
         <AppText variant="heading">{label}</AppText><AppText tone="muted">Choose a public meeting place. Keep your home address private.</AppText>
         {Platform.OS === 'android' && <><Field surface label="Find a public landmark or city" value={query} onChangeText={setQuery} maxLength={120} placeholder="For example, Lahore Railway Station" editable={!busy} />
           <Button label={busy ? 'Searching places…' : 'Search places'} kind="secondary" disabled={busy || query.trim().length < 2} onPress={() => void search()} />

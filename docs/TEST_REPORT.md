@@ -1,5 +1,21 @@
 # Test report
 
+## MAP-25-INTEGRATION - 25 December 2026
+
+Full unit143/143; backend336/336 then location12/12 including an added public-map/
+GPS separation case. TypeScript/lint pass. Hosted12 metadata/six anonymous denials,
+schema1,093/1,093/history33/33 match. Four actual independent PostgreSQL races
+pass with observed blocking: Stop/late update, new lease/old Stop, completion/
+waiting write and final route slot. Test-owned containers disposed.
+
+Browser initial ride20:17 pass/3 fail. Cold route assertion now bounded30s after
+observed bundling; fixed inline cleanup closing expanded map. Focused8/8 covers
+all failures and GPS consent/publish/close/background/revocation. Final3/3 covers
+actual canvas start/end publication with shortest preference, private chat
+refresh and incoming call decline. Passing union25 ride plus2 communication
+scenarios, not one clean25-case run. Synthetic planner screenshot inspected.
+No physical GPS, battery, background or Android routing acceptance implied.
+
 ## MAP-25-ROUTES - 25 December 2026
 
 26 route/map/client cases pass, including public plan exact retry, invalid-plan

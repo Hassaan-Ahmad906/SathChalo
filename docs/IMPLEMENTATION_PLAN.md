@@ -1,5 +1,11 @@
 # Implementation plan
 
+25 December owner-approved map extension: inline Android/web maps, optional
+public start/end pins, shortest/fastest road routes and confirmed-trip foreground
+GPS. Backend applied/tested; browser8 focused cases and four real races pass.
+Final mapped-publication check, Android packaging/launch and physical two-device
+GPS acceptance follow. LIVE_MAPS.md records the amended scope and free limits.
+
 24 December PC closeout:133 authenticated scenarios exercised (127 initial passes,
 6 stale-test failures), then13/13 corrected affected checks pass and cover all
 failures. Fresh TypeScript/lint,56 anonymous hosted boundaries, schema1035 and

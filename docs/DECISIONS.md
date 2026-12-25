@@ -1,5 +1,15 @@
 # Technical decisions
 
+## DEC-053: free maps and private foreground trip positions
+
+25 December2026: explicit owner approval extends the old no-live-GPS MVP.
+Keep MapLibre, add no-key OpenFreeMap light/dark Android/web maps, retain direct
+MapTiler Free shortest/fastest directions with temporary personal cache and
+bounded reservations. Public route plans never contain GPS. Private latest-point
+leases use per-read/write authorization, session-bound stop, expiry/minute purge,
+empty private hints and a pilot cap. No background tracking, provider proxy,
+paid upgrade or relaxed key restrictions. Full behavior/evidence: LIVE_MAPS.md.
+
 ## DEC-052: explicitly published campus reviewer contacts
 
 15 December 2026: verification support must connect to the related university

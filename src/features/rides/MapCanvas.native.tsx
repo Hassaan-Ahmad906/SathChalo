@@ -18,6 +18,7 @@ export function MapCanvas(props: MapCanvasProps) { return <MapBoundary><NativeMa
 function NativeMap({ points, waypoints, route, markers = [], onPick, center, onReady }: MapCanvasProps) {
   const [sdk, setSdk] = useState<typeof import('@maplibre/maplibre-react-native') | null>(null), [failure, setFailure] = useState<string | null>(null), [ready, setReady] = useState(false);
   const camera = useRef<CameraRef>(null), { colors, dark } = useTheme();
+  const fitted = useRef('');
   const style = freeMapStyle(dark);
   useEffect(() => {
     if (!style) return;
@@ -33,6 +34,14 @@ function NativeMap({ points, waypoints, route, markers = [], onPick, center, onR
   }, [style]);
   useEffect(() => { if (ready || failure) return; const timer = setTimeout(() => setFailure('timeout'), 20000); return () => clearTimeout(timer); }, [ready, failure]);
   useEffect(() => { if (center && validPublicPoint(center)) camera.current?.easeTo({ center: [center.longitude, center.latitude], zoom: 14, duration: 300 }); }, [center, sdk]);
+  useEffect(() => {
+    if (!ready || center || !points.length) return;
+    const next = markers.length ? String(points.length) : JSON.stringify(points);
+    if (next === fitted.current) return; fitted.current = next;
+    const lng = points.map(p => p.longitude), lat = points.map(p => p.latitude);
+    if (points.length > 1 && (Math.min(...lng) !== Math.max(...lng) || Math.min(...lat) !== Math.max(...lat))) camera.current?.fitBounds([Math.min(...lng), Math.min(...lat), Math.max(...lng), Math.max(...lat)], { padding: { top: 40, bottom: 64, left: 32, right: 32 }, duration: 300 });
+    else camera.current?.easeTo({ center: [points[0]!.longitude, points[0]!.latitude], zoom: 14, duration: 300 });
+  }, [points, ready, center, markers.length]);
   if (!style || failure) return <Unavailable reason={!style ? 'configuration' : failure ?? 'render'} />;
   if (!sdk) return <ActivityIndicator accessibilityLabel="Preparing map" />;
   const { Map, Camera, GeoJSONSource, Layer } = sdk, first = center ?? points[0];
@@ -57,7 +66,7 @@ function NativeMap({ points, waypoints, route, markers = [], onPick, center, onR
       </GeoJSONSource>}
     </Map>
     {!ready && <View pointerEvents="none" style={[styles.loading, { backgroundColor: colors.surface }]}><ActivityIndicator accessibilityLabel="Loading map" /><AppText>Loading map…</AppText></View>}
-    <Pressable accessibilityRole="link" accessibilityLabel="OpenFreeMap attribution" style={styles.logo} onPress={() => void Linking.openURL('https://openfreemap.org/').catch(() => {})}><AppText variant="caption" tone="brandDark">OpenFreeMap · © OpenMapTiles</AppText><AppText variant="caption">© OpenStreetMap</AppText></Pressable>
+    <Pressable accessibilityRole="link" accessibilityLabel="OpenFreeMap attribution" style={[styles.logo, { backgroundColor: colors.surface }]} onPress={() => void Linking.openURL('https://openfreemap.org/').catch(() => {})}><AppText variant="caption" tone="brandDark">OpenFreeMap · © OpenMapTiles</AppText><AppText variant="caption">© OpenStreetMap</AppText></Pressable>
     <View style={styles.attribution}><IconButton label="Map data attribution" icon={Info} raised onPress={() => Alert.alert('Map credits', 'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors.\nRendered with MapLibre.', [
       { text: 'OpenMapTiles', onPress: () => void Linking.openURL('https://openmaptiles.org/').catch(() => {}) },
       { text: 'OpenStreetMap', onPress: () => void Linking.openURL('https://www.openstreetmap.org/copyright').catch(() => {}) },

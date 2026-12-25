@@ -404,6 +404,29 @@ try{
     const claim=await retentionReady();const results=await overlap(()=>session('sc-race-a',null,claim,true),()=>session('sc-race-b',null,'update sathchalo_private.student_review_decisions set retention_hold=true'));
     success(results[0]);denied(results[1],'55000');assert.equal(Number(await sql('select count(*) from sathchalo_private.retention_jobs')),1);
   });
+  async function locationReady(){
+    await sql("update public.rides set departure_at=clock_timestamp()+interval '30 minutes' where id='"+t.ride+"'");
+    const booking=await requested(t.alice,id(960));await session('sc-setup',t.driver,change('accept',id(961),booking));
+    await session('sc-setup',t.driver,"select public.begin_trip_location('"+t.ride+"','"+id(970)+"');select public.update_trip_location('"+t.ride+"','"+id(970)+"',31.5,74.3,10,clock_timestamp())");
+  }
+  await check('location_stopped_lease_blocks_waiting_update',async()=>{
+    await locationReady();const results=await overlap(()=>session('sc-race-a',t.driver,"select public.stop_trip_location('"+t.ride+"','"+id(970)+"')",true),()=>session('sc-race-b',t.driver,"select public.update_trip_location('"+t.ride+"','"+id(970)+"',31.5,74.3,10,clock_timestamp())"));
+    success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_locations')),0);
+  });
+  await check('location_new_session_survives_waiting_old_device_stop',async()=>{
+    await locationReady();const results=await overlap(()=>session('sc-race-a',t.driver,"select public.begin_trip_location('"+t.ride+"','"+id(971)+"')",true),()=>session('sc-race-b',t.driver,"select public.stop_trip_location('"+t.ride+"','"+id(970)+"')"));
+    results.forEach(success);assert.equal(await sql('select session_id from sathchalo_private.trip_locations'),id(971));
+  });
+  await check('location_completed_trip_denies_waiting_position_write',async()=>{
+    await locationReady();await session('sc-setup',t.driver,"select public.start_ride('"+id(972)+"','"+t.ride+"')");
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.complete_ride('"+id(973)+"','"+t.ride+"')",true),()=>session('sc-race-b',t.driver,"select public.update_trip_location('"+t.ride+"','"+id(970)+"',31.5,74.3,10,clock_timestamp())"));
+    success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_locations')),0);
+  });
+  await check('map_route_final_daily_slot_serializes_competing_requests',async()=>{
+    await sql("insert into sathchalo_private.map_route_budget(month,user_id,day,requests) values(date_trunc('month',now() at time zone 'UTC')::date,'"+t.alice+"',(now() at time zone 'UTC')::date,9)");
+    const results=await overlap(()=>session('sc-race-a',t.alice,'select public.reserve_map_route()',true),()=>session('sc-race-b',t.alice,'select public.reserve_map_route()'));results.forEach(success);
+    assert.equal(Number(await sql('select requests from sathchalo_private.map_route_budget')),10);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,filter:filter||'all',hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;

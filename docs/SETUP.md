@@ -1,5 +1,12 @@
 # Setup and secure configuration
 
+25 December map extension on develop: LIVE_MAPS.md. Development now has33
+recorded migrations and1,093 matching metadata contracts; do not replay the
+new migrations/expiry setup. OpenFreeMap needs no key; Android directions use
+the existing restricted Free public key. Foreground GPS requires a new APK,
+device permission and explicit trip consent. No new secret/account/billing or
+Auth/SMTP setting. The public released download remains beta.6 until superseded.
+
 Current22 December handoff: use beta.6/code7 from APK_BETA6_HANDOFF.md. Email
 signup admission is enabled after explicit owner approval; owner-confirmed PC
 reset OTP/new-password Home passes. Follow AUTH_AUDIT.md for exact dashboard

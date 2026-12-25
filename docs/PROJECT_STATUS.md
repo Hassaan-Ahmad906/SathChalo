@@ -2,7 +2,22 @@
 
 Last updated: 25 December 2026 (Asia/Karachi).
 
-MAP-25-BASE: owner approved embedded-map/road-route/private-live-GPS extension.
+MAP-25-INTEGRATION: inline discovery/detail/posting maps, map/list, optional
+public route endpoints, direct shortest/fastest directions and confirmed-trip
+foreground GPS implemented. Private latest-point leases, current campus/approval/
+booking/block checks, session-bound stop,60s expiry/minute purge,40,000 monthly
+updates. No GPS in public maps/Realtime payloads. Live modal survives parent
+refresh/permission UI without relaxing detail guards; background access blocked.
+Applied development migrations20261225000100/20261225000200 and expiry job only;
+Auth/SMTP/billing/roles unchanged. Hosted12 metadata flags/six anonymous denials,
+1,093/1,093 contracts and33/33 history pass. Full unit143/143, backend336/336,
+final location12/12 (adds public-map separation case) pass; four actual SQL races
+pass/dispose. Initial ride browser17/20, then8/8 focused corrections/new GPS and
+3/3 mapped-publication/chat/call pass: passing union25 ride scenarios plus two
+communication cases, not one clean25-case run. Synthetic planner screenshot
+inspected; TypeScript/lint pass. Next versioned Android map-beta build/launch.
+Moving-phone/two-device GPS and native permission/road coverage remain manual.
+No new APK/publication claimed yet. Preserve owner verification-guide edit.
 
 MAP-25-ROUTES: added the public start/destination-plan publication transaction,
 preserving the original RPC and its current approval, operation-retry and seat
@@ -14,6 +29,8 @@ cache. Server reservation caps:10 requests/account/day and5,000/pilot/month
 real-client suites26/26 pass; synthetic provider probe200. Migration prepared,
 not yet applied. Inline UI/private-location integration is still in progress;
 this commit does not claim a new APK or live GPS acceptance.
+
+MAP-25-BASE: owner approved embedded-map/road-route/private-live-GPS extension.
 Added no-key OpenFreeMap light/dark Android styles and lazy browser MapLibre
 renderer with pin/road/participant layers and list fallback. Pinned web5.24.2
 (embedded worker) and SDK-compatible Expo Location58.0.23. TypeScript/lint,
