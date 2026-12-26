@@ -1,7 +1,7 @@
 # Install the current Android preview
 
-Latest checked **local** build on `develop`: [beta.10/code11](APK_BETA10_HANDOFF.md),
-with driver-controlled shared live routes and the modern date selector. Use the
+Latest checked **local** build on `develop`: [beta.11/code12](APK_BETA11_HANDOFF.md),
+with university staff operations, shared live routes and the modern date selector. Use the
 versioned APK in the project folder; the public beta.6 links below remain valid
 for the published release. No public upload or main promotion is implied.
 

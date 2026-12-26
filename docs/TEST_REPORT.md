@@ -1,5 +1,28 @@
 # Test report
 
+## STAFF-26 beta.11 artifact and native acceptance
+
+Version0.1.0-beta.11/code12; source6c7d23f488c93604ca474368984bb265602c6d83.
+Checked34,030,715-byte ARM64/API24+ APK; SHA256
+DFEDF1B4D39B7737908DE318AE77D7D339B282F7D6A3AE442E933125A178CB53.
+Release build passes12m49s,933 tasks/45 executed/888 up to date, exit0.
+Signature/16KB/non-debuggable5,510,488-byte standalone bundle/package/version/
+permissions/four known server-credential exclusions pass. Same academic beta.6
+certificate. Existing foreground location/camera/mic retained; no background
+location/location-service/storage-read permission or dependency/native change.
+An initial shell-quoting error prevented the version bump; the pre-package build
+was stopped and corrected before the successful code12 build. During optimization,
+only the task AVD was paused to relieve low memory, without wiping userdata.
+
+Console-identified Medium_Phone_API_37.0/5556 restarts and installs-r/code12.
+Cold launch4,085ms (one sample, not p95); original signed-in driver Home retained.
+Actual native own ride profile/Ratings loads from hosted RPC with no staff
+controls. Requests -> Contact university team opens University support, then
+returns Home. No application write, staff MFA attempt, document preview or
+real review/assignment. Fresh private staff-role and physical-device acceptance
+remains manual; browser/SQL fixtures do not substitute for it. Prior GPS/media/
+network/institutional limits remain. Beta.10 and public beta.6 preserved.
+
 ## STAFF-26: university operations and fallback review
 
 Final full backend 394/394 and full unit 159/159 pass. TypeScript, lint and all

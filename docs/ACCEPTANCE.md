@@ -1,5 +1,14 @@
 # V4 acceptance evidence
 
+26 December staff update: full backend394/unit159, seven real staff races,
+29 unique browser scenarios across corrected runs and final coverage2/2 pass.
+Hosted1188/39 and staff access boundaries pass. Checked local beta.11/code12
+installs without clearing data; real own-profile and Requests support native
+checks pass. Fresh private multi-role staff MFA/review/delegation/revocation
+acceptance remains manual. No actual staff assignment or real applicant was
+changed. See STAFF_OPERATIONS.md and APK_BETA11_HANDOFF.md. Existing physical,
+inbox, GPS, network/media and institutional acceptance remains open.
+
 26 December shared-route extension: full unit155/backend372/browser35 and two
 real route races pass; hosted contracts/history match. Both roles share one
 canonical route/revision, driver-only selection and consented foreground progress.

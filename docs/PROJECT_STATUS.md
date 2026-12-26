@@ -2,6 +2,32 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+STAFF-26-FINAL: checked local beta.11/code12 completed and ready for owner review.
+Source6c7d23f488c93604ca474368984bb265602c6d83,34,030,715-byte APK/SHA256
+DFEDF1B4D39B7737908DE318AE77D7D339B282F7D6A3AE442E933125A178CB53.
+Build12m49s/933 tasks/45 executed passes; signature/16KB/standalone/permissions/
+four known server-key exclusions pass, same academic test certificate. Native
+install-r retains driver Home, verifies code12, loads real own-profile RPC with
+no staff controls, opens Requests support and returns Home. One cold4,085ms
+sample is not p95. First metadata shell quote failure was stopped/corrected;
+only task AVD paused during low-memory optimization, then reopened with data.
+
+Role escalation, scoped portals, member/driver/rating profiles, team controls,
+contact and read-only self-profile complete. Backend394/unit159, seven real SQL
+races,29 unique corrected browser cases plus final coverage2/2, TypeScript/lint/
+Deno and hosted1188 contracts/39 history/20 flags/17 boundaries pass. Four staff
+bundles and four migrations deployed to development; no existing staff assignment,
+Auth/SMTP/billing or service-secret setting changed. Fresh private staff MFA/
+reviewer/coordinator/admin acceptance and broader physical/network/GPS/media
+acceptance remain manual. No production-readiness claim.
+
+Incremental source commits873b768/6e51645/8cc0622/f8278ca/bff2a22 and package
+6c7d23f are pushed to develop. README, role matrix, setup guides, decisions,
+acceptance and artifact handoff updated. Main/public beta.6 unchanged; draft PR3
+is review only, with no merge/tag/upload. Earlier APKs and owner's separate
+SUPABASE_VERIFICATION_SETUP.md edit preserved. Task AVD5556 remains on Home.
+
+
 STAFF-26-CLIENT: separate university coverage/member/team portals and reusable
 rating/vehicle/trip insights implemented. Current server capabilities gate actions;
 coordinator UI offers reviewers only, admin sees cross-university pending gaps.

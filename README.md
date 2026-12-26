@@ -20,8 +20,9 @@ The APK is a non-debuggable release build signed with a generated test certifica
 pins, linked search/map selection, a fastest recommendation with pale alternatives,
 driver-only route choices and synchronized started-trip routes. Opt-in foreground
 locations show shared trip progress for confirmed participants. See [map workflow, privacy and free limits](docs/LIVE_MAPS.md).
-The latest checked local build is [beta.10/code11](docs/APK_BETA10_HANDOFF.md);
-the published beta.6 retains its earlier pickup maps. Physical two-device GPS
+The latest checked local build is [beta.11/code12](docs/APK_BETA11_HANDOFF.md);
+It also includes the expanded staff portals below; the published beta.6 retains
+its earlier map/staff behavior. Physical two-device GPS
 acceptance remains open.
 
 | Area | Functionality |
@@ -83,18 +84,19 @@ For Android Studio, start an AVD or connect an authorized device, then run `npm.
 
 ## Validation
 
-The 24 December PC closeout adds full authenticated-flow coverage and a complete public APK checksum. Results are recorded separately from private-inbox and physical-device acceptance.
+Current staff and map checks are summarized below. Private-role and physical-device acceptance remains separate.
 
 | Check | Recorded result |
 | --- | --- |
-| Unit / backend | 131/131 and 320/320 in the prior run; application/backend source is unchanged |
-| Authenticated browser scenarios | 133 exercised: initial full run 127 passed / 6 failed; corrected test fixtures and expectations, then all 13 affected checks passed, covering every initial failure |
-| Live anonymous access boundaries | 56/56 passed across verification, chat, calls, push and staff |
-| Deployment agreement | 1,035/1,035 schema contracts and 31/31 migration records match |
-| Final static checks | TypeScript, lint, documentation links and staged credential checks pass |
-| APK | Signature/alignment/permissions checks recorded; complete 33,776,464-byte public download matches the checked SHA256 |
+| Unit / backend | Final full suites: 159/159 and 394/394 |
+| Staff browser scenarios | 29 unique scenarios have passing evidence across an initial 25/26 run and corrected follow-ups; final coverage screens also pass |
+| Staff concurrency | Seven real independent PostgreSQL races passed, including fallback assignment and restriction/seat handling |
+| Live staff boundaries | 14 anonymous RPC denials and three endpoint denial cases passed |
+| Deployment agreement | 1,188/1,188 schema contracts and 39/39 migration versions match |
+| Static checks | TypeScript, lint, four Deno staff entrypoints and staged credential scans pass |
+| APK | Published beta.6 remains available; the checked local build is linked above |
 
-The browser results cover all 133 scenarios across the broad and targeted runs; they are not a claim of a single clean 133-test run. Details and remaining acceptance are in the [test report](docs/TEST_REPORT.md) and [checklist](docs/ACCEPTANCE.md).
+Earlier ride, communication and 133-scenario PC evidence remains in the [test report](docs/TEST_REPORT.md). Fresh private staff-role, moving-phone, inbox and network/media acceptance is recorded in the [checklist](docs/ACCEPTANCE.md).
 
 ```powershell
 npm.cmd run typecheck
@@ -111,7 +113,7 @@ Run browser suites sequentially to avoid shared-output collisions. Tests use syn
 
 React Native, TypeScript and Expo; Supabase Auth/PostgreSQL/private Storage/Realtime/Edge Functions; MapLibre/MapTiler; LiveKit; and FCM. Matching and contribution estimates use deterministic TypeScript rather than a paid AI service.
 
-Keep the existing free plans without billing and the pilot limits of 30 accounts, 50 rides and 100 bookings. Calls are capped at five minutes and are not recorded. Payments, live tracking, recurring rides, personalization, profile-photo upload and store publication are outside this MVP. Evidence deletion stays disabled pending policy approval. University enrollment authority, official reviewer contacts, retention/recovery policy and provider quota review are required before real deployment.
+Keep the existing free plans without billing and the pilot limits of 30 accounts, 50 rides and 100 bookings. Calls are capped at five minutes and are not recorded. Payments, background tracking/navigation, recurring rides, personalization, profile-photo upload and store publication are outside this MVP. Evidence deletion stays disabled pending policy approval. University enrollment authority, official reviewer contacts, retention/recovery policy and provider quota review are required before real deployment.
 
 ## Project team
 
