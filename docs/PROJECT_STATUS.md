@@ -2,6 +2,13 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-MEDIUM-PACKAGE: beta.13/code14 prepared after TypeScript/lint, three
+targeted unit and11 browser checks pass, including startup/welcome/favicon and
+medium mobile layouts. Source91f7f79 and README4e1d02a are pushed. The owner
+explicitly approved publishing only README to main; app changes remain develop.
+Standalone build and native checks are next; beta.12 remains the latest checked
+APK until the new artifact passes.
+
 UI-27-README: concise project README now uses the approved Forward mark, clearly
 separates checked local builds from the older public APK, and explains actual
 student/staff flow, free scope, setup and acceptance. Local documentation links
