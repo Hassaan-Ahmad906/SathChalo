@@ -1,5 +1,17 @@
 # Test report
 
+## UI-27 beta.12 artifact/native closeout
+
+Checked source b6a6726db72844a65f9e674e8560842794d84402;0.1.0-beta.12/code13.
+Build 12m 16s,34,049,207 bytes; SHA25666FAA196A12F865DCECE7450F6D71149FDC5C8CB1426C4BAE9230EC430F0D4BB.
+Signature/16 KB/standalone/non-debuggable/permissions / 4 known server-key checks pass.
+Verified AVD 5556 installs-r, confirms version 13 and retains its signed-in driver.
+Actual hosted own-profile/Ratings and Requests university-support navigation pass;
+own staff controls absent. No private staff MFA/review or physical media tested.
+All 166 unit and 394 backend tests, plus 34 corrected browser cases pass; final 14/14 passes.
+No app source changed after the recorded build commit. See APK_BETA12_HANDOFF.md.
+
+
 ## UI-27 final source regression
 
 Full unit166/166(53.2s), backend394/394(169s), TypeScript and lint pass. Final

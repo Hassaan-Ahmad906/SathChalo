@@ -20,8 +20,9 @@ The APK is a non-debuggable release build signed with a generated test certifica
 pins, linked search/map selection, a fastest recommendation with pale alternatives,
 driver-only route choices and synchronized started-trip routes. Opt-in foreground
 locations show shared trip progress for confirmed participants. See [map workflow, privacy and free limits](docs/LIVE_MAPS.md).
-The latest checked local build is [beta.11/code12](docs/APK_BETA11_HANDOFF.md);
-It also includes the expanded staff portals below; the published beta.6 retains
+The latest checked local build is [beta.12/code13](docs/APK_BETA12_HANDOFF.md).
+It adds adaptive call video, discreet foreground alerts, commute insights and
+mapped fuel assistance alongside the expanded staff portals below; the published beta.6 retains
 its earlier map/staff behavior. Physical two-device GPS
 acceptance remains open.
 

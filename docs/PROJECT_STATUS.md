@@ -2,6 +2,23 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-FINAL: checked beta.12/code 13 completes the requested mobile polish.
+Source b6a6726db72844a65f9e674e8560842794d84402;34,049,207-byte APK; SHA256
+66FAA196A12F865DCECE7450F6D71149FDC5C8CB1426C4BAE9230EC430F0D4BB.
+Build 12m 16s; signature / 16 KB/standalone/permissions / 4 known server-key exclusions
+and same academic certificate pass. Native install-r retains driver Home, verifies
+code 13, loads own Ratings without staff controls, opens university support and
+returns Home. Full unit 166 / backend 394, TypeScript/lint and 34 current browser
+scenarios pass across corrected runs; final 14/14 passes. Four source commits pass
+secret scanning. Adaptive video, dark calls, modest auth placeholders, optional
+motion, private foreground alerts and free deterministic commute/fuel assistance
+are complete. See [APK handoff](APK_BETA12_HANDOFF.md) for installation and testing limits.
+Fresh physical video-fit/HD/network/moving-GPS and private institutional acceptance
+remain manual. No backend/Auth/SMTP/billing change, main merge or public upload.
+Owner setup-guide edit is preserved; draft PR3 stays review only.
+
+
+
 UI-27-PACKAGE: beta.12/code13 metadata prepared after final source regression.
 Source tasks b9dd85f/692c674/3dd5044 are pushed. Build, certificate/permission/
 secret exclusions and native installation are next; latest checked APK remains

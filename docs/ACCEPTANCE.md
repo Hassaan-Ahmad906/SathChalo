@@ -1,5 +1,13 @@
 # V4 acceptance evidence
 
+27 December mobile closeout: checked beta.12/code13 adds adaptive video, dark call
+surfaces, readable auth placeholders, reduced-motion animation, private foreground
+banners and deterministic commute/fuel assistance. All 166 unit / 394 backend tests,
+TypeScript/lint and 34 current browser cases pass across corrected runs. Native update retains
+Home, loads own Ratings and opens support. Fresh physical video-fit/HD/network,
+moving-GPS and institutional/staff acceptance remain open; no production claim.
+
+
 26 December staff update: full backend394/unit159, seven real staff races,
 29 unique browser scenarios across corrected runs and final coverage2/2 pass.
 Hosted1188/39 and staff access boundaries pass. Checked local beta.11/code12
@@ -98,8 +106,10 @@ signup is enabled after approved setup; fresh
 unused-address inbox confirmation still needs acceptance. Beta.6 adds isolated
 OTP password recovery, accepted privately on the PC by the owner.
 FR-10 personalization,
-FR-11 recurrence, recordings, telephony, payments, live GPS and store publication
+FR-11 recurrence, recordings, telephony, payments and store publication
 remain outside this MVP. Profile-photo upload was not added to the approved UI.
+The later approved map extension implements opt-in foreground GPS for confirmed trips; physical moving-
+phone synchronization remains acceptance work, not an unimplemented feature.
 
 On22 December the owner explicitly authorized the academic project handoff to
 main through PR #1, superseding the earlier draft-only instruction. This source
