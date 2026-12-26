@@ -8,10 +8,12 @@ import { MapCanvas, type MapMarker } from './MapCanvas';
 import { routeSummary, type RoadRoute, type RoutingMode } from './roadRouting';
 import { findRoadRoute } from './mapServiceClient';
 import type { PublicPoint } from './mapConfig';
+import { RouteOptions } from './RouteOptions';
 export type RouteCache = Map<string, { at: number; route: RoadRoute }>;
 type Props = { client: SupabaseClient; accountId: string; points: PublicPoint[]; overviewPoints?: PublicPoint[]; mode?: RoutingMode; onMode?: (mode: RoutingMode) => void; markers?: MapMarker[]; center?: PublicPoint; directionsLabel?: string; automatic?: boolean; cache?: RouteCache };
 export function RoadRouteMap({ client, accountId, points, overviewPoints, mode = 'fastest', onMode, markers, center, directionsLabel, automatic = true, cache: sharedCache }: Props) {
   const [localCache] = useState<RouteCache>(() => new Map()), cache = sharedCache ?? localCache;
+  const [options, setOptions] = useState(false);
   const [result, setResult] = useState<{ signature: string; routes: Partial<Record<RoutingMode, RoadRoute>> } | null>(null), [busy, setBusy] = useState(false), [notice, setNotice] = useState('');
   const abort = useRef<AbortController | null>(null), signature = JSON.stringify(points);
   const routes = result?.signature === signature ? result.routes : {}, shown = routes[mode], alternative = routes[mode === 'fastest' ? 'shortest' : 'fastest'];
@@ -53,11 +55,12 @@ export function RoadRouteMap({ client, accountId, points, overviewPoints, mode =
   return <View style={{ gap: 12 }}>
     <MapCanvas points={overviewPoints ?? points} route={shown?.points} alternativeRoute={alternative?.points} markers={markers} center={center} />
     {points.length >= 2 && <>
-      {onMode && <View style={{ flexDirection: 'row', gap: 12 }}>{(['fastest', 'shortest'] as const).map(option => <View key={option} style={{ flex: 1, gap: 4 }}><Button label={option === 'fastest' ? 'Fastest' : 'Shortest'} kind={mode === option ? 'primary' : 'secondary'} onPress={() => onMode(option)} />{routes[option] && <AppText variant="caption" tone="muted">{routeSummary(routes[option]!)}</AppText>}</View>)}</View>}
+      {onMode && shown && <Button label="Route options" kind="secondary" onPress={() => setOptions(true)} />}
+      {onMode && <RouteOptions open={options} close={() => setOptions(false)} routes={routes} selected={mode} onSelect={onMode} />}
       {(!automatic || !!notice) && <Button label={directionsLabel ?? 'Retry directions'} kind="secondary" disabled={busy} onPress={() => void calculate()} />}
     </>}
     {busy && <ActivityIndicator accessibilityLabel="Finding road route" />}
-    {shown && <><AppText variant="label" tone="brandDark">{routeSummary(shown)}</AppText><AppText variant="caption" tone="muted">{shown.mode === 'shortest' ? 'Shortest distance' : 'Fastest estimate'} · no live traffic.</AppText><Pressable accessibilityRole="link" accessibilityLabel={provider + ' directions attribution'} style={{ minHeight: 48, justifyContent: 'center' }} onPress={() => void Linking.openURL(shown.provider === 'openrouteservice' ? 'https://openrouteservice.org/' : 'https://www.maptiler.com/copyright/').catch(() => {})}><AppText variant="caption" tone="muted">Directions © {provider} · © OpenStreetMap.</AppText></Pressable></>}
+    {shown && <><AppText variant="label" tone="brandDark">{routeSummary(shown)}</AppText><AppText variant="caption" tone="muted">Driving estimate · no live traffic.</AppText><Pressable accessibilityRole="link" accessibilityLabel={provider + ' directions attribution'} style={{ minHeight: 48, justifyContent: 'center' }} onPress={() => void Linking.openURL(shown.provider === 'openrouteservice' ? 'https://openrouteservice.org/' : 'https://www.maptiler.com/copyright/').catch(() => {})}><AppText variant="caption" tone="muted">Directions © {provider} · © OpenStreetMap.</AppText></Pressable></>}
     {!!notice && <AppText tone="muted" accessibilityRole="alert">{notice}</AppText>}
   </View>;
 }

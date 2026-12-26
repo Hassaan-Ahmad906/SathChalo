@@ -68,7 +68,7 @@ function DateChoice({ value, onChange, disabled }: { value: string; onChange: (v
 }
 function FindRide({ client, accountId }: Props) {
   const router = useRouter();
-  const [showMap, setShowMap] = useState(true), [origin, setOrigin] = useState(''), [from, setFrom] = useState<PublicPoint | null>(null), [to, setTo] = useState<PublicPoint | null>(null), [routeMode, setRouteMode] = useState<RoutingMode>('fastest');
+  const [showMap, setShowMap] = useState(true), [origin, setOrigin] = useState(''), [from, setFrom] = useState<PublicPoint | null>(null), [to, setTo] = useState<PublicPoint | null>(null);
   const [day, setDay] = useState(pakistanDate), [destination, setDestination] = useState(''), [filters, setFilters] = useState<Filters>({ ...emptyRideFilters }), [filter, setFilter] = useState<{ day: string; destination: string; from: PublicPoint | null; to: PublicPoint | null; preferences: MatchPreferences | null; filters: Filters } | null>(null);
   const [preferences, setPreferences] = useState<MatchPreferences>({ pickup: '', time: '', budget: '' }), [more, setMore] = useState(false), [why, setWhy] = useState(false), [fallback, setFallback] = useState(false);
   const [rides, setRides] = useState<MatchedRide[] | null>(null); const clear = useCallback(() => { setRides(null); setFallback(false); }, []), task = useRideTask(clear), { run, revision } = task;
@@ -89,7 +89,7 @@ function FindRide({ client, accountId }: Props) {
     footer={<Button label={task.busy ? 'Finding rides...' : filter ? 'Update results' : 'Show available rides'} disabled={task.busy} onPress={() => setFilter({ day, destination: to ? '' : destination, from, to, filters: { ...filters, ...(from ? { pickup: origin, pin: from } : {}) }, preferences: from ? { ...preferences, pickup: origin, pin: from } : more && (!!preferences.pin || [preferences.pickup, preferences.time, preferences.budget].some(v => v.trim())) ? { ...preferences } : null })} />}>
     {!filter ? <><PlaceField label="Starting from" value={origin} point={from} disabled={task.busy} onChange={(text, point) => { setOrigin(text); setFrom(point); }} />
     <PlaceField label="Going to" value={destination} point={to} disabled={task.busy} onChange={(text, point) => { setDestination(text); setTo(point); }} placeholder="Campus or public destination" />
-    {from && to && <RoadRouteMap client={client} accountId={accountId} points={[from, to]} mode={routeMode} onMode={setRouteMode} />}
+    {from && to && <RoadRouteMap client={client} accountId={accountId} points={[from, to]} />}
     <DateChoice value={day} onChange={setDay} disabled={task.busy} />
     <RideFilters value={filters} onChange={setFilters} disabled={task.busy} />
     <Button label={more ? 'Hide ride preferences' : 'Ride preferences'} kind="secondary" disabled={task.busy} onPress={() => setMore(v => !v)} />

@@ -101,11 +101,11 @@ test('search selections pair pins and names, automatically compare roads and reu
  const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();
  await page.getByLabel('From (public area)',{exact:true}).fill('Station');await page.getByRole('button',{name:'Mapped station',exact:true}).click();
  await page.getByLabel('To (public destination)',{exact:true}).fill('Campus');await page.getByRole('button',{name:'Mapped campus',exact:true}).click();
- await expect(page.getByText('Fastest estimate · no live traffic.',{exact:true})).toBeVisible();await expect(page.getByText('12.0 km · about 17 min',{exact:true})).toBeVisible();
+ await expect(page.getByText('Driving estimate · no live traffic.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Route options',exact:true}).click();await expect(page.getByRole('radio',{name:'Use alternative route',exact:true})).toContainText('12.0 km');await page.getByRole('button',{name:'Close route options',exact:true}).click();
  const routeCount=()=>state.calls.filter(c=>c.name==='map-services'&&c.args.action==='route').length;expect(routeCount()).toBe(2);
- await page.getByRole('button',{name:'Shortest',exact:true}).click();await expect(page.getByText('Shortest distance · no live traffic.',{exact:true})).toBeVisible();expect(routeCount()).toBe(2);
+ await page.getByRole('button',{name:'Route options',exact:true}).click();await page.getByRole('radio',{name:'Use alternative route',exact:true}).click();await expect(page.getByText('Driving estimate · no live traffic.',{exact:true})).toBeVisible();expect(routeCount()).toBe(2);
  await expect(page.getByLabel('From (public area)',{exact:true})).toHaveValue('Mapped station');await expect(page.getByLabel('To (public destination)',{exact:true})).toHaveValue('Mapped campus');
- await page.getByLabel('From (public area)',{exact:true}).fill('Different name');await expect(page.getByText('Shortest distance · no live traffic.',{exact:true})).toHaveCount(0);
+ await page.getByLabel('From (public area)',{exact:true}).fill('Different name');await expect(page.getByText('Driving estimate · no live traffic.',{exact:true})).toHaveCount(0);
 });
 
 test('mapped ride search uses authorized public endpoints rather than provider display-name substring matching',async({page})=>{
@@ -117,6 +117,12 @@ test('mapped ride search uses authorized public endpoints rather than provider d
  expect(state.calls.find(c=>c.name==='recommend_rides_with_feedback')?.args.p_destination).toBe('');expect(state.calls.filter(c=>c.name==='get_discovery_map').length).toBeGreaterThan(0);
  state.routePlan={origin:{latitude:24.8,longitude:67},destination:{latitude:24.9,longitude:67.1},mode:'fastest'};
  await page.getByRole('button',{name:'Update results',exact:true}).click();await expect(page.getByText('No rides found',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toHaveCount(0);
+});
+
+test('passenger discovery and trip previews have no route-changing controls',async({page})=>{
+ const state=await provider(page);state.mapPins=true;state.routePlan={origin:{latitude:31.5,longitude:74.3},destination:{latitude:31.6,longitude:74.4},mode:'fastest'};await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+ await expect(page.getByRole('button',{name:/^(Fastest|Shortest|Route options)$/})).toHaveCount(0);await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByText('Driving estimate · no live traffic.',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:/^(Fastest|Shortest|Route options)$/})).toHaveCount(0);
+ await page.getByRole('button',{name:'View ride from Public library',exact:true}).click();await expect(page.getByText('Driving estimate · no live traffic.',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:/^(Fastest|Shortest|Route options)$/})).toHaveCount(0);
 });
 
 test('student searches real-shaped results, confirms a public pickup, requests one seat and cancels it',async({page})=>{
@@ -243,7 +249,7 @@ test('public start and destination pins publish as one shortest route without ch
  const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car · White',exact:true}).click();
  await page.getByLabel('From (public area)',{exact:true}).fill('Public station');await page.getByLabel('To (public destination)',{exact:true}).fill('Demo campus');
  for(const [button,x] of [['Choose start on map',110],['Choose destination on map',200]] as const){await page.getByRole('button',{name:button,exact:true}).click();const canvas=page.getByTestId('screen-public-pin').locator('canvas');await expect(canvas).toBeVisible({timeout:20000});await canvas.click({position:{x,y:150}});await page.getByRole('button',{name:'Use this location',exact:true}).click();}
- await page.getByRole('button',{name:'Shortest',exact:true}).click();await page.screenshot({path:'test-results/auth/public-route-planner.png'});await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station public entrance');await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByLabel('Date (DD/MM/YYYY)',{exact:true}).fill('02/01/2090');await page.getByLabel('Contribution per seat (PKR)',{exact:true}).fill('0');await page.getByRole('button',{name:'Continue',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Publish ride',exact:true}).click();await expect(page.getByTestId('screen-ride-detail')).toBeVisible();
+ await page.getByRole('button',{name:'Route options',exact:true}).click();await page.getByRole('radio',{name:'Use alternative route',exact:true}).click();await page.screenshot({path:'test-results/auth/public-route-planner.png'});await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station public entrance');await page.getByRole('button',{name:'Continue',exact:true}).click();await page.getByLabel('Date (DD/MM/YYYY)',{exact:true}).fill('02/01/2090');await page.getByLabel('Contribution per seat (PKR)',{exact:true}).fill('0');await page.getByRole('button',{name:'Continue',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Publish ride',exact:true}).click();await expect(page.getByTestId('screen-ride-detail')).toBeVisible();
  const request=state.calls.find(c=>c.name==='publish_mapped_ride');expect(request?.args.p_route_plan).toMatchObject({mode:'shortest',origin:{latitude:expect.any(Number),longitude:expect.any(Number)},destination:{latitude:expect.any(Number),longitude:expect.any(Number)}});expect(state.calls.filter(c=>c.name==='publish_ride')).toHaveLength(0);expect(request?.args.p_seats).toBe(1);
 });
 test('foreground GPS needs explicit consent, publishes a real browser-shaped sample and stops on close',async({page,context})=>{

@@ -2,6 +2,16 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+MAP-26-DRIVER-UI: owner requested default recommended route, pale alternatives,
+driver-only route control and synchronized started-trip mapping. First slice
+removes fastest/shortest buttons from search and passenger previews; driver offer
+uses a compact Route options sheet. Recommended starts as fastest, alternative
+is muted; main line gains casing/contrast. Four corrected browser cases pass,
+including no passenger route controls and driver selection/publish. Typecheck
+passes. Shared snapshot/schema/Edge/client work is in progress, not yet deployed.
+Local SQL/location regression21/21 and Edge handler6/6/Deno pass so far. Current
+installed APK remains beta.9; owner guide edit stays excluded.
+
 UI-26-FINAL: modern date selection is checked in local beta.9/code10. Source
 f8bc92a0249be10dba6e4e39a502ecddb3e471d0;33965099-byte APK/SHA256
 EE12DA033BE3699AEE2976C66F3A85FF4B06FD16E7B5AD0EFD9ABF04D8E5EC08.

@@ -33,8 +33,9 @@ function WebCanvas(props: MapCanvasProps & { dark: boolean }) {
         if (disposed || map.current !== instance) return;
         clearTimeout(timeout);
         for (const id of ['stops', 'alternative', 'road', 'people']) instance.addSource(id, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-        instance.addLayer({ id: 'alternative-line', type: 'line', source: 'alternative', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#879C96', 'line-width': 4 } });
-        instance.addLayer({ id: 'road-line', type: 'line', source: 'road', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#087F6D', 'line-width': 5 } });
+        instance.addLayer({ id: 'alternative-line', type: 'line', source: 'alternative', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#8BA49C' : '#9EADB9', 'line-opacity': 0.55, 'line-width': 4 } });
+        instance.addLayer({ id: 'road-casing', type: 'line', source: 'road', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#101C17' : '#FFFFFF', 'line-width': 9 } });
+        instance.addLayer({ id: 'road-line', type: 'line', source: 'road', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': dark ? '#58D4B2' : '#087F6D', 'line-width': 6 } });
         instance.addLayer({ id: 'stops-dots', type: 'circle', source: 'stops', paint: { 'circle-radius': 8, 'circle-color': '#087F6D', 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
         instance.addLayer({ id: 'people-dots', type: 'circle', source: 'people', paint: { 'circle-radius': 10, 'circle-color': ['match', ['get', 'kind'], 'driver', '#2979FF', 'self', '#087F6D', '#E8A23B'], 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF' } });
         const points = latest.current.points;
