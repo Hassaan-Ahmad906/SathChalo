@@ -1,5 +1,10 @@
 # Install the current Android preview
 
+Latest checked **local** build on `develop`: [beta.10/code11](APK_BETA10_HANDOFF.md),
+with driver-controlled shared live routes and the modern date selector. Use the
+versioned APK in the project folder; the public beta.6 links below remain valid
+for the published release. No public upload or main promotion is implied.
+
 The current published build is **[beta 0.1.0-beta.6](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.6)**.
 **[Download APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.6/SathChalo-0.1.0-beta.6-arm64.apk)**.
 Install over the existing app; its certificate matches preceding previews.

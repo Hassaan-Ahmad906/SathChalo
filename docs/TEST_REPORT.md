@@ -1,5 +1,56 @@
 # Test report
 
+## MAP-26 beta.10 artifact and native check
+
+Source ade2c8eba327a99092390f2c21587743e978bb27, version0.1.0-beta.10/code11.
+Build passes in6m21s,933 tasks/45 executed/888 up-to-date, exit0.
+APK33,987,303 bytes; SHA256
+F011049FD7C1E56F9E729C8776E72B732F4A0D30966776DADA8ED81DEE853113.
+Signature/16KB/non-debuggable5,467,076-byte standalone bundle/ARM64/API24/
+package/version and four known server-key exclusion checks pass. Same beta.6
+academic certificate; existing foreground camera/mic/location only. No new
+background location/location-service/storage-read permission or dependency.
+
+Install-r on the console-identified task AVD5556 retains signed-in synthetic
+Home. Installed code11 and launch pass (921ms single wait, not a p95 result).
+Actual native public Lahore/Kasur lookup, road geometry, driving estimate,
+muted alternative and no passenger route controls pass. Initial harness sent
+Back after selection had dismissed the keyboard, leaving Home before the
+assertion; corrected harness passes. No application change was required.
+Returned Home without searching available rides, publishing or booking.
+Two-view browser synchronization below uses fixtures. Native active-trip
+rendering and real two-account/moving-phone acceptance remain open; private
+browser sessions are not yet prepared. No physical-device claim.
+
+## 26 December: shared driver-controlled live routes
+
+Full unit suite: 155/155. Full backend suite: 372/372, including 16 shared-route
+SQL cases and six Edge-handler cases. TypeScript, ESLint and Deno checks pass.
+Two independent PostgreSQL-session races pass: simultaneous participant
+initialization serializes, and a route selection waiting on trip completion is
+denied after the lock. No authorization bypass or service-role client access.
+
+Full ride browser regression: 35/35, covering a canonical route across two views,
+driver selection/revision propagation, read-only passenger UI, one initializer,
+private-GPS exclusion, trip start/complete, prior calendars/booking/location UX.
+The earlier focused run had one stale lifecycle expectation: the map now opens
+automatically after start. The test closes it before completing the trip; the
+final full run passes. These browser scenarios use synthetic provider fixtures;
+they do not establish real two-account phone synchronization.
+
+Development deployment matches 1,156/1,156 contracts and 35/35 migration versions.
+Twenty metadata checks, ten anonymous RPC denials and the Edge anonymous denial
+pass. The expiry job ran successfully. Only the new migration/function and guarded
+migration metadata were applied; Auth, SMTP, staff roles and billing unchanged.
+Canonical geometry uses public published pins, never private GPS. Existing ORS
+quotas remain enforced; cached snapshots need no provider call. Alternative
+failure retains the valid recommendation, with no invented road geometry.
+
+Source commits: 305dc79 (planning UI), e0953e4 (server authorization),
+991fdad (live client), ade2c8e (beta.10 packaging). Native build/acceptance follows
+in the artifact handoff. Physical two-device moving GPS, permissions, background
+resume and coverage/weak-network acceptance remain manual checks.
+
 ## UI-26 beta.9 artifact/native acceptance
 
 Sourcef8bc92a0249be10dba6e4e39a502ecddb3e471d0; version0.1.0-beta.9/code10.

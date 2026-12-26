@@ -1,5 +1,25 @@
 # Technical decisions
 
+## 26 December - one route for a started trip
+
+Owner requests fastest by default, pale alternatives, driver-only control and
+synchronized live maps. Keep the published public itinerary and compute one
+canonical ORS fastest/shortest pair for the active trip. A 45-second database
+lease deduplicates initialization; the fixed-host server adapter reuses existing
+free-provider quotas. MapTiler personal responses are not cached or shared.
+Store the route in private RLS tables, accessible only through scope-checked
+interfaces. Current driver selects a stored option with revision compare-and-set;
+passengers read the same revision. Lock rechecks prevent completion/revocation
+races. Purge on expiry/completion/revocation. Public meeting points, fares and
+capacity do not change when selecting an alternative.
+
+Do not send live GPS to the shared directions provider or retain a movement
+trail. Existing consented foreground leases supply the current driver point for
+approximate remaining distance/time and completed-road styling on both clients.
+No traffic ETA, background navigation or automatic off-route provider requests.
+Legacy rides without public route pins retain a landmark/location fallback.
+Preserve ORS/OSM licence attribution. No new dependency, permission or cost.
+
 ## DEC-054: integrated places and bounded road comparison
 
 26 December2026: owner requested synchronized search/map selection and full

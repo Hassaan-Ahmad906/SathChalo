@@ -1,5 +1,14 @@
 # Implementation plan
 
+26 December shared-route amendment: planning defaults to fastest; passengers
+have no route chooser and drivers use a compact alternative sheet. Canonical
+server route/revision, driver CAS, public-pin-only initialization, private GPS
+progress and labelled map controls are implemented and pushed in incremental
+commits. Development schema/history and access boundaries pass. Full unit155,
+backend372, browser35 and two real route races pass. beta.10/code11 native build, artifact checks and data-preserving AVD
+install/search/road-render pass. Actual two-account and moving-phone acceptance remains separate;
+see TEST_REPORT.md and the artifact handoff. No change to main/public beta.6.
+
 25 December owner-approved map extension: inline Android/web maps, optional
 public start/end pins, shortest/fastest road routes and confirmed-trip foreground
 GPS. Backend applied/tested; browser8 focused cases and four real races pass.

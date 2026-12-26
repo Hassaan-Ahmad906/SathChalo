@@ -1,5 +1,13 @@
 # Approved scope updates
 
+## 26 December - driver-controlled synchronized route
+
+Owner explicitly requests fastest as default, pale alternatives, no passenger
+route selection, driver control and the same live route for both parties after
+start. Implement within the approved free map services, foreground consent and
+campus verification boundaries. This does not authorize billing, traffic feeds,
+background navigation or private-GPS transmission to a new provider.
+
 ## 25 December: embedded maps, road routes and live trip locations
 
 The owner explicitly requested maps in ride finding/posting/details, shortest

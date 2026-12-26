@@ -2,6 +2,37 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+MAP-26-SHARED-FINAL: checked local beta.10/code11 is ready for owner review.
+Source ade2c8eba327a99092390f2c21587743e978bb27; APK 33,987,303 bytes;
+SHA256 F011049FD7C1E56F9E729C8776E72B732F4A0D30966776DADA8ED81DEE853113.
+Build succeeds in 6m21s (933 tasks/45 executed), signature/16KB/standalone/
+package/permissions/four known server-key exclusion checks pass. Same beta.6
+academic test certificate. Data-preserving task AVD install retains driver Home;
+code11 and launch verified. Actual native public Lahore/Kasur search, road
+geometry/estimate and absence of passenger route controls pass. No publication,
+booking or new account. Initial native harness sent Back after search already
+closed its keyboard; corrected harness passes. Returned Home.
+
+Fastest recommendation, muted alternatives and driver-only planning controls are
+implemented. Started trips share a private canonical ORS route/revision, with
+current-driver CAS changes, scope/lock rechecks, quotas, initializer deduplication
+and purge. Public pins alone go to directions; current consented foreground
+locations derive approximate progress. No traffic ETA/background navigation.
+Full unit155/backend372/browser35, TypeScript/lint/Deno, two actual SQL races,
+hosted1156 contracts/35 migration versions and anonymous boundaries pass.
+Implementation/package commits 305dc79, e0953e4, 991fdad and ade2c8e are pushed.
+Four-commit redacted secret scan passes. Source/app configuration is unchanged
+after packaging. README, map setup, decisions, acceptance and beta.10 handoff
+are updated. Draft PR3 remains develop-to-main; no tag/public APK upload/merge.
+
+Two private browser windows remain at Welcome awaiting owner sign-in. Actual
+two-account live route synchronization and native active-trip/moving two-phone
+GPS, permissions/resume/coverage/weak-network acceptance remain open, distinct
+from passing browser fixtures. No credentials requested in chat; no approval
+bypass, new billing/Auth/SMTP/staff change. Older APKs and the owner's separate
+verification-guide edit are preserved. Preview: http://localhost:8083.
+
+
 MAP-26-SHARED-CLIENT: active-trip live map opens for current confirmed parties,
 uses one server route/revision and driver-only alternative controls. Fresh leased
 driver GPS derives approximate remaining distance/time and muted completed-road

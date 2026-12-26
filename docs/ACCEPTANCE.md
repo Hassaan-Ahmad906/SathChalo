@@ -1,5 +1,12 @@
 # V4 acceptance evidence
 
+26 December shared-route extension: full unit155/backend372/browser35 and two
+real route races pass; hosted contracts/history match. Both roles share one
+canonical route/revision, driver-only selection and consented foreground progress.
+Browser synchronization uses fixtures. Checked local beta.10/code11 is documented
+in APK_BETA10_HANDOFF.md. Physical moving-phone/two-device synchronization,
+permission/resume, weak-network and coverage acceptance remain open.
+
 25 December map extension: LIVE_MAPS.md records implementation/privacy evidence.
 Foreground GPS has synthetic SQL/browser/native-adapter coverage and four real
 PostgreSQL race passes. Android moving-phone accuracy, permission UX, two-device

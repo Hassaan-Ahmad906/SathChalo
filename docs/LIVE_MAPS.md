@@ -58,7 +58,12 @@ https://account.heigit.org/ (no card/billing). Save its key only in ignored
 plan before enabling live usage. Never put this key in`.env` or Expo variables.
 `MAP_ALLOWED_ORIGINS` is an exact web allowlist; the gateway otherwise inherits
 the existing `VERIFICATION_ALLOWED_ORIGINS`. No wildcard. Native without Origin
-still requires a current Supabase session. Endpoint:`map-services`.
+still requires a current Supabase session. Planning endpoint: `map-services`.
+Started-trip endpoint: `shared-trip-route`, with authenticated body `{rideId}`.
+Apply `20261226000100_shared_trip_routes.sql` once, then deploy the new function
+using `node scripts/deploy-map-services.mjs shared-trip-route`. It reuses the
+existing server-only `ORS_API_KEY` and exact origin allowlist; no extra app key.
+Never replay an applied migration or expose the service-role key to a client.
 Owner confirmed Standard free with no billing/payment method. The saved key
 is configured only in Supabase secrets. Live service-key checks and approved-session PC acceptance pass for
 forward/reverse, automatic road comparison, preference reuse and recalculation.
