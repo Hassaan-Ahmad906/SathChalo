@@ -22,6 +22,8 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useApprovalClock } from '@/features/portal/useApprovalClock';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useRideTask } from './useRideTask';
+import { CommuteInsights } from './CommuteInsightsCard';
+import { freshRouteDistance, sortCommutes, type CommuteOrder } from './commuteInsights';
 import { FuelAssumptions, FuelCalculator } from './FuelCalculator';
 import type { FuelEstimate } from './fuelEstimate';
 import { PlaceField } from './PlaceField';
@@ -71,6 +73,7 @@ function FindRide({ client, accountId }: Props) {
   const [showMap, setShowMap] = useState(true), [origin, setOrigin] = useState(''), [from, setFrom] = useState<PublicPoint | null>(null), [to, setTo] = useState<PublicPoint | null>(null);
   const [day, setDay] = useState(pakistanDate), [destination, setDestination] = useState(''), [filters, setFilters] = useState<Filters>({ ...emptyRideFilters }), [filter, setFilter] = useState<{ day: string; destination: string; from: PublicPoint | null; to: PublicPoint | null; preferences: MatchPreferences | null; filters: Filters } | null>(null);
   const [preferences, setPreferences] = useState<MatchPreferences>({ pickup: '', time: '', budget: '' }), [more, setMore] = useState(false), [why, setWhy] = useState(false), [fallback, setFallback] = useState(false);
+  const [order, setOrder] = useState<CommuteOrder>('recommended');
   const [rides, setRides] = useState<MatchedRide[] | null>(null); const clear = useCallback(() => { setRides(null); setFallback(false); }, []), task = useRideTask(clear), { run, revision } = task;
   useEffect(() => { if (!filter) return; void run(async (signal, current) => {
     if (current()) { setRides(null); setFallback(false); }
@@ -100,14 +103,15 @@ function FindRide({ client, accountId }: Props) {
     {!!task.notice && <AppText accessibilityRole="alert" tone="red">{task.notice}</AppText>}
     {!!task.notice && <Button label="View approval requests" kind="secondary" onPress={() => router.push('/requests')} />}
     {rides?.length === 0 && <InfoBanner title="No rides found">Try another date, public destination or fewer filters.</InfoBanner>}
+    {!!rides?.length && <><CommuteInsights rides={rides} /><SelectionField label="Sort rides" value={order} onChange={value => setOrder(value as CommuteOrder)} options={[{ id: 'recommended', label: rides.some(ride => ride.match) ? 'Best matches' : 'Original order' }, { id: 'departure', label: 'Earliest departure' }, { id: 'contribution', label: 'Lowest contribution' }]} /></>}
     {!!rides?.length && filter && <><View style={styles.row}><View style={styles.fill}><Button label="Map and rides" kind={showMap ? 'primary' : 'secondary'} onPress={() => setShowMap(true)} /></View><View style={styles.fill}><Button label="List only" kind={showMap ? 'secondary' : 'primary'} onPress={() => setShowMap(false)} /></View></View>{showMap && <RideMapPreview client={client} accountId={accountId} rides={rides} search={filter} onOpenRide={id => router.push({ pathname: '/rides/[id]', params: { id } })} />}</>}
-    {fallback && <InfoBanner title="Showing available rides">Recommendations are temporarily unavailable. Rides are ordered by departure.</InfoBanner>}
+    {fallback && <InfoBanner title="Showing available rides">Recommendations are temporarily unavailable.</InfoBanner>}
     {!!rides?.length && rides.some(r => r.match) && <><Button label={why ? 'Hide match explanation' : 'How matches work'} kind="ghost" onPress={() => setWhy(v => !v)} />
       {why && <FormCard><AppText variant="heading">Your commute preferences</AppText><AppText>Public pickup 45%, departure time 30%, budget 15% and rating 10%. Without a budget, the remaining weights increase proportionally.</AppText>
         <AppText>Public pins use straight-line proximity, not road distance. Without pins, pickup names are compared as words. Ratings use eligible completed trips; new drivers use a neutral value. Missing preferences use neutral values.</AppText><AppText>Match points describe preference fit. They do not measure safety.</AppText></FormCard>}</>}
-    {rides?.map(ride => <TripLink key={ride.id} label={`View ride from ${ride.origin}`} title={`${ride.origin} → ${ride.destination}`} onPress={() => router.push({ pathname: '/rides/[id]', params: { id: ride.id } })}><AppText>{displayDeparture(ride.departureAt)}</AppText>
+    {sortCommutes(rides ?? [], order).map(ride => <TripLink key={ride.id} label={`View ride from ${ride.origin}`} title={`${ride.origin} → ${ride.destination}`} onPress={() => router.push({ pathname: '/rides/[id]', params: { id: ride.id } })}><AppText>{displayDeparture(ride.departureAt)}</AppText>
       <AppText tone="muted">{ride.driverName} · {ride.vehicle.model}</AppText><AppText variant="label" tone="brandDark">{displayPKR(ride.contribution)} · {ride.seatsRemaining} {ride.seatsRemaining === 1 ? 'seat' : 'seats'} available</AppText>
-      {ride.match && <><AppText variant="label" tone="brandDark">Match · {ride.match.score}/100</AppText>{ride.match.reasons.filter(reason => reason !== 'neutral_rating').map(reason => <AppText key={reason} tone="muted">{matchReasonText[reason]}</AppText>)}</>}
+      {ride.match && <><AppText variant="label" tone="brandDark">Match · {ride.match.score}/100</AppText>{ride.match.reasons.filter(reason => reason !== 'neutral_rating').slice(0, 2).map(reason => <AppText key={reason} variant="caption" tone="brandDark">{matchReasonText[reason]}</AppText>)}</>}
     </TripLink>)}
     <Button label="My trips" kind="ghost" onPress={() => router.push('/rides/trips')} />
   </Screen>;
@@ -125,9 +129,10 @@ function OfferRide({ client, accountId }: Props) {
     setDraft(old => { const from = which === 'origin' ? point : old.originPin, to = which === 'destination' ? point : old.destinationPin; return { ...old, [which]: text, originPin: from, destinationPin: to, routePlan: from && to ? { origin: from, destination: to, mode: old.routeMode } : null }; });
     setConsent(false); setError(''); setEstimate(null);
   }
-  function setMode(mode: RoutingMode) { setDraft(old => ({ ...old, routeMode: mode, routePlan: old.routePlan ? { ...old.routePlan, mode } : null })); setConsent(false); }
+  function setMode(mode: RoutingMode) { setEstimate(null); setDraft(old => ({ ...old, routeMode: mode, routePlan: old.routePlan ? { ...old.routePlan, mode } : null })); setConsent(false); }
   function setPickup(index: number, text: string, point: PublicPoint | null) { setDraft(old => ({ ...old, pickups: old.pickups.map((p, i) => i === index ? text : p), pins: old.pickups.map((_, i) => i === index ? point : old.pins?.[i] ?? null) })); setConsent(false); setError(''); setEstimate(null); }
   const routePoints = [...(routePins.origin ? [routePins.origin] : []), ...(draft.pins?.filter((p): p is PublicPoint => p !== null) ?? []), ...(routePins.destination ? [routePins.destination] : [])];
+  const getRouteDistance = () => routePins.origin && routePins.destination && draft.pickups.every((_, i) => draft.pins?.[i]) ? freshRouteDistance(routeCache, accountId, routePoints, routeMode) : null;
   const check = () => publishErrors(draft, vehicle?.capacity ?? 0);
   function next() {
     const issue = step === 0 ? (!vehicle || draft.origin.trim().length < 2 || draft.destination.trim().length < 2 || draft.origin.trim().toLowerCase() === draft.destination.trim().toLowerCase() ? 'Choose your vehicle and two different public areas.' : null)
@@ -165,7 +170,7 @@ function OfferRide({ client, accountId }: Props) {
       {step === 2 && <><DateChoice value={draft.date} onChange={v => update('date', v)} disabled={blocked} /><Field surface label="Departure time (24-hour)" placeholder="08:00" value={draft.time} onChangeText={v => update('time', v)} maxLength={5} editable={!blocked} keyboardType="numbers-and-punctuation" />
         <SelectionField label="Passenger seats" value={draft.seats} onChange={v => update('seats', v)} disabled={blocked} options={Array.from({ length: vehicle?.capacity ?? 0 }, (_, i) => ({ id: String(i + 1), label: `${i + 1} ${i === 0 ? 'passenger' : 'passengers'}` }))} />
         <Field surface label="Contribution per seat (PKR)" value={draft.contribution} onChangeText={v => update('contribution', v)} keyboardType="decimal-pad" placeholder="0 for a free ride" editable={!blocked} maxLength={11} />
-        <FuelCalculator maximumOccupants={Math.min(vehicle?.capacity ?? 1, Number(draft.seats)) + 1} previous={estimate} disabled={blocked} onApply={value => { update('contribution', value.perPersonPkr.toFixed(2)); setEstimate(value); }} />
+        <FuelCalculator getRouteDistance={getRouteDistance} maximumOccupants={Math.min(vehicle?.capacity ?? 1, Number(draft.seats)) + 1} previous={estimate} disabled={blocked} onApply={value => { update('contribution', value.perPersonPkr.toFixed(2)); setEstimate(value); }} />
         <AppText tone="muted">Pakistan time. The driver is not counted as a passenger seat.</AppText></>}
       {step === 3 && <><RouteSummary origin={draft.origin} destination={draft.destination} departureAt={departureISO(draft.date, draft.time) ?? ''} contribution={Number(draft.contribution)} />
         <RoadRouteMap cache={routeCache} client={client} accountId={accountId} points={routePoints} mode={routeMode} />

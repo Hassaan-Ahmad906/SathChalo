@@ -1,5 +1,16 @@
 # Technical decisions
 
+## 27 December - deterministic commute assistance
+
+Extend existing AI-01/AI-04 with truthful result summaries and local sorting of
+only the backend-authorized set. Best matches preserves backend order; no new
+eligibility inference, safety prediction, profiling, LLM or paid provider. Reuse
+current road-route cache for an editable fuel-distance suggestion only when all
+meeting points have public pins. Bind account, complete path, driver mode and
+15-minute freshness; never overwrite an entered distance or silently fetch a new
+route. Fuel price remains driver supplied and contribution approval stays manual.
+
+
 ## 27 December - quiet foreground activity alerts
 
 Use the existing minimal authorized notification DTO and shared private refresh

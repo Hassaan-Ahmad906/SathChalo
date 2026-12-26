@@ -3,8 +3,8 @@
 27 December finishing polish: adaptive call video, muted compact auth placeholders,
 reduced-motion-aware entry/ringing and private foreground banners are implemented.
 Full unit166/backend394 and focused call/banner/browser checks pass, with one
-contention-timeout recheck pending. Commute summaries/sorting and route-cache fuel
-assistance are implemented and undergoing UI acceptance. Latest checked APK is
+contention-timeout recheck now passing. Commute summaries/sorting and route-cache
+fuel assistance pass final14/14 UI checks;34 unique current browser cases pass. Latest checked APK is
 still beta.11; package beta.12 only after final checks. No new paid provider or
 backend/Auth setting change.
 

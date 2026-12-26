@@ -1,5 +1,19 @@
 # Test report
 
+## UI-27 final source regression
+
+Full unit166/166(53.2s), backend394/394(169s), TypeScript and lint pass. Final
+focused browser14/14(4.2m) covers the four initial failures plus OTP signup and
+recovery,320px light/dark auth, contained video attachments, shared driver route,
+manual/mapped fuel and match sorting/fallback/revocation. With the earlier20
+passing cases,34 unique current scenarios have passing evidence. Screenshots of
+light/dark sign-in, incoming call, generic banner and result insights inspected.
+Two new pure insight cases verify immutable eligible-set sorting and exact cache
+account/path/mode/age isolation. Mapped fuel UI confirms no extra map API request
+and a retained manual override. Filename casing collision was fixed before final
+TypeScript/browser checks. No physical video/HD/moving-GPS/performance claim.
+
+
 ## UI-27 foreground activity alerts
 
 Full unit166/166 and backend394/394 pass; TypeScript/lint pass. Three banner

@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { mockProvider } from '../support/auth-provider';
 
-test('sign-in placeholders are smaller than labels with comfortable touch fields on a small phone', async ({ page }) => {
+for (const appearance of ['light', 'dark']) test(`${appearance} sign-in placeholders are smaller than labels with comfortable touch fields on a small phone`, async ({ page }) => {
   test.setTimeout(60000);
-  await page.setViewportSize({ width: 320, height: 740 }); await mockProvider(page);
+  await page.setViewportSize({ width: 320, height: 740 }); await page.addInitScript(mode => localStorage.setItem('sathchalo-appearance-v1', mode), appearance); await mockProvider(page);
   await page.goto('/sign-in');
   const input = page.getByPlaceholder('Enter your email'); await expect(input).toBeVisible();
   await expect(page.getByPlaceholder('Enter your password')).toBeVisible();
@@ -13,6 +13,7 @@ test('sign-in placeholders are smaller than labels with comfortable touch fields
   expect(metrics.font).toBe(14); expect(metrics.height).toBeGreaterThanOrEqual(48);
   expect(await page.getByText('Account email', { exact: true }).evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(metrics.font);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `.cache/polish-signin-${appearance}.png` });
 });
 
 test('browser video fits portrait and landscape frames and disposes only its own attachment', async ({ page }) => {

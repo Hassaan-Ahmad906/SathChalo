@@ -241,12 +241,30 @@ test('fuel estimate includes the driver, shows assumptions and keeps the publish
 });
 
 
+test('mapped fuel assistance reuses the selected route and preserves a manual distance override',async({page})=>{
+  const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'Offer a ride',exact:true}).click();
+  await page.getByRole('button',{name:'Vehicle: Choose',exact:true}).click();await page.getByRole('radio',{name:'Demo Car · White',exact:true}).click();
+  await page.getByLabel('From (public area)',{exact:true}).fill('Station');await page.getByRole('button',{name:'Mapped station',exact:true}).click();
+  await page.getByLabel('To (public destination)',{exact:true}).fill('Campus');await page.getByRole('button',{name:'Mapped campus',exact:true}).click();
+  await expect(page.getByText(/14.0 km/).first()).toBeVisible();await page.getByRole('button',{name:'Continue',exact:true}).click();
+  await page.getByLabel('Public meeting point 1',{exact:true}).fill('Station');await page.getByRole('button',{name:'Mapped station',exact:true}).click();
+  await expect(page.getByText(/14.0 km/).first()).toBeVisible();await page.getByRole('button',{name:'Continue',exact:true}).click();
+  const reads=state.calls.filter(c=>c.name==='map-services').length;
+  await page.getByRole('button',{name:'Estimate fuel share',exact:true}).click();const distance=page.getByLabel('Estimated route distance (km)',{exact:true});await expect(distance).toHaveValue('14.00');
+  await distance.fill('20');await page.getByRole('button',{name:'Go back',exact:true}).last().click();await page.getByRole('button',{name:'Estimate fuel share',exact:true}).click();await expect(distance).toHaveValue('20');
+  await page.getByRole('button',{name:'Use mapped route distance',exact:true}).click();await expect(distance).toHaveValue('14.00');expect(state.calls.filter(c=>c.name==='map-services')).toHaveLength(reads);
+  expect(state.calls.some(c=>c.name==='publish_ride'||c.name==='publish_mapped_ride')).toBe(false);
+});
+
 test('optional ride preferences show truthful matches and keep results focused',async({page})=>{
   const state=await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
   await page.getByRole('button',{name:'Ride preferences',exact:true}).click();await page.getByLabel('Preferred public pickup',{exact:true}).fill('Public library entrance');
   await page.getByLabel('Preferred time (24-hour)',{exact:true}).fill('11:00');await page.getByLabel('Preferred budget per seat (PKR)',{exact:true}).fill('150');
   await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByText('Match \u00b7 95/100',{exact:true})).toBeVisible();
   await expect(page.getByText('Public pickup matches your search',{exact:true})).toBeVisible();await expect(page.getByLabel('Going to',{exact:true})).toHaveCount(0);
+  await expect(page.getByText('Commute insights',{exact:true})).toBeVisible();await expect(page.getByText('Lowest shown contribution',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Sort rides: Best matches',exact:true}).click();await page.getByRole('radio',{name:'Lowest contribution',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Sort rides: Lowest contribution',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'How matches work',exact:true}).click();await expect(page.getByText('Match points describe preference fit. They do not measure safety.',{exact:true})).toBeVisible();
   expect(state.calls.filter(c=>c.name==='recommend_rides_with_feedback')).toHaveLength(1);expect(state.calls.filter(c=>c.name==='search_rides')).toHaveLength(0);
   await page.screenshot({path:'test-results/auth/ride-matches.png'});

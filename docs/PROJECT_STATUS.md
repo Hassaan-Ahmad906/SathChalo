@@ -2,6 +2,21 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-ASSIST: useful free commute assistance is complete. Result-only summaries
+show actual count/lowest contribution, with server recommendation order, earliest
+departure and contribution sorting. Match cards show two concise reasons; detailed
+weights remain on demand. Fuel assistance reuses only fresh exact account/path/
+driver-mode route cache when all stops have pins, without another API request.
+Manual inputs/price/contribution remain editable; route changes clear assumptions.
+This extends deterministic AI-01/AI-04, not a trained model or paid AI service.
+Final unit166/backend394, TypeScript/lint and14 targeted UI scenarios pass(4.2m).
+Together with20 passing earlier cases,34 unique current browser scenarios pass;
+all four initial failures are covered by corrected tests/recheck. Includes OTP
+signup/recovery, light/dark320px fields, video DOM fit, call retry, banner privacy,
+shared driver route, manual/mapped fuel, match sorting/fallback/revocation.
+Windows component/module basename collision was fixed before final checks.
+Source-only work is ready for beta.12 packaging; no live setting/data change.
+
 UI-27-ALERTS: foreground activity banners are implemented and validated. Generic
 message/booking alerts reuse the single private owner feed and authorized inbox;
 no message body, identity evidence or raw push payload appears. Exact-revision
