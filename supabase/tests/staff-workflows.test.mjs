@@ -22,7 +22,7 @@ async function fixture(run){await db.exec('begin');try{
 const review=(r,action='warn',actor=t.reviewer,op=id(700),mfa=true)=>api('review_report',[actor,mfa,r,op,action,'Synthetic reason for the campus decision.']);
 test('all privileged workflows require service transport plus current signed-MFA campus authority',()=>fixture(async(_b,r)=>{
   for(const role of ['anon','authenticated'])await assert.rejects(api('get_report_detail',[t.reviewer,true,r],t.reviewer,role),{code:'42501'});
-  for(const actor of [coordinator,system,t.alice,t.otherCampus,null])await assert.rejects(api('get_report_detail',[actor,true,r]),{code:'42501'});
+  for(const actor of [t.alice,t.otherCampus,null])await assert.rejects(api('get_report_detail',[actor,true,r]),{code:'42501'});
   await assert.rejects(api('get_report_detail',[t.reviewer,false,r]),{code:'42501'});
   assert.equal((await api('get_staff_campuses',[coordinator,true,'coordinator'])).length,1);
   assert.deepEqual(await api('get_staff_campuses',[coordinator,true,'system_admin']),[]);
@@ -96,7 +96,7 @@ test('uncertain workspace actions resolve only the signed actor reference under 
   assert.deepEqual(await api('resolve_staff_workflow',[t.reviewer,true,id(700),'report']),{found:false});
   await review(r);const result=await api('resolve_staff_workflow',[t.reviewer,true,id(700),'report']);
   assert.equal(result.found,true);assert.equal(result.id,r);assert.equal(result.operationId,id(700));assert.equal(result.status,'resolved');
-  await assert.rejects(api('resolve_staff_workflow',[coordinator,true,id(700),'report']),{code:'42501'});
+  assert.deepEqual(await api('resolve_staff_workflow',[coordinator,true,id(700),'report']),{found:false});
   await db.query('update public.staff_assignments set is_active=false where user_id=$1',[t.reviewer]);
   await assert.rejects(api('resolve_staff_workflow',[t.reviewer,true,id(700),'report']),{code:'42501'});
 }));

@@ -2,6 +2,20 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+STAFF-26-OPERATIONS-BACKEND: scoped roster/member profile, real rating histogram
+and anonymous feedback, driver/vehicle status and trip counts implemented locally.
+Reasoned account restriction/restoration and driver revocation/reapplication use
+actor-bound receipts; no delete or automatic reapproval. Coordinators manage
+reviewer assignments only in their own campuses, not peer/higher roles; global
+admins manage reviewer/coordinator assignments. Published contacts now include
+coordinator/platform fallback and own staff notices. Reports/appeals and analytics
+extend to scoped coordinators/admins; sensitive identity access remains case-bound
+fallback only. Own read-only trip profiles expose no staff control. Thirty-one targeted
+operations/endpoint/previous workflow checks pass; TypeScript passes after official
+route declaration regeneration. UI work is uncommitted and under validation.
+Two new migrations are local only. First fallback slice873b768 is pushed.
+
+
 STAFF-26-FALLBACK: owner-approved role expansion is in progress. First backend
 slice adds active-assignment, campus-bound reviewer/coordinator/admin escalation
 for both student and driver queues, document access and final decisions. No
