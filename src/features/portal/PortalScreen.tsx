@@ -125,11 +125,13 @@ function PortalContent({ tab }: { tab: Tab }) {
 
       {studentRow}
       <ActionRow title="Become a driver" detail="Apply or view your driver status." icon={Car} onPress={() => router.push('/driver')} />
+      <ActionRow title="Contact university team" detail="Reviewer, coordinator and verification help" icon={KeyRound} onPress={() => router.push('/account-support')} />
       {staffRow}
     </>}
     {tab === 'Account' && <>
       <View style={[styles.hero, { backgroundColor: colors.tint }]}><UserRound size={32} color={colors.brandDark} aria-hidden /><AppText variant="heading">{snapshot?.profile?.full_name || 'Your account'}</AppText><AppText style={styles.email}>{account?.email}</AppText></View>
       <ActionRow title="My profile" detail="Your university details" icon={UserRound} onPress={() => router.push('/verification/profile')} />
+      <ActionRow title="My ride profile" detail="Ratings, vehicles and trip activity" icon={UserRound} onPress={() => router.push('/trip-profile')} />
       <ActionRow title="Approval requests" icon={ClipboardList} onPress={() => router.replace('/requests')} />
       <ActionRow title="Account notices" icon={Bell} onPress={() => router.push('/account-notices')} />
       <ActionRow title="Account support" icon={KeyRound} onPress={() => router.push('/account-support')} />

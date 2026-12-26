@@ -30,7 +30,7 @@ test('verification support shows the campus reviewer work contact and opens an e
   await page.screenshot({ path: '.cache/ui/reviewer-contact-student-dark.png' });
 });
 test('an unpublished support contact is explained without fake staff names or dead contact buttons', async ({ page }) => {
-  await support(page, { empty: true }); await expect(page.getByText('Your campus reviewer has not published a support contact yet.', { exact: true })).toBeVisible();
+  await support(page, { empty: true }); await expect(page.getByText('Your university team has not published a support contact yet.', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Email reviewer', exact: true })).toHaveCount(0);
 });
 test('support loading errors stay private and an explicit reload restores the actual contact', async ({ page }) => {

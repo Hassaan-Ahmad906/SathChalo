@@ -47,7 +47,7 @@ export function ReviewerSupportScreen() {
     } catch (e) { if (active.current && !abort.signal.aborted) { setUncertain(e instanceof WorkspaceError && e.uncertain); setAccess(e instanceof WorkspaceError && e.access); setNotice(e instanceof WorkspaceError && e.uncertain ? 'Could not confirm the change. Reload the contact before trying again.' : e instanceof Error ? e.message : 'Contact could not be saved.'); } }
     finally { if (controller.current === abort) { pending.current = false; if (active.current) setBusy(false); } }
   }
-  return <Screen title="Reviewer contact" testID="screen-reviewer-support" onBack={() => router.dismissTo('/staff')}
+  return <Screen title="Support contact" testID="screen-reviewer-support" onBack={() => router.dismissTo('/staff')}
     footer={<>{access ? <Button label="Confirm staff access" onPress={() => router.push('/staff')} /> : <>
       {draft && <Button label={busy ? 'Saving…' : 'Save contact'} disabled={disabled} onPress={() => void save()} />}
       <Button label="Reload contact" kind="secondary" disabled={busy || loading} onPress={() => void load()} />

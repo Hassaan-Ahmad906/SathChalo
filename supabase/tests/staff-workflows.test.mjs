@@ -74,7 +74,7 @@ test('coordinator dashboard suppresses groups below five distinct students and c
   assert.equal(/passenger|userId|fullName|email|phone|studentNo|bookingId/.test(JSON.stringify(result)),false);
   await assert.rejects(api('get_campus_dashboard',[coordinator,true,t.campus2]),{code:'42501'});
 }));
-test('only a current system administrator can assign separate confirmed campus staff, with bounded expiry and exact receipts',()=>fixture(async()=>{
+test('system administrator assigns separate confirmed campus staff with bounded expiry and exact receipts',()=>fixture(async()=>{
   const expiry=new Date(Date.now()+10*86400000).toISOString(),args=[system,true,id(850),newStaff,'coordinator',t.campus,true,expiry,'Synthetic coordinator provisioning reason.'];
   const result=await api('set_campus_staff',args);assert.equal(result.active,true);assert.deepEqual(await api('set_campus_staff',args),result);
   await assert.rejects(api('set_campus_staff',[...args.slice(0,6),false,...args.slice(7)]),{code:'23505'});

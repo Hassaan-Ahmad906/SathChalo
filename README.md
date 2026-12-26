@@ -33,7 +33,7 @@ acceptance remains open.
 | Bookings | Driver decisions, atomic seat allocation, cancellations, trip start/completion and history |
 | Communication | Authorized private chat, unread/history recovery, notifications and bounded foreground voice/video calls |
 | Feedback | Completed-trip ratings, reports, blocking and campus moderation/appeals |
-| Staff | Campus reviewer workspaces, coordinator aggregates, system staff assignments and audit activity |
+| Staff | University/campus coverage alerts, reviewer?coordinator?administrator fallback, scoped member profiles, reviewer delegation, restrictions, analytics and audit |
 | Appearance | Light, dark and device themes, accessible mobile controls and approved branding |
 
 The reviewed [directory](docs/UNIVERSITY_DIRECTORY.md) contains 286 universities and 487 campus/location records; 285 universities and 403 locations are selectable. Restricted, historical, conditional and study-centre entries remain inactive. Directory inclusion does not imply institutional participation.
@@ -42,7 +42,7 @@ The reviewed [directory](docs/UNIVERSITY_DIRECTORY.md) contains 286 universities
 
 1. **Create an account:** Choose a university and campus, then use Google or university email ending in `.edu.pk`. Email signup requires its inbox code. Existing users choose **I have an account**; provisioned staff/test accounts retain password access.
 2. **Enter Home:** Basic sign-in opens the portal immediately. Home, Requests and Account remain available while verification is pending. Authentication alone grants no ride, driver or staff authority.
-3. **Apply under Requests:** Complete the student profile, private identity/address details, required evidence and consent. The campus reviewer checks enrollment and documents against authorized university records, then approves, rejects with a reason or requests resubmission.
+3. **Apply under Requests:** Complete the student profile, private identity/address details, required evidence and consent. The campus reviewer checks enrollment and documents against authorized university records. If no eligible reviewer is assigned, the campus coordinator handles it; if neither covers the applicant, the system administrator handles it. Each uses the same evidence and manual approval checks.
 4. **Use approved features:** Current student approval permits eligible ride discovery and passenger bookings. To offer rides, submit a separate driver/licence/vehicle application and obtain its approval.
 5. **Complete a shared trip:** A driver publishes public pickup points, departure, seats and the agreed PKR contribution. A passenger requests a seat; acceptance updates capacity atomically. Eligible participants can communicate, complete the trip and leave feedback.
 
@@ -54,13 +54,13 @@ There are three staff role types. A campus can appoint multiple staff members; a
 
 | Role | Responsibility and boundary |
 | --- | --- |
-| University reviewer (`university_admin`) | Reviews student/driver/vehicle evidence, handles reports/appeals and publishes official support contact details for assigned campuses. Cannot approve their own application. Private review requires confirmed TOTP MFA. |
-| Transport coordinator (`coordinator`) | Sees campus counts and coarse demand aggregates; cannot inspect identity evidence, approve applicants or assign staff. |
-| System administrator (`system_admin`) | Assigns existing confirmed accounts a campus role, expiry and reason; views staff/audit activity. Document review requires a separate campus reviewer assignment. |
+| University reviewer (`university_admin`) | Reviews campus student/driver/vehicle applications, handles reports/appeals and scoped member restrictions, and publishes work contacts. Cannot self-review. |
+| Campus coordinator (`coordinator`) | Manages assigned-campus coverage, member/driver profiles, feedback, moderation and aggregates; appoints/removes reviewers. Reviews applications only when no eligible reviewer covers the applicant. Cannot appoint coordinators or access other campuses. |
+| System administrator (`system_admin`) | Sees cross-university coverage, manages reviewer/coordinator assignments and member access, and audits activity. Reviews applications when neither campus role covers the applicant. |
 
-An authorized operator establishes the first system administrator; the university nominates trusted campus staff. Assignments can expire or be revoked. See [account setup](docs/ACCOUNT_SETUP_GUIDE.md), [staff setup](docs/STAFF_SETUP.md) and [staff workflows](docs/STAFF_WORKFLOWS_SETUP.md).
+An authorized operator establishes the first system administrator; the university nominates trusted campus staff. Assignments can expire or be revoked. Every privileged endpoint requires confirmed TOTP MFA and current backend scope. Access removal preserves audit and trip records; it does not delete identities or auto-renew approvals. See the [complete staff workflow and permission matrix](docs/STAFF_OPERATIONS.md), [account setup](docs/ACCOUNT_SETUP_GUIDE.md), [staff setup](docs/STAFF_SETUP.md) and [staff workflows](docs/STAFF_WORKFLOWS_SETUP.md).
 
-The assigned reviewer publishes work contact details under **Staff workspace → Reviewer contact**. Students see those details through **Account support** or **Verification support**, with email/dialer actions where configured. Account login emails are never automatically published. If no reviewer contact is available, the app says so rather than inventing a contact.
+Staff publish official work contact details under **Staff workspace → Reviewer contact / Support contact**. Students use **Requests ? Contact university team** or **Account support**, with reviewer/coordinator labels and email/dialer actions where configured. Platform contact appears for administrator fallback. **My ride profile** shows each student/driver their own ratings, vehicles and trip counts without staff controls. Account login emails are never automatically published. If no reviewer contact is available, the app says so rather than inventing a contact.
 
 ## Password recovery and email templates
 

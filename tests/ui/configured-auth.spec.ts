@@ -173,7 +173,7 @@ test('provisioned sign-in, password change and sign-out use the auth provider wi
   await page.getByRole('tab', { name: 'Account', exact: true }).click();
   await page.getByRole('button', { name: 'Account support', exact: true }).click();
   await expect(page.getByText('Account signed in', { exact: true })).toBeVisible();
-  await expect(page.getByText('University reviewer', { exact: true })).toBeVisible();
+  await expect(page.getByText('University support', { exact: true })).toBeVisible();
   await expect(page.getByText('Manage your password here.', { exact: true })).toBeVisible();
   const accountTitle = page.getByText('Account signed in', { exact: true });
   const accountEmail = page.getByTestId('screen-account-support').getByText(email, { exact: true });

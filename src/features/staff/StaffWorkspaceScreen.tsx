@@ -51,7 +51,7 @@ function Workspace({ client, who, mode }: { client: NonNullable<ReturnType<typeo
   const refresh = useCallback(() => run(async (signal, current) => {
     const selected = { ...selection.current }; clear();
     const role = mode === 'system' ? 'system_admin' : 'university_admin';
-    const scopes = mode === 'campus' ? await Promise.all([workspace(client, who, 'campuses', { role: 'coordinator' }, signal), workspace(client, who, 'campuses', { role: 'university_admin' }, signal)])
+    const scopes = mode !== 'system' ? await Promise.all([workspace(client, who, 'campuses', { role: 'coordinator' }, signal), workspace(client, who, 'campuses', { role: 'university_admin' }, signal), workspace(client, who, 'campuses', { role: 'system_admin' }, signal)])
       : [await workspace(client, who, 'campuses', { role }, signal)];
     if (!current()) return;
     const available = [...new Map(scopes.flatMap(s => s.data).map(c => [c.id, c])).values()];

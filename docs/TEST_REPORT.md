@@ -1,5 +1,46 @@
 # Test report
 
+## STAFF-26: university operations and fallback review
+
+Final full backend 394/394 and full unit 159/159 pass. TypeScript, lint and all
+four affected Deno staff entrypoints pass. Nine operations SQL cases, ten fallback
+cases and expanded endpoint/client cases cover current scope/MFA, role hierarchy,
+self-review, evidence requirements, exact retries, expired approvals, read-only
+self profiles, work contacts, rating-field hiding and restriction restoration.
+The prior full backend run393/393 passed before the final count refinement;
+19 focused guard checks and the final full394 run pass after it.
+
+Seven actual independent PostgreSQL17 staff races pass with blocking observed:
+exact moderation retry, competing decisions, revocation before moderation,
+exact staff-assignment retry, new reviewer before fallback (denied), fallback
+before appointment (serialized), and restriction before seat acceptance (denied,
+capacity unchanged). The task-owned no-network container was disposed and the
+engine started for this test was stopped only after no containers were active.
+
+Browser evidence: initial26-case staff/support run25 passed, one existing cold
+navigation case exceeded its30s total budget. A60s test budget accommodates cold
+compilation without changing application assurance or preview deadlines. The
+four-case follow-up passes that case, existing password support, revoked-driver
+help and the new direct coordinator contact. Final coordinator/global coverage
+2/2 passes after cross-university alerts. There is passing evidence for29 unique
+scenarios across these runs; this is not one clean29-case run. Eight initial
+new operations cases cover university switching, scoped assignment controls,
+320px dark rating charts, a confirmed restriction, inline lease expiry, exact
+uncertain-write reconciliation, cross-campus payload rejection and read-only
+student profile. Synthetic screenshots inspected. No real identity/MFA material
+was captured; no actual student approval or staff assignment was performed.
+
+Hosted development: four migrations applied once and four staff bundles deployed.
+Independent schema1188/1188 and history39/39 match;20 metadata flags,14 anonymous
+RPC denials and three Edge denial cases pass. No live Auth/SMTP/billing setting or
+real staff-assignment change. A count-only correction excludes restricted/mismatched
+applications from review totals. UI capabilities now hide restoration when the
+coordinator cannot lift the original administrator's restriction.
+
+Fresh private multi-role acceptance and real institutional reviewer nomination
+remain manual. Existing phone/network/media/GPS acceptance items are unchanged.
+The beta.11 artifact and native outcome are recorded separately after build.
+
 ## MAP-26 beta.10 artifact and native check
 
 Source ade2c8eba327a99092390f2c21587743e978bb27, version0.1.0-beta.10/code11.

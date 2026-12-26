@@ -105,3 +105,13 @@ export async function workspace<K extends keyof Inputs>(client: SupabaseClient, 
     return { data, expiresAt };
   } catch { throw new WorkspaceError(write ? 'The action could not be confirmed. Check its status.' : 'Workspace could not be loaded. Try again.', write); }
 }
+export async function ownTripProfile(client: SupabaseClient, who: string, signal: AbortSignal): Promise<MemberProfile | null> {
+  const session = await client.auth.getSession();
+  if (signal.aborted || session.error || session.data.session?.user.id !== who) throw new WorkspaceError('Sign in again to view your profile.');
+  const result = await client.rpc('get_my_trip_profile').setHeader('Authorization', 'Bearer ' + session.data.session.access_token).abortSignal(signal);
+  if (result.error) throw new WorkspaceError('Your ride profile could not be loaded.');
+  if (result.data === null) return null;
+  const p = parse('member', result.data) as MemberProfile;
+  if (p.id !== who || p.canControl || p.canRestore) throw new WorkspaceError();
+  return p;
+}

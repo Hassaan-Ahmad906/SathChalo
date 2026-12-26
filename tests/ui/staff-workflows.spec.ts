@@ -50,7 +50,7 @@ test('revocation clears case content while keeping an inline access recovery act
   const state=await provider(page);await open(page);await page.getByRole('button',{name:'Review report',exact:true}).click();await expect(page.getByText('Synthetic private driving concern.',{exact:true})).toBeVisible();state.denied=true;await page.getByRole('button',{name:'Refresh workspace',exact:true}).click();
   await expect(page.getByRole('button',{name:'Confirm staff access',exact:true})).toBeVisible();await expect(page.getByText('Synthetic private driving concern.',{exact:true})).toHaveCount(0);await expect(page.getByText('PRIVATE PROVIDER ERROR',{exact:true})).toHaveCount(0);await expect(page.getByTestId('screen-staff-workflows')).toBeVisible();
 });
-test('coordinator has aggregate-only navigation and a readable narrow dashboard',async({page})=>{
+test('coordinator analytics stays aggregate with a readable narrow dashboard',async({page})=>{
   await provider(page,'coordinator');await page.setViewportSize({width:320,height:740});await open(page,'Campus overview');await expect(page.getByText('Active rides',{exact:true})).toBeVisible();await expect(page.getByText('No groups have enough students yet.',{exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(page.getByRole('button',{name:'Review report',exact:true})).toHaveCount(0);
 });
 test('system administrator assigns only campus staff with a reason and explicit scope confirmation',async({page})=>{

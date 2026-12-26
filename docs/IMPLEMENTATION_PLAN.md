@@ -1,5 +1,14 @@
 # Implementation plan
 
+26 December staff amendment: role fallback and expanded university operations
+are implemented, tested and deployed to development. New portals cover coverage,
+member/driver/rating profiles, scoped team assignment, moderation and contact.
+Own student/driver profile is read-only. Backend394/unit159, seven staff races,
+29 unique browser scenarios across corrected runs, schema1188/history39 and
+access boundaries pass. TypeScript/lint/Deno pass. Client commit and beta.11
+packaging are next; private multi-role/physical acceptance remains explicit.
+See STAFF_OPERATIONS.md for the permission matrix and operating flow.
+
 26 December shared-route amendment: planning defaults to fastest; passengers
 have no route chooser and drivers use a compact alternative sheet. Canonical
 server route/revision, driver CAS, public-pin-only initialization, private GPS

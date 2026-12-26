@@ -187,3 +187,7 @@ test('unavailable driver reads and denied current eligibility do not invent an a
   await expect(page.getByText('Driver approval needs attention', { exact: true })).toBeVisible();
   await expect(page.getByText('Driver approved', { exact: true })).toHaveCount(0);
 });
+
+test('revoked driver access offers university contact without a misleading reapplication action',async({page})=>{
+ await provider(page,{status:'revoked'});await open(page);await expect(page.getByText('Driver access needs review',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Contact university team',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Apply to drive',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Update driver application',exact:true})).toHaveCount(0);
+});

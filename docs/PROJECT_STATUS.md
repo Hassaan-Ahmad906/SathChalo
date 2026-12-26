@@ -2,6 +2,21 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+STAFF-26-CLIENT: separate university coverage/member/team portals and reusable
+rating/vehicle/trip insights implemented. Current server capabilities gate actions;
+coordinator UI offers reviewers only, admin sees cross-university pending gaps.
+Consent/explicit reason/confirmation and uncertain-operation reconciliation added.
+Private operational data clears inline on blur/background/one-minute lease and
+resumes the selected member; identity previews retain30s. Requests links directly
+to published reviewer/coordinator/platform contacts. Own ride profile is read-only;
+revoked drivers get an actual contact action instead of a dead reapply action.
+Full backend394/unit159, seven SQL races,29 unique corrected browser scenarios,
+final coverage2/2, TypeScript/lint/Deno and hosted1188/history39/boundaries pass.
+README and role matrix/workflow updated. Latest checked APK is still beta.10;
+new client commit/package/build follow. f8278ca count fix is pushed. Owner setup
+edit excluded; no merge/public upload or real staff-role change authorized here.
+
+
 STAFF-26-COUNTS: coverage totals now match reviewable profile/driver/vehicle
 state; restricting a pending applicant hides it from queue counts and restoration
 resumes it. Four development migrations applied once, four staff bundles deployed.
