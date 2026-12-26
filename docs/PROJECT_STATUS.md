@@ -2,6 +2,20 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+STAFF-26-COUNTS: coverage totals now match reviewable profile/driver/vehicle
+state; restricting a pending applicant hides it from queue counts and restoration
+resumes it. Four development migrations applied once, four staff bundles deployed.
+Fresh1188/1188 schema contracts and39/39 history match,20 metadata flags and
+14 anonymous RPC/3 Edge boundaries pass. No real staff assignment, Auth/SMTP,
+billing or secret setting change. Final full backend394/394 and unit159/159 pass;
+seven independent staff SQL races passed before the count-only refinement, whose
+19 targeted guards and full suite pass. New UI8 cases pass; initial26-case browser
+run25 passed/one cold30s navigation timeout. Four follow-up checks all pass,
+covering that failure plus account/driver/contact flow. Final coordinator/global
+coverage2/2 passes after cross-university alerts. TypeScript/lint/Deno pass.
+Client handoff/build remains in progress; installed beta.10 is unchanged.
+
+
 STAFF-26-HARDENING: full backend393/393, full unit159/159, lint and seven
 independent PostgreSQL staff races pass. Includes fallback waiting on a reviewer
 appointment (denied), fallback decision preceding appointment (serialized), and

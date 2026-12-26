@@ -2,7 +2,7 @@
 import {execFileSync} from 'node:child_process';
 const ref=new URL(process.env.EXPO_PUBLIC_SUPABASE_URL).hostname.split('.')[0];
 if(!/^[a-z0-9]{20}$/.test(ref))throw Error('Invalid development reference');
-const mode=process.argv[2],files={fallback:'supabase/migrations/20261226000200_review_fallbacks.sql',operations:'supabase/migrations/20261226000300_staff_operations.sql',restore:'supabase/migrations/20261226000400_staff_restore_capability.sql',check:'supabase/checks/staff-operations.sql',record:'supabase/setup/record-staff-operations.sql'};
+const mode=process.argv[2],files={counts:'supabase/migrations/20261226000500_staff_queue_counts.sql',fallback:'supabase/migrations/20261226000200_review_fallbacks.sql',operations:'supabase/migrations/20261226000300_staff_operations.sql',restore:'supabase/migrations/20261226000400_staff_restore_capability.sql',check:'supabase/checks/staff-operations.sql',record:'supabase/setup/record-staff-operations.sql'};
 function cli(args){return execFileSync('cmd.exe',['/d','/s','/c','npx.cmd --offline --yes supabase@3.5.0 '+args],{windowsHide:true,encoding:'utf8',stdio:['ignore','pipe','pipe'],timeout:120000});}
 try{
  if(mode==='deploy'){

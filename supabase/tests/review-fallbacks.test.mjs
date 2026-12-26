@@ -70,3 +70,10 @@ test('banned staff do not count as available review coverage',()=>fixture(async(
  await db.exec('alter table auth.users add column banned_until timestamptz');await db.query("update auth.users set banned_until=clock_timestamp()+interval '1 day' where id=$1",[t.reviewer]);
  assert.equal((await queue(coord)).items.length,1);assert.equal((await queue(t.reviewer)).allowed,false);
 }));
+
+test('coverage counts exclude currently restricted applications and resume with pending state',()=>fixture(async()=>{
+ await db.query('update public.staff_assignments set is_active=false where user_id=$1',[t.reviewer]);
+ assert.equal((await api('get_staff_coverage',[coord,true]))[0].coordinatorQueue,1);
+ await api('control_campus_member',[coord,true,id(980),t.pending,'suspend','Synthetic account restriction reason.']);assert.equal((await api('get_staff_coverage',[coord,true]))[0].coordinatorQueue,0);assert.equal((await queue(coord)).items.length,0);
+ await api('control_campus_member',[coord,true,id(981),t.pending,'restore','Synthetic restriction lifted reason.']);assert.equal((await api('get_staff_coverage',[coord,true]))[0].coordinatorQueue,1);
+}));
