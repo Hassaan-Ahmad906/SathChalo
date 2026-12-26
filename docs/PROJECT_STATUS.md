@@ -1,6 +1,16 @@
 # SathChalo project status
 
-Last updated: 26 December 2026 (Asia/Karachi).
+Last updated: 27 December 2026 (Asia/Karachi).
+
+UI-27-CALL: adaptive camera frames replace the fixed video height on Android/web,
+with proportional contained self-preview and attachment-local web cleanup. Calls
+use deep green/black surfaces, centered identity and reduced-motion-aware ringing.
+Sign-in/email signup have muted14px placeholders beneath15px labels, retaining
+52px fields. TypeScript/lint, two geometry unit cases and12 browser cases pass
+(including ten call consent/cleanup regressions). Physical two-device video-fit
+acceptance is still manual; this does not establish HD/performance. Next: private
+foreground alerts and deterministic commute assistance, then checked APK.
+Owner setup-guide edit remains excluded. No backend/Auth configuration changed.
 
 STAFF-26-FINAL: checked local beta.11/code12 completed and ready for owner review.
 Source6c7d23f488c93604ca474368984bb265602c6d83,34,030,715-byte APK/SHA256

@@ -1,5 +1,14 @@
 # Test report
 
+## UI-27 call and sign-in polish
+
+TypeScript and lint pass. Two geometry unit cases cover bounds/aspects, rotation,
+small previews and ended-camera fallback. Twelve browser cases pass (3.4m): ten
+existing calling scenarios and two new placeholder/video attachment cases. Web
+attachment tests exercise actual DOM elements and targeted detach/containment;
+they are layout tests, not decoded media or physical video acceptance.
+
+
 ## STAFF-26 beta.11 artifact and native acceptance
 
 Version0.1.0-beta.11/code12; source6c7d23f488c93604ca474368984bb265602c6d83.

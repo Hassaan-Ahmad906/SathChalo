@@ -48,11 +48,11 @@ export function EmailSignupScreen() {
     <AppText variant="title">{sent ? 'Check your inbox' : 'University email'}</AppText>
     {!campusReady ? <><AppText tone="muted">Choose your university and campus to continue.</AppText><Button label="Choose campus" kind="secondary" onPress={() => router.replace('/sign-up')} /></> :
       <View style={{ gap: spacing.lg }}>
-        <Field label="University email" value={email} onChangeText={setEmail} editable={!sent && !busy} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} maxLength={254} />
+        <Field compactText placeholder="Your university email" label="University email" value={email} onChangeText={setEmail} editable={!sent && !busy} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} maxLength={254} />
         {!sent ? <><AppText variant="caption" tone="brandDark">Your email must end in .edu.pk.</AppText>
-          <Field label="Password" value={password} onChangeText={setPassword} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} maxLength={128} />
-          <Field label="Confirm password" value={confirmation} onChangeText={setConfirmation} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} maxLength={128} />
-        </> : <><Field label="Confirmation code" value={code} onChangeText={setCode} editable={!busy} keyboardType="number-pad" autoComplete="one-time-code" maxLength={10} />
+          <Field compactText placeholder="Enter your password" label="Password" value={password} onChangeText={setPassword} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} maxLength={128} />
+          <Field compactText placeholder="Re-enter your password" label="Confirm password" value={confirmation} onChangeText={setConfirmation} editable={!busy} secureTextEntry autoCapitalize="none" autoCorrect={false} maxLength={128} />
+        </> : <><Field compactText placeholder="Email code" label="Confirmation code" value={code} onChangeText={setCode} editable={!busy} keyboardType="number-pad" autoComplete="one-time-code" maxLength={10} />
           <Button kind="ghost" label={now < resendAt ? `Resend in ${Math.ceil((resendAt - now) / 1000)}s` : 'Resend code'} disabled={busy || now < resendAt} onPress={() => void submit(true)} />
           <Button kind="ghost" label="Use another email" disabled={busy} onPress={() => { setSent(false); setEmail(''); setCode(''); setNotice(''); }} />
         </>}

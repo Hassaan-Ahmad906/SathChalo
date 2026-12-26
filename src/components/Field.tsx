@@ -10,9 +10,9 @@ import { AppText } from '@/components/AppText';
 import { radii, spacing, typography } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 
-type FieldProps = TextInputProps & { label: string; error?: string; surface?: boolean; leadingIcon?: boolean; trailing?: ReactNode };
+type FieldProps = TextInputProps & { label: string; compactText?: boolean; error?: string; surface?: boolean; leadingIcon?: boolean; trailing?: ReactNode };
 
-export function Field({ label, error, surface = false, leadingIcon = true, trailing, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
+export function Field({ label, error, surface = false, compactText = false, leadingIcon = true, trailing, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
   const id = useId();
   const { colors: palette } = useTheme();
   const [revealed, setRevealed] = useState(false);
@@ -31,7 +31,7 @@ export function Field({ label, error, surface = false, leadingIcon = true, trail
         onFocus={(event) => { setFocused(true); onFocus?.(event); }}
         onBlur={(event) => { setFocused(false); onBlur?.(event); }}
         placeholderTextColor={palette.muted}
-        style={[styles.input, { color: palette.ink }, style]}
+        style={[styles.input, compactText && styles.compactInput, { color: palette.ink }, style]}
       />
       {trailing}
       {secureTextEntry && <IconButton icon={revealed ? EyeOff : Eye} label={`${revealed ? 'Hide' : 'Show'} ${label.toLowerCase()}`} onPress={() => setRevealed((value) => !value)} disabled={props.editable === false} />}
@@ -45,5 +45,6 @@ const styles = StyleSheet.create({
   field: { gap: spacing.xs },
   control: { minHeight: 52, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, paddingHorizontal: 4 },
   leading: { width: 36, height: 48, alignItems: 'center', justifyContent: 'center' },
+  compactInput: { fontSize: 14, lineHeight: 20 },
   input: { ...typography.body, fontSize: 16, lineHeight: 24, minHeight: 50, paddingHorizontal: 4, paddingVertical: spacing.md, flex: 1, minWidth: 0, outlineWidth: 0 },
 });

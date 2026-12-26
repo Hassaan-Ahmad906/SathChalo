@@ -121,3 +121,14 @@ The editable Figma amendment is [section 09](https://www.figma.com/design/M3vqmr
 ## 5 December: preserve review progress
 
 The owner requests that expiry must not replace student/driver review with a private-review page and discard their work. Preserve the review stage and non-sensitive choices in memory, while clearing private fields/images at the existing boundary. Explicit resume must reauthorize; changed evidence resets checks, and uncertain decisions require reconciliation. This is a behavior fix using existing components, not a security relaxation.
+
+## 27 December: finishing visual and assistive polish
+
+Owner explicitly requests proportionate login/signup placeholders (superseding
+the earlier no-placeholder preference), more aesthetic dark call surfaces,
+animation, message/call popups, correct video containment and useful AI features.
+Use existing free deterministic commute matching/fuel assistance, without a new
+model/provider, invented predictions or broader account privileges. Foreground
+banners use authorized generic updates; incoming calls retain explicit consent.
+Respect reduced motion, reading contrast,48px controls and private-review focus.
+This does not authorize paid services, a main merge or production-readiness claims.

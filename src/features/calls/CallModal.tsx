@@ -8,6 +8,7 @@ import Video from 'lucide-react-native/icons/video';
 import VideoOff from 'lucide-react-native/icons/video-off';
 import Volume2 from 'lucide-react-native/icons/volume-2';
 import PhoneOff from 'lucide-react-native/icons/phone-off';
+import { MotionView } from '@/components/MotionView';
 import { AppText } from '@/components/AppText';
 import { CallAudio } from './CallAudio';
 import { CallVideo } from './CallVideo';
@@ -17,12 +18,12 @@ import type { useCallMedia } from './useCallMedia';
 type Props = { visible: boolean; call: Call | null; kind: CallKind; busy: boolean; pending: CallAction | null;
   remaining: number; notice: string; media: ReturnType<typeof useCallMedia>;
   end: () => void; accept: () => void; check: () => void; retry: () => void; join: () => void };
-const palette = { canvas: '#12302E', surface: '#234441', ink: '#FFFFFF', muted: '#D0E7DE', tint: '#E3F4ED', brand: '#087F6D', red: '#B33238' };
+const palette = { canvas: '#070E0C', surface: '#142B22', ink: '#FFFFFF', muted: '#D0E7DE', tint: '#E3F4ED', brand: '#91E3CC', red: '#B33238' };
 const duration = (seconds: number) => Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
 function Action({ label, onPress, danger, secondary, disabled }: { label: string; onPress: () => void; danger?: boolean; secondary?: boolean; disabled?: boolean }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress}
     style={({ pressed }) => [styles.action, { backgroundColor: danger ? palette.red : secondary ? palette.surface : palette.brand, opacity: disabled ? 0.5 : pressed ? 0.7 : 1 }]}>
-    <AppText variant="label" style={styles.text}>{label}</AppText>
+    <AppText variant="label" style={[styles.text, !danger && !secondary && { color: palette.canvas }]}>{label}</AppText>
   </Pressable>;
 }
 function Control({ icon: Icon, label, selected, danger, onPress, disabled }: { icon: LucideIcon; label: string; selected?: boolean; danger?: boolean; onPress: () => void; disabled?: boolean }) {
@@ -32,10 +33,11 @@ function Control({ icon: Icon, label, selected, danger, onPress, disabled }: { i
   </Pressable><AppText style={styles.controlLabel}>{label}</AppText></View>;
 }
 export function CallModal({ visible, call, kind, busy, pending, remaining, notice, media, end, accept, check, retry, join }: Props) {
-  const short = useWindowDimensions().height < 760;
+  const height = useWindowDimensions().height, short = height < 760, compact = height < 600;
   const ringing = call?.status === 'ringing', accepted = call?.status === 'accepted', terminal = !!call && !ringing && !accepted;
   const incoming = ringing && call.incoming, live = accepted && ['connected', 'reconnecting'].includes(media.phase);
   const video = kind === 'video' && !media.audioOnlyMode;
+  const liveVideo = video && live && !!media.room;
   const title = (incoming ? 'Incoming ' : '') + (video ? 'video call' : 'voice call');
   const status = !call ? busy ? 'Starting your call…' : 'Call unavailable'
     : ringing ? incoming ? 'Incoming call' : 'Ringing…'
@@ -48,16 +50,16 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
   return <Modal visible={visible} animationType="fade" presentationStyle="fullScreen" onRequestClose={end}>
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']} testID="screen-call">
       <StatusBar style="light" />
-      <View style={styles.header}><AppText variant="heading" style={styles.text}>{title.charAt(0).toUpperCase() + title.slice(1)}</AppText></View>
-      <ScrollView showsVerticalScrollIndicator={false} persistentScrollbar={false} bounces={false} contentContainerStyle={styles.body}>
-        {video && live && media.room ? <>
-          <AppText variant="title" style={styles.name}>{name}</AppText>
-          <AppText style={styles.secondary}>{status}</AppText><CallVideo room={media.room} version={media.version} />
-        </> : <>
-          <View style={[styles.avatar, short && styles.smallAvatar]}><AppText variant="display" style={[styles.initials, short && styles.smallInitials]}>{initials}</AppText></View>
-          <AppText variant="title" style={styles.name}>{name}</AppText><AppText style={styles.secondary}>{status}</AppText>
-        </>}
-        {accepted && media.room && <CallAudio room={media.room} version={media.version} />}
+      <View style={[styles.header, compact && styles.compactHeader]}><AppText variant="heading" style={styles.text}>{title.charAt(0).toUpperCase() + title.slice(1)}</AppText></View>
+      {liveVideo && media.room ? <View style={styles.videoBody}>
+        <View style={styles.videoHeading}><AppText variant="heading" numberOfLines={1} style={styles.name}>{name}</AppText>
+          <AppText style={styles.secondary}>{status} - {duration(remaining)} remaining</AppText></View>
+        <CallVideo room={media.room} version={media.version} />
+        {!!(notice || media.notice) && <AppText accessibilityRole="alert" style={styles.secondary}>{notice || media.notice}</AppText>}
+        {media.weak && <AppText style={styles.secondary}>Weak connection. Try audio only.</AppText>}
+      </View> : <ScrollView showsVerticalScrollIndicator={false} persistentScrollbar={false} bounces={false} contentContainerStyle={styles.body}>
+        <MotionView pulse={!!ringing} style={[styles.avatar, short && styles.smallAvatar]}><AppText variant="display" style={[styles.initials, short && styles.smallInitials]}>{initials}</AppText></MotionView>
+        <AppText variant="title" style={styles.name}>{name}</AppText><AppText style={styles.secondary}>{status}</AppText>
         {(ringing || accepted) && <View style={styles.badge}><AppText style={styles.badgeText}>Verified ride partner</AppText></View>}
         {call?.route && <View style={styles.route}><AppText style={styles.secondary}>{call.route.origin} → {call.route.destination}</AppText>
           {!short && <AppText style={styles.secondary}>{new Date(call.route.departureAt).toLocaleString('en-PK', { timeZone: 'Asia/Karachi', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</AppText>}</View>}
@@ -67,8 +69,9 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
         {(notice || media.notice) && <AppText accessibilityRole="alert" style={styles.secondary}>{notice || media.notice}</AppText>}
         {media.weak && <View style={styles.info}><AppText style={styles.infoText}>{video ? 'Connection is weak. Continue with audio to use less data.' : 'Connection is weak. Audio may be interrupted.'}</AppText></View>}
         {(busy || (accepted && media.phase === 'connecting')) && <ActivityIndicator color={palette.tint} accessibilityLabel="Checking call" />}
-      </ScrollView>
-      <View style={styles.footer}>
+      </ScrollView>}
+      {accepted && media.room && <CallAudio room={media.room} version={media.version} />}
+      <View style={[styles.footer, liveVideo && styles.videoFooter, compact && styles.compactFooter]}>
         {pending && !busy && <><Action label="Check last call action" secondary onPress={check} /><Action label="Retry same call action" secondary onPress={retry} /></>}
         {incoming && <><Action label={'Accept ' + kind + ' call'} disabled={busy || !!pending} onPress={accept} /><Action label="Decline call" danger disabled={busy} onPress={end} /></>}
         {accepted && !live && media.phase !== 'connecting' && !busy && !pending && <>
@@ -85,13 +88,16 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
         {accepted && live && video && <Action label="Continue with audio" secondary disabled={busy || media.phase !== 'connected'} onPress={media.audioOnly} />}
         {accepted && live && media.audioBlocked && <Action label="Play call audio" onPress={media.resumeAudio} />}
         {!incoming && !(accepted && live) && <Action label={terminal || (!call && !pending) ? 'Back to messages' : 'End call'} danger={!terminal && !!call} disabled={busy} onPress={end} />}
-        {!incoming && (ringing || accepted) && <AppText style={styles.secondary}>Pull over before interacting. Calls are not recorded.</AppText>}
+        {!incoming && (ringing || accepted) && !(liveVideo && compact) && <AppText style={styles.secondary}>Pull over before interacting. Calls are not recorded.</AppText>}
       </View>
     </SafeAreaView>
   </Modal>;
 }
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.canvas }, header: { paddingHorizontal: 24, paddingVertical: 16, minHeight: 60 },
+  compactHeader: { paddingVertical: 8, minHeight: 44 },
+  videoBody: { flex: 1, minHeight: 0, paddingHorizontal: 16, gap: 8 }, videoHeading: { gap: 2, paddingBottom: 4 },
+  videoFooter: { padding: 16, gap: 8 }, compactFooter: { paddingVertical: 8 },
   body: { flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 24, gap: 16 }, text: { color: palette.ink },
   avatar: { height: 112, width: 112, borderRadius: 56, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.tint },
   smallAvatar: { height: 88, width: 88, borderRadius: 44 }, smallInitials: { fontSize: 32, lineHeight: 40 },
