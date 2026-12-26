@@ -6,6 +6,8 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
 import { Field } from '@/components/Field';
+import { DateField } from '@/components/DateField';
+import { pakistanCalendarISO } from '@/components/calendarDates';
 import { FormCard } from '@/components/FormCard';
 import { InfoBanner } from '@/components/InfoBanner';
 import { Screen } from '@/components/Screen';
@@ -164,7 +166,7 @@ function DriverApplication({ client, accountId }: { client: SupabaseClient; acco
       {loading ? <ActivityIndicator accessibilityLabel="Loading driver status" color={colors.brand} /> : failed && !confirmedPending ? <InfoBanner title="Driver status unavailable">Your status could not be loaded. Refresh to try again.</InfoBanner> : stage === 'overview' ? <>
         {underReview ? <><AppText variant="title">Thanks for sharing the road.</AppText><InfoBanner title="Your application is under review">Your university is reviewing your licence and vehicle evidence. You can return home and check here later.</InfoBanner></>
           : uncertain ? <InfoBanner title="Check your application status">Your changes may already be saved. Refresh driver status before applying again.</InfoBanner>
-          : locked ? <InfoBanner title="Contact your university reviewer">Your driver access needs review. Your home page is still available.</InfoBanner>
+          : locked ? <><InfoBanner title="Driver access needs review">Contact your university team before reapplying.</InfoBanner><Button label="Contact university team" kind="secondary" onPress={() => router.push('/account-support')} /></>
             : !studentApproved ? <><AppText variant="title">A spare seat. A shared journey.</AppText><InfoBanner title="Student approval comes first">Apply for student access from Requests. Once approved, you can apply to drive here.</InfoBanner><Button label="View student request" kind="secondary" onPress={() => router.push(snapshot?.profile && !['draft', 'rejected'].includes(snapshot.profile.verification_status) ? '/verification/complete' : '/verification/profile')} /></>
               : <>
                 <AppText variant="title">{status === 'verified' && snapshot?.eligible ? 'Your driver application is approved.' : 'A spare seat. A shared journey.'}</AppText>
@@ -177,7 +179,7 @@ function DriverApplication({ client, accountId }: { client: SupabaseClient; acco
       </> : <>
         {stage === 'licence' && <>
           <Field surface label="Licence number" value={draft.licenceNumber} onChangeText={(value) => update('licenceNumber', value)} maxLength={80} secureTextEntry autoComplete="off" autoCorrect={false} editable={!busy} error={attempted ? errors.licenceNumber : undefined} />
-          <Field surface label="Expiry date" placeholder="DD/MM/YYYY" value={draft.expiry} onChangeText={(value) => update('expiry', value)} maxLength={10} autoComplete="off" editable={!busy} error={attempted ? errors.expiry : undefined} />
+          <DateField label="Expiry date" value={draft.expiry} onChange={value => update('expiry', value)} min={pakistanCalendarISO()} disabled={busy} error={attempted ? errors.expiry : undefined} />
           <Field surface label="Permitted vehicle class" placeholder="As printed on your licence" value={draft.licenceClass} onChangeText={(value) => update('licenceClass', value)} maxLength={80} autoCorrect={false} editable={!busy} error={attempted ? errors.licenceClass : undefined} />
           {driverEvidenceKinds.slice(0, 2).map(tile)}
         </>}

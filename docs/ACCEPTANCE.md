@@ -1,5 +1,33 @@
 # V4 acceptance evidence
 
+26 December staff update: full backend394/unit159, seven real staff races,
+29 unique browser scenarios across corrected runs and final coverage2/2 pass.
+Hosted1188/39 and staff access boundaries pass. Checked local beta.11/code12
+installs without clearing data; real own-profile and Requests support native
+checks pass. Fresh private multi-role staff MFA/review/delegation/revocation
+acceptance remains manual. No actual staff assignment or real applicant was
+changed. See STAFF_OPERATIONS.md and APK_BETA11_HANDOFF.md. Existing physical,
+inbox, GPS, network/media and institutional acceptance remains open.
+
+26 December shared-route extension: full unit155/backend372/browser35 and two
+real route races pass; hosted contracts/history match. Both roles share one
+canonical route/revision, driver-only selection and consented foreground progress.
+Browser synchronization uses fixtures. Checked local beta.10/code11 is documented
+in APK_BETA10_HANDOFF.md. Physical moving-phone/two-device synchronization,
+permission/resume, weak-network and coverage acceptance remain open.
+
+25 December map extension: LIVE_MAPS.md records implementation/privacy evidence.
+Foreground GPS has synthetic SQL/browser/native-adapter coverage and four real
+PostgreSQL race passes. Android moving-phone accuracy, permission UX, two-device
+sharing and road coverage remain manual acceptance on the new APK. No background
+tracking, traffic-aware ETA or navigation certification is claimed.
+
+Map beta.7 binary/signature/permissions/known-key checks and data-preserving AVD
+launch/Home pass. Actual native OpenFreeMap roads/labels render with Hardware
+GPU; the same binary shows a SwiftShader-specific label artifact on this AVD.
+See APK_BETA7_HANDOFF.md. This establishes a native basemap render, not moving
+GPS, two-device, native road-route or physical-phone accuracy acceptance.
+
 Updated 24 December 2026. This index supersedes early design/scaffold notes
 saying that all T01–T27 are unrun. It does not turn automated fixtures into
 physical-device or production acceptance. See TEST_REPORT.md for dated results.

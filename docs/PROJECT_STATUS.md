@@ -1,6 +1,387 @@
 # SathChalo project status
 
-Last updated: 24 December 2026 (Asia/Karachi).
+Last updated: 26 December 2026 (Asia/Karachi).
+
+STAFF-26-FINAL: checked local beta.11/code12 completed and ready for owner review.
+Source6c7d23f488c93604ca474368984bb265602c6d83,34,030,715-byte APK/SHA256
+DFEDF1B4D39B7737908DE318AE77D7D339B282F7D6A3AE442E933125A178CB53.
+Build12m49s/933 tasks/45 executed passes; signature/16KB/standalone/permissions/
+four known server-key exclusions pass, same academic test certificate. Native
+install-r retains driver Home, verifies code12, loads real own-profile RPC with
+no staff controls, opens Requests support and returns Home. One cold4,085ms
+sample is not p95. First metadata shell quote failure was stopped/corrected;
+only task AVD paused during low-memory optimization, then reopened with data.
+
+Role escalation, scoped portals, member/driver/rating profiles, team controls,
+contact and read-only self-profile complete. Backend394/unit159, seven real SQL
+races,29 unique corrected browser cases plus final coverage2/2, TypeScript/lint/
+Deno and hosted1188 contracts/39 history/20 flags/17 boundaries pass. Four staff
+bundles and four migrations deployed to development; no existing staff assignment,
+Auth/SMTP/billing or service-secret setting changed. Fresh private staff MFA/
+reviewer/coordinator/admin acceptance and broader physical/network/GPS/media
+acceptance remain manual. No production-readiness claim.
+
+Incremental source commits873b768/6e51645/8cc0622/f8278ca/bff2a22 and package
+6c7d23f are pushed to develop. README, role matrix, setup guides, decisions,
+acceptance and artifact handoff updated. Main/public beta.6 unchanged; draft PR3
+is review only, with no merge/tag/upload. Earlier APKs and owner's separate
+SUPABASE_VERIFICATION_SETUP.md edit preserved. Task AVD5556 remains on Home.
+
+
+STAFF-26-CLIENT: separate university coverage/member/team portals and reusable
+rating/vehicle/trip insights implemented. Current server capabilities gate actions;
+coordinator UI offers reviewers only, admin sees cross-university pending gaps.
+Consent/explicit reason/confirmation and uncertain-operation reconciliation added.
+Private operational data clears inline on blur/background/one-minute lease and
+resumes the selected member; identity previews retain30s. Requests links directly
+to published reviewer/coordinator/platform contacts. Own ride profile is read-only;
+revoked drivers get an actual contact action instead of a dead reapply action.
+Full backend394/unit159, seven SQL races,29 unique corrected browser scenarios,
+final coverage2/2, TypeScript/lint/Deno and hosted1188/history39/boundaries pass.
+README and role matrix/workflow updated. Latest checked APK is still beta.10;
+new client commit/package/build follow. f8278ca count fix is pushed. Owner setup
+edit excluded; no merge/public upload or real staff-role change authorized here.
+
+
+STAFF-26-COUNTS: coverage totals now match reviewable profile/driver/vehicle
+state; restricting a pending applicant hides it from queue counts and restoration
+resumes it. Four development migrations applied once, four staff bundles deployed.
+Fresh1188/1188 schema contracts and39/39 history match,20 metadata flags and
+14 anonymous RPC/3 Edge boundaries pass. No real staff assignment, Auth/SMTP,
+billing or secret setting change. Final full backend394/394 and unit159/159 pass;
+seven independent staff SQL races passed before the count-only refinement, whose
+19 targeted guards and full suite pass. New UI8 cases pass; initial26-case browser
+run25 passed/one cold30s navigation timeout. Four follow-up checks all pass,
+covering that failure plus account/driver/contact flow. Final coordinator/global
+coverage2/2 passes after cross-university alerts. TypeScript/lint/Deno pass.
+Client handoff/build remains in progress; installed beta.10 is unchanged.
+
+
+STAFF-26-HARDENING: full backend393/393, full unit159/159, lint and seven
+independent PostgreSQL staff races pass. Includes fallback waiting on a reviewer
+appointment (denied), fallback decision preceding appointment (serialized), and
+member restriction preceding seat acceptance (denied without seat loss). Restore
+capability now matches the original restricting actor/admin policy; latest guard
+SQL9/9 passes. Fixed operations/check/history/deployment tooling prepared; all
+three new migrations still local. New staff UI8/8 scenarios have passing evidence
+so far, prior staff regression continues; an initial cold-route30s test timeout
+needs a bounded follow-up. No real accounts/assignments or live Auth settings
+changed. Roles873b768 and operations6e51645 are pushed. UI/build next.
+
+
+STAFF-26-OPERATIONS-BACKEND: scoped roster/member profile, real rating histogram
+and anonymous feedback, driver/vehicle status and trip counts implemented locally.
+Reasoned account restriction/restoration and driver revocation/reapplication use
+actor-bound receipts; no delete or automatic reapproval. Coordinators manage
+reviewer assignments only in their own campuses, not peer/higher roles; global
+admins manage reviewer/coordinator assignments. Published contacts now include
+coordinator/platform fallback and own staff notices. Reports/appeals and analytics
+extend to scoped coordinators/admins; sensitive identity access remains case-bound
+fallback only. Own read-only trip profiles expose no staff control. Thirty-one targeted
+operations/endpoint/previous workflow checks pass; TypeScript passes after official
+route declaration regeneration. UI work is uncommitted and under validation.
+Two new migrations are local only. First fallback slice873b768 is pushed.
+
+
+STAFF-26-FALLBACK: owner-approved role expansion is in progress. First backend
+slice adds active-assignment, campus-bound reviewer/coordinator/admin escalation
+for both student and driver queues, document access and final decisions. No
+silent staff grant or automatic student approval. Existing evidence/manual checks,
+MFA, expiry, self-review and idempotency stay mandatory. Availability excludes
+expired/revoked/banned/deleted accounts and handles applicant-role conflicts.
+Staff-assignment lock serializes fallback absence checks. Coverage RPC/Edge/client
+contracts add university/campus gaps, queue counts and server capabilities.
+Nine SQL cases plus eleven Edge cases pass; typecheck passes. Migration
+is local only, not yet deployed. Portal, staff/member controls and contacts next.
+Owner verification-guide edit remains excluded; previous beta.10 unchanged.
+
+
+MAP-26-SHARED-FINAL: checked local beta.10/code11 is ready for owner review.
+Source ade2c8eba327a99092390f2c21587743e978bb27; APK 33,987,303 bytes;
+SHA256 F011049FD7C1E56F9E729C8776E72B732F4A0D30966776DADA8ED81DEE853113.
+Build succeeds in 6m21s (933 tasks/45 executed), signature/16KB/standalone/
+package/permissions/four known server-key exclusion checks pass. Same beta.6
+academic test certificate. Data-preserving task AVD install retains driver Home;
+code11 and launch verified. Actual native public Lahore/Kasur search, road
+geometry/estimate and absence of passenger route controls pass. No publication,
+booking or new account. Initial native harness sent Back after search already
+closed its keyboard; corrected harness passes. Returned Home.
+
+Fastest recommendation, muted alternatives and driver-only planning controls are
+implemented. Started trips share a private canonical ORS route/revision, with
+current-driver CAS changes, scope/lock rechecks, quotas, initializer deduplication
+and purge. Public pins alone go to directions; current consented foreground
+locations derive approximate progress. No traffic ETA/background navigation.
+Full unit155/backend372/browser35, TypeScript/lint/Deno, two actual SQL races,
+hosted1156 contracts/35 migration versions and anonymous boundaries pass.
+Implementation/package commits 305dc79, e0953e4, 991fdad and ade2c8e are pushed.
+Four-commit redacted secret scan passes. Source/app configuration is unchanged
+after packaging. README, map setup, decisions, acceptance and beta.10 handoff
+are updated. Draft PR3 remains develop-to-main; no tag/public APK upload/merge.
+
+Two private browser windows remain at Welcome awaiting owner sign-in. Actual
+two-account live route synchronization and native active-trip/moving two-phone
+GPS, permissions/resume/coverage/weak-network acceptance remain open, distinct
+from passing browser fixtures. No credentials requested in chat; no approval
+bypass, new billing/Auth/SMTP/staff change. Older APKs and the owner's separate
+verification-guide edit are preserved. Preview: http://localhost:8083.
+
+
+MAP-26-SHARED-CLIENT: active-trip live map opens for current confirmed parties,
+uses one server route/revision and driver-only alternative controls. Fresh leased
+driver GPS derives approximate remaining distance/time and muted completed-road
+segments; background/denial clears private markers. A/B/stop labels, participant
+labels, follow/self camera and route casing/muted alternatives added. Terminal
+trip closes active map; old per-person route controls remain pre-trip only.
+Full browser35/35 passes, including two-view synchronization, no passenger route
+control, initialization reuse, start/complete flow, old calendars/booking/GPS.
+Full unit155/backend372, Deno and two real SQL races pass. Hosted1156 contracts,
+35/35 history,20 metadata flags/10 anonymous RPC denials and Edge denial pass.
+Backend e0953e4 and first UI305dc79 pushed. Client/package/native acceptance next;
+two live private-account windows are being prepared. No new billing/Auth changes.
+
+MAP-26-SHARED-BACKEND: canonical started-trip route snapshot implemented and
+deployed to development. Shared default follows the published driver choice
+(fastest by default); only current driver may change it with revision checks.
+One45s initializer lease deduplicates provider work. Read/commit/select recheck
+confirmed booking, campus, current student/driver/vehicle status and active trip;
+completion/revocation/expiry purge route/jobs. Geometry uses only published public
+waypoints, never private GPS. ORS server key/quotas reused; no MapTiler sharing.
+Full backend372/372, unit155/155, six Edge handler checks/Deno and two real
+PostgreSQL initialization/completion races pass. Deployed1156/1156 contracts,
+20 metadata flags/10 anonymous RPC denials and Edge anonymous denial pass.
+Migration35 bookkeeping/readback is being finalized. No Auth/billing/staff change.
+Client live-map integration and full browser/native acceptance are in progress;
+installed beta.9 is unchanged. Owner verification-guide edit excluded.
+
+MAP-26-DRIVER-UI: owner requested default recommended route, pale alternatives,
+driver-only route control and synchronized started-trip mapping. First slice
+removes fastest/shortest buttons from search and passenger previews; driver offer
+uses a compact Route options sheet. Recommended starts as fastest, alternative
+is muted; main line gains casing/contrast. Four corrected browser cases pass,
+including no passenger route controls and driver selection/publish. Typecheck
+passes. Shared snapshot/schema/Edge/client work is in progress, not yet deployed.
+Local SQL/location regression21/21 and Edge handler6/6/Deno pass so far. Current
+installed APK remains beta.9; owner guide edit stays excluded.
+
+UI-26-FINAL: modern date selection is checked in local beta.9/code10. Source
+f8bc92a0249be10dba6e4e39a502ecddb3e471d0;33965099-byte APK/SHA256
+EE12DA033BE3699AEE2976C66F3A85FF4B06FD16E7B5AD0EFD9ABF04D8E5EC08.
+Build8m18s/933tasks/45executed passes. Signature/alignment/standalone/package/
+version/permissions/four known server-key absence checks pass; same beta.6 cert.
+Preserved AVD install-r/code10/driver Home and actual next-month selection,
+confirmation and hardware Back cancellation pass. Dark calendar inspected;
+returned Home without searching/publishing. One cold launch2349ms, not p95.
+Full unit151/151,13 relevant browser cases and final six calendar cases pass;
+TypeScript/lint pass. No new dependency/native module, permission, backend/Auth/
+role/SMTP/billing setting. Date formats, server validation and90-day staff bound
+retained. Preview8083 refreshed; root/rides200 after build pressure cleared. AVD
+and preview remain open for review. Updated draft PR3 retained; main/public beta.6
+unchanged. beta.8 preserved; latest local artifact is beta.9. Phone GPS/permissions
+remain earlier project acceptance items. Owner guide edit excluded/untouched.
+
+UI-26-APK: calendar implementation cd27936 and package f8bc92a are pushed.
+beta.9/code10 standalone build succeeds8m18s,933tasks/45executed, exit0.
+Checked33965099-byte APK/SHA256
+EE12DA033BE3699AEE2976C66F3A85FF4B06FD16E7B5AD0EFD9ABF04D8E5EC08.
+Signature/alignment/manifest/non-debuggable bundle/four known server-key absence
+checks pass, same beta.6 test certificate. Actual native calendar selection and
+hardware-Back check are in progress. Preview was restarted with current source;
+initial warm requests timed out under concurrent build pressure, retrying after
+build. Closed only the verified task AVD/preview during heavy optimization and
+reopened with preserved userdata/Hardware GPU. beta.8 not overwritten. No server
+or Auth configuration change; owner guide edit remains excluded.
+
+UI-26-CALENDAR: shared modern date selector implemented for ride search/posting,
+licence expiry, reviewer validity and staff assignment expiry. Month/year jumps,
+today/selected styling, confirm/cancel, typed fallback, full date labels and48dp
+targets; narrow view uses a list with fixed month navigation. Uses existing
+light/dark palette and Pakistan civil dates, Gregorian leap rules, current future
+bounds and90-day staff window. No dependency/native module, backend/Auth/role/
+credential/settings change. TypeScript/lint, unit151/151,13 relevant browser
+regressions and final focused calendar checks pass. Corrected the dark test's
+preference key and kept month navigation visible while narrow dates scroll.
+Preparing beta.9/code10; beta.8 remains available. No new APK claim until checked.
+Owner verification-guide edit stays excluded.
+
+MAP-26-FINAL: integrated maps are checked and packaged in local beta.8/code9.
+Source07a950d; artifact33953079 bytes/SHA256
+B9D6A999F2207538459F0AE1A318672CA65B910D19703378032C8AE8C6EAC9FE.
+Build6m43s/933tasks/45executed passes. Signature/alignment/manifest/standalone/
+four known server-key absence/certificate checks pass. Actual restricted native
+MapTiler and server-only HeiGIT requests pass; real approved-session PC workflow
+passes forward/pins/two roads/option reuse/reverse/recalculation. Native preserved
+AVD5556 passes install/version/Home, suggestions, automatic roads and shortest;
+dark real map/route inspected and returned Home. Initial native automation
+locator/entry attempt failed; corrected helper passes without source changes.
+No ride or booking published, no vehicle chosen, no account/role/Auth/SMTP/billing
+change. Hosted schema1122/history34 match; unit146/backend350/full ride27 plus
+four focused checks and two actual PostgreSQL quota races pass. Web export passes.
+Localhost8083 and the owner's approved-session browser remain open; the emulator
+is on Home. Draft PR3/develop is retained for review; main/public beta.6 unchanged.
+Remaining: physical moving-phone/two-device GPS, native permission UX and pilot
+coverage/quotas. Pelias misses some full campus names: map selection is available.
+No live traffic/background tracking or blanket production-ready claim. Preserve
+owner's SUPABASE_VERIFICATION_SETUP.md edit. See APK_BETA8_HANDOFF.md/LIVE_MAPS.md.
+
+MAP-26-ACCEPTANCE: approved-session live PC workflow passes: forward places,
+automatic fastest/shortest roads, no extra request for preference switch, map
+reverse naming fills the field and changed pin recalculates both routes. Returned
+Home; no publication/account/booking change. Initial full university-name query
+had no Pelias match; confirmed using public Anarkali/Lahore instead. Geocoder
+coverage is not a complete campus directory; map selection remains available.
+Checked beta.8/code9 artifact33953079 bytes, SHA256
+B9D6A999F2207538459F0AE1A318672CA65B910D19703378032C8AE8C6EAC9FE.
+Four known server-key absence/signature/alignment/manifest checks pass; same beta.6
+certificate. Preserved task AVD is now console-identified as emulator-5556; install-r
+and installed code9/driver Home pass. Warm launch1092ms is one observation.
+Native selector interactive check is active. Phone GPS remains manual.
+
+MAP-26-BUILD: standalone ARM64 beta.8/code9 build succeeds in6m43s,
+933 tasks/45 executed/888 up-to-date, exit0. Source07a950d. APK verification is
+running; no accepted artifact claim yet. Native restricted MapTiler public-place
+smoke also passes (forward5, exact reverse, fastest102 points/4.677km/917.711s;
+shortest120/3.896km/1062.313s). PC gateway preflight204/exact localhost origin
+passes. Restarted only the unresponsive task AVD with preserved userdata and
+Hardware GPU; emulator acceptance is next. Only verified task-AVD processes were stopped; no userdata wipe.
+
+MAP-26-PROVIDER-LIVE: current ORS/HeiGIT host correction verified with actual
+free-plan requests. The former documented host returned410; official migration
+notice confirmed new api.heigit.org/pelias/v1 and/openrouteservice/v2 paths.
+Four public-Lahore service-key checks pass: forward2 results, exact-pin reverse,
+fastest61 road points/4.2265km/359.8s; shortest60/3.8787km/579.3s. No user GPS,
+session or booking data sent. Eight handler tests/Deno pass after correction.
+Corrected gateway redeployment/anonymous denial pass; app-session web acceptance still needs
+private approved sign-in. Web production export passes. History readback34/34
+matches after guarded bookkeeping; no DDL replay or user-data change.
+
+MAP-26-PACKAGING: client ae3830c and backend724bc2b are pushed to develop.
+Full27-case ride run and four focused timing checks pass; tested stale reverse
+response suppression and no deferred search after background. Preparing
+beta.8/code9, extending the bundled-key absence check to the server-only ORS key.
+Normal migration-repair connection failed; after another1122/1122 schema audit,
+used a reviewed guarded bookkeeping SQL through the functioning CLI query API
+to record only20261225000300, without replaying DDL. Readback34/34 matches.
+New APK is not yet accepted; see APK_BETA8_HANDOFF.md. Owner guide untouched.
+
+MAP-25-INTEGRATED-CLIENT: two-way place fields now replace the disconnected
+search/pin controls in offer, discovery, preferences and filters. Map taps keep
+exact coordinates and reverse-name them; text edits invalidate prior pins.
+Automatic650ms driving comparison renders both routes, fits all road geometry
+and caches option/step changes. Mapped discovery intersects authorized public
+endpoints/pickups; no eligibility or campus check is bypassed. Private live-GPS
+routing still requires an explicit button. Retired the unused old picker.
+Validated: TypeScript/lint, full unit146/146, backend350/350, Deno gateway check,
+two actual isolated PostgreSQL quota races, and corrected full ride browser
+run27/27 (including new automatic comparison and spatial matching). Four focused
+follow-ups pass, including stale reverse replies and background-before-debounce. Initial
+23/25 failures were cold Metro compilation and a duplicate-name test fixture;
+both pass in the corrected run. Backend724bc2b is pushed. Live web provider
+acceptance and updated Android APK/device checks are next. Owner ORS free-plan
+confirmation received and only the server key uploaded; no client secret.
+
+MAP-25-INTEGRATED-BACKEND: added an online-authenticated, current-student-only
+openrouteservice gateway and serialized provider budgets; no provider keys in
+client code, no lookup/coordinate logs or stored history. Native daily routing
+cap40 supports paired comparison; original5000/month aggregate remains. Local
+full backend350/350 and unit146/146 pass; TypeScript/lint pass. Applied only
+20261225000300 to the authorized development project. Read-only schema1122/1122
+matches;15 hosted metadata flags and seven anonymous RPC denials pass. Auth,
+SMTP, staff roles and billing untouched. Deno type-check and gateway deployment pass, including anonymous Edge denial.
+Owner confirmed ORS Standard free/no billing; configured only its server key.
+Two actual PostgreSQL17 quota races pass with independent connections and
+observed locks; disposed the test-owned container. History bookkeeping and
+live web provider acceptance are being finalized. Integrated selector/client browser QA remains active;
+first run23/25 (one cold-bundle timeout, one shared-name fixture defect), corrected
+fixture and a27-case run are in progress. No beta.8 APK or final-acceptance claim.
+Owner verification-guide edit remains excluded.
+
+MAP-25-REVIEW: opened draft PR #3 from develop into main after the checked
+local beta.7 handoff: https://github.com/Hassaan-Ahmad906/SathChalo/pull/3 .
+No merge, release/tag or public APK upload. Incremental source/build/docs commits
+are pushed. Final local APK hash rechecked and matches the handoff. Preview8083
+is running on final source; emulator is back on signed-in Home using Hardware
+GPU. Keep phone/GPS/route acceptance and the existing SVG-chain advisories
+visible. Owner's unrelated verification-guide edit remains unstaged/untouched.
+
+MAP-25-APK-FINAL: local beta.7/code8 is checked and ready for academic review.
+Source cdc49febd908ff178aee1678975264394a9b6734;33,938,099-byte ARM64 APK,
+SHA256 D6DA2B5461AB152B6A2D9F38E747B905279AA7D93795D4B49E3FDE5E11BD2472.
+Cold Gradle build36m56s/901 executed, final incremental3m43s/25 executed,933
+tasks each. Final build exits0. Signature/16KB alignment/standalone5,417,876-byte
+bundle/non-debuggable/API24/package/ABI and three known server-key absence pass.
+Certificate matches beta.6; foreground location present, background/location
+service/storage-read permissions absent. Parser adjusted for apksigner V2 prefix.
+Data-preserving AVD update confirms code8/Home; cold launch5010ms, not p95.
+Native map roads and readable labels inspected with Hardware GPU. SwiftShader
+showed blue text blocks; same APK renders correctly with Intel host graphics.
+No app workaround or AVD data wipe. No ride, booking, call or GPS sample created
+by native review; the empty offer form is discarded on returning Home.
+Final hosted13 metadata flags/six anonymous denials include an ACTUALLY successful
+minute expiry job. Schema1093/history33 match; pilot aggregate below thresholds.
+Localhost8083 restored/final source returns200 without unknown-module errors.
+Build/source and all logical tasks pushed to develop; finalize docs/draft PR.
+GitHub public release remains beta.6; beta.7 is LOCAL, no merge/publication yet.
+Physical moving-phone/two-device GPS and native permission/road-route coverage
+remain manual; foreground-only behavior and free limits are in LIVE_MAPS.md.
+Preserve the owner's SUPABASE_VERIFICATION_SETUP.md edit.
+
+MAP-25-COPY: final UI review keeps provider-allowance implementation details
+out of user errors and makes route credits a fixed safe link with a48px target.
+TypeScript/lint and eight route/location client tests pass. Include in the
+final incremental APK build; no backend or permission change.
+
+MAP-25-ROUTE-EDGE: final review found the common case where the first pickup
+shares the public start pin. Deduplicate adjacent equal stops before the direct
+provider request and reject an all-identical route locally. Four route unit
+tests pass, including one provider request for a duplicated first stop and zero
+requests for identical endpoints. Include this correction in the final beta.7
+build/source record; no database/auth/permission change.
+
+MAP-25-PACKAGE-PREP: implementation834d02f is pushed. Preparing beta.7/code8
+for the new native foreground-location module. Package/app/lock versions agree;
+build/manifest/signature/launch are not yet accepted. See APK_BETA7_HANDOFF.md.
+Do not overwrite the existing beta.6 artifact or claim a published release.
+
+MAP-25-INTEGRATION: inline discovery/detail/posting maps, map/list, optional
+public route endpoints, direct shortest/fastest directions and confirmed-trip
+foreground GPS implemented. Private latest-point leases, current campus/approval/
+booking/block checks, session-bound stop,60s expiry/minute purge,40,000 monthly
+updates. No GPS in public maps/Realtime payloads. Live modal survives parent
+refresh/permission UI without relaxing detail guards; background access blocked.
+Applied development migrations20261225000100/20261225000200 and expiry job only;
+Auth/SMTP/billing/roles unchanged. Hosted12 metadata flags/six anonymous denials,
+1,093/1,093 contracts and33/33 history pass. Full unit143/143, backend336/336,
+final location12/12 (adds public-map separation case) pass; four actual SQL races
+pass/dispose. Initial ride browser17/20, then8/8 focused corrections/new GPS and
+3/3 mapped-publication/chat/call pass: passing union25 ride scenarios plus two
+communication cases, not one clean25-case run. Synthetic planner screenshot
+inspected; TypeScript/lint pass. Next versioned Android map-beta build/launch.
+Moving-phone/two-device GPS and native permission/road coverage remain manual.
+No new APK/publication claimed yet. Preserve owner verification-guide edit.
+
+MAP-25-ROUTES: added the public start/destination-plan publication transaction,
+preserving the original RPC and its current approval, operation-retry and seat
+invariants. Route plans are separate from private GPS and exposed only through
+the existing authorized map DTO. Direct MapTiler shortest/fastest client validates
+bounded geometry and uses temporary personal caching; no provider proxy/shared
+cache. Server reservation caps:10 requests/account/day and5,000/pilot/month
+(40,000 routing units), provider allowance still authoritative. Local route/map/
+real-client suites26/26 pass; synthetic provider probe200. Migration prepared,
+not yet applied. Inline UI/private-location integration is still in progress;
+this commit does not claim a new APK or live GPS acceptance.
+
+MAP-25-BASE: owner approved embedded-map/road-route/private-live-GPS extension.
+Added no-key OpenFreeMap light/dark Android styles and lazy browser MapLibre
+renderer with pin/road/participant layers and list fallback. Pinned web5.24.2
+(embedded worker) and SDK-compatible Expo Location58.0.23. TypeScript/lint,
+map unit3/3 and web static export pass. One direct synthetic Lahore shortest
+route returned200/1.565km/328.454s and coordinate geometry; provider entitlement
+evidence, not user-trip/GPS acceptance. No hosted setting/schema or native
+permission changed in this foundation. npm reported seven SVG/tooling-chain
+advisories; no blind/major dependency fix applied. See LIVE_MAPS.md. Next:
+inline maps, public route plans/routing budget, private foreground sharing.
+Preserve the owner's separate SUPABASE_VERIFICATION_SETUP.md edit.
 
 QA-24-PC-COMPLETE: completed broad authenticated browser coverage133 cases:
 127 passed/6 failed in27.4m. Corrected test-only Google callback waits (bounded30s),

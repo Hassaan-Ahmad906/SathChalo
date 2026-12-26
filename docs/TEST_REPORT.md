@@ -1,5 +1,276 @@
 # Test report
 
+## STAFF-26 beta.11 artifact and native acceptance
+
+Version0.1.0-beta.11/code12; source6c7d23f488c93604ca474368984bb265602c6d83.
+Checked34,030,715-byte ARM64/API24+ APK; SHA256
+DFEDF1B4D39B7737908DE318AE77D7D339B282F7D6A3AE442E933125A178CB53.
+Release build passes12m49s,933 tasks/45 executed/888 up to date, exit0.
+Signature/16KB/non-debuggable5,510,488-byte standalone bundle/package/version/
+permissions/four known server-credential exclusions pass. Same academic beta.6
+certificate. Existing foreground location/camera/mic retained; no background
+location/location-service/storage-read permission or dependency/native change.
+An initial shell-quoting error prevented the version bump; the pre-package build
+was stopped and corrected before the successful code12 build. During optimization,
+only the task AVD was paused to relieve low memory, without wiping userdata.
+
+Console-identified Medium_Phone_API_37.0/5556 restarts and installs-r/code12.
+Cold launch4,085ms (one sample, not p95); original signed-in driver Home retained.
+Actual native own ride profile/Ratings loads from hosted RPC with no staff
+controls. Requests -> Contact university team opens University support, then
+returns Home. No application write, staff MFA attempt, document preview or
+real review/assignment. Fresh private staff-role and physical-device acceptance
+remains manual; browser/SQL fixtures do not substitute for it. Prior GPS/media/
+network/institutional limits remain. Beta.10 and public beta.6 preserved.
+
+## STAFF-26: university operations and fallback review
+
+Final full backend 394/394 and full unit 159/159 pass. TypeScript, lint and all
+four affected Deno staff entrypoints pass. Nine operations SQL cases, ten fallback
+cases and expanded endpoint/client cases cover current scope/MFA, role hierarchy,
+self-review, evidence requirements, exact retries, expired approvals, read-only
+self profiles, work contacts, rating-field hiding and restriction restoration.
+The prior full backend run393/393 passed before the final count refinement;
+19 focused guard checks and the final full394 run pass after it.
+
+Seven actual independent PostgreSQL17 staff races pass with blocking observed:
+exact moderation retry, competing decisions, revocation before moderation,
+exact staff-assignment retry, new reviewer before fallback (denied), fallback
+before appointment (serialized), and restriction before seat acceptance (denied,
+capacity unchanged). The task-owned no-network container was disposed and the
+engine started for this test was stopped only after no containers were active.
+
+Browser evidence: initial26-case staff/support run25 passed, one existing cold
+navigation case exceeded its30s total budget. A60s test budget accommodates cold
+compilation without changing application assurance or preview deadlines. The
+four-case follow-up passes that case, existing password support, revoked-driver
+help and the new direct coordinator contact. Final coordinator/global coverage
+2/2 passes after cross-university alerts. There is passing evidence for29 unique
+scenarios across these runs; this is not one clean29-case run. Eight initial
+new operations cases cover university switching, scoped assignment controls,
+320px dark rating charts, a confirmed restriction, inline lease expiry, exact
+uncertain-write reconciliation, cross-campus payload rejection and read-only
+student profile. Synthetic screenshots inspected. No real identity/MFA material
+was captured; no actual student approval or staff assignment was performed.
+
+Hosted development: four migrations applied once and four staff bundles deployed.
+Independent schema1188/1188 and history39/39 match;20 metadata flags,14 anonymous
+RPC denials and three Edge denial cases pass. No live Auth/SMTP/billing setting or
+real staff-assignment change. A count-only correction excludes restricted/mismatched
+applications from review totals. UI capabilities now hide restoration when the
+coordinator cannot lift the original administrator's restriction.
+
+Fresh private multi-role acceptance and real institutional reviewer nomination
+remain manual. Existing phone/network/media/GPS acceptance items are unchanged.
+The beta.11 artifact and native outcome are recorded separately after build.
+
+## MAP-26 beta.10 artifact and native check
+
+Source ade2c8eba327a99092390f2c21587743e978bb27, version0.1.0-beta.10/code11.
+Build passes in6m21s,933 tasks/45 executed/888 up-to-date, exit0.
+APK33,987,303 bytes; SHA256
+F011049FD7C1E56F9E729C8776E72B732F4A0D30966776DADA8ED81DEE853113.
+Signature/16KB/non-debuggable5,467,076-byte standalone bundle/ARM64/API24/
+package/version and four known server-key exclusion checks pass. Same beta.6
+academic certificate; existing foreground camera/mic/location only. No new
+background location/location-service/storage-read permission or dependency.
+
+Install-r on the console-identified task AVD5556 retains signed-in synthetic
+Home. Installed code11 and launch pass (921ms single wait, not a p95 result).
+Actual native public Lahore/Kasur lookup, road geometry, driving estimate,
+muted alternative and no passenger route controls pass. Initial harness sent
+Back after selection had dismissed the keyboard, leaving Home before the
+assertion; corrected harness passes. No application change was required.
+Returned Home without searching available rides, publishing or booking.
+Two-view browser synchronization below uses fixtures. Native active-trip
+rendering and real two-account/moving-phone acceptance remain open; private
+browser sessions are not yet prepared. No physical-device claim.
+
+## 26 December: shared driver-controlled live routes
+
+Full unit suite: 155/155. Full backend suite: 372/372, including 16 shared-route
+SQL cases and six Edge-handler cases. TypeScript, ESLint and Deno checks pass.
+Two independent PostgreSQL-session races pass: simultaneous participant
+initialization serializes, and a route selection waiting on trip completion is
+denied after the lock. No authorization bypass or service-role client access.
+
+Full ride browser regression: 35/35, covering a canonical route across two views,
+driver selection/revision propagation, read-only passenger UI, one initializer,
+private-GPS exclusion, trip start/complete, prior calendars/booking/location UX.
+The earlier focused run had one stale lifecycle expectation: the map now opens
+automatically after start. The test closes it before completing the trip; the
+final full run passes. These browser scenarios use synthetic provider fixtures;
+they do not establish real two-account phone synchronization.
+
+Development deployment matches 1,156/1,156 contracts and 35/35 migration versions.
+Twenty metadata checks, ten anonymous RPC denials and the Edge anonymous denial
+pass. The expiry job ran successfully. Only the new migration/function and guarded
+migration metadata were applied; Auth, SMTP, staff roles and billing unchanged.
+Canonical geometry uses public published pins, never private GPS. Existing ORS
+quotas remain enforced; cached snapshots need no provider call. Alternative
+failure retains the valid recommendation, with no invented road geometry.
+
+Source commits: 305dc79 (planning UI), e0953e4 (server authorization),
+991fdad (live client), ade2c8e (beta.10 packaging). Native build/acceptance follows
+in the artifact handoff. Physical two-device moving GPS, permissions, background
+resume and coverage/weak-network acceptance remain manual checks.
+
+## UI-26 beta.9 artifact/native acceptance
+
+Sourcef8bc92a0249be10dba6e4e39a502ecddb3e471d0; version0.1.0-beta.9/code10.
+Build8m18s,933 tasks/45 executed/888 up-to-date, exit0. APK33,965,099 bytes;
+SHA256 EE12DA033BE3699AEE2976C66F3A85FF4B06FD16E7B5AD0EFD9ABF04D8E5EC08.
+Signature/16KB alignment/non-debuggable5,444,872-byte bundle/ARM64/API24/package/
+version/four known server-key absence pass. Same beta.6 certificate; no background
+location/location-service/storage-read permissions. Existing camera/mic/location
+remain. No dependency or native-module change.
+
+Preserved task AVD5556 installs-r/code10 and retains synthetic driver Home. Native
+calendar advances month, confirms15/01/2027 and hardware Back after selecting20th
+preserves15th. Dark calendar inspected; returned Home. No ride search/publication,
+account or backend setting change. One cold launch2349ms, not p95. Initial preview
+warm requests timed out while the release optimizer and emulator competed for
+memory; task-owned preview/AVD were closed and reopened without a wipe. Final
+localhost root/rides return200. Browser/unit evidence below; no physical test claim.
+
+## UI-26 calendar selector
+
+TypeScript/lint and full unit151/151 pass, including five date tests for leap
+years, invalid days, display/ISO round trips, Pakistan midnight/year boundaries,
+Monday-first month grids and inclusive limits. Relevant browser regression13/13
+passes: calendar, invalid driver dates, ride publication/request, reviewer expiry
+and approval checks, private preview expiry and bounded staff assignment. Final
+calendar follow-up covers confirmation/cancellation, month/year jumps,48dp targets,
+320px dark list/no overflow/background close, licence selection without writes,
+ISO reviewer values without approval bypass and staff90-day bounds. No backend
+or authorization logic changed. Final visual review verifies light grid and dark
+narrow layout with persistent month navigation. Updated APK/native check passes as recorded above.
+
+## MAP-26 beta.8 artifact and native acceptance
+
+Standalone build6m43s,933 tasks/45 executed/888 up-to-date, exit0. Source
+07a950d4e91da7a28b8f185ec938bbcf61bbf28a; version0.1.0-beta.8/code9.
+APK33,953,079 bytes; SHA256
+B9D6A999F2207538459F0AE1A318672CA65B910D19703378032C8AE8C6EAC9FE.
+Signature,16KB alignment, non-debuggable5,432,856-byte standalone bundle,
+ARM64/API24/package/version and four known server-key absence checks pass.
+Certificate matches beta.6. Foreground location/camera/microphone present;
+background/location-service/storage-read absent. Production web export passes.
+
+Install-r on the console-identified Medium_Phone_API_37.0 task AVD (now5556)
+preserves the synthetic driver and opens Home; installed code9 verified. Warm
+launch1092ms is one observation. Native public start/destination suggestions,
+automatic real road summary and shortest switching pass. Dark native roads,
+labels and route inspected with Hardware GPU. Returned Home without selecting a
+vehicle or publishing. The first automation attempt did not reach the form;
+retry used actual EditText labels and passes. No application code was changed.
+
+Approved-session PC real gateway acceptance passes, including reverse naming
+and route recalculation, without publishing. One full university-name query had
+no Pelias result; a public Lahore area succeeds. Coverage is not guaranteed for
+every university; map/landmark selection remains available. No physical moving
+phone/two-device GPS, fresh permission UX, background tracking or live-traffic
+acceptance claim. Existing SVG-chain dependency advisories remain documented.
+
+## Integrated place and road routing - 25?26 December2026
+
+TypeScript/lint pass; unit146/146 and backend350/350 pass. The gateway's eight
+handler cases cover live-auth/current approval, exact CORS, request/response
+bounds, quota/no-key failure, fixed-host Pakistan lookup, exact-pin reverse
+naming, true shortest/fastest preferences and redacted errors. Five database
+budget cases cover service-only grants, current approval, burst/minute/user/day
+ceilings and private counter denial. Independent PostgreSQL17 races pass2/2,
+with observed locks and exactly one final slot consumed; isolated container
+removed. Deno check passes with pinned SDK/lock. Development schema1122/1122,
+15 metadata flags/seven anonymous RPC denials plus Edge anonymous denial pass.
+
+Corrected full ride browser run27/27 passes, including suggestion-to-pin,
+automatic fastest/shortest summaries, option-switch request reuse, editing clears
+old pins, coordinate-based authorized discovery and existing booking/GPS flows.
+Initial run23/25: one cold Metro bundle timeout and one duplicate-label fixture;
+corrected run is clean. A four-case follow-up also passes, including delayed
+reverse lookup versus new selection and background-before-debounce suppression. The Expo test server needed explicit task-scoped shutdown
+after all cases; runner then exited0. No physical GPS/HD/performance claim.
+
+Live service-key provider smoke tests pass on the current HeiGIT host: forward2
+results, exact-pin reverse, fastest61 road points/4.2265km/359.8s and shortest60
+points/3.8787km/579.3s. The retired ORS host first returned410; primary provider
+migration documentation confirmed its replacement. Eight handler tests/Deno and
+deployment/anonymous denial pass after the correction. Existing native MapTiler
+also passes: forward5 results, exact reverse pin, fastest102 points/4.677km/
+917.711s and shortest120/3.896km/1062.313s. Each sample uses only public Lahore
+landmarks; no user GPS/session/booking was sent. CORS preflight204 allows exactly
+localhost8083. Approved-session PC acceptance passes: suggestions select pins, automatic two-mode
+roads return200, switching reuses the comparison, map reverse fills the field
+and a moved pin recalculates both routes. Returned Home without publishing.
+History34/34 matches after guarded, schema-verified bookkeeping via SQL API;
+normal migration-repair connection failed. No DDL was replayed.
+
+Owner confirmed ORS Standard free/no billing. Server key configured privately;
+provider, browser and native acceptance are recorded here.
+
+## MAP-25-APK - 25 December2026
+
+Final beta.7/code8 sourcecdc49fe is built successfully: cold36m56s (901 executed)
+and incremental3m43s (25 executed),933 tasks each; final wrapper exits0. APK
+33,938,099 bytes, SHA256 D6DA2B5461AB152B6A2D9F38E747B905279AA7D93795D4B49E3FDE5E11BD2472.
+Signature/16KB alignment/standalone5,417,876-byte bundle/API24/ARM64/package,
+non-debuggable and three known server-credential absence checks pass. Certificate
+matches beta.6. Foreground location present; background/location-service/storage
+read absent. Public fingerprint parser corrected for current V2 Signer output.
+
+AVD install-r preserves signed-in Home and confirms code8. Cold launch5010ms
+is one observation, not a performance distribution. Real native dark basemap
+roads/labels render correctly with Intel Hardware GPU. A comparative SwiftShader
+run showed blue label blocks, resolved by the host renderer using the same APK.
+Screenshots inspected; no private documents/codes captured, no ride published,
+no GPS shared. Physical two-device GPS/native route/permission accuracy stays
+unverified. Localhost final source returns200 without the earlier module error.
+Hosted metadata13 flags, including an actual recent expiry-job success, and six
+anonymous denials pass; existing1093 schema/33 history comparison is retained.
+
+The earlier full unit143/143 and backend336/336 pass. Final targeted location12
+includes the added public-map separation case; final route/location8 covers the
+duplicate-stop guard and plain-language/attribution correction. No new full144
+unit or337 backend run is claimed. Four real races and25 ride/two communication
+browser scenarios have passing evidence across the documented runs.
+
+## MAP-25-INTEGRATION - 25 December 2026
+
+Full unit143/143; backend336/336 then location12/12 including an added public-map/
+GPS separation case. TypeScript/lint pass. Hosted12 metadata/six anonymous denials,
+schema1,093/1,093/history33/33 match. Four actual independent PostgreSQL races
+pass with observed blocking: Stop/late update, new lease/old Stop, completion/
+waiting write and final route slot. Test-owned containers disposed.
+
+Browser initial ride20:17 pass/3 fail. Cold route assertion now bounded30s after
+observed bundling; fixed inline cleanup closing expanded map. Focused8/8 covers
+all failures and GPS consent/publish/close/background/revocation. Final3/3 covers
+actual canvas start/end publication with shortest preference, private chat
+refresh and incoming call decline. Passing union25 ride plus2 communication
+scenarios, not one clean25-case run. Synthetic planner screenshot inspected.
+No physical GPS, battery, background or Android routing acceptance implied.
+
+## MAP-25-ROUTES - 25 December 2026
+
+26 route/map/client cases pass, including public plan exact retry, invalid-plan
+rollback, cross-campus/current-approval denials, direct-table/helper denial,
+daily/global quota enforcement, geometry/summary whitelist, direct request mode
+and failure redaction. Synthetic MapTiler route200 confirms current entitlement.
+No private GPS was sent. The full unit run135/135 also passes with the new
+location hint separation. Hosted migration and browser integration follow.
+
+## MAP-25-BASE - 25 December 2026
+
+TypeScript/lint, map unit3/3 and full web static export pass. Synthetic direct
+Free MapTiler shortest route200/1.565km/328.454s, one valid coordinate-array leg.
+No real GPS, hosted database, permission or physical-device pass is claimed.
+Pinned MapLibre web5.24.2 avoids a separately hosted worker; lazy import keeps
+SSR free of browser-only WebGL evaluation. Rendering acceptance follows inline
+map integration. npm reports seven existing SVG/tooling-chain advisories;
+dependency audit has no MapLibre/Expo Location advisory entry. Retain this
+limitation for security review rather than applying unrelated major upgrades.
+
 ## STAFF-BOOTSTRAP-02 - 15 December 2026
 
 Existing staff-workflows, handler and access suites pass25/25 (6.9s), covering

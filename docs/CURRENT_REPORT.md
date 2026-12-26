@@ -1,5 +1,18 @@
 # SathChalo current report
 
+## 25 December map extension
+
+Inline Android/web maps, public endpoints, shortest/fastest routing and confirmed
+foreground GPS implemented. Development schema1,093/history33 match; unit143,
+backend336 plus location12, four SQL races and affected browser coverage pass.
+See LIVE_MAPS.md for exact privacy/quotas/evidence. Local beta.7/code8 is built,
+checked and installed on the preserved AVD; public release remains beta.6.
+APK_BETA7_HANDOFF.md records source/checksum/install. Native dark maps render
+correctly with Hardware GPU; SwiftShader label artifacts are emulator-specific
+in the comparative test. Final localhost8083 returns200. Moving-phone/two-device GPS and native road
+coverage remain open. No background tracking, traffic-aware ETA, billing,
+Auth/SMTP or staff-scope changes.
+
 ## 24 December PC closeout
 
 The owner cannot perform private inbox/phone tests now, so this session completed

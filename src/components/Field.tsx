@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { StyleSheet, TextInput, type TextInputProps, View } from 'react-native';
 import Eye from 'lucide-react-native/icons/eye';
 import EyeOff from 'lucide-react-native/icons/eye-off';
@@ -10,9 +10,9 @@ import { AppText } from '@/components/AppText';
 import { radii, spacing, typography } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 
-type FieldProps = TextInputProps & { label: string; error?: string; surface?: boolean; leadingIcon?: boolean };
+type FieldProps = TextInputProps & { label: string; error?: string; surface?: boolean; leadingIcon?: boolean; trailing?: ReactNode };
 
-export function Field({ label, error, surface = false, leadingIcon = true, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
+export function Field({ label, error, surface = false, leadingIcon = true, trailing, style, secureTextEntry, onFocus, onBlur, ...props }: FieldProps) {
   const id = useId();
   const { colors: palette } = useTheme();
   const [revealed, setRevealed] = useState(false);
@@ -33,6 +33,7 @@ export function Field({ label, error, surface = false, leadingIcon = true, style
         placeholderTextColor={palette.muted}
         style={[styles.input, { color: palette.ink }, style]}
       />
+      {trailing}
       {secureTextEntry && <IconButton icon={revealed ? EyeOff : Eye} label={`${revealed ? 'Hide' : 'Show'} ${label.toLowerCase()}`} onPress={() => setRevealed((value) => !value)} disabled={props.editable === false} />}
       </View>
       {error && <AppText accessibilityLiveRegion="polite" tone="red">{error}</AppText>}

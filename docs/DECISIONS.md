@@ -1,5 +1,80 @@
 # Technical decisions
 
+## 26 December - explicit campus fallback and role controls
+
+The owner authorizes expanded coordinator/admin portals and reviewer fallback.
+Keep explicit campus assignments, server-derived actor and signed TOTP AAL2.
+Availability means eligible active assignments, not connection presence. Reviewer
+first, then assigned campus coordinator, then global administrator; exclude the
+applicant from the availability decision. Serialize assignment/absence decisions
+and preserve all evidence, manual checks and self-review denial. Do not mint a
+reviewer assignment or auto-approve a student as a fallback shortcut.
+
+Coordinators may manage reviewers in their campuses, not peer/higher roles or
+other campuses. Global administrators manage campus reviewer/coordinator roles;
+system-role bootstrap remains trusted owner provisioning. New member controls
+are audited restrictions/revocations, not hard deletes. Restoration cannot renew
+expired approval or overrule another administrator's restriction/newer moderation
+suspension. Driver reapplication permission does not grant driver approval.
+
+Operational profiles expose real bounded trip/rating summaries and omit identity
+evidence/contact credentials/rater IDs. Private application evidence remains
+case-bound even for system admins. Self profiles are auth.uid-bound and read-only.
+Published work contacts and a direct Requests action help nontechnical students.
+Separate coverage, member, team, moderation, analytics and support tasks reuse the
+approved mobile theme; protected views clear inline and resume the selected task.
+No new dependency, native permission, paid service or provider setting.
+
+## 26 December - one route for a started trip
+
+Owner requests fastest by default, pale alternatives, driver-only control and
+synchronized live maps. Keep the published public itinerary and compute one
+canonical ORS fastest/shortest pair for the active trip. A 45-second database
+lease deduplicates initialization; the fixed-host server adapter reuses existing
+free-provider quotas. MapTiler personal responses are not cached or shared.
+Store the route in private RLS tables, accessible only through scope-checked
+interfaces. Current driver selects a stored option with revision compare-and-set;
+passengers read the same revision. Lock rechecks prevent completion/revocation
+races. Purge on expiry/completion/revocation. Public meeting points, fares and
+capacity do not change when selecting an alternative.
+
+Do not send live GPS to the shared directions provider or retain a movement
+trail. Existing consented foreground leases supply the current driver point for
+approximate remaining distance/time and completed-road styling on both clients.
+No traffic ETA, background navigation or automatic off-route provider requests.
+Legacy rides without public route pins retain a landmark/location fallback.
+Preserve ORS/OSM licence attribution. No new dependency, permission or cost.
+
+## DEC-054: integrated places and bounded road comparison
+
+26 December2026: owner requested synchronized search/map selection and full
+shortest-road previews. Use one paired name/coordinate field, forward suggestions
+and reverse naming that preserves the exact pin; invalidate coordinates when
+search text changes. Abort stale/background work. Compare fastest and shortest
+automatically after public endpoints are selected; personal15-minute cache avoids
+requests for option/wizard switches. Draw actual road geometry and its alternative.
+
+Android retains direct MapTiler and its existing restricted public key. PC uses
+server-only openrouteservice/HeiGIT, owner-confirmed Standard free/no billing.
+Live checks caught retired ORS endpoints; the corrected fixed host is
+api.heigit.org, with pelias/v1 and openrouteservice/v2 paths. Online session and
+current approval precede serialized provider budgets. No shared lookup/route
+cache or stored queries/GPS history. Free ceilings fail closed; no paid fallback.
+Discovery intersects at most50 authorized pilot results with public endpoint/
+pickup proximity; retain all server hard filters/campus checks and label the
+proximity radius as straight-line. Road distances/ETAs remain provider estimates
+without live traffic; private GPS routing is an explicit snapshot action.
+
+## DEC-053: free maps and private foreground trip positions
+
+25 December2026: explicit owner approval extends the old no-live-GPS MVP.
+Keep MapLibre, add no-key OpenFreeMap light/dark Android/web maps, retain direct
+MapTiler Free shortest/fastest directions with temporary personal cache and
+bounded reservations. Public route plans never contain GPS. Private latest-point
+leases use per-read/write authorization, session-bound stop, expiry/minute purge,
+empty private hints and a pilot cap. No background tracking, provider proxy,
+paid upgrade or relaxed key restrictions. Full behavior/evidence: LIVE_MAPS.md.
+
 ## DEC-052: explicitly published campus reviewer contacts
 
 15 December 2026: verification support must connect to the related university

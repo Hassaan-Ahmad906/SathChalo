@@ -1,5 +1,40 @@
 # Approved scope updates
 
+## 26 December - expanded staff operations and review escalation
+
+Owner explicitly authorizes campus reviewer -> campus coordinator -> global
+system-administrator fallback when the preceding eligible role is unavailable.
+Coordinators may assign/revoke reviewers only in their assigned campuses and
+review fallback requests; system administrators manage campus staff, member
+restrictions and cross-university coverage. Retain MFA, no self-review,
+case-bound evidence, campus isolation and audit. Availability means active,
+unexpired, eligible assignments, not online presence. Student contact access
+must expose published work details only. Account removal means an audited
+restriction/revocation; no hard identity/history deletion is authorized.
+Add scoped member profiles, actual rating/ride summaries and modern separate
+portal tasks. This supersedes the earlier aggregate-only coordinator boundary.
+
+## 26 December - driver-controlled synchronized route
+
+Owner explicitly requests fastest as default, pale alternatives, no passenger
+route selection, driver control and the same live route for both parties after
+start. Implement within the approved free map services, foreground consent and
+campus verification boundaries. This does not authorize billing, traffic feeds,
+background navigation or private-GPS transmission to a new provider.
+
+## 25 December: embedded maps, road routes and live trip locations
+
+The owner explicitly requested maps in ride finding/posting/details, shortest
+road routing and driver/passenger live locations at zero additional cost, then
+said "proceed and implement" after reviewing the proposed approach. This amends
+the old no-live-GPS MVP boundary. Retain MapLibre; use OpenFreeMap public styles
+for Android/web basemaps and direct MapTiler Free directions where the existing
+restricted key is authorized. No proxy, billing or automatic paid fallback.
+Implement opt-in foreground sharing for confirmed participants first; background
+tracking remains a separate permission/testing decision. Exact positions are
+never public discovery data or shared between unrelated passengers. Preserve
+student/driver/vehicle approval, campus isolation, blocks and atomic seats.
+
 ## 22 December: academic handoff on main
 
 The owner explicitly requests merging/pushing the current project to main and

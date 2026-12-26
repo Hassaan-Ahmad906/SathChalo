@@ -41,3 +41,10 @@ verify_jwt = false
 # One-use short scheduler proof, never an application JWT.
 [functions.evidence-retention]
 verify_jwt = false
+
+# Online getUser + server-derived actor and current approval precede bounded lookups.
+[functions.map-services]
+verify_jwt = false
+
+[functions.shared-trip-route]
+verify_jwt = false

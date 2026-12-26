@@ -15,7 +15,7 @@ import { SetupKey } from './SetupKey';
 import { RecoveryCard } from './RecoveryCard';
 import { enrollStaffAuthenticator, getStaffSnapshot, restartIncompleteAuthenticator, StaffAccessError, verifyStaffAuthenticator, type AuthenticatorEnrollment, type StaffSnapshot } from './staffAccessRepository';
 
-const roleLabels = { university_admin: 'University administrator', coordinator: 'Coordinator', system_admin: 'System administrator' };
+const roleLabels = { university_admin: 'University reviewer', coordinator: 'Campus coordinator', system_admin: 'System administrator' };
 export function StaffAccessScreen() {
   const { ready, account, client } = useAuth();
   const router = useRouter();
@@ -97,12 +97,21 @@ function StaffAccessForm({ client, accountId }: { client: SupabaseClient; accoun
     </>}
     {confirmed && <>
       <InfoBanner title="Authenticator verified">Your assigned roles determine the actions available to this staff session.</InfoBanner>
+      <AppText variant="title">{snapshot.assignments.some(a => a.role === 'system_admin') ? 'Administrator portal' : snapshot.assignments.some(a => a.role === 'coordinator') ? 'Coordinator portal' : 'Reviewer portal'}</AppText>
+      <FormCard><AppText variant="heading">University workspace</AppText>
+        <Button label="University operations" onPress={() => router.push('/staff/operations')} />
+        <Button label="Member directory" kind="secondary" onPress={() => router.push('/staff/members')} />
+        {snapshot.assignments.some(a => a.role === 'coordinator' || a.role === 'system_admin') && <Button label="Campus team" kind="secondary" onPress={() => router.push('/staff/team')} />}
+      </FormCard>
       {resume === 'workflow' && <Button label="Resume staff task" onPress={() => router.back()} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review student applications" onPress={() => router.push('/staff/review')} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Review driver applications" onPress={() => router.push('/staff/driver-review')} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Reports & appeals" onPress={() => router.push('/staff/moderation')} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'university_admin') && <Button label="Reviewer contact" onPress={() => router.push('/staff/support')} />}
+      {!snapshot.assignments.some(a => a.role === 'university_admin') && <Button label="Support contact" kind="secondary" onPress={() => router.push('/staff/support')} />}
+      {!snapshot.assignments.some(a => a.role === 'university_admin') && <Button label="Reports & appeals" kind="secondary" onPress={() => router.push('/staff/moderation')} />}
       {snapshot.assignments.some((assignment) => ['university_admin', 'coordinator'].includes(assignment.role)) && <Button label="Campus overview" onPress={() => router.push('/staff/campus')} />}
+      {snapshot.assignments.some(a => a.role === 'system_admin') && !snapshot.assignments.some(a => ['university_admin', 'coordinator'].includes(a.role)) && <Button label="Campus overview" kind="secondary" onPress={() => router.push('/staff/campus')} />}
       {snapshot.assignments.some((assignment) => assignment.role === 'system_admin') && <Button label="Staff & activity" onPress={() => router.push('/staff/system')} />}
       <AppText variant="heading">Your staff assignments</AppText>
       {snapshot.assignments.map((assignment) => <FormCard key={assignment.id}>

@@ -3,7 +3,7 @@ const {readPublicSupabaseConfig}=createRequire(import.meta.url)('../src/lib/supa
 const config=readPublicSupabaseConfig(process.env.EXPO_PUBLIC_SUPABASE_URL,process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
 if(!config)throw Error('Public development configuration required.');
 const id=n=>'00000000-0000-4000-8000-'+String(n).padStart(12,'0');
-const probes=[['notices','get_my_moderation',{}],['appeal','submit_moderation_appeal',{p_decision:id(81),p_operation:id(800),p_details:'Synthetic authorization probe.'}],
+const probes=[['coverage','get_staff_coverage',{p_actor:id(7),p_mfa:true}],['members','get_campus_members',{p_actor:id(7),p_mfa:true,p_campus:id(21),p_query:'',p_after:null}],['member','get_campus_member',{p_actor:id(7),p_mfa:true,p_user:id(1)}],['control','control_campus_member',{p_actor:id(7),p_mfa:true,p_operation:id(1000),p_user:id(1),p_action:'suspend',p_reason:'Synthetic anonymous denial probe.'}],['directory','get_campus_staff_directory',{p_actor:id(7),p_mfa:true,p_campus:id(21)}],['resolve_member','resolve_member_control',{p_actor:id(7),p_mfa:true,p_operation:id(1000)}],['own_profile','get_my_trip_profile',{}],['own_notices','get_my_staff_notices',{}],['notices','get_my_moderation',{}],['appeal','submit_moderation_appeal',{p_decision:id(81),p_operation:id(800),p_details:'Synthetic authorization probe.'}],
   ['dashboard','get_campus_dashboard',{p_actor:id(7),p_mfa:true,p_campus:id(21)}],
   ['review','review_report',{p_actor:id(7),p_mfa:true,p_report:id(81),p_operation:id(700),p_action:'warn',p_reason:'Synthetic authorization probe.'}],
   ['system','get_system_staff',{p_actor:id(7),p_mfa:true}],['resolve','resolve_staff_workflow',{p_actor:id(7),p_mfa:true,p_operation:id(700),p_kind:'report'}]];

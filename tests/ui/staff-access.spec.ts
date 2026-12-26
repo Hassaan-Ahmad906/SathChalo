@@ -5,6 +5,7 @@ const pendingFactor = '00000000-0000-4000-8000-000000000062';
 const secret = 'A'.repeat(32);
 
 test('metadata role labels cannot expose staff controls or enroll an authenticator without an assignment', async ({ page }) => {
+  test.setTimeout(60000); // Includes cold compilation of two independent route bundles.
   const state = await provider(page, { assigned: false });
   await signIn(page);
   await expect(page.getByTestId('screen-portal-home')).toBeVisible();

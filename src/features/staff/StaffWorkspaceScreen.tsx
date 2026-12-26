@@ -6,6 +6,8 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Checkbox } from '@/components/Checkbox';
 import { Field } from '@/components/Field';
+import { DateField } from '@/components/DateField';
+import { pakistanCalendarISO } from '@/components/calendarDates';
 import { FormCard } from '@/components/FormCard';
 import { Screen } from '@/components/Screen';
 import { SelectionField } from '@/components/SelectionField';
@@ -34,6 +36,7 @@ function Workspace({ client, who, mode }: { client: NonNullable<ReturnType<typeo
   const [decision, setDecision] = useState<'warn' | 'suspend' | 'dismiss'>('warn'), [accept, setAccept] = useState('accept'), [reason, setReason] = useState(''), [confirmed, setConfirmed] = useState(false);
   const [editing, setEditing] = useState(false), [userId, setUserId] = useState(''), [staffRole, setStaffRole] = useState<'university_admin' | 'coordinator'>('coordinator'), [staffCampus, setStaffCampus] = useState(''), [activeChoice, setActiveChoice] = useState('active'), [expiry, setExpiry] = useState(() => pakistanDate(Date.now() + 30 * 86400000));
   const [pending, setPending] = useState<StaffWrite | null>(null), [showMessages, setShowMessages] = useState(false);
+  const [assignmentMaxDate] = useState(() => pakistanCalendarISO(Date.now() + 89 * 86400000));
   const live = useRef(false), version = useRef(0), ticket = useRef(0), running = useRef(false), abort = useRef<AbortController | null>(null), operation = useRef<StaffWrite | null>(null);
   const clear = useCallback(() => { setCases(null); setReport(null); setAppeals(null); setDashboard(null); setSystem(null); setReason(''); setConfirmed(false); setDeadline(0); }, []);
   const run = useCallback(async (work: (signal: AbortSignal, current: () => boolean) => Promise<void>) => {
@@ -48,7 +51,7 @@ function Workspace({ client, who, mode }: { client: NonNullable<ReturnType<typeo
   const refresh = useCallback(() => run(async (signal, current) => {
     const selected = { ...selection.current }; clear();
     const role = mode === 'system' ? 'system_admin' : 'university_admin';
-    const scopes = mode === 'campus' ? await Promise.all([workspace(client, who, 'campuses', { role: 'coordinator' }, signal), workspace(client, who, 'campuses', { role: 'university_admin' }, signal)])
+    const scopes = mode !== 'system' ? await Promise.all([workspace(client, who, 'campuses', { role: 'coordinator' }, signal), workspace(client, who, 'campuses', { role: 'university_admin' }, signal), workspace(client, who, 'campuses', { role: 'system_admin' }, signal)])
       : [await workspace(client, who, 'campuses', { role }, signal)];
     if (!current()) return;
     const available = [...new Map(scopes.flatMap(s => s.data).map(c => [c.id, c])).values()];
@@ -127,7 +130,7 @@ function Workspace({ client, who, mode }: { client: NonNullable<ReturnType<typeo
         <AppText tone="muted">Use a separate, confirmed staff account.</AppText><SelectionField label="Staff role" value={staffRole} options={[{ id: 'coordinator', label: roleNames.coordinator }, { id: 'university_admin', label: roleNames.university_admin }]} disabled={!ready} onChange={value => { setStaffRole(value as typeof staffRole); setConfirmed(false); }} />
         <SelectionField label="Assigned campus" value={staffCampus} options={campuses.map(c => ({ id: c.id, label: c.name }))} disabled={!ready} onChange={value => { setStaffCampus(value); setConfirmed(false); }} />
         <SelectionField label="Access" value={activeChoice} options={[{ id: 'active', label: 'Enable access' }, { id: 'inactive', label: 'Remove access' }]} disabled={!ready} onChange={value => { setActiveChoice(value); setConfirmed(false); }} />
-        <Field surface label="Expiry (DD/MM/YYYY)" value={expiry} onChangeText={value => { setExpiry(value); setConfirmed(false); }} maxLength={10} editable={!busy && !pending} keyboardType="numbers-and-punctuation" />
+        <DateField label="Expiry (DD/MM/YYYY)" value={expiry} onChange={value => { setExpiry(value); setConfirmed(false); }} min={pakistanCalendarISO()} max={assignmentMaxDate} disabled={busy || !!pending} />
         <AppText tone="muted">Choose an expiry within 90 days.</AppText>{reasonField}{approval}
         <Button label="Apply staff assignment" disabled={!canSubmit || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(userId) || !staffCampus || !staffExpiryDate(expiry)} onPress={() => write({ operation: 'assign', args: { operationId: uuid.v4(), userId, role: staffRole, campusId: staffCampus, active: activeChoice === 'active', expiresAt: staffExpiryDate(expiry)!, reason: reason.replace(/[\r\n\t]+/g, ' ').trim() } })} />
         <Button label="Cancel assignment edit" kind="secondary" disabled={busy} onPress={() => setEditing(false)} />

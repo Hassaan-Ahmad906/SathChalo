@@ -39,7 +39,7 @@ export async function mockProvider(page: Page, options: { reject?: boolean; offl
     if (!options.calls && url.pathname.endsWith('/list_my_calls')) return route.fulfill({ headers, json: [] });
     if (!options.calls && url.pathname.endsWith('/get_call_setup')) return route.fulfill({ headers, json: { canTry: false } });
     if (!rest && url.pathname.endsWith('/get_my_verification_support')) return route.fulfill({ headers, json: { campusName: null, universityName: null, contacts: [] } });
-    if (url.pathname.startsWith('/rest/v1/') && rest) return rest(route);
+    if ((url.pathname.startsWith('/rest/v1/') || ['/functions/v1/map-services','/functions/v1/shared-trip-route'].includes(url.pathname)) && rest) return rest(route);
     if (request.method() === 'GET' && ['/rest/v1/profiles', '/rest/v1/staff_assignments'].includes(url.pathname)) return route.fulfill({ headers, json: [] });
     return route.abort('blockedbyclient');
   });

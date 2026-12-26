@@ -50,6 +50,15 @@ async function openApplication(page: Page) {
   await screen(page).getByRole('button', { name: 'Review Synthetic Applicant', exact: true }).click();
   await expect(screen(page).getByText('applicant@example.edu', { exact: true })).toBeVisible();
 }
+test('review calendar returns ISO dates without approving or bypassing evidence checks', async ({ page }) => {
+  const state = await reviewProvider(page); await openApplication(page); await screen(page).getByRole('button', { name: 'Record review decision', exact: true }).click();
+  await page.getByRole('button', { name: 'Open calendar for Verification valid through (YYYY-MM-DD)', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Calendar for Verification valid through (YYYY-MM-DD)', exact: true });
+  await dialog.getByRole('button', { name: 'Choose month and year', exact: true }).click(); await dialog.getByRole('button', { name: 'Choose year', exact: true }).click();
+  await dialog.getByRole('button', { name: '2099', exact: true }).click(); await dialog.getByRole('button', { name: 'Jun', exact: true }).click(); await dialog.getByRole('button', { name: /, 30 June 2099$/ }).click();
+  await dialog.getByRole('button', { name: 'Select date', exact: true }).click(); await expect(screen(page).getByLabel('Verification valid through (YYYY-MM-DD)', { exact: true })).toHaveValue('2099-06-30');
+  await expect(screen(page).getByRole('button', { name: 'Approve student verification', exact: true })).toBeDisabled(); expect(state.decisions).toHaveLength(0);
+});
 test('campus review queue handles empty, denied and signed-out entry without private data or raw errors', async ({ page }) => {
   await reviewProvider(page, { denied: true }); await workspace(page);
   await expect(screen(page).getByRole('alert')).toContainText('Refresh staff access');

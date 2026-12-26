@@ -2,7 +2,7 @@
   "expo": {
     "name": "SathChalo",
     "slug": "sathchalo",
-    "version": "0.1.0-beta.6",
+    "version": "0.1.0-beta.11",
     "icon": "./assets/branding/sathchalo/forward-app-icon.png",
     "scheme": "sathchalo",
     "orientation": "portrait",
@@ -13,7 +13,7 @@
       "web"
     ],
     "android": {
-      "versionCode": 7,
+      "versionCode": 12,
       "package": "pk.edu.sathchalo.app",
       "googleServicesFile": "./google-services.json",
       "allowBackup": false,
@@ -22,8 +22,7 @@
         "backgroundColor": "#070E0C"
       },
       "blockedPermissions": [
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.READ_MEDIA_IMAGES",
@@ -44,6 +43,7 @@
       ["expo-notifications", { "defaultChannel": "updates", "color": "#087F6D" }],
       "expo-status-bar",
       "@maplibre/maplibre-react-native",
+      ["expo-location", { "isAndroidBackgroundLocationEnabled": false, "isAndroidForegroundServiceEnabled": false, "locationWhenInUsePermission": "Share your location only with confirmed trip participants while the trip map is open." }],
       ["expo-image-picker", { "photosPermission": "Choose verification photos to submit privately to your university.", "cameraPermission": "Take verification photos or use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],
       ["@livekit/react-native-expo-plugin", { "android": { "audioType": "communication", "enableScreenShareService": false } }],
       ["@config-plugins/react-native-webrtc", { "cameraPermission": "Use your camera in an accepted private video call.", "microphonePermission": "Use your microphone in an accepted private voice or video call." }],

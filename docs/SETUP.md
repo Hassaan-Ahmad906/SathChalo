@@ -1,5 +1,27 @@
 # Setup and secure configuration
 
+Integrated maps (26 December2026): Android keeps the existing MapTiler key and
+restriction. PC uses a Standard FREE openrouteservice account (no card/billing),
+server-only`ORS_API_KEY` in Supabase secrets,`map-services` Edge function and
+migration20261225000300. Keep the key only in ignored
+`.cache/supabase/maps-secrets.env`; never in Expo variables or Git. The owner has
+confirmed the free plan and the development key is configured. See
+[LIVE_MAPS.md](LIVE_MAPS.md) for current HeiGIT endpoints, quotas and acceptance.
+Development schema1122/1122 and migration history34/34 match; no DDL replay.
+
+25 December map extension on develop: LIVE_MAPS.md. Development now has33
+recorded migrations and1,093 matching metadata contracts; do not replay the
+new migrations/expiry setup. OpenFreeMap needs no key; Android directions use
+the existing restricted Free public key. Foreground GPS requires a new APK,
+device permission and explicit trip consent. No new secret/account/billing or
+Auth/SMTP setting. The public released download remains beta.6 until superseded.
+
+Checked local map APK: beta.7/code8, APK_BETA7_HANDOFF.md. Install over beta.6;
+certificate matches and the emulator update preserved Home. Native map labels
+render with Hardware GPU (`-gpu host`); this API37 AVD's SwiftShader renderer
+showed blue label blocks. No AVD data wipe is required. Localhost8083 is the
+stable final-source review server; source changes require its documented restart.
+
 Current22 December handoff: use beta.6/code7 from APK_BETA6_HANDOFF.md. Email
 signup admission is enabled after explicit owner approval; owner-confirmed PC
 reset OTP/new-password Home passes. Follow AUTH_AUDIT.md for exact dashboard
