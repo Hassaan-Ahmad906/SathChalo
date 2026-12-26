@@ -1,7 +1,7 @@
 const point=p=>p&&typeof p==='object'&&!Array.isArray(p)&&Object.keys(p).every(k=>['latitude','longitude'].includes(k))&&Number.isFinite(p.latitude)&&Math.abs(p.latitude)<=90&&Number.isFinite(p.longitude)&&Math.abs(p.longitude)<=180;
 const clean=s=>typeof s==='string'&&s.trim().length>=2&&s.length<=240&&!/[\x00-\x1f\x7f]/.test(s);
 class Failure extends Error{constructor(status){super('Map service unavailable');this.status=status;}}
-async function jsonBounded(source,limit){
+export async function jsonBounded(source,limit){
  if(Number(source.headers.get('content-length')??0)>limit||!source.body)throw new Failure(400);
  const reader=source.body.getReader(),chunks=[];let total=0;
  try{for(;;){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>limit){await reader.cancel();throw new Failure(400);}chunks.push(value);}}

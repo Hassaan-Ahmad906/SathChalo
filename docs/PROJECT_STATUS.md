@@ -2,6 +2,20 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+MAP-26-SHARED-BACKEND: canonical started-trip route snapshot implemented and
+deployed to development. Shared default follows the published driver choice
+(fastest by default); only current driver may change it with revision checks.
+One45s initializer lease deduplicates provider work. Read/commit/select recheck
+confirmed booking, campus, current student/driver/vehicle status and active trip;
+completion/revocation/expiry purge route/jobs. Geometry uses only published public
+waypoints, never private GPS. ORS server key/quotas reused; no MapTiler sharing.
+Full backend372/372, unit155/155, six Edge handler checks/Deno and two real
+PostgreSQL initialization/completion races pass. Deployed1156/1156 contracts,
+20 metadata flags/10 anonymous RPC denials and Edge anonymous denial pass.
+Migration35 bookkeeping/readback is being finalized. No Auth/billing/staff change.
+Client live-map integration and full browser/native acceptance are in progress;
+installed beta.9 is unchanged. Owner verification-guide edit excluded.
+
 MAP-26-DRIVER-UI: owner requested default recommended route, pale alternatives,
 driver-only route control and synchronized started-trip mapping. First slice
 removes fastest/shortest buttons from search and passenger previews; driver offer

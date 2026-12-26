@@ -45,3 +45,6 @@ verify_jwt = false
 # Online getUser + server-derived actor and current approval precede bounded lookups.
 [functions.map-services]
 verify_jwt = false
+
+[functions.shared-trip-route]
+verify_jwt = false

@@ -434,6 +434,19 @@ try{
     assert.equal(Number(await sql('select routes from sathchalo_private.map_service_day')),1800);
     assert.equal(Number(await sql('select sum(routes) from sathchalo_private.map_service_user_day')),1);
   });
+  async function sharedRouteReady(){
+    const booking=await requested(t.alice,id(990));await session('sc-setup',t.driver,change('accept',id(991),booking));await session('sc-setup',t.driver,"select public.start_ride('"+id(992)+"','"+t.ride+"')");
+    const points=[{latitude:31.5,longitude:74.3},{latitude:31.6,longitude:74.4}];await sql("insert into sathchalo_private.ride_route_plans values('"+t.ride+"','"+JSON.stringify({origin:points[0],destination:points[1],mode:'fastest'})+"')");return points;
+  }
+  await check('shared_route_initialization_serializes_two_participants',async()=>{
+    await sharedRouteReady();const reserve=(who,request)=>"set local role service_role;select public.reserve_trip_route('"+who+"','"+t.ride+"','"+request+"')";
+    const results=await overlap(()=>session('sc-race-a',null,reserve(t.driver,id(993)),true),()=>session('sc-race-b',null,reserve(t.alice,id(994))));results.forEach(success);assert.deepEqual(parsed(results[1].value),{pending:true});assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_route_jobs')),1);
+  });
+  await check('shared_route_selection_waiting_on_completion_is_denied',async()=>{
+    const points=await sharedRouteReady(),road=mode=>JSON.stringify({points,distanceKm:10,durationSeconds:600,mode,provider:'openrouteservice'});
+    await session('sc-setup',null,"set local role service_role;select public.reserve_trip_route('"+t.driver+"','"+t.ride+"','"+id(995)+"');select public.commit_trip_route('"+t.driver+"','"+t.ride+"','"+id(995)+"','"+road('fastest')+"','"+road('shortest')+"')");
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.complete_ride('"+id(996)+"','"+t.ride+"')",true),()=>session('sc-race-b',t.driver,"select public.select_trip_route('"+t.ride+"',1,'shortest')"));success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_routes')),0);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,filter:filter||'all',hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;

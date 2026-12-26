@@ -18,4 +18,9 @@ select
   to_regprocedure('public.reserve_map_service(uuid,text)') is not null map_service_budget_exists,
   has_function_privilege('service_role','public.reserve_map_service(uuid,text)','execute')
     and not has_function_privilege('authenticated','public.reserve_map_service(uuid,text)','execute')
-    and not has_function_privilege('anon','public.reserve_map_service(uuid,text)','execute') map_service_budget_service_only;
+    and not has_function_privilege('anon','public.reserve_map_service(uuid,text)','execute') map_service_budget_service_only,
+  to_regprocedure('public.get_trip_route(uuid)') is not null shared_trip_read_exists,
+  has_function_privilege('authenticated','public.get_trip_route(uuid)','execute') and not has_function_privilege('anon','public.get_trip_route(uuid)','execute') shared_trip_read_scoped,
+  has_function_privilege('service_role','public.commit_trip_route(uuid,uuid,uuid,jsonb,jsonb)','execute') and not has_function_privilege('authenticated','public.commit_trip_route(uuid,uuid,uuid,jsonb,jsonb)','execute') shared_trip_commit_service_only,
+  (select count(*)=2 and bool_and(c.relrowsecurity) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='sathchalo_private' and c.relname in('trip_routes','trip_route_jobs')) shared_trip_tables_rls,
+  not exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace cross join (values('anon'),('authenticated'),('service_role')) roles(name) where n.nspname='sathchalo_private' and c.relname in('trip_routes','trip_route_jobs') and has_table_privilege(roles.name,c.oid,'select')) shared_trip_tables_private;
