@@ -41,7 +41,7 @@ test('account restriction is reasoned and idempotent, preserves records and prev
  assert.equal((await api('resolve_member_control',[coord,true,id(950)])).result.operationId,id(950));assert.deepEqual(await api('resolve_member_control',[foreign,true,id(950)]),{found:false});
 }));
 test('coordinator cannot override another administrator restriction, self-control or another campus',()=>fixture(async()=>{
- await control('suspend',admin);await assert.rejects(control('restore',coord,t.alice,id(951)),{code:'42501'});await control('restore',admin,t.alice,id(951));
+ await control('suspend',admin);assert.equal((await api('get_campus_member',[coord,true,t.alice])).canRestore,false);assert.equal((await api('get_campus_member',[admin,true,t.alice])).canRestore,true);await assert.rejects(control('restore',coord,t.alice,id(951)),{code:'42501'});await control('restore',admin,t.alice,id(951));
  await assert.rejects(control('suspend',coord,t.otherCampus),{code:'42501'});await assert.rejects(control('suspend',t.alice,t.alice),{code:'42501'});
 }));
 test('driver revocation and permission to reapply never approve a driver or affect student approval',()=>fixture(async()=>{

@@ -2,6 +2,18 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+STAFF-26-HARDENING: full backend393/393, full unit159/159, lint and seven
+independent PostgreSQL staff races pass. Includes fallback waiting on a reviewer
+appointment (denied), fallback decision preceding appointment (serialized), and
+member restriction preceding seat acceptance (denied without seat loss). Restore
+capability now matches the original restricting actor/admin policy; latest guard
+SQL9/9 passes. Fixed operations/check/history/deployment tooling prepared; all
+three new migrations still local. New staff UI8/8 scenarios have passing evidence
+so far, prior staff regression continues; an initial cold-route30s test timeout
+needs a bounded follow-up. No real accounts/assignments or live Auth settings
+changed. Roles873b768 and operations6e51645 are pushed. UI/build next.
+
+
 STAFF-26-OPERATIONS-BACKEND: scoped roster/member profile, real rating histogram
 and anonymous feedback, driver/vehicle status and trip counts implemented locally.
 Reasoned account restriction/restoration and driver revocation/reapplication use
