@@ -2,6 +2,11 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-PACKAGE: beta.12/code13 metadata prepared after final source regression.
+Source tasks b9dd85f/692c674/3dd5044 are pushed. Build, certificate/permission/
+secret exclusions and native installation are next; latest checked APK remains
+beta.11 until those complete. Main and public release are unchanged.
+
 UI-27-ASSIST: useful free commute assistance is complete. Result-only summaries
 show actual count/lowest contribution, with server recommendation order, earliest
 departure and contribution sorting. Match cards show two concise reasons; detailed
