@@ -2,6 +2,19 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-ALERTS: foreground activity banners are implemented and validated. Generic
+message/booking alerts reuse the single private owner feed and authorized inbox;
+no message body, identity evidence or raw push payload appears. Exact-revision
+acknowledgment opens freshly authorized content. Silent login/resume baseline,
+deduplication, bounded queue,6s dismissal and background/account/revocation cleanup
+are covered. Private forms, current chat and call overlay suppress banners.
+Existing incoming-call consent popup and opt-in background FCM remain unchanged.
+Three corrected banner browser cases pass; prior chat/notification/call regression
+run20 passed, with one call timeout under recheck. Three initial new cases used
+an incorrect Home selector; corrected without changing the app. Full unit166 and
+backend394 pass; TypeScript/lint pass. The call component unit fixture now mocks
+its new motion wrapper. Next: finish commute UI validation and package beta.12.
+
 UI-27-CALL: adaptive camera frames replace the fixed video height on Android/web,
 with proportional contained self-preview and attachment-local web cleanup. Calls
 use deep green/black surfaces, centered identity and reduced-motion-aware ringing.

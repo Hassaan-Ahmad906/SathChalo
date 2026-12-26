@@ -1,5 +1,17 @@
 # Technical decisions
 
+## 27 December - quiet foreground activity alerts
+
+Use the existing minimal authorized notification DTO and shared private refresh
+channel, never raw push text. Start/resume silently, deduplicate per exact revision,
+bound the visible queue and refetch on hints with a two-second coalescing floor.
+Poll only in foreground and stop denied sessions until navigation/resume. Hide
+alerts during private forms/reviews, the current conversation and the call modal.
+Opening an alert acknowledges its exact revision and independently reauthorizes
+the destination; access denial clears it. No message body/name/GPS in the banner,
+no native notification permission request, media auto-join or new service.
+
+
 ## 26 December - explicit campus fallback and role controls
 
 The owner authorizes expanded coordinator/admin portals and reviewer fallback.

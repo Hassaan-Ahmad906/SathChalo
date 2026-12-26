@@ -1,5 +1,18 @@
 # Test report
 
+## UI-27 foreground activity alerts
+
+Full unit166/166 and backend394/394 pass; TypeScript/lint pass. Three banner
+scenarios pass after correcting the new tests' Home selector: safe exact-revision
+conversation opening, baseline/dedup/revocation, and background/resume cleanup.
+Initial24-case browser run20 passed; the three incorrect selectors and one call
+navigation timeout are explicitly retained in the log. Call timeout recheck and
+commute UI tests continue. Initial unit failure was a missing motion-wrapper mock
+in the existing audio-choice fixture; corrected targeted6/6 and final166/166 pass.
+The first unrestricted parallel backend run was stopped for bounded execution;
+only the final completed394/394 result counts. No live configuration/data change.
+
+
 ## UI-27 call and sign-in polish
 
 TypeScript and lint pass. Two geometry unit cases cover bounds/aspects, rotation,

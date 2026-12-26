@@ -1,5 +1,14 @@
 # Implementation plan
 
+27 December finishing polish: adaptive call video, muted compact auth placeholders,
+reduced-motion-aware entry/ringing and private foreground banners are implemented.
+Full unit166/backend394 and focused call/banner/browser checks pass, with one
+contention-timeout recheck pending. Commute summaries/sorting and route-cache fuel
+assistance are implemented and undergoing UI acceptance. Latest checked APK is
+still beta.11; package beta.12 only after final checks. No new paid provider or
+backend/Auth setting change.
+
+
 26 December staff amendment: role fallback and expanded university operations
 are implemented, tested and deployed to development. New portals cover coverage,
 member/driver/rating profiles, scoped team assignment, moderation and contact.
