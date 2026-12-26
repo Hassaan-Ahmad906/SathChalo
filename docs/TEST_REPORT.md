@@ -1,5 +1,16 @@
 # Test report
 
+## UI-27 medium component refinement
+
+TypeScript/lint, three targeted call/audio/layout unit checks and six browser
+cases pass (1.2m). Browser checks cover outgoing/320px incoming call, narrow
+conversation, light/dark sign-in and320px dark Home/Requests with48px navigation
+targets and no horizontal overflow. Screenshots inspected; smaller auth layout
+keeps Create account above its fixed footer at320x740. Reading/body/input font
+scaling and scroll access remain enabled. Backend/auth logic is unchanged; full
+166/394 evidence below is from the prior completed regression, not rerun here.
+
+
 ## UI-27 beta.12 artifact/native closeout
 
 Checked source b6a6726db72844a65f9e674e8560842794d84402;0.1.0-beta.12/code13.

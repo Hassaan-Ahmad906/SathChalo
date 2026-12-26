@@ -132,3 +132,15 @@ model/provider, invented predictions or broader account privileges. Foreground
 banners use authorized generic updates; incoming calls retain explicit consent.
 Respect reduced motion, reading contrast,48px controls and private-review focus.
 This does not authorize paid services, a main merge or production-readiness claims.
+
+## 27 December: medium sizing and consistent Forward branding
+
+Owner reports oversized text/containers and explicitly requests medium sizing,
+while retaining areas that already fit well. Reduce display/heading sizes and
+decorative padding; preserve readable15px body text,13px secondary text, native
+font scaling, scrolling and48px minimum tap targets. This amends the earlier
+component dimensions without changing page margins or functional flows. Use the
+already approved Forward logo in appropriate header/startup/launcher/favicon and
+GitHub README contexts; retain status icons and partner identity as such. Finalize
+README with accurate build availability, staff flow and manual acceptance. No
+full application merge or paid service is implied by this presentation request.

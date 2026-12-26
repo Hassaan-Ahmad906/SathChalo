@@ -2,6 +2,19 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-MEDIUM: owner-requested sizing refinement is implemented. Display/title/
+heading now32/24/18px; body15, labels15, captions13 and auth placeholders14 stay
+readable. Buttons48px, fields50px, smaller card gaps/padding,50px selectors and
+48px navigation targets reduce bulk without disabling scaling or scrolling.
+Inbox/notification/staff recovery rows use medium surfaces; video stage and
+caller identity remain prominent. Approved Forward logo appears in shared headers
+(including chat), call header and proportional240px startup. Native launcher and
+favicon were already correct and remain unchanged. Six narrow/light/dark/browser
+cases, three call/layout unit cases, TypeScript and lint pass; screenshots checked.
+README branding/finalization and beta.13 rebuild follow. No Auth/backend change;
+owner's setup-guide edit remains excluded. GitHub default README-only publication
+is awaiting the owner's branch clarification; no app merge is authorized here.
+
 UI-27-FINAL: checked beta.12/code 13 completes the requested mobile polish.
 Source b6a6726db72844a65f9e674e8560842794d84402;34,049,207-byte APK; SHA256
 66FAA196A12F865DCECE7450F6D71149FDC5C8CB1426C4BAE9230EC430F0D4BB.

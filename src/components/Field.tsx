@@ -43,8 +43,8 @@ export function Field({ label, error, surface = false, compactText = false, lead
 
 const styles = StyleSheet.create({
   field: { gap: spacing.xs },
-  control: { minHeight: 52, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, paddingHorizontal: 4 },
+  control: { minHeight: 50, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: radii.control, paddingHorizontal: 4 },
   leading: { width: 36, height: 48, alignItems: 'center', justifyContent: 'center' },
   compactInput: { fontSize: 14, lineHeight: 20 },
-  input: { ...typography.body, fontSize: 16, lineHeight: 24, minHeight: 50, paddingHorizontal: 4, paddingVertical: spacing.md, flex: 1, minWidth: 0, outlineWidth: 0 },
+  input: { ...typography.body, fontSize: 16, lineHeight: 24, minHeight: 48, paddingHorizontal: 4, paddingVertical: 10, flex: 1, minWidth: 0, outlineWidth: 0 },
 });

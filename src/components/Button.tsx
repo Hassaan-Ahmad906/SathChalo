@@ -42,10 +42,10 @@ export function Button({ label, onPress, kind = 'primary', disabled = false }: B
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 52,
+    minHeight: 48,
     borderRadius: radii.control,
     paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
+    paddingVertical: 10,
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',

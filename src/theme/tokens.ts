@@ -28,9 +28,9 @@ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, page: 24, section
 export const radii = { control: 12, card: 20, frame: 28 } as const;
 
 export const typography = {
-  display: { fontFamily: 'Manrope_700Bold', fontSize: 38, lineHeight: 44 },
-  title: { fontFamily: 'Manrope_700Bold', fontSize: 28, lineHeight: 36 },
-  heading: { fontFamily: 'Manrope_700Bold', fontSize: 20, lineHeight: 28 },
+  display: { fontFamily: 'Manrope_700Bold', fontSize: 32, lineHeight: 40 },
+  title: { fontFamily: 'Manrope_700Bold', fontSize: 24, lineHeight: 32 },
+  heading: { fontFamily: 'Manrope_700Bold', fontSize: 18, lineHeight: 26 },
   body: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22 },
   label: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 22 },
   caption: { fontFamily: 'Inter_500Medium', fontSize: 13, lineHeight: 19 },

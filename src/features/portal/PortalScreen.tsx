@@ -37,7 +37,7 @@ function ActionRow({ title, detail, icon: Icon, onPress, disabled = false }: { t
   const { colors } = useTheme();
   return <Pressable accessibilityRole={onPress || disabled ? 'button' : undefined} accessibilityLabel={onPress || disabled ? title : undefined} accessibilityState={{ disabled }} disabled={disabled || !onPress} onPress={onPress}
     style={({ pressed }) => [styles.row, { backgroundColor: colors.surface, borderColor: colors.line }, pressed && styles.pressed]}>
-    <View style={[styles.icon, { backgroundColor: colors.tint }]}><Icon size={24} color={colors.brandDark} strokeWidth={1.8} aria-hidden /></View>
+    <View style={[styles.icon, { backgroundColor: colors.tint }]}><Icon size={22} color={colors.brandDark} strokeWidth={1.8} aria-hidden /></View>
     <View style={styles.copy}><AppText variant="label">{title}</AppText>{detail && <AppText tone="brandDark" style={styles.description}>{detail}</AppText>}</View>
     {onPress && <ChevronRight size={20} color={colors.muted} aria-hidden />}
   </Pressable>;
@@ -97,8 +97,8 @@ function PortalContent({ tab }: { tab: Tab }) {
     <View style={[styles.navigation, { backgroundColor: colors.surface, borderTopColor: colors.line }]}>
       {tabs.map(({ label, route, icon: Icon }) => <Pressable key={label} accessibilityRole="tab" accessibilityLabel={label} accessibilityState={{ selected: tab === label }} onPress={() => { if (tab !== label) router.replace(route); }}
         style={({ pressed }) => [styles.tab, pressed && styles.pressed]}>
-        <View style={[styles.tabIcon, { backgroundColor: tab === label ? colors.tint : 'transparent' }]}><Icon size={22} strokeWidth={tab === label ? 2 : 1.8} color={tab === label ? colors.brandDark : colors.muted} aria-hidden /></View>
-        <AppText variant="label" tone={tab === label ? 'brandDark' : 'muted'}>{label}</AppText>
+        <View style={[styles.tabIcon, { backgroundColor: tab === label ? colors.tint : 'transparent' }]}><Icon size={20} strokeWidth={tab === label ? 2 : 1.8} color={tab === label ? colors.brandDark : colors.muted} aria-hidden /></View>
+        <AppText variant="label" style={styles.tabLabel} tone={tab === label ? 'brandDark' : 'muted'}>{label}</AppText>
       </Pressable>)}
     </View>
   }>
@@ -147,18 +147,19 @@ function PortalContent({ tab }: { tab: Tab }) {
 const styles = StyleSheet.create({
   overlay: { flex: 1, justifyContent: 'center', padding: 24, backgroundColor: '#00000099' },
   guide: { padding: 20, gap: 20, borderRadius: 20, borderWidth: 1, width: '100%', maxWidth: 440, alignSelf: 'center' },
-  hero: { padding: 16, borderRadius: 18, gap: 12 },
+  hero: { padding: 14, borderRadius: 16, gap: 8 },
   intro: { gap: 8 },
-  row: { minHeight: 64, padding: 12, borderRadius: 18, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  icon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  row: { minHeight: 60, padding: 10, borderRadius: 16, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  icon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   copy: { flex: 1, minWidth: 0, gap: 4 },
-  description: { fontSize: 14, lineHeight: 20 },
-  tabIcon: { width: 52, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  commute: { padding: 16, gap: 12, borderRadius: 18, borderWidth: 1 },
+  description: { fontSize: 13, lineHeight: 19 },
+  tabIcon: { width: 48, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  commute: { padding: 14, gap: 10, borderRadius: 16, borderWidth: 1 },
   actions: { flexDirection: 'row', gap: 12 }, action: { flex: 1 },
   approved: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   steps: { gap: 12, paddingHorizontal: 4 },
-  navigation: { flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 8, gap: 8, borderTopWidth: 1 },
-  tab: { flex: 1, minHeight: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center', gap: 4 },
+  navigation: { flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 6, gap: 8, borderTopWidth: 1 },
+  tabLabel: { fontSize: 13, lineHeight: 19 },
+  tab: { flex: 1, minHeight: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center', gap: 4 },
   pressed: { opacity: 0.75 }, email: { flexShrink: 1 },
 });

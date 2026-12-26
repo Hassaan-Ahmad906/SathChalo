@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Animated, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, Platform, StyleSheet, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import Wordmark from '../../assets/branding/sathchalo/forward-wordmark.svg';
 
@@ -15,9 +15,9 @@ export function BrandStartup({ ready, onFinished }: { ready: boolean; onFinished
       if (reduced) { onFinished(); return; }
       scale.setValue(0.96);
       animation = Animated.sequence([
-        Animated.timing(scale, { toValue: 1, duration: 240, useNativeDriver: true }),
+        Animated.timing(scale, { toValue: 1, duration: 240, useNativeDriver: Platform.OS !== 'web' }),
         Animated.delay(150),
-        Animated.timing(opacity, { toValue: 0, duration: 180, useNativeDriver: true }),
+        Animated.timing(opacity, { toValue: 0, duration: 180, useNativeDriver: Platform.OS !== 'web' }),
       ]);
       animation.start(({ finished }) => { if (active && finished) onFinished(); });
     }).catch(() => { if (active) onFinished(); });
@@ -32,6 +32,6 @@ export function BrandStartup({ ready, onFinished }: { ready: boolean; onFinished
 }
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#070E0C', alignItems: 'center', justifyContent: 'center' },
-  logo: { width: 280, height: 106.4 },
-  artwork: { position: 'absolute', width: 400, height: 152, transform: [{ scale: 0.7 }], transformOrigin: 'top left' },
+  logo: { width: 240, height: 91.2 },
+  artwork: { position: 'absolute', width: 400, height: 152, transform: [{ scale: 0.6 }], transformOrigin: 'top left' },
 });

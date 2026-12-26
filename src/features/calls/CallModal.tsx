@@ -8,6 +8,7 @@ import Video from 'lucide-react-native/icons/video';
 import VideoOff from 'lucide-react-native/icons/video-off';
 import Volume2 from 'lucide-react-native/icons/volume-2';
 import PhoneOff from 'lucide-react-native/icons/phone-off';
+import { BrandMark } from '@/components/BrandMark';
 import { MotionView } from '@/components/MotionView';
 import { AppText } from '@/components/AppText';
 import { CallAudio } from './CallAudio';
@@ -50,7 +51,7 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
   return <Modal visible={visible} animationType="fade" presentationStyle="fullScreen" onRequestClose={end}>
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']} testID="screen-call">
       <StatusBar style="light" />
-      <View style={[styles.header, compact && styles.compactHeader]}><AppText variant="heading" style={styles.text}>{title.charAt(0).toUpperCase() + title.slice(1)}</AppText></View>
+      <View style={[styles.header, compact && styles.compactHeader]}><BrandMark size={20} /><AppText variant="heading" style={styles.text}>{title.charAt(0).toUpperCase() + title.slice(1)}</AppText></View>
       {liveVideo && media.room ? <View style={styles.videoBody}>
         <View style={styles.videoHeading}><AppText variant="heading" numberOfLines={1} style={styles.name}>{name}</AppText>
           <AppText style={styles.secondary}>{status} - {duration(remaining)} remaining</AppText></View>
@@ -94,7 +95,7 @@ export function CallModal({ visible, call, kind, busy, pending, remaining, notic
   </Modal>;
 }
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: palette.canvas }, header: { paddingHorizontal: 24, paddingVertical: 16, minHeight: 60 },
+  screen: { flex: 1, backgroundColor: palette.canvas }, header: { paddingHorizontal: 24, paddingVertical: 12, minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 8 },
   compactHeader: { paddingVertical: 8, minHeight: 44 },
   videoBody: { flex: 1, minHeight: 0, paddingHorizontal: 16, gap: 8 }, videoHeading: { gap: 2, paddingBottom: 4 },
   videoFooter: { padding: 16, gap: 8 }, compactFooter: { paddingVertical: 8 },
@@ -104,7 +105,7 @@ const styles = StyleSheet.create({
   initials: { color: palette.canvas }, name: { color: palette.ink, textAlign: 'center', alignSelf: 'stretch' },
   secondary: { color: palette.muted, textAlign: 'center', fontSize: 15, lineHeight: 22 }, badge: { backgroundColor: palette.tint, borderRadius: 16, paddingHorizontal: 16, paddingVertical: 6 },
   badgeText: { color: palette.canvas, fontSize: 14, lineHeight: 20 }, info: { alignSelf: 'stretch', borderRadius: 16, padding: 16, backgroundColor: palette.tint, gap: 8 }, infoText: { color: palette.canvas },
-  route: { gap: 4 }, footer: { padding: 24, gap: 12 }, action: { minHeight: 56, borderRadius: 12, padding: 16, alignItems: 'center', justifyContent: 'center' },
-  controls: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 }, control: { flex: 1, minWidth: 56, maxWidth: 88, alignItems: 'center', gap: 8 },
-  controlButton: { width: 56, height: 56, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, controlLabel: { fontSize: 14, lineHeight: 20, color: palette.ink, textAlign: 'center' },
+  route: { gap: 4 }, footer: { padding: 20, gap: 10 }, action: { minHeight: 52, borderRadius: 12, padding: 12, alignItems: 'center', justifyContent: 'center' },
+  controls: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 }, control: { flex: 1, minWidth: 52, maxWidth: 88, alignItems: 'center', gap: 8 },
+  controlButton: { width: 52, height: 52, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }, controlLabel: { fontSize: 14, lineHeight: 20, color: palette.ink, textAlign: 'center' },
 });

@@ -91,7 +91,7 @@ function NotificationContent({ client, who }: { client: SupabaseClient; who: str
   </Screen>;
 }
 const styles = StyleSheet.create({ fill: { flex: 1, minWidth: 0, gap: 4 }, header: { paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', gap: 8, paddingBottom: 12 },
-  list: { paddingHorizontal: 24, paddingBottom: 24, gap: 16 }, item: { minHeight: 88, borderWidth: 1, borderRadius: 20, padding: 16, flexDirection: 'row', gap: 12, alignItems: 'center' },
+  list: { paddingHorizontal: 24, paddingBottom: 24, gap: 16 }, item: { minHeight: 72, borderWidth: 1, borderRadius: 16, padding: 12, flexDirection: 'row', gap: 12, alignItems: 'center' },
   timestamp: { fontSize: 12, lineHeight: 18 },
   icon: { width: 24, height: 48, alignItems: 'center', justifyContent: 'center' }, dot: { width: 8, height: 8, borderRadius: 4 },
 });
