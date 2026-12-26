@@ -1,5 +1,19 @@
 # Approved scope updates
 
+## 26 December - expanded staff operations and review escalation
+
+Owner explicitly authorizes campus reviewer -> campus coordinator -> global
+system-administrator fallback when the preceding eligible role is unavailable.
+Coordinators may assign/revoke reviewers only in their assigned campuses and
+review fallback requests; system administrators manage campus staff, member
+restrictions and cross-university coverage. Retain MFA, no self-review,
+case-bound evidence, campus isolation and audit. Availability means active,
+unexpired, eligible assignments, not online presence. Student contact access
+must expose published work details only. Account removal means an audited
+restriction/revocation; no hard identity/history deletion is authorized.
+Add scoped member profiles, actual rating/ride summaries and modern separate
+portal tasks. This supersedes the earlier aggregate-only coordinator boundary.
+
 ## 26 December - driver-controlled synchronized route
 
 Owner explicitly requests fastest as default, pale alternatives, no passenger

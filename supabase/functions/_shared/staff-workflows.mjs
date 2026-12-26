@@ -7,7 +7,7 @@ const modes={
   reviewAppeal:['appealId','operationId','accept','reason'],system:[],
   assign:['operationId','userId','role','campusId','active','expiresAt','reason'],
   resolve:['operationId','kind'],
-  support:[],setSupport:['assignmentId','name','email','phone','location','hours','published'],
+  coverage:[],support:[],setSupport:['assignmentId','name','email','phone','location','hours','published'],
 };
 function input(value){
   if(!value||typeof value!=='object'||Array.isArray(value)||!Object.hasOwn(modes,value.operation)
@@ -40,6 +40,7 @@ function rpcFor(i,actor){
     case 'appeals':return ['get_appeal_queue',{...scope,p_campus:i.campusId}];
     case 'reviewAppeal':return ['review_moderation_appeal',{...scope,p_appeal:i.appealId,p_operation:i.operationId,p_accept:i.accept,p_reason:i.reason.trim()}];
     case 'system':return ['get_system_staff',scope];
+    case 'coverage':return ['get_staff_coverage',scope];
     case 'support':return ['get_reviewer_support_contacts',scope];
     case 'setSupport':return ['set_reviewer_support_contact',{...scope,p_assignment:i.assignmentId,p_name:i.name,p_email:i.email,p_phone:i.phone,p_location:i.location,p_hours:i.hours,p_published:i.published}];
     case 'resolve':return ['resolve_staff_workflow',{...scope,p_operation:i.operationId,p_kind:i.kind}];
@@ -60,7 +61,9 @@ function contract(operation,v){
     case 'support':return rows(v,120,x=>({assignmentId:identifier(x.assignmentId),campusName:str(x.campusName,180),universityName:str(x.universityName,180),
       name:str(x.name,120),email:str(x.email,254),phone:str(x.phone,24),location:str(x.location,180),hours:str(x.hours,120),published:bool(x.published)}));
     case 'setSupport':object(v);if(v.saved!==true)throw Error('Invalid support result');return {saved:true};
-    case 'campuses':return rows(v,120,x=>({id:identifier(x.id),universityId:identifier(x.universityId),name:str(x.name,180),universityName:str(x.universityName,180)}));
+    case 'coverage':return rows(v,1000,x=>({id:identifier(x.id),universityId:identifier(x.universityId),name:str(x.name,180),universityName:str(x.universityName,180),
+      reviewers:count(x.reviewers),coordinators:count(x.coordinators),students:count(x.students),drivers:count(x.drivers),coordinatorQueue:count(x.coordinatorQueue),adminQueue:count(x.adminQueue),canReview:bool(x.canReview),canManageStaff:bool(x.canManageStaff)}));
+    case 'campuses':return rows(v,1000,x=>({id:identifier(x.id),universityId:identifier(x.universityId),name:str(x.name,180),universityName:str(x.universityName,180)}));
     case 'dashboard':object(v);return {activeRides:count(v.activeRides),completedRides:count(v.completedRides),cancelledRides:count(v.cancelledRides),
       studentQueue:count(v.studentQueue),driverQueue:count(v.driverQueue),minimumStudents:choice(v.minimumStudents,[5]),windowDays:choice(v.windowDays,[30]),
       demand:rows(v.demand,100,x=>({area:str(x.area,100),period:choice(x.period,['Morning','Afternoon','Evening','Night']),requests:count(x.requests)}))};

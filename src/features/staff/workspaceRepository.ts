@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { readPublicSupabaseConfig } from '@/lib/supabase/config';
 import { reportCategories, type Category } from '@/features/feedback/feedbackRepository';
 export type Campus = { id: string; universityId: string; name: string; universityName: string };
+export type Coverage = Campus & { reviewers: number; coordinators: number; students: number; drivers: number; coordinatorQueue: number; adminQueue: number; canReview: boolean; canManageStaff: boolean };
 export type Dashboard = { activeRides: number; completedRides: number; cancelledRides: number; studentQueue: number; driverQueue: number; demand: { area: string; period: string; requests: number }[] };
 export type CaseSummary = { id: string; category: Category; createdAt: string };
 export type ReportCase = CaseSummary & { details: string; status: 'open' | 'resolved' | 'dismissed'; reporter: string; counterpart: string; decision: string | null; messages: { role: string; body: string; createdAt: string }[] };
@@ -11,6 +12,7 @@ export type Audit = { id: string; actorId: string | null; action: string; target
 export type SystemView = { assignments: Assignment[]; audit: Audit[] };
 export type ReviewerContact = { assignmentId: string; campusName: string; universityName: string; name: string; email: string; phone: string; location: string; hours: string; published: boolean };
 type Inputs = {
+  coverage: Record<string, never>;
   campuses: { role: 'university_admin' | 'coordinator' | 'system_admin' }; dashboard: { campusId: string }; reports: { campusId: string }; report: { reportId: string };
   reviewReport: { reportId: string; operationId: string; decision: 'warn' | 'suspend' | 'dismiss'; reason: string }; appeals: { campusId: string };
   reviewAppeal: { appealId: string; operationId: string; accept: boolean; reason: string }; system: Record<string, never>;
@@ -19,7 +21,7 @@ type Inputs = {
   support: Record<string, never>;
   setSupport: Omit<ReviewerContact, 'campusName' | 'universityName'>;
 };
-type Results = { campuses: Campus[]; dashboard: Dashboard; reports: CaseSummary[]; report: ReportCase; reviewReport: { reportId: string; status: string };
+type Results = { coverage: Coverage[]; campuses: Campus[]; dashboard: Dashboard; reports: CaseSummary[]; report: ReportCase; reviewReport: { reportId: string; status: string };
   appeals: Appeal[]; reviewAppeal: { id: string; status: string }; system: SystemView; assign: { id: string; active: boolean };
   support: ReviewerContact[]; setSupport: { saved: true };
   resolve: { found: false } | { found: true; operationId: string; kind: 'report' | 'appeal' | 'staff'; id: string; status: string | null; active: boolean | null } };
@@ -36,6 +38,7 @@ const nullable = <T,>(v: unknown, parse: (v: unknown) => T) => v === null ? null
 const list = <T,>(v: unknown, max: number, parse: (v: Record<string, unknown>) => T): T[] => { if (!Array.isArray(v) || v.length > max) throw new WorkspaceError(); return v.map(x => parse(obj(x))); };
 const summary = (x: Record<string, unknown>): CaseSummary => ({ id: uid(x.id), category: choice(x.category, Object.keys(reportCategories) as Category[]), createdAt: date(x.createdAt) });
 function parse(operation: keyof Inputs, value: unknown): unknown {
+  if (operation === 'coverage') return list(value, 1000, x => ({ id: uid(x.id), universityId: uid(x.universityId), name: txt(x.name, 180), universityName: txt(x.universityName, 180), reviewers: num(x.reviewers), coordinators: num(x.coordinators), students: num(x.students), drivers: num(x.drivers), coordinatorQueue: num(x.coordinatorQueue), adminQueue: num(x.adminQueue), canReview: bool(x.canReview), canManageStaff: bool(x.canManageStaff) }));
   if (operation === 'support') return list(value, 120, x => ({ assignmentId: uid(x.assignmentId), campusName: txt(x.campusName, 180), universityName: txt(x.universityName, 180), name: txt(x.name, 120), email: txt(x.email, 254), phone: txt(x.phone, 24), location: txt(x.location, 180), hours: txt(x.hours, 120), published: bool(x.published) }));
   if (operation === 'setSupport') { if (obj(value).saved !== true) throw new WorkspaceError(); return { saved: true }; }
   if (operation === 'campuses') return list(value, 1000, x => ({ id: uid(x.id), universityId: uid(x.universityId), name: txt(x.name, 180), universityName: txt(x.universityName, 180) }));

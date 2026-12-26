@@ -2,6 +2,19 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+STAFF-26-FALLBACK: owner-approved role expansion is in progress. First backend
+slice adds active-assignment, campus-bound reviewer/coordinator/admin escalation
+for both student and driver queues, document access and final decisions. No
+silent staff grant or automatic student approval. Existing evidence/manual checks,
+MFA, expiry, self-review and idempotency stay mandatory. Availability excludes
+expired/revoked/banned/deleted accounts and handles applicant-role conflicts.
+Staff-assignment lock serializes fallback absence checks. Coverage RPC/Edge/client
+contracts add university/campus gaps, queue counts and server capabilities.
+Nine SQL cases plus eleven Edge cases pass; typecheck passes. Migration
+is local only, not yet deployed. Portal, staff/member controls and contacts next.
+Owner verification-guide edit remains excluded; previous beta.10 unchanged.
+
+
 MAP-26-SHARED-FINAL: checked local beta.10/code11 is ready for owner review.
 Source ade2c8eba327a99092390f2c21587743e978bb27; APK 33,987,303 bytes;
 SHA256 F011049FD7C1E56F9E729C8776E72B732F4A0D30966776DADA8ED81DEE853113.
