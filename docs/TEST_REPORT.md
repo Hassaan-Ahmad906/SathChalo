@@ -1,5 +1,17 @@
 # Test report
 
+## Medium beta.13 artifact and native closeout
+
+Checked 0.1.0-beta.13/code14 from cdb850e5adcde6c0e0e82f45a8c85ef308f8dc90. Build 5m 57s;
+34,049,351 bytes; SHA256 21533E97A45ED8F0C2444068E820EC58C60D7A8AD6F0DE46A3B86BB4D2338328.
+APK signature/16KB/standalone/version/permission/4 known server-key checks pass,
+same academic certificate. Native install-r/code14 retains the driver, loads own
+Ratings without staff controls, opens university support and returns Home.
+Fresh TypeScript/lint,3 targeted unit and11 browser scenarios pass. Earlier full
+166/394 evidence is retained, not relabelled as a fresh run. Physical call/GPS/
+network and private staff acceptance remain manual. See APK_BETA13_HANDOFF.md.
+
+
 ## UI-27 medium component refinement
 
 TypeScript/lint, three targeted call/audio/layout unit checks and six browser

@@ -1,5 +1,12 @@
 # V4 acceptance evidence
 
+27 December medium-layout refinement: checked beta.13/code14 uses the approved
+Forward brand, medium heading/card/navigation sizes and preserved readable body/
+tap targets. Eleven browser cases,3 targeted unit cases, TypeScript/lint and native
+data-preserving update/profile/support checks pass. Existing physical/private
+operating acceptance remains open; no production claim.
+
+
 27 December mobile closeout: checked beta.12/code13 adds adaptive video, dark call
 surfaces, readable auth placeholders, reduced-motion animation, private foreground
 banners and deterministic commute/fuel assistance. All 166 unit / 394 backend tests,

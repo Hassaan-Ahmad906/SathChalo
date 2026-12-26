@@ -144,3 +144,10 @@ already approved Forward logo in appropriate header/startup/launcher/favicon and
 GitHub README contexts; retain status icons and partner identity as such. Finalize
 README with accurate build availability, staff flow and manual acceptance. No
 full application merge or paid service is implied by this presentation request.
+
+## 27 December: README-only publication on main
+
+The owner explicitly answered: Publish only the README update to main. This
+authorizes the normal documentation-only PR/merge for README.md and the existing
+approved logo reference. Application code stays on develop; no app PR, backend
+setting, public release asset or unrelated document is included in that merge.

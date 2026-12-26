@@ -2,6 +2,18 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-MEDIUM-FINAL: checked beta.13/code 14 completes medium component sizing
+and consistent Forward branding. Source cdb850e5adcde6c0e0e82f45a8c85ef308f8dc90;34,049,351 bytes;
+SHA256 21533E97A45ED8F0C2444068E820EC58C60D7A8AD6F0DE46A3B86BB4D2338328. Build 5m 57s; signature/16KB/standalone/
+permissions / 4 known server-key exclusions and same academic certificate pass.
+Native install-r confirms code 14 and retains driver Home, own Ratings/no staff
+controls and university-support navigation. Fresh TypeScript/lint, 3 targeted unit
+and 11 browser cases pass; earlier 166/394 full suites remain prior evidence.
+README is finalized with the new logo and explicit develop documentation links;
+owner approved its separate publication to main, which follows this handoff.
+No app merge, backend/Auth/SMTP/billing change or public APK upload. Private
+physical/institutional acceptance remains explicit. Owner guide edit preserved.
+
 UI-27-MEDIUM-PACKAGE: beta.13/code14 prepared after TypeScript/lint, three
 targeted unit and11 browser checks pass, including startup/welcome/favicon and
 medium mobile layouts. Source91f7f79 and README4e1d02a are pushed. The owner
