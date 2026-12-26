@@ -232,7 +232,7 @@ function Detail({ client, accountId, rideId, selectedBooking }: Props & { rideId
         : <><MetadataRow icon={UserRound} title={ride.driverName} /><MetadataRow icon={Car} title={ride.vehicle.model} detail={`${ride.vehicle.color} · ${ride.seatsRemaining} of ${ride.seatsTotal} passenger seats available`} />
           {ride.status === 'in_progress' && <InfoBanner title="Focus on the road">Drivers should use the app only when safely parked.</InfoBanner>}
           <FormCard><View style={styles.row}><MapPin size={24} color={colors.brandDark} aria-hidden /><AppText variant="label">Public meeting points</AppText></View>{ride.pickupPoints.map(p => <AppText key={p.id}>{p.sequence}. {p.label}</AppText>)}</FormCard>
-          <RideMapPreview client={client} accountId={accountId} rides={[ride]} />
+          {ride.status !== 'in_progress' && <RideMapPreview client={client} accountId={accountId} rides={[ride]} />}
           {ownBooking && <FormCard><Status value={ownBooking.status} /><AppText>{ride.pickupPoints.find(p => p.id === ownBooking.pickupId)?.label}</AppText><AppText>{displayPKR(ownBooking.agreedContribution)} agreed per seat</AppText>
             <Button label="Message driver" kind="secondary" onPress={() => router.push({ pathname: '/chat/[booking]', params: { booking: ownBooking.id } })} />
             <Button label="Trip feedback" kind="ghost" onPress={() => router.push({ pathname: '/feedback/[booking]', params: { booking: ownBooking.id } })} />
@@ -243,7 +243,7 @@ function Detail({ client, accountId, rideId, selectedBooking }: Props & { rideId
             <Button label={`Feedback for ${b.displayName}`} kind="secondary" onPress={() => router.push({ pathname: '/feedback/[booking]', params: { booking: b.id } })} /></FormCard>)}
         </>}
     </>}
-    <LiveTripMap client={client} accountId={accountId} rideId={rideId} available={!!ride && ['open', 'in_progress'].includes(ride.status) && (ride.role === 'driver' ? ride.bookings.some(b => b.status === 'confirmed') : ownBooking?.status === 'confirmed')} />
+    <LiveTripMap ended={!!ride && ['completed', 'cancelled', 'expired'].includes(ride.status)} started={ride?.status === 'in_progress' && (ride.role === 'driver' || ownBooking?.status === 'confirmed')} client={client} accountId={accountId} rideId={rideId} available={!!ride && ['open', 'in_progress'].includes(ride.status) && (ride.role === 'driver' ? ride.bookings.some(b => b.status === 'confirmed') : ownBooking?.status === 'confirmed')} />
     {!!task.notice && <AppText accessibilityRole="alert" tone="red">{task.notice}</AppText>}
   </Screen>;
 }

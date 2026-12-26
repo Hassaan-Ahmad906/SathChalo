@@ -3,7 +3,7 @@ import { validPublicPoint, type PublicPoint } from './mapConfig';
 import { isUuid } from './rideRepository';
 export type LocationSample = PublicPoint & { accuracy: number; sampledAt: number };
 export type TripPerson = { key: string; name: string; role: 'driver' | 'passenger'; mine: boolean; point: PublicPoint | null; updatedAt: string | null; expiresAt: string | null };
-export type TripLocations = { rideId: string; serverTime: string; role: 'driver' | 'passenger'; participants: TripPerson[] };
+export type TripLocations = { rideId: string; status?: 'open' | 'in_progress'; serverTime: string; role: 'driver' | 'passenger'; participants: TripPerson[] };
 export class LocationError extends Error {}
 export function validLocationSample(p: LocationSample, now = Date.now()) {
   return validPublicPoint(p) && Number.isFinite(p.accuracy) && p.accuracy >= 0 && p.accuracy <= 200 && Number.isFinite(p.sampledAt) && p.sampledAt >= now - 30000 && p.sampledAt <= now + 5000;
@@ -12,14 +12,14 @@ export function parseTripLocations(value: unknown, expectedRide: string): TripLo
   const fail = () => new LocationError('Live locations are unavailable for this trip.');
   if (!value || typeof value !== 'object') throw fail();
   const r = value as TripLocations;
-  if (r.rideId !== expectedRide || !['driver', 'passenger'].includes(r.role) || !Number.isFinite(Date.parse(r.serverTime)) || !Array.isArray(r.participants) || r.participants.length < 2 || r.participants.length > 9) throw fail();
+  if (r.rideId !== expectedRide || (r.status !== undefined && !['open', 'in_progress'].includes(r.status)) || !['driver', 'passenger'].includes(r.role) || !Number.isFinite(Date.parse(r.serverTime)) || !Array.isArray(r.participants) || r.participants.length < 2 || r.participants.length > 9) throw fail();
   const participants = r.participants.map(p => {
     if (!p || typeof p.key !== 'string' || (p.key !== 'driver' && !/^passenger:[0-9a-f-]{36}$/i.test(p.key)) || typeof p.name !== 'string' || !p.name.trim() || p.name.length > 120 || /[\x00-\x1f]/.test(p.name) || !['driver', 'passenger'].includes(p.role) || typeof p.mine !== 'boolean'
       || (p.point !== null && (!validPublicPoint(p.point) || !p.updatedAt || !p.expiresAt || !Number.isFinite(Date.parse(p.updatedAt)) || !Number.isFinite(Date.parse(p.expiresAt)) || Date.parse(p.updatedAt) > Date.parse(r.serverTime) + 1000 || Date.parse(p.expiresAt) > Date.parse(r.serverTime) + 61000))) throw fail();
     return { key: p.key, name: p.name, role: p.role, mine: p.mine, point: p.point ? { latitude: p.point.latitude, longitude: p.point.longitude } : null, updatedAt: p.updatedAt, expiresAt: p.expiresAt };
   });
   if (new Set(participants.map(p => p.key)).size !== participants.length || participants.filter(p => p.mine).length !== 1 || participants.filter(p => p.role === 'driver').length !== 1 || (r.role === 'passenger' && participants.some(p => !p.mine && p.role === 'passenger'))) throw fail();
-  return { rideId: expectedRide, serverTime: r.serverTime, role: r.role, participants };
+  return { rideId: expectedRide, ...(r.status ? { status: r.status } : {}), serverTime: r.serverTime, role: r.role, participants };
 }
 async function call(client: SupabaseClient, who: string, name: string, args: Record<string, unknown>, signal: AbortSignal) {
   const session = await client.auth.getSession();

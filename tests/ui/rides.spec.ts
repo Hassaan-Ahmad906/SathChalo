@@ -2,7 +2,8 @@ import { expect,test,type Page } from '@playwright/test';
 import { corsHeaders,mockProvider,signIn } from '../support/auth-provider';
 test.setTimeout(60000);
 const rideId='00000000-0000-4000-8000-000000000041',vehicleId='00000000-0000-4000-8000-000000000031',pickupId='00000000-0000-4000-8000-000000000051',bookingId='00000000-0000-4000-8000-000000000061';
-async function provider(page:Page,role:'driver'|'visitor'='visitor'){
+type SharedFixture={revision:number;mode:'fastest'|'shortest';ready:boolean};
+async function provider(page:Page,role:'driver'|'visitor'='visitor',canonical:SharedFixture={revision:1,mode:'fastest',ready:true}){
   const state={role:role as 'driver'|'visitor'|'passenger',status:'open',bookingStatus:role==='driver'?'pending':'',remaining:1,lost:false,denied:false,recommendationsUnavailable:false,mapsMissing:false,mapPins:false,empty:false,eligible:true,operation:'',livePoint:null as {latitude:number;longitude:number}|null,liveSharing:false,liveAt:null as string|null,routePlan:null as unknown,calls:[] as {name:string;args:Record<string,unknown>}[]};
   let summary={id:rideId,origin:'Public library',destination:'Demo campus gate',departureAt:'2090-01-02T06:00:00.000Z',seatsRemaining:1,contribution:125.5,
     driverName:'Demo Driver',vehicle:{type:'car',model:'Demo Car',color:'White'},pickupPoints:[{id:pickupId,label:'Public library entrance',sequence:1}]};
@@ -18,11 +19,18 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
       if(args.action==='reverse')return reply([{...(args.point as object),label:'Mapped public landmark ' + JSON.stringify(args.point)}]);
       const points=args.points as {latitude:number;longitude:number}[];return reply({points:[points[0],{latitude:31.55,longitude:74.38},points.at(-1)],distanceKm:args.mode==='shortest'?12:14,durationSeconds:args.mode==='shortest'?1000:900,mode:args.mode,provider:'openrouteservice'});
     }
+    if(name==='get_trip_route'||name==='shared-trip-route'||name==='select_trip_route'){
+      if(state.status!=='in_progress')return reply({code:'42501',message:'PRIVATE SQL DETAIL'},403);
+      if(name==='select_trip_route'){if(state.role!=='driver')return reply({code:'42501',message:'PRIVATE SQL DETAIL'},403);if(args.p_revision!==canonical.revision)return reply({code:'40001',message:'PRIVATE SQL DETAIL'},409);canonical.mode=args.p_mode as 'fastest'|'shortest';canonical.revision++;}
+      if(name==='shared-trip-route')canonical.ready=true;if(!canonical.ready)return reply(null);
+      const points=[{latitude:31.5,longitude:74.3},{latitude:31.55,longitude:74.38},{latitude:31.6,longitude:74.4}],road=(mode:'fastest'|'shortest')=>({points,distanceKm:mode==='fastest'?14:12,durationSeconds:mode==='fastest'?900:1000,mode,provider:'openrouteservice'});
+      return reply({rideId,role:state.role==='driver'?'driver':'passenger',revision:canonical.revision,mode:canonical.mode,fastest:road('fastest'),shortest:road('shortest'),waypoints:[points[0],points[2]],origin:'Public library',destination:'Demo campus gate',serverTime:new Date().toISOString(),expiresAt:new Date(Date.now()+3600000).toISOString()});
+    }
     if(name==='get_my_driver_eligibility')return reply(true);
     if(name==='recommend_rides_with_feedback'||name==='search_filtered_rides')return state.recommendationsUnavailable?reply({code:'PGRST202',message:'PRIVATE SQL DETAIL'},404):reply(state.empty?[]:[{...summary,match:{version:'waypoints-v2',score:95,route:1,time:1,budget:1,rating:.5,ratingBasis:'neutral_unavailable',routeBasis:'waypoint_words',waypointDistanceKm:null,reasons:['pickup_words_match','departure_fits','within_budget','neutral_rating']}}]);
     if(name==='search_rides')return reply(state.empty?[]:[{...summary,seatsRemaining:state.remaining}]);
     if(name==='get_ride_map'||name==='get_discovery_map'){const data={rideId,routePlan:state.routePlan,points:[{id:pickupId,label:'Public library entrance',sequence:1,latitude:state.mapPins?31.5:null,longitude:state.mapPins?74.3:null}]};return reply(name==='get_ride_map'?data:state.mapsMissing?[]:[data]);}
-    if(name==='get_trip_locations')return reply({rideId,role:state.role==='driver'?'driver':'passenger',serverTime:new Date().toISOString(),participants:[{key:'driver',name:'Demo Driver',role:'driver',mine:state.role==='driver',point:state.livePoint,updatedAt:state.liveAt,expiresAt:state.liveAt?new Date(Date.parse(state.liveAt)+60000).toISOString():null},{key:'passenger:'+bookingId,name:'Demo Passenger',role:'passenger',mine:state.role!=='driver',point:null,updatedAt:null,expiresAt:null}]});
+    if(name==='get_trip_locations')return reply({rideId,status:state.status==='in_progress'?'in_progress':'open',role:state.role==='driver'?'driver':'passenger',serverTime:new Date().toISOString(),participants:[{key:'driver',name:'Demo Driver',role:'driver',mine:state.role==='driver',point:state.livePoint,updatedAt:state.liveAt,expiresAt:state.liveAt?new Date(Date.parse(state.liveAt)+60000).toISOString():null},{key:'passenger:'+bookingId,name:'Demo Passenger',role:'passenger',mine:state.role!=='driver',point:null,updatedAt:null,expiresAt:null}]});
     if(name==='begin_trip_location'){state.liveSharing=true;return reply(true);}
     if(name==='stop_trip_location'){state.liveSharing=false;state.livePoint=null;state.liveAt=null;return reply(true);}
     if(name==='update_trip_location'){state.livePoint={latitude:Number(args.p_latitude),longitude:Number(args.p_longitude)};state.liveAt=new Date().toISOString();return reply(true);}
@@ -54,6 +62,21 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor'){
 }
 async function openRide(page:Page){await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'View ride from Public library',exact:true}).click();await expect(page.getByText('Demo Driver',{exact:true})).toBeVisible({timeout:30000});}
 async function acknowledge(page:Page){await page.getByRole('checkbox').check();}
+
+test('started trips share one driver-controlled route across two views and passengers stay read-only',async({page,context})=>{
+ const canonical:SharedFixture={revision:1,mode:'fastest',ready:true};const driver=await provider(page,'driver',canonical);driver.status='in_progress';driver.bookingStatus='confirmed';driver.livePoint={latitude:31.5,longitude:74.3};driver.liveAt=new Date().toISOString();
+ await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();await expect(page.getByTestId('screen-live-trip-map')).toBeVisible();await expect(page.getByText(/14.0 km left/)).toBeVisible();
+ const other=await context.newPage();const passenger=await provider(other,'visitor',canonical);passenger.role='passenger';passenger.status='in_progress';passenger.bookingStatus='confirmed';passenger.livePoint={latitude:31.5,longitude:74.3};passenger.liveAt=new Date().toISOString();
+ await signIn(other);await other.getByRole('button',{name:'My trips',exact:true}).click();await other.getByRole('button',{name:'Open trip from Public library',exact:true}).click();await expect(other.getByTestId('screen-live-trip-map')).toBeVisible();await expect(other.getByText(/14.0 km left/)).toBeVisible();await expect(other.getByRole('button',{name:'Route options',exact:true})).toHaveCount(0);
+ await page.getByRole('button',{name:'Route options',exact:true}).click();await page.getByRole('radio',{name:'Use alternative route',exact:true}).click();await expect(page.getByText(/12.0 km left/)).toBeVisible();
+ await other.getByRole('button',{name:'Refresh locations',exact:true}).click();await expect(other.getByText(/12.0 km left/)).toBeVisible();expect(canonical.revision).toBe(2);expect(passenger.calls.filter(c=>c.name==='select_trip_route')).toHaveLength(0);expect(driver.calls.filter(c=>c.name==='select_trip_route')).toHaveLength(1);await expect(other.getByRole('button',{name:/^(Fastest|Shortest|Route options)$/})).toHaveCount(0);
+ await page.screenshot({path:'test-results/auth/shared-driver-route.png'});await other.screenshot({path:'test-results/auth/shared-passenger-route.png'});await other.close();
+});
+
+test('active trip initializes its common route once without sending private GPS to the directions request',async({page})=>{
+ const canonical:SharedFixture={revision:1,mode:'fastest',ready:false},state=await provider(page,'driver',canonical);state.status='in_progress';state.bookingStatus='confirmed';await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();await expect(page.getByText('Driver location is paused.',{exact:true})).toBeVisible();
+ expect(state.calls.filter(c=>c.name==='shared-trip-route')).toHaveLength(1);expect(state.calls.find(c=>c.name==='shared-trip-route')?.args).toEqual({rideId});await page.getByRole('button',{name:'Refresh locations',exact:true}).click();await expect(page.getByTestId('shared-trip-route')).toBeVisible();expect(state.calls.filter(c=>c.name==='shared-trip-route')).toHaveLength(1);
+});
 
 test('ride calendar selects leap day, commits only on confirmation and preserves typed entry on cancel',async({page})=>{
  await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
@@ -138,7 +161,7 @@ test('driver confirms a request, starts safely and completes the trip without do
   const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();
   await page.getByRole('button',{name:'Accept Demo Passenger',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm seat acceptance',exact:true}).click();
   await expect(page.getByText('Seat confirmed',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Start trip',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm trip start',exact:true}).click();
-  await expect(page.getByText('Focus on the road',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Complete trip',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm trip completion',exact:true}).click();
+  await expect(page.getByTestId('screen-live-trip-map')).toBeVisible();await page.getByTestId('screen-live-trip-map').getByRole('button',{name:'Go back',exact:true}).click();await expect(page.getByText('Focus on the road',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Complete trip',exact:true}).click();await acknowledge(page);await page.getByRole('button',{name:'Confirm trip completion',exact:true}).click();
   await expect(page.getByText('Completed',{exact:true})).toBeVisible();for(const name of ['accept_booking','start_ride','complete_ride'])expect(state.calls.filter(c=>c.name===name)).toHaveLength(1);
 });
 test('unknown seat-request outcome exposes no SQL detail and reconciles without repeating the mutation',async({page})=>{

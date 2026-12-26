@@ -5,6 +5,28 @@ remains the released APK until the new native binary passes its checks.
 
 ## Integrated place selection (25 December update)
 
+26 December shared-trip update: fastest is the default recommendation, alternatives
+are muted lines, and passenger search/previews have no route-selection controls.
+Driver planning uses a compact Route options sheet. Once started, a canonical
+server-generated ORS road pair is shared across Android/web; driver preference
+and revision determine the selected geometry for both roles. Passenger cannot
+change it. One initializer lease prevents duplicate provider work. Selection
+requires current driver/campus/booking/vehicle/student eligibility and a current
+revision; changes are rate-bounded. Route/jobs purge on completion/revocation/
+expiry. Existing server quotas and free keys are reused.
+
+Shared geometry uses published public start/end/meeting pins only. No GPS is
+sent to the directions provider by this workflow, and no movement trail is stored.
+Private GPS retains opt-in foreground60s leases. Fresh driver samples derive
+approximate remaining distance/time and completed/remaining map lines locally;
+both clients use the same canonical route. Follow driver/self, A/B/stops and
+labelled participant markers improve orientation. No traffic-aware ETA, automatic
+off-route recalculation or background navigation claim. Driver may choose the
+stored alternative; agreed public meeting points and contribution stay unchanged.
+Legacy landmark-only rides retain location/map fallback instead of fabricated
+road geometry. Shared route data carries HeiGIT/openrouteservice, OpenStreetMap
+and CC BY-SA4.0 attribution; MapTiler responses are never server-shared.
+
 Search suggestions and the map now share one selection: choosing a suggestion
 centres its pin; tapping the map reverse-names that exact coordinate. Editing
 the text clears the old pin. Failed naming keeps manual public-name entry.

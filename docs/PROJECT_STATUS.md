@@ -2,6 +2,19 @@
 
 Last updated: 26 December 2026 (Asia/Karachi).
 
+MAP-26-SHARED-CLIENT: active-trip live map opens for current confirmed parties,
+uses one server route/revision and driver-only alternative controls. Fresh leased
+driver GPS derives approximate remaining distance/time and muted completed-road
+segments; background/denial clears private markers. A/B/stop labels, participant
+labels, follow/self camera and route casing/muted alternatives added. Terminal
+trip closes active map; old per-person route controls remain pre-trip only.
+Full browser35/35 passes, including two-view synchronization, no passenger route
+control, initialization reuse, start/complete flow, old calendars/booking/GPS.
+Full unit155/backend372, Deno and two real SQL races pass. Hosted1156 contracts,
+35/35 history,20 metadata flags/10 anonymous RPC denials and Edge denial pass.
+Backend e0953e4 and first UI305dc79 pushed. Client/package/native acceptance next;
+two live private-account windows are being prepared. No new billing/Auth changes.
+
 MAP-26-SHARED-BACKEND: canonical started-trip route snapshot implemented and
 deployed to development. Shared default follows the published driver choice
 (fastest by default); only current driver may change it with revision checks.

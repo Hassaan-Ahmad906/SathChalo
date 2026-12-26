@@ -53,7 +53,7 @@ export function RoadRouteMap({ client, accountId, points, overviewPoints, mode =
   }, [cancel]);
   const provider = shown?.provider === 'openrouteservice' ? 'openrouteservice' : 'MapTiler';
   return <View style={{ gap: 12 }}>
-    <MapCanvas points={overviewPoints ?? points} route={shown?.points} alternativeRoute={alternative?.points} markers={markers} center={center} />
+    <MapCanvas pointLabels={shown || !overviewPoints ? points.map((_, i) => i === 0 ? 'A' : i === points.length - 1 ? 'B' : String(i)) : undefined} points={shown ? points : overviewPoints ?? points} route={shown?.points} alternativeRoute={alternative?.points} markers={markers} center={center} />
     {points.length >= 2 && <>
       {onMode && shown && <Button label="Route options" kind="secondary" onPress={() => setOptions(true)} />}
       {onMode && <RouteOptions open={options} close={() => setOptions(false)} routes={routes} selected={mode} onSelect={onMode} />}

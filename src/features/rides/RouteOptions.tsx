@@ -16,6 +16,7 @@ export function RouteOptions({ open, close, routes, selected, onSelect }: { open
         <View style={{ flex: 1, gap: 4 }}><AppText variant="label">{mode === 'fastest' ? 'Recommended route' : 'Alternative route'}</AppText><AppText tone="muted">{routeSummary(routes[mode]!)}</AppText></View>{selected === mode && <Check size={22} color={colors.brand} aria-hidden />}
       </Pressable>)}
       <AppText variant="caption" tone="muted">Your agreed meeting points stay the same.</AppText>
+      <AppText variant="caption" tone="muted">Use route controls only when safely parked.</AppText>
     </View>
   </SafeAreaView></Modal>;
 }
