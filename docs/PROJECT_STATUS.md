@@ -2,6 +2,12 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-README: concise project README now uses the approved Forward mark, clearly
+separates checked local builds from the older public APK, and explains actual
+student/staff flow, free scope, setup and acceptance. Local documentation links
+and logo reference pass. Main publication remains subject to the pending README-
+only branch choice; app source stays on develop.
+
 UI-27-MEDIUM: owner-requested sizing refinement is implemented. Display/title/
 heading now32/24/18px; body15, labels15, captions13 and auth placeholders14 stay
 readable. Buttons48px, fields50px, smaller card gaps/padding,50px selectors and
