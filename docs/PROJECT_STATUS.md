@@ -2,6 +2,17 @@
 
 Last updated: 27 December 2026 (Asia/Karachi).
 
+UI-27-GITHUB-FINAL: README-only PR4 is merged on main atb2feae3298ccd693c64c01496f800f6aac676e5d.
+Remote README content matches the finalized Forward-logo README; a fresh local
+first-parent diff verifies exactly README.md changed. Local main is fast-forwarded;
+app code remains develop, PR3 remains draft. No app merge or public APK upload.
+Checked beta.13/code14/sourcecdb850e has signature/permission/credential checks and
+native retained-session/profile/support acceptance. Fresh11 browser/3 targeted
+unit/TypeScript/lint checks pass; prior full166/394 evidence remains separately
+labelled. README links to develop documentation so default-page links work.
+All requested sizing, logo and README work is complete; physical/private launch
+acceptance remains in ACCEPTANCE.md. Owner setup-guide edit remains untouched.
+
 UI-27-MEDIUM-FINAL: checked beta.13/code 14 completes medium component sizing
 and consistent Forward branding. Source cdb850e5adcde6c0e0e82f45a8c85ef308f8dc90;34,049,351 bytes;
 SHA256 21533E97A45ED8F0C2444068E820EC58C60D7A8AD6F0DE46A3B86BB4D2338328. Build 5m 57s; signature/16KB/standalone/

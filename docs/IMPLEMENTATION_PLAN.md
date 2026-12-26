@@ -3,8 +3,7 @@
 27 December medium sizing/logo/README request: implemented and validated with
 TypeScript/lint,3 targeted unit and11 browser cases. Checked local beta.13/code14
 and native session/profile/support acceptance are in APK_BETA13_HANDOFF.md.
-README-only main publication is separately approved; application changes remain
-on develop. No new backend/Auth or provider setup required.
+README-only PR4 is published on main; application changes remain on develop. No new backend/Auth or provider setup required.
 
 
 27 December finishing polish: adaptive call video, muted compact auth placeholders,

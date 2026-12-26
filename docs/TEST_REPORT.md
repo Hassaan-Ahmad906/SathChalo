@@ -1,5 +1,14 @@
 # Test report
 
+## README-only GitHub publication
+
+Owner approved README only on main. PR4 merged with normal history; GitHub
+content equals the finalized README, and fetched merge first-parent diff is
+exactly README.md. Approved logo is already present on main; document links
+explicitly target develop and are locally validated. App code stays develop;
+no app PR/release asset is merged or published.
+
+
 ## Medium beta.13 artifact and native closeout
 
 Checked 0.1.0-beta.13/code14 from cdb850e5adcde6c0e0e82f45a8c85ef308f8dc90. Build 5m 57s;
