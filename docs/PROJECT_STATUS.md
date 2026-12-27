@@ -2,6 +2,12 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+FINAL-28-GUIDES: operations/setup/demo now describe beta.13,39 migrations,1188
+contracts, actual pilot aggregates, integrated maps and expanded scoped staff
+flow. Older checkpoints are explicitly historical. Owner phone deferral and
+private/physical acceptance limitations remain visible. Authenticated PC suite
+continues; no application/provider setting or owner guide edit changed.
+
 FINAL-28-PC: owner explicitly authorizes full app promotion to main and academic
 closeout, with phone testing skipped for now. Fresh unit166/166, backend394/394,
 TypeScript/lint, hosted1188/1188 contracts and39/39 history pass. Pilot aggregates

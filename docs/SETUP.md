@@ -1,5 +1,20 @@
 # Setup and secure configuration
 
+## Current baseline - 28 December 2026
+
+Use the checked beta.13/code14 artifact in [APK_BETA13_HANDOFF.md](APK_BETA13_HANDOFF.md)
+and the final [current report](CURRENT_REPORT.md). The configured development
+project matches **1,188 schema contracts / 39 migration versions**. All current
+map/route/staff migrations are already applied. Do not replay the historical
+three-migration setup, bootstrap users again or repeat email-signup activation.
+Keep using ignored local configuration and provider-only server secrets.
+
+The latest owner instruction authorizes final app promotion to main and defers
+phone testing. Main/develop source promotion and release results are recorded in
+[PROJECT_STATUS.md](PROJECT_STATUS.md). Existing dated setup checkpoints below
+are retained as history, not instructions to recreate services or enable billing.
+
+
 Integrated maps (26 December2026): Android keeps the existing MapTiler key and
 restriction. PC uses a Standard FREE openrouteservice account (no card/billing),
 server-only`ORS_API_KEY` in Supabase secrets,`map-services` Edge function and
