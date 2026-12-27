@@ -121,7 +121,8 @@ test('entry screens preserve comfortable spacing and visible actions on a short 
   const signInContent = page.getByTestId('screen-sign-in-content');
   const email = page.getByLabel('Account email', { exact: true });
   const password = page.getByLabel('Password', { exact: true });
-  expect(await email.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(16);
+  // The approved medium auth style uses 14px entry text below its 15px label.
+  expect(await email.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(14);
   const emailBounds = await email.boundingBox();
   const passwordBounds = await password.boundingBox();
   expect(passwordBounds!.y - emailBounds!.y - emailBounds!.height).toBeGreaterThanOrEqual(20);
@@ -188,10 +189,16 @@ test('branding keeps its full proportions and reduced-motion startup opens welco
 
 test('startup displays the complete wordmark while fonts load and then opens welcome', async ({ page }) => {
   let release!: () => void;
+  let heldFonts = 0;
   const fonts = new Promise<void>(resolve => { release = resolve; });
-  await page.route('**/*.ttf*', async route => { await fonts; await route.continue(); });
+  // Expo can serve font URLs as /assets/?unstable_path=..., so match resource type.
+  await page.route('**/*', async route => {
+    if (route.request().resourceType() === 'font') { heldFonts++; await fonts; }
+    await route.continue();
+  });
   try {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect.poll(() => heldFonts).toBeGreaterThan(0);
     const startup = page.getByRole('img', { name: 'Starting SathChalo', exact: true });
     await expect(startup).toBeVisible();
     const bounds = (await startup.boundingBox())!;

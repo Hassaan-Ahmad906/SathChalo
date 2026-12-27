@@ -1,6 +1,18 @@
 # SathChalo project status
 
-Last updated: 27 December 2026 (Asia/Karachi).
+Last updated: 28 December 2026 (Asia/Karachi).
+
+FINAL-28-PC: owner explicitly authorizes full app promotion to main and academic
+closeout, with phone testing skipped for now. Fresh unit166/166, backend394/394,
+TypeScript/lint, hosted1188/1188 contracts and39/39 history pass. Pilot aggregates
+remain below50%;17 anonymous staff boundaries pass. Public-browser19 scenarios
+have passing evidence across initial17/19 and corrected2/2. Test harness now
+routes authenticated staff operations only to the configured suite, honors the
+approved14px auth style, allows cold route compilation and holds fonts by actual
+resource type instead of a brittle URL glob. App behavior/timeouts are unchanged.
+Full167-case authenticated PC regression is running; final app merge and checked
+beta.13 academic prerelease follow its review. Private inbox/MFA acceptance cannot
+be substituted by fixtures. Existing owner guide edit remains excluded.
 
 UI-27-GITHUB-FINAL: README-only PR4 is merged on main atb2feae3298ccd693c64c01496f800f6aac676e5d.
 Remote README content matches the finalized Forward-logo README; a fresh local

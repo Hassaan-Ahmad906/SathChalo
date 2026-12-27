@@ -151,3 +151,13 @@ The owner explicitly answered: Publish only the README update to main. This
 authorizes the normal documentation-only PR/merge for README.md and the existing
 approved logo reference. Application code stays on develop; no app PR, backend
 setting, public release asset or unrelated document is included in that merge.
+
+## 28 December: final academic merge and deferred phone acceptance
+
+Owner requests completing the remaining work, skipping phone testing for now,
+merging to main and finalizing the project. This explicitly supersedes the
+previous README-only/main restriction for application promotion. Use normal
+reviewed merges, retain both branches and publish the checked academic beta with
+its known limitations. Do not mark phone/HD/GPS/performance or private inbox/MFA
+acceptance passed without evidence. No billing, production service change, real
+identity review, deletion or production/store deployment is authorized.

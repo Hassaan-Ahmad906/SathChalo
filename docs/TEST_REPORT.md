@@ -1,5 +1,21 @@
 # Test report
 
+## 28 December final PC regression and test-harness fixes
+
+Fresh full unit166/166 and backend394/394 pass; TypeScript/lint pass. Read-only
+hosted schema1188/1188 and history39/39 match. All17 staff anonymous boundaries
+deny as expected; pilot aggregates stay below review thresholds. Public suite
+initially17/19 passed; corrected follow-up2/2 passes, covering all19 scenarios.
+A cold first-route compilation exceeded the test budget; only that test budget
+was raised to60s. Startup font delay now intercepts resourceType font, because
+Expo serves query-based /assets/ URLs. The test verifies at least one font was
+held and retains full wordmark/exit assertions. Authenticated staff operations
+are excluded from the unconfigured suite, and auth readability assertion matches
+the approved14px field style. No authorization or application timeout changed.
+Full configured167-case browser regression is in progress. Phone tests are
+explicitly deferred by the owner for this academic closeout.
+
+
 ## README-only GitHub publication
 
 Owner approved README only on main. PR4 merged with normal history; GitHub
