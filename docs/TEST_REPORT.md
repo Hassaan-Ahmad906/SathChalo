@@ -1,5 +1,15 @@
 # Test report
 
+## 28 December official-campus supplement and discovery
+
+Four isolated database checks,3 search units and1 browser case pass: exact parent
+IDs, reproducible SQL, idempotent replay, profile/staff preservation, eight public
+teaching sites/two hidden records, policy/source tampering rejection, acronym/
+city discovery and exact selected university/campus. The data-only development
+import reports10 records/eight selectable and unchanged profile/staff counts.
+No existing row, Auth setting, schema or role grant changed. Public audit and
+current synthetic recovery are included in final regression.
+
 ## 28 December OS alerts and optional tips
 
 Five native-adapter units and13 sender/worker cases pass. Checks cover private

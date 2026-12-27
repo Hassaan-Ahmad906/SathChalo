@@ -2,6 +2,14 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-DIRECTORY: reviewed official supplement adds10 locations, eight selectable;
+combined286/497 records and285/411 selectable. Baseline and conditional policies
+are preserved. Acronym/city search uses public metadata and exact selection IDs.
+Four isolated database,3 search unit and1 browser discovery cases pass. New
+data-only import is applied in development, preserving profile/staff counts and
+existing rows. No Auth setting/schema/grant change. Push-worker code35e67e9 is
+deployed without setting/secret changes. New build and full regression follow.
+
 UX-28-ALERTS: versioned audible private call/activity channels and high-priority
 FCM user-visible hints are implemented; short call TTL and reauthorization remain.
 Optional device-local weekly commute tips default OFF, separate from transactional

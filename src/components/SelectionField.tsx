@@ -10,14 +10,15 @@ import { IconButton } from './IconButton';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radii, spacing } from '@/theme/tokens';
 
-type Option = { id: string; label: string };
+import { matchesSelection, type SearchOption } from './selectionSearch';
+type Option = SearchOption;
 export function SelectionField({ label, options, value, onChange, disabled, error }: {
   label: string; options: Option[]; value: string; onChange: (id: string) => void; disabled?: boolean; error?: string;
 }) {
   const [open, setOpen] = useState(false), [query, setQuery] = useState('');
   const { colors } = useTheme();
   const selected = options.find((item) => item.id === value);
-  const visible = options.filter((item) => item.label.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const visible = options.filter((item) => matchesSelection(item, query));
   const close = () => { setOpen(false); setQuery(''); };
   return <View style={styles.field}>
     <AppText variant="label">{label}</AppText>

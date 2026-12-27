@@ -16,7 +16,8 @@ try {
     if (u.status !== 'listed') { if (found) throw Error(); continue; }
     if (!found || found.name !== u.name || found.slug !== 'hec-' + u.slug) throw Error(); matchedUniversities++;
   }
-  for (const c of data.campuses) {
+  const extra = JSON.parse(readFileSync('data/pakistan-campus-supplement.json', 'utf8'));
+  for (const c of [...data.campuses, ...extra.campuses]) {
     const found = campuses.find(v => v.id === directoryId('campus/' + c.universityKey + '/' + c.slug));
     if (!c.selectable) { if (found) throw Error(); continue; }
     if (!found || found.university_id !== directoryId('university/' + c.universityKey) || found.name !== c.name || found.city !== c.city || found.slug !== c.slug) throw Error(); matchedCampuses++;
