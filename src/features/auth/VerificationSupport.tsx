@@ -1,8 +1,17 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Linking, View } from 'react-native';
+import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { FormCard } from '@/components/FormCard';
+import GraduationCap from 'lucide-react-native/icons/graduation-cap';
+import UserRound from 'lucide-react-native/icons/user-round';
+import Mail from 'lucide-react-native/icons/mail';
+import Phone from 'lucide-react-native/icons/phone';
+import MapPin from 'lucide-react-native/icons/map-pin';
+import Clock from 'lucide-react-native/icons/clock';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
+import { DetailSheet } from '@/components/DetailSheet';
+import { elevation } from '@/theme/elevation';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useAuth } from './AuthProvider';
 
@@ -24,6 +33,7 @@ function parse(value: unknown): Support {
 
 export function VerificationSupport() {
   const { client, account } = useAuth(), { colors } = useTheme();
+  const [selected, setSelected] = useState<Contact | null>(null);
   const [data, setData] = useState<Support | null>(null), [loading, setLoading] = useState(true), [error, setError] = useState(''), [reload, setReload] = useState(0);
   useEffect(() => {
     let active = true; const controller = new AbortController();
@@ -40,23 +50,28 @@ export function VerificationSupport() {
     try { await Linking.openURL(value); }
     catch { setError('No app could open this contact. Use the details shown here.'); }
   }
-  return <FormCard>
-    <AppText variant="heading">University support</AppText>
+  const actionName = (item: Contact, action: string) => action + (item.role === 'university_admin' ? ' reviewer' : item.role === 'coordinator' ? ' coordinator' : ' administrator');
+  return <View style={styles.stack}>
+    <View style={styles.heading}><View style={[styles.avatar, { backgroundColor: colors.tint }]}><GraduationCap size={24} color={colors.brandDark} aria-hidden /></View><View style={styles.fill}><AppText variant="heading">University support</AppText>{data?.campusName && <AppText variant="caption" tone="muted">{data.universityName}</AppText>}</View></View>
     {loading && <ActivityIndicator accessibilityLabel="Loading support contacts" color={colors.brand} />}
     {data && <>
-      {!!data.campusName && <AppText tone="brandDark" style={{ fontSize: 14, lineHeight: 20 }}>{data.universityName} · {data.campusName}</AppText>}
-      {data.handledBy && <AppText tone="muted">Requests handled by: {roles[data.handledBy]}</AppText>}
-      {!data.contacts.length && <AppText tone="muted">{data.campusName ? 'Your university team has not published a support contact yet.' : 'University contacts appear after you save your student profile.'}</AppText>}
-      {data.contacts.map((item, i) => <View key={i} style={{ gap: 8, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 12 }}>
-        <AppText variant="label">{item.name}</AppText>
-        <AppText variant="caption" tone="brandDark">{roles[item.role]}</AppText>
-        {!!item.email && <><AppText selectable>{item.email}</AppText><Button label={item.role === 'university_admin' ? 'Email reviewer' : item.role === 'coordinator' ? 'Email coordinator' : 'Email administrator'} kind="secondary" onPress={() => void contact('mailto:' + encodeURIComponent(item.email) + '?subject=SathChalo%20verification%20support')} /></>}
-        {!!item.phone && <><AppText selectable>{item.phone}</AppText><Button label={item.role === 'university_admin' ? 'Call reviewer' : item.role === 'coordinator' ? 'Call coordinator' : 'Call administrator'} kind="secondary" onPress={() => void contact('tel:' + item.phone.replace(/[^+0-9]/g, ''))} /></>}
-        {!!item.location && <AppText tone="muted">{item.location}</AppText>}
-        {!!item.hours && <AppText tone="muted" style={{ fontSize: 14, lineHeight: 20 }}>{item.hours}</AppText>}
-      </View>)}
-      {data.notices.slice(0, 3).map((n, i) => <View key={i} style={{ gap: 8, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 12 }}><AppText variant="label">{({ suspend: 'Account access restricted', restore: 'Account restriction lifted', revoke_driver: 'Driver access revoked', allow_driver_reapply: 'Driver reapplication available' } as Record<string, string>)[n.action]}</AppText><AppText>{n.reason}</AppText></View>)}
+      {!!data.campusName && <View style={[styles.campus, { backgroundColor: colors.tint }]}><AppText variant="label" tone="brandDark">{data.campusName}</AppText>{data.handledBy && <AppText variant="caption" tone="brandDark">Requests handled by: {roles[data.handledBy]}</AppText>}</View>}
+      {!data.contacts.length && <FormCard><AppText tone="muted">{data.campusName ? 'Your university team has not published a support contact yet.' : 'University contacts appear after you save your student profile.'}</AppText></FormCard>}
+      {data.contacts.map((item, i) => <Pressable key={i} accessibilityRole="button" accessibilityLabel={'View ' + roles[item.role].toLowerCase() + ' contact'} onPress={() => setSelected(item)} style={({ pressed }) => [styles.contact, elevation.card, { backgroundColor: colors.surface, borderColor: colors.line, opacity: pressed ? 0.8 : 1 }]}>
+        <View style={[styles.avatar, { backgroundColor: colors.tint }]}><UserRound size={22} color={colors.brandDark} aria-hidden /></View><View style={styles.fill}><AppText variant="label">{item.name}</AppText><AppText variant="caption" tone="brandDark">{roles[item.role]}</AppText></View><ChevronRight size={20} color={colors.muted} aria-hidden />
+      </Pressable>)}
+      {data.notices.slice(0, 3).map((n, i) => <FormCard key={i}><AppText variant="label">{({ suspend: 'Account access restricted', restore: 'Account restriction lifted', revoke_driver: 'Driver access revoked', allow_driver_reapply: 'Driver reapplication available' } as Record<string, string>)[n.action]}</AppText><AppText>{n.reason}</AppText></FormCard>)}
     </>}
-    {!!error && <><AppText accessibilityRole="alert" tone="red">{error}</AppText><Button label="Reload contacts" kind="secondary" onPress={() => { setLoading(true); setError(''); setData(null); setReload(v => v + 1); }} /></>}
-  </FormCard>;
+    <DetailSheet open={!!selected} title="University contact" close={() => setSelected(null)}>{selected && <>
+      <View style={styles.heading}><View style={[styles.avatar, { backgroundColor: colors.tint }]}><UserRound size={24} color={colors.brandDark} aria-hidden /></View><View style={styles.fill}><AppText variant="heading">{selected.name}</AppText><AppText variant="caption" tone="brandDark">{roles[selected.role]}</AppText></View></View>
+      {!!selected.email && <View style={styles.detail}><Mail size={20} color={colors.brandDark} aria-hidden /><AppText style={styles.fill} selectable>{selected.email}</AppText></View>}
+      {!!selected.phone && <View style={styles.detail}><Phone size={20} color={colors.brandDark} aria-hidden /><AppText style={styles.fill} selectable>{selected.phone}</AppText></View>}
+      {!!selected.location && <View style={styles.detail}><MapPin size={20} color={colors.muted} aria-hidden /><AppText style={styles.fill}>{selected.location}</AppText></View>}
+      {!!selected.hours && <View style={styles.detail}><Clock size={20} color={colors.muted} aria-hidden /><AppText style={styles.fill} variant="caption" tone="muted">{selected.hours}</AppText></View>}
+      {!!selected.email && <Button label={actionName(selected, 'Email')} onPress={() => void contact('mailto:' + encodeURIComponent(selected.email) + '?subject=SathChalo%20verification%20support')} />}
+      {!!selected.phone && <Button label={actionName(selected, 'Call')} kind="secondary" onPress={() => void contact('tel:' + selected.phone.replace(/[^+0-9]/g, ''))} />}
+    </>}</DetailSheet>
+    {!!error && <><AppText accessibilityRole="alert" tone="red">{error}</AppText><Button label="Reload contacts" kind="secondary" onPress={() => { setLoading(true); setError(''); setData(null); setSelected(null); setReload(v => v + 1); }} /></>}
+  </View>;
 }
+const styles = StyleSheet.create({ stack: { gap: 14 }, heading: { flexDirection: 'row', alignItems: 'center', gap: 12 }, fill: { flex: 1, minWidth: 0, gap: 4 }, avatar: { width: 44, height: 44, borderRadius: 16, alignItems: 'center', justifyContent: 'center' }, campus: { gap: 4, padding: 12, borderRadius: 16 }, contact: { minHeight: 76, borderWidth: 1, borderRadius: 18, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 12 }, detail: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12 } });

@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.md, gap: spacing.xs },
   titleRow: { flexDirection: 'row', alignItems: 'center', minHeight: 28, gap: spacing.xs },
   titleRowWithBack: { minHeight: 48 },
-  title: { flex: 1, minWidth: 0 },
+  title: { flex: 1, minWidth: 0, fontSize: 20, lineHeight: 28 },
   scroll: { flex: 1 },
   content: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.page, gap: spacing.lg },
   footer: { paddingHorizontal: spacing.page, paddingTop: spacing.md, paddingBottom: spacing.lg, gap: spacing.sm },

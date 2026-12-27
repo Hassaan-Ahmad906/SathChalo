@@ -2,6 +2,15 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-CARDS: conversation uses one compact trip card; reporting/blocking/details
+move into a dismissible, scrolling bottom sheet. University support uses named
+role/contact cards with separate email/dialer details. Password fields are
+progressively disclosed and cleared on hide; account text aligns at readable15px.
+Page headings20px, moderate shadows and icon surfaces improve hierarchy without
+shrinking48px targets. Eight browser cases pass, including320px dark chat/support,
+coordinator contact, password mutation validation and block/unblock. Screenshots
+inspected; TypeScript passes. Map taskcafc839 is pushed. No authorization changed.
+
 UX-28-MAPS: Home warms platform map code without background maps, tile downloads
 or geocoding. Maps offer My location, reuse already-granted foreground permission,
 center empty views on a fresh device fix and clear it on leaving/background/expiry.

@@ -37,7 +37,7 @@ export function PortalScreen({ tab }: { tab: Tab }) {
 function ActionRow({ title, detail, icon: Icon, onPress, disabled = false }: { title: string; detail?: string; icon: LucideIcon; onPress?: () => void; disabled?: boolean }) {
   const { colors } = useTheme();
   return <Pressable accessibilityRole={onPress || disabled ? 'button' : undefined} accessibilityLabel={onPress || disabled ? title : undefined} accessibilityState={{ disabled }} disabled={disabled || !onPress} onPress={onPress}
-    style={({ pressed }) => [styles.row, { backgroundColor: colors.surface, borderColor: colors.line }, pressed && styles.pressed]}>
+    style={({ pressed }) => [styles.row, elevation.card, { backgroundColor: colors.surface, borderColor: colors.line }, pressed && styles.pressed]}>
     <View style={[styles.icon, { backgroundColor: colors.tint }]}><Icon size={22} color={colors.brandDark} strokeWidth={1.8} aria-hidden /></View>
     <View style={styles.copy}><AppText variant="label">{title}</AppText>{detail && <AppText tone="brandDark" style={styles.description}>{detail}</AppText>}</View>
     {onPress && <ChevronRight size={20} color={colors.muted} aria-hidden />}

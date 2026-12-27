@@ -1,5 +1,14 @@
 # Test report
 
+## 28 December contact and conversation cards
+
+Eight focused browser scenarios pass (2.1m): compact320px chat and contact sheet,
+block/unblock with preserved history, coordinator contact fallback, hidden private
+provider errors, password disclosure/validation/change and missing official
+contacts. Actual screenshots were inspected. TypeScript passes. All meaningful
+authorization, password and dialer/mailto assertions remain after intentional
+UI-flow updates; no verification or staff policy is relaxed.
+
 ## 28 December map experience extension
 
 Focused map/location unit checks pass, covering fresh/accurate fixes, denied

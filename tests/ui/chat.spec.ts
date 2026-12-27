@@ -63,8 +63,10 @@ test('lost send response reconciles from private history without repeating or le
 });
 test('block and unblock preserve readable history and closed trips remove the composer', async ({ page }) => {
   const p = await provider(page); p.incoming('Public meeting point only.'); await open(page);
+  await page.getByRole('button', { name: 'Trip details', exact: true }).click();
   await page.getByRole('button', { name: 'Block this person', exact: true }).click(); await page.getByRole('button', { name: 'Confirm block', exact: true }).click();
   await expect(page.getByText('Messaging is blocked. Previous messages remain available.', { exact: true })).toBeVisible(); await expect(page.getByLabel('Message', { exact: true })).toHaveCount(0); await expect(page.getByText('Public meeting point only.', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Trip details', exact: true }).click();
   await page.getByRole('button', { name: 'Unblock this person', exact: true }).click(); await page.getByRole('button', { name: 'Confirm unblock', exact: true }).click(); await expect(page.getByLabel('Message', { exact: true })).toBeVisible();
   p.state.reason = 'closed'; p.hint(); await expect(page.getByText('This trip is closed. You can read previous messages.', { exact: true })).toBeVisible(); await expect(page.getByLabel('Message', { exact: true })).toHaveCount(0);
 });
