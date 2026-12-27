@@ -26,7 +26,8 @@ test('reviewer contact changes use signed identity, reject forged authority and 
 });
 test('staff operations derive actor and MFA exclusively from online account and verified signed TOTP claims',async()=>{
   for(const options of [{claims:{aal:'aal1'}},{claims:{amr:[{method:'password'}]}},{claims:{sub:id(8)}},{claims:{iss:'https://wrong.test/auth/v1'}},
-    {claims:{exp:now/1000-1}},{user:{factors:[]}},{user:{is_anonymous:true}},{user:{email_confirmed_at:null}}]){
+    {claims:{exp:now/1000-1}},{user:{factors:[]}},{user:{is_anonymous:true}},{user:{email_confirmed_at:null}},
+    {user:{banned_until:'2099-01-01'}},{user:{deleted_at:'2026-01-01'}}]){
     const f=fixture(options),r=await f.request();assert.ok([401,403].includes(r.status));assert.equal(f.calls.length,0);
   }
   const f=fixture(),r=await f.request();assert.equal(r.status,200);assert.deepEqual(f.calls[0],{name:'get_system_staff',args:{p_actor:actor,p_mfa:true}});
@@ -78,4 +79,22 @@ test('workspace status resolution is actor-bound and drops all unrelated provide
   const r=await f.request({operation:'resolve',operationId:id(91),kind:'report'});assert.equal(r.status,200);
   assert.deepEqual(f.calls[0],{name:'resolve_staff_workflow',args:{p_actor:actor,p_mfa:true,p_operation:id(91),p_kind:'report'}});
   assert.equal(JSON.stringify(await r.json()).includes('PRIVATE'),false);
+});
+
+test('coverage uses signed identity and whitelists only university-scoped operational counts',async()=>{
+ const row={id:id(21),universityId:id(11),name:'Synthetic campus',universityName:'Synthetic university',reviewers:0,coordinators:1,students:3,drivers:2,coordinatorQueue:5,adminQueue:0,canReview:true,canManageStaff:true};
+ const f=fixture({result:[{...row,privateIdentity:'PRIVATE'}]});const r=await f.request({operation:'coverage'});assert.equal(r.status,200);assert.deepEqual((await r.json()).result,[row]);assert.deepEqual(f.calls[0],{name:'get_staff_coverage',args:{p_actor:actor,p_mfa:true}});
+ const g=fixture({result:[{...row,reviewers:-1}]});assert.equal((await g.request({operation:'coverage'})).status,503);
+});
+
+test('member operations whitelist campus data and bind all authority to the signed staff session',async()=>{
+ const member={id:id(1),name:'Synthetic Driver',studentNo:'S-1',status:'verified',driving:'verified'};
+ let f=fixture({result:{items:[{...member,cnic:'PRIVATE'}],next:null}}),r=await f.request({operation:'members',campusId:id(21),query:'Synthetic',after:null});assert.equal(r.status,200);assert.deepEqual((await r.json()).result,{items:[member],next:null});assert.equal(f.calls[0].args.p_actor,actor);
+ f=fixture({result:[{id:id(31),userId:id(8),name:'Reviewer office',role:'university_admin',active:true,expiresAt:null,canEdit:true,privateEmail:'PRIVATE'}]});r=await f.request({operation:'directory',campusId:id(21)});assert.equal(r.status,200);assert.equal(JSON.stringify(await r.json()).includes('PRIVATE'),false);
+ for(const body of [{operation:'control',operationId:id(90),userId:id(1),action:'delete_user',reason:'Synthetic reason text.'},{operation:'members',campusId:id(21),query:'x'.repeat(81),after:null},{operation:'members',campusId:id(21),query:'ok',after:'bad'},{operation:'member',userId:id(1),campusId:id(21)},{operation:'control',operationId:id(90),userId:id(1),action:'suspend',reason:'Synthetic reason text.',actorId:id(9)}]){const bad=fixture();assert.equal((await bad.request(body)).status,400);assert.equal(bad.calls.length,0);}
+});
+test('member control and uncertain lookup return only exact receipt fields without credentials',async()=>{
+ const body={operation:'control',operationId:id(91),userId:id(1),action:'suspend',reason:'Synthetic campus restriction reason.'},result={id:id(1),operationId:id(91),action:'suspend'};
+ const f=fixture({result:{...result,secret:'PRIVATE'}}),r=await f.request(body);assert.equal(r.status,200);assert.deepEqual((await r.json()).result,result);assert.deepEqual(f.calls[0],{name:'control_campus_member',args:{p_actor:actor,p_mfa:true,p_operation:id(91),p_user:id(1),p_action:'suspend',p_reason:body.reason}});
+ const g=fixture({result:{found:true,result:{...result,secret:'PRIVATE'}}}),found=await g.request({operation:'resolveMember',operationId:id(91)});assert.deepEqual((await found.json()).result,{found:true,result});
 });

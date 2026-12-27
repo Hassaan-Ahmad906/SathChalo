@@ -8,7 +8,7 @@ async function api(user,sql,args=[],role='authenticated'){await db.exec('savepoi
 const map=(user=t.alice,ride=t.ride,role)=>api(user,'select public.get_ride_map($1) result',[ride],role);
 const discovery=(user=t.alice,ids=[t.ride,t.ride2],dest='',role)=>api(user,"select public.get_discovery_map(now(),now()+interval '2 days',$1,$2) result",[dest,ids],role);
 test('map DTO returns only explicitly published public points with ordered labels and nullable pins',()=>fixture(async()=>{
- const result=await map();assert.equal(result.rideId,t.ride);assert.deepEqual(Object.keys(result).sort(),['points','rideId']);assert.deepEqual(Object.keys(result.points[0]).sort(),['id','label','latitude','longitude','sequence']);assert.equal(result.points[0].latitude,31.5);
+ const result=await map();assert.equal(result.rideId,t.ride);assert.deepEqual(Object.keys(result).sort(),['points','rideId','routePlan']);assert.equal(result.routePlan,null);assert.deepEqual(Object.keys(result.points[0]).sort(),['id','label','latitude','longitude','sequence']);assert.equal(result.points[0].latitude,31.5);
  const noPin=await map(t.alice,t.ride2);assert.equal(noPin.points[0].latitude,null);assert.equal(noPin.points[0].longitude,null);
  assert.ok(!/driverId|phone|email|address|plate|studentNo|licence/.test(JSON.stringify(result)));
 }));

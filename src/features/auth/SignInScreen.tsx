@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import CircleHelp from 'lucide-react-native/icons/circle-help';
+import { MotionView } from '@/components/MotionView';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Field } from '@/components/Field';
@@ -57,13 +58,13 @@ export function SignInScreen() {
       onBack={() => router.canGoBack() ? router.back() : router.replace('/')}
       footer={<Button label={busy ? 'Signing in…' : 'Sign in'} onPress={() => void signIn()} disabled={busy || !ready} />}
     >
-      <View style={styles.intro}><AppText variant="title">Welcome back</AppText><AppText tone="muted">Sign in to your campus community.</AppText></View>
+      <MotionView style={styles.intro}><AppText variant="title">Welcome back</AppText><AppText tone="muted">Sign in to your campus community.</AppText></MotionView>
       <GoogleSignInButton onPress={() => void google()} disabled={busy || !ready || googlePending} />
       <AppText variant="caption" tone="muted">Use your university .edu.pk Google account.</AppText>
       <View style={styles.divider}><View style={[styles.line, { backgroundColor: palette.line }]} /><AppText variant="caption" tone="muted">or</AppText><View style={[styles.line, { backgroundColor: palette.line }]} /></View>
       <FormCard>
-        <Field label="Account email" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" editable={!busy} />
-        <Field label="Password" value={password} onChangeText={setPassword} error={passwordError} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" onSubmitEditing={() => void signIn()} returnKeyType="go" editable={!busy} />
+        <Field compactText placeholder="Enter your email" label="Account email" value={email} onChangeText={setEmail} error={emailError} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="email" textContentType="emailAddress" editable={!busy} />
+        <Field compactText placeholder="Enter your password" label="Password" value={password} onChangeText={setPassword} error={passwordError} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" onSubmitEditing={() => void signIn()} returnKeyType="go" editable={!busy} />
       </FormCard>
       <Button label="Forgot password?" kind="ghost" disabled={busy || googlePending} onPress={() => router.push('/reset-password')} />
       <Button label="Create account" kind="ghost" disabled={busy || googlePending} onPress={() => router.replace('/sign-up')} />

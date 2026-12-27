@@ -36,7 +36,7 @@ export function Screen({ title, subtitle, children, footer, bottomNavigation, on
       <View style={styles.header}>
         <View style={[styles.titleRow, onBack && styles.titleRowWithBack]}>
           {onBack && <IconButton label="Go back" icon={ChevronLeft} onPress={onBack} />}
-          {appearance && (!onBack || title === 'SathChalo') && <BrandMark size={title === 'SathChalo' ? 28 : 22} />}
+          <BrandMark size={title === 'SathChalo' ? 24 : 20} />
           <AppText variant="heading" numberOfLines={1} accessibilityLabel={title} style={styles.title}>{title}</AppText>
           {headerAction}
           {appearance && <AppearanceControl />}
@@ -67,11 +67,11 @@ export function Screen({ title, subtitle, children, footer, bottomNavigation, on
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.canvas },
-  header: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.lg, gap: spacing.xs },
+  header: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.md, gap: spacing.xs },
   titleRow: { flexDirection: 'row', alignItems: 'center', minHeight: 28, gap: spacing.xs },
   titleRowWithBack: { minHeight: 48 },
   title: { flex: 1, minWidth: 0 },
   scroll: { flex: 1 },
   content: { paddingHorizontal: spacing.page, paddingTop: spacing.sm, paddingBottom: spacing.page, gap: spacing.lg },
-  footer: { paddingHorizontal: spacing.page, paddingTop: spacing.md, paddingBottom: spacing.page, gap: spacing.sm },
+  footer: { paddingHorizontal: spacing.page, paddingTop: spacing.md, paddingBottom: spacing.lg, gap: spacing.sm },
 });

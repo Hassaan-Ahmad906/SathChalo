@@ -10,7 +10,7 @@ function fixture(session) {
   return { channels, removed, client: {
     auth: { getSession: session ?? (async () => ({ data: { session: { user: { id: 'synthetic-owner' } } } })) },
     realtime: { setAuth: async () => {} },
-    channel: (name, config) => { const channel = { name, config, on: (_, __, handler) => { channel.hint = handler; return channel; }, subscribe: handler => { channel.status = handler; return channel; } }; channels.push(channel); return channel; },
+    channel: (name, config) => { const channel = { name, config, on: (_, filter, handler) => { if(filter.event==='refresh')channel.hint = handler;else channel.locationHint=handler;return channel; }, subscribe: handler => { channel.status = handler; return channel; } }; channels.push(channel); return channel; },
     removeChannel: async channel => { removed.push(channel); },
   } };
 }
@@ -35,4 +35,8 @@ test('a changed session cannot join the previous account channel', async () => {
   const f = fixture(async () => ({ data: { session: { user: { id: 'another-owner' } } } }));
   const stop = api.subscribePrivateRefresh(f.client, 'synthetic-owner', () => {});
   await tick(); assert.equal(f.channels[0].status, undefined); stop();
+});
+test('location hints share the owner channel without refreshing unrelated chat/call listeners',async()=>{
+ const f=fixture();let ordinary=0,location=0;const a=api.subscribePrivateRefresh(f.client,'synthetic-owner',()=>ordinary++),b=api.subscribePrivateRefresh(f.client,'synthetic-owner',()=>location++,()=>{},'location');
+ await tick();f.channels[0].status('SUBSCRIBED');f.channels[0].locationHint({payload:{ignored:'no coordinates forwarded'}});assert.deepEqual([ordinary,location],[1,2]);f.channels[0].hint();assert.deepEqual([ordinary,location],[2,2]);assert.equal(f.channels.length,1);a();b();assert.equal(f.removed.length,1);
 });

@@ -1,15 +1,15 @@
 # SathChalo app mark
 
-Current brand assets (15 December 2026) are unchanged exports of the owner's
+Approved brand assets (15 December 2026; usage finalized 27 December) are unchanged exports of the owner's
 mint Forward logo, inspected with Figma design context and screenshots:
 
 - `forward-wordmark.svg`: transparent full wordmark, node98:4553, 400×152;
-  startup scales the complete art proportionally on its intended dark canvas.
+  startup uses a 240px frame and scales the complete art proportionally on its intended dark canvas.
 - `forward-mark.png`: compact transparent mark, node98:4479, 84×84; shared
-  screen headers use22/28px, preserving its complete inset space.
+  screen headers use 20/24px, preserving its complete inset space.
 - `forward-app-icon.png`:1024×1024 app-icon export, node97:4499; launcher,
-  adaptive foreground and favicon use the complete art with matching dark
-  background. Installed launcher appearance requires the next native rebuild.
+  adaptive foreground, favicon and GitHub README use the complete art with matching dark
+  background. The checked beta.12 native launcher already contains this approved mark.
 
 File: https://www.figma.com/design/M3vqmrr49Pg6OROno9DWFv
 No asset bytes recolored, cropped, tilted or redrawn. The older SC files below

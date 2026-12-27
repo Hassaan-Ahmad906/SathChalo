@@ -11,7 +11,7 @@ const api = {}, imports = {
   'react-native': { ActivityIndicator: native('div'), Linking: {}, Modal: native('div'), Platform: { OS: 'android' },
     Pressable: native('button'), ScrollView: native('div'), StyleSheet: { create: value => value }, View: native('div'), useWindowDimensions: () => ({ height: 852 }) },
   'react-native-safe-area-context': { SafeAreaView: native('div') }, 'expo-status-bar': { StatusBar: () => null },
-  '@/components/AppText': { AppText: native('span') }, './CallAudio': { CallAudio: () => null }, './CallVideo': { CallVideo: () => null },
+  '@/components/BrandMark': { BrandMark: () => null }, '@/components/AppText': { AppText: native('span') }, '@/components/MotionView': { MotionView: native('div') }, './CallAudio': { CallAudio: () => null }, './CallVideo': { CallVideo: () => null },
 };
 new Function('exports', 'require', ts.transpileModule(readFileSync(require('node:path').resolve(__dirname,
   '../../src/features/calls/CallModal.tsx'), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText)(api, name => {

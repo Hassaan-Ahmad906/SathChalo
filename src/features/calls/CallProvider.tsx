@@ -9,7 +9,7 @@ import { useCallMedia } from './useCallMedia';
 import { isMediaPermissionPending } from './mediaPlatform';
 import { CallModal } from './CallModal';
 
-type Actions = { start: (booking: string, kind: CallKind) => void; busy: boolean };
+type Actions = { start: (booking: string, kind: CallKind) => void; busy: boolean; overlayVisible?: boolean };
 const Context = createContext<Actions>({ start: () => {}, busy: true });
 export const useCalls = () => useContext(Context);
 const active = (c: Call | null) => c?.status === 'ringing' || c?.status === 'accepted';
@@ -174,7 +174,7 @@ function CallSession({ client, who, children }: { client: SupabaseClient; who: s
       ? { action: 'respond', callId: selected.callId, accept: false, operationId: uuid.v4() }
       : { action: 'end', callId: selected.callId, operationId: uuid.v4() });
   };
-  return <Context.Provider value={{ busy: busy || active(call) || !!pending, start: (booking, selectedKind) => {
+  return <Context.Provider value={{ busy: busy || active(call) || !!pending, overlayVisible: visible, start: (booking, selectedKind) => {
     if (busy || active(current.current) || operation.current) { setVisible(true); return; }
     setKind(selectedKind); current.current = null; participatingCall.current = null; setCall(null); setConsent(null); setNotice('');
     void execute({ action: 'request', bookingId: booking, kind: selectedKind, operationId: uuid.v4() });

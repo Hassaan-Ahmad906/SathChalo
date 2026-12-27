@@ -1,5 +1,47 @@
 # Implementation plan
 
+27 December medium sizing/logo/README request: implemented and validated with
+TypeScript/lint,3 targeted unit and11 browser cases. Checked local beta.13/code14
+and native session/profile/support acceptance are in APK_BETA13_HANDOFF.md.
+README-only PR4 is published on main; application changes remain on develop. No new backend/Auth or provider setup required.
+
+
+27 December finishing polish: adaptive call video, muted compact auth placeholders,
+reduced-motion-aware entry/ringing and private foreground banners are implemented.
+Full unit 166 / backend 394 and focused call/banner/browser checks pass, with one
+contention-timeout recheck now passing. Commute summaries/sorting and route-cache
+fuel assistance pass final 14/14 UI checks; 34 unique current browser cases pass.
+Checked beta.12/code13
+and its native update are recorded in APK_BETA12_HANDOFF.md. No new paid provider or
+backend/Auth setting change.
+
+
+26 December staff amendment: role fallback and expanded university operations
+are implemented, tested and deployed to development. New portals cover coverage,
+member/driver/rating profiles, scoped team assignment, moderation and contact.
+Own student/driver profile is read-only. Backend394/unit159, seven staff races,
+29 unique browser scenarios across corrected runs, schema1188/history39 and
+access boundaries pass. TypeScript/lint/Deno pass. Client bff2a22 and beta.11/code12/source6c7d23f are checked and pushed;
+native install/own-profile/support passes; private multi-role/physical acceptance remains explicit.
+See STAFF_OPERATIONS.md for the permission matrix and operating flow.
+
+26 December shared-route amendment: planning defaults to fastest; passengers
+have no route chooser and drivers use a compact alternative sheet. Canonical
+server route/revision, driver CAS, public-pin-only initialization, private GPS
+progress and labelled map controls are implemented and pushed in incremental
+commits. Development schema/history and access boundaries pass. Full unit155,
+backend372, browser35 and two real route races pass. beta.10/code11 native build, artifact checks and data-preserving AVD
+install/search/road-render pass. Actual two-account and moving-phone acceptance remains separate;
+see TEST_REPORT.md and the artifact handoff. No change to main/public beta.6.
+
+25 December owner-approved map extension: inline Android/web maps, optional
+public start/end pins, shortest/fastest road routes and confirmed-trip foreground
+GPS. Backend applied/tested; browser8 focused cases and four real races pass.
+Mapped-publication/chat/call3/3 checks and Android beta.7 packaging/AVD launch
+are complete. Native basemap renders with Hardware GPU; physical two-device
+GPS/native route/permission acceptance remains. LIVE_MAPS.md records scope and
+limits; APK_BETA7_HANDOFF.md records the local artifact. Public beta.6 retained.
+
 24 December PC closeout:133 authenticated scenarios exercised (127 initial passes,
 6 stale-test failures), then13/13 corrected affected checks pass and cover all
 failures. Fresh TypeScript/lint,56 anonymous hosted boundaries, schema1035 and
@@ -269,3 +311,7 @@ focused tests 17/17, call UI 10/10 and static checks pass. Native hard-filter an
 dark/light visual checks pass; System restored. Commit fix, rebuild emulator
 and phone previews, then finish bounded live media/staff acceptance when the
 two private test sign-ins are ready. Do not relax gates or add stretch scope.
+
+25 December integrated maps: paired search/map fields and automatic true shortest/fastest route comparison implemented; bounded spatial discovery retains campus authorization. Client and backend regression pass. Complete live provider and updated local APK acceptance next.
+
+26 December: shared touch-friendly calendar added to ride, licence and staff dates. Existing typed values and server validation retained; browser/unit validation passes. Package and check beta.9 next.

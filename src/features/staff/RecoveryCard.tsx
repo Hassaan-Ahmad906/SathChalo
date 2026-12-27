@@ -14,4 +14,4 @@ export function RecoveryCard({ disabled, onPress }: { disabled: boolean; onPress
     <View style={styles.icon}><ChevronRight color={colors.brand} aria-hidden /></View>
   </Pressable>;
 }
-const styles = StyleSheet.create({ card: { minHeight: 92, padding: 16, borderRadius: 20, flexDirection: 'row', alignItems: 'center', gap: 12 }, icon: { width: 24, height: 48, alignItems: 'center', justifyContent: 'center' }, copy: { flex: 1, minWidth: 0, gap: 4 } });
+const styles = StyleSheet.create({ card: { minHeight: 76, padding: 14, borderRadius: 16, flexDirection: 'row', alignItems: 'center', gap: 12 }, icon: { width: 24, height: 48, alignItems: 'center', justifyContent: 'center' }, copy: { flex: 1, minWidth: 0, gap: 4 } });

@@ -3,8 +3,8 @@
 15 December setup checkpoint: the owner-provided separate coordinator and
 system-administrator accounts are confirmed and now have audited assignments
 until29 December2026. Coordinator scope is Demo Main Campus at Demo Lahore
-University (fictional); system-admin scope is global staff management. Neither
-receives campus reviewer authority from these roles. Each must sign in, open
+University (fictional); system-admin scope is global staff management. The current escalation and member/team permissions are defined in
+[Staff operations](STAFF_OPERATIONS.md); no blanket reviewer role is granted. Each must sign in, open
 Account → Staff workspace, set up its own authenticator and verify privately.
 These are staff-only test accounts; student verification is not a prerequisite
 for entering their assigned workspace. Actual IDs/passwords are not in this guide.
@@ -19,8 +19,8 @@ three role types; the number of people assigned to each type is configurable.
 | Student A | University `.edu.pk` Google, or a university-provisioned email/password account | Student profile and manual campus enrollment/identity approval | Find rides, request seats, manage own bookings, authorized chat/calls and post-trip feedback |
 | Student B / driver | Separate university student account | Student approval, separate licence and vehicle approval | Student actions plus publish rides, accept/reject seat requests and manage own trips |
 | Campus reviewer | Separate confirmed staff account | `university_admin` for the exact university/campus; TOTP MFA | Review student/driver evidence, approve/reject/request resubmission, handle campus reports and publish work support contact |
-| Transport coordinator | Separate confirmed staff account | `coordinator` for the exact university/campus; TOTP MFA | Campus counts and aggregate demand; no private identity evidence or application approval |
-| Platform administrator | Separate confirmed administrative account | `system_admin`; TOTP MFA | Assign campus staff and inspect staff/audit activity; no student/driver approval solely from this role |
+| Transport coordinator | Separate confirmed staff account | `coordinator` for the exact university/campus; TOTP MFA | Scoped member/team operations and aggregates; reviewer assignment; application review only when eligible campus reviewers are absent |
+| Platform administrator | Separate confirmed administrative account | `system_admin`; TOTP MFA | Cross-university coverage, campus staff/member controls and audit; application fallback review when both campus roles are absent |
 | Optional isolation-test student | Separate synthetic account for Campus B | Separate student verification at Campus B | Prove that Campus A staff and ride participants cannot access Campus B's protected records |
 
 For the smallest two-person ride demo, prepare Student A, Student B/driver and
@@ -48,7 +48,7 @@ reviewers cannot approve their own application. All accounts count toward the
 5. Campus assignments include the parent university. A reviewer/coordinator
    covering multiple campuses needs explicit assignments for those campuses;
    one campus assignment does not grant access to every university or campus.
-6. Each reviewer enrolls/confirms their own authenticator, then publishes their
+6. Each staff member enrolls/confirms their own authenticator, then publishes their
    official office/work email or phone under Staff workspace → Reviewer contact.
 
 Use only real institutional authorizations for deployment. A university head's

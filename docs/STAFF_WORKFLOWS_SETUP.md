@@ -1,5 +1,15 @@
 # Scoped staff workflows
 
+26 December update: [Staff operations](STAFF_OPERATIONS.md) is the current
+permission matrix. Coordinators now manage assigned-campus reviewers/member
+access and eligible fallback applications; global administrators handle uncovered
+applications and cross-university operations. The earlier aggregate-only and
+reviewer-only contact restrictions below are historical. Staff may publish only
+their own official work contact; no role may impersonate another staff member.
+Use migrations20261226000200 through20261226000500 and the current four staff
+bundles; development schema/history is verified. Existing provisioned accounts,
+TOTP and explicit expiry/campus assignments remain required.
+
 ## Reviewer contact for verification support
 
 Migration `20261215000200_reviewer_support_contacts.sql` and the updated

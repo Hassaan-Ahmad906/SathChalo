@@ -1,5 +1,40 @@
 # Approved scope updates
 
+## 26 December - expanded staff operations and review escalation
+
+Owner explicitly authorizes campus reviewer -> campus coordinator -> global
+system-administrator fallback when the preceding eligible role is unavailable.
+Coordinators may assign/revoke reviewers only in their assigned campuses and
+review fallback requests; system administrators manage campus staff, member
+restrictions and cross-university coverage. Retain MFA, no self-review,
+case-bound evidence, campus isolation and audit. Availability means active,
+unexpired, eligible assignments, not online presence. Student contact access
+must expose published work details only. Account removal means an audited
+restriction/revocation; no hard identity/history deletion is authorized.
+Add scoped member profiles, actual rating/ride summaries and modern separate
+portal tasks. This supersedes the earlier aggregate-only coordinator boundary.
+
+## 26 December - driver-controlled synchronized route
+
+Owner explicitly requests fastest as default, pale alternatives, no passenger
+route selection, driver control and the same live route for both parties after
+start. Implement within the approved free map services, foreground consent and
+campus verification boundaries. This does not authorize billing, traffic feeds,
+background navigation or private-GPS transmission to a new provider.
+
+## 25 December: embedded maps, road routes and live trip locations
+
+The owner explicitly requested maps in ride finding/posting/details, shortest
+road routing and driver/passenger live locations at zero additional cost, then
+said "proceed and implement" after reviewing the proposed approach. This amends
+the old no-live-GPS MVP boundary. Retain MapLibre; use OpenFreeMap public styles
+for Android/web basemaps and direct MapTiler Free directions where the existing
+restricted key is authorized. No proxy, billing or automatic paid fallback.
+Implement opt-in foreground sharing for confirmed participants first; background
+tracking remains a separate permission/testing decision. Exact positions are
+never public discovery data or shared between unrelated passengers. Preserve
+student/driver/vehicle approval, campus isolation, blocks and atomic seats.
+
 ## 22 December: academic handoff on main
 
 The owner explicitly requests merging/pushing the current project to main and
@@ -86,3 +121,43 @@ The editable Figma amendment is [section 09](https://www.figma.com/design/M3vqmr
 ## 5 December: preserve review progress
 
 The owner requests that expiry must not replace student/driver review with a private-review page and discard their work. Preserve the review stage and non-sensitive choices in memory, while clearing private fields/images at the existing boundary. Explicit resume must reauthorize; changed evidence resets checks, and uncertain decisions require reconciliation. This is a behavior fix using existing components, not a security relaxation.
+
+## 27 December: finishing visual and assistive polish
+
+Owner explicitly requests proportionate login/signup placeholders (superseding
+the earlier no-placeholder preference), more aesthetic dark call surfaces,
+animation, message/call popups, correct video containment and useful AI features.
+Use existing free deterministic commute matching/fuel assistance, without a new
+model/provider, invented predictions or broader account privileges. Foreground
+banners use authorized generic updates; incoming calls retain explicit consent.
+Respect reduced motion, reading contrast,48px controls and private-review focus.
+This does not authorize paid services, a main merge or production-readiness claims.
+
+## 27 December: medium sizing and consistent Forward branding
+
+Owner reports oversized text/containers and explicitly requests medium sizing,
+while retaining areas that already fit well. Reduce display/heading sizes and
+decorative padding; preserve readable15px body text,13px secondary text, native
+font scaling, scrolling and48px minimum tap targets. This amends the earlier
+component dimensions without changing page margins or functional flows. Use the
+already approved Forward logo in appropriate header/startup/launcher/favicon and
+GitHub README contexts; retain status icons and partner identity as such. Finalize
+README with accurate build availability, staff flow and manual acceptance. No
+full application merge or paid service is implied by this presentation request.
+
+## 27 December: README-only publication on main
+
+The owner explicitly answered: Publish only the README update to main. This
+authorizes the normal documentation-only PR/merge for README.md and the existing
+approved logo reference. Application code stays on develop; no app PR, backend
+setting, public release asset or unrelated document is included in that merge.
+
+## 28 December: final academic merge and deferred phone acceptance
+
+Owner requests completing the remaining work, skipping phone testing for now,
+merging to main and finalizing the project. This explicitly supersedes the
+previous README-only/main restriction for application promotion. Use normal
+reviewed merges, retain both branches and publish the checked academic beta with
+its known limitations. Do not mark phone/HD/GPS/performance or private inbox/MFA
+acceptance passed without evidence. No billing, production service change, real
+identity review, deletion or production/store deployment is authorized.

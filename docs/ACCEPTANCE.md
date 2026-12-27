@@ -1,5 +1,55 @@
 # V4 acceptance evidence
 
+28 December academic closeout: owner authorizes full main promotion and skips
+phone testing for now. Phone-dependent acceptance is DEFERRED, not passed. Fresh
+unit166/backend394, TypeScript/lint, hosted1188/39 and all19 public/167 configured
+browser scenarios have passing evidence across corrected runs. Private inbox/MFA,
+physical media/GPS/network and institutional acceptance below remain explicit.
+See FINAL_HANDOFF.md and CURRENT_REPORT.md for current delivery and limitations.
+
+27 December medium-layout refinement: checked beta.13/code14 uses the approved
+Forward brand, medium heading/card/navigation sizes and preserved readable body/
+tap targets. Eleven browser cases,3 targeted unit cases, TypeScript/lint and native
+data-preserving update/profile/support checks pass. Existing physical/private
+operating acceptance remains open; no production claim.
+
+
+27 December mobile closeout: checked beta.12/code13 adds adaptive video, dark call
+surfaces, readable auth placeholders, reduced-motion animation, private foreground
+banners and deterministic commute/fuel assistance. All 166 unit / 394 backend tests,
+TypeScript/lint and 34 current browser cases pass across corrected runs. Native update retains
+Home, loads own Ratings and opens support. Fresh physical video-fit/HD/network,
+moving-GPS and institutional/staff acceptance remain open; no production claim.
+
+
+26 December staff update: full backend394/unit159, seven real staff races,
+29 unique browser scenarios across corrected runs and final coverage2/2 pass.
+Hosted1188/39 and staff access boundaries pass. Checked local beta.11/code12
+installs without clearing data; real own-profile and Requests support native
+checks pass. Fresh private multi-role staff MFA/review/delegation/revocation
+acceptance remains manual. No actual staff assignment or real applicant was
+changed. See STAFF_OPERATIONS.md and APK_BETA11_HANDOFF.md. Existing physical,
+inbox, GPS, network/media and institutional acceptance remains open.
+
+26 December shared-route extension: full unit155/backend372/browser35 and two
+real route races pass; hosted contracts/history match. Both roles share one
+canonical route/revision, driver-only selection and consented foreground progress.
+Browser synchronization uses fixtures. Checked local beta.10/code11 is documented
+in APK_BETA10_HANDOFF.md. Physical moving-phone/two-device synchronization,
+permission/resume, weak-network and coverage acceptance remain open.
+
+25 December map extension: LIVE_MAPS.md records implementation/privacy evidence.
+Foreground GPS has synthetic SQL/browser/native-adapter coverage and four real
+PostgreSQL race passes. Android moving-phone accuracy, permission UX, two-device
+sharing and road coverage remain manual acceptance on the new APK. No background
+tracking, traffic-aware ETA or navigation certification is claimed.
+
+Map beta.7 binary/signature/permissions/known-key checks and data-preserving AVD
+launch/Home pass. Actual native OpenFreeMap roads/labels render with Hardware
+GPU; the same binary shows a SwiftShader-specific label artifact on this AVD.
+See APK_BETA7_HANDOFF.md. This establishes a native basemap render, not moving
+GPS, two-device, native road-route or physical-phone accuracy acceptance.
+
 Updated 24 December 2026. This index supersedes early design/scaffold notes
 saying that all T01–T27 are unrun. It does not turn automated fixtures into
 physical-device or production acceptance. See TEST_REPORT.md for dated results.
@@ -70,8 +120,10 @@ signup is enabled after approved setup; fresh
 unused-address inbox confirmation still needs acceptance. Beta.6 adds isolated
 OTP password recovery, accepted privately on the PC by the owner.
 FR-10 personalization,
-FR-11 recurrence, recordings, telephony, payments, live GPS and store publication
+FR-11 recurrence, recordings, telephony, payments and store publication
 remain outside this MVP. Profile-photo upload was not added to the approved UI.
+The later approved map extension implements opt-in foreground GPS for confirmed trips; physical moving-
+phone synchronization remains acceptance work, not an unimplemented feature.
 
 On22 December the owner explicitly authorized the academic project handoff to
 main through PR #1, superseding the earlier draft-only instruction. This source

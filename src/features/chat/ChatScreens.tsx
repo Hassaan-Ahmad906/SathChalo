@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   timestamp: { fontSize: 12, lineHeight: 18, flexShrink: 0 }, preview: { flex: 1, minWidth: 0, fontSize: 14, lineHeight: 20 },
   secondary: { fontSize: 14, lineHeight: 20 }, messageTime: { fontSize: 12, lineHeight: 18, alignSelf: 'flex-end', opacity: 0.85 }, badgeText: { fontSize: 12, lineHeight: 18, fontFamily: 'Inter_600SemiBold' },
   stack: { gap: 8 },
-  thread: { borderRadius: 20, borderWidth: 1, padding: 16, gap: 12, flexDirection: 'row', alignItems: 'center', minHeight: 80 }, avatar: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  thread: { borderRadius: 16, borderWidth: 1, padding: 12, gap: 12, flexDirection: 'row', alignItems: 'center', minHeight: 72 }, avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   unread: { minWidth: 24, minHeight: 24, paddingHorizontal: 6, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }, details: { paddingHorizontal: 24, gap: 8, paddingBottom: 12 },
   messages: { paddingHorizontal: 24, paddingBottom: 16, gap: 16, flexGrow: 1 }, bubble: { maxWidth: '88%', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18, gap: 4 },
   composer: { flexDirection: 'row', alignItems: 'flex-end', padding: 6, gap: 8, borderRadius: 20, borderWidth: 1 },

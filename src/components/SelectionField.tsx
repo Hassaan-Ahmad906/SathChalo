@@ -45,10 +45,10 @@ export function SelectionField({ label, options, value, onChange, disabled, erro
   </View>;
 }
 const styles = StyleSheet.create({
-  field: { gap: spacing.xs }, control: { minHeight: 56, borderWidth: 1, borderRadius: radii.control, paddingLeft: spacing.sm, paddingRight: spacing.xs, flexDirection: 'row', alignItems: 'center' },
+  field: { gap: spacing.xs }, control: { minHeight: 50, borderWidth: 1, borderRadius: radii.control, paddingLeft: spacing.sm, paddingRight: spacing.xs, flexDirection: 'row', alignItems: 'center' },
   value: { flex: 1 }, icon: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
   overlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: '#00000066' },
   sheet: { width: '100%', maxWidth: 393, alignSelf: 'center', maxHeight: '85%', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: spacing.page, gap: spacing.lg },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  option: { minHeight: 56, paddingLeft: spacing.md, borderRadius: radii.control, flexDirection: 'row', alignItems: 'center' }, empty: { paddingVertical: spacing.page },
+  option: { minHeight: 48, paddingLeft: spacing.md, borderRadius: radii.control, flexDirection: 'row', alignItems: 'center' }, empty: { paddingVertical: spacing.page },
 });

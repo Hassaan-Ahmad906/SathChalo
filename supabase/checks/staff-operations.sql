@@ -1,0 +1,22 @@
+-- Metadata only; no student/staff identities or credentials leave the database.
+select
+ position('can_review_application' in pg_get_functiondef('public.review_student_verification(uuid,uuid,uuid,boolean,text,text,jsonb,boolean,timestamptz)'::regprocedure))>0 student_decision_scoped,
+ position('can_review_application' in pg_get_functiondef('public.review_driver_verification(uuid,uuid,uuid,boolean,text,text,jsonb,text[],integer)'::regprocedure))>0 driver_decision_scoped,
+ position('can_review_application' in pg_get_functiondef('sathchalo_private.student_review_accessible(uuid,boolean,uuid)'::regprocedure))>0 student_documents_scoped,
+ position('can_review_application' in pg_get_functiondef('sathchalo_private.driver_review_accessible(uuid,boolean,uuid)'::regprocedure))>0 driver_documents_scoped,
+ position('staff-roles' in pg_get_functiondef('sathchalo_private.can_review_application(uuid,boolean,uuid,uuid)'::regprocedure))>0 fallback_assignment_serialized,
+ position('can_restore_member' in pg_get_functiondef('public.get_campus_member(uuid,boolean,uuid)'::regprocedure))>0 restore_capability_scoped,
+ (select relrowsecurity from pg_class where oid='sathchalo_private.member_controls'::regclass) private_controls_rls,
+ not has_table_privilege('authenticated','sathchalo_private.member_controls','select') private_controls_hidden,
+ not has_table_privilege('service_role','sathchalo_private.member_controls','select') service_table_hidden,
+ has_function_privilege('service_role','public.get_staff_coverage(uuid,boolean)','execute') coverage_service_only,
+ not has_function_privilege('authenticated','public.get_staff_coverage(uuid,boolean)','execute') coverage_client_denied,
+ not has_function_privilege('anon','public.control_campus_member(uuid,boolean,uuid,uuid,text,text)','execute') anonymous_control_denied,
+ not has_function_privilege('authenticated','public.control_campus_member(uuid,boolean,uuid,uuid,text,text)','execute') client_control_denied,
+ not has_function_privilege('service_role','sathchalo_private.can_operate_campus(uuid,boolean,uuid)','execute') helper_hidden,
+ position('auth.uid()' in pg_get_functiondef('public.get_my_trip_profile()'::regprocedure))>0 own_profile_bound,
+ has_function_privilege('authenticated','public.get_my_trip_profile()','execute') own_profile_available,
+ not has_function_privilege('anon','public.get_my_trip_profile()','execute') anonymous_own_denied,
+ position('auth.uid()' in pg_get_functiondef('public.get_my_staff_notices()'::regprocedure))>0 notices_bound,
+ position('review_route_role' in pg_get_functiondef('public.get_my_verification_support()'::regprocedure))>0 contacts_routed,
+ position('can_operate_campus' in pg_get_functiondef('public.get_report_detail(uuid,boolean,uuid)'::regprocedure))>0 moderation_scope_retained;

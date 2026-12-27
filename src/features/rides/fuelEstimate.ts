@@ -9,7 +9,7 @@ function hundredths(value: string, label: string, maximum: number): bigint {
   return scaled;
 }
 const round = (numerator: bigint, denominator: bigint) => (numerator + denominator / 2n) / denominator;
-/** Driver-entered assumptions only. No routing, live fuel price or payment. */
+/** Editable distance and driver-entered fuel assumptions; no live price or payment. */
 export function estimateFuelShare(inputs: FuelInputs, maximumOccupants: number): FuelEstimate {
   if (!Number.isInteger(maximumOccupants) || maximumOccupants < 2 || maximumOccupants > 9 || !/^[2-9]$/.test(inputs.occupants)
     || Number(inputs.occupants) > maximumOccupants) throw new FuelInputError('Choose expected occupants within the offered seats, including the driver.');

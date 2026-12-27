@@ -13,7 +13,7 @@ async function provider(page: Page) {
     });
   });
   const n = (num: number, type: string) => ({ id: id(num), type, bookingId: id(61), rideId: id(41), createdAt: '2026-12-05T07:00:00.123456Z', readAt: null, revision: '2', body: 'PRIVATE NOTIFICATION BODY' });
-  await mockProvider(page, {}, async route => {
+  await mockProvider(page, { notifications: true }, async route => {
     const name = new URL(route.request().url()).pathname.split('/').at(-1)!; const reply = (json: unknown, status = 200) => route.fulfill({ headers: corsHeaders, json, status });
     if (name === 'profiles') return reply([{ full_name: 'Demo Student', verification_status: 'verified', verification_valid_until: '2099-01-01T00:00:00Z' }]);
     if (name === 'staff_assignments') return reply([]); const args = route.request().postDataJSON(); state.calls.push({ name, args });

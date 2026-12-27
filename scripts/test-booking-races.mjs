@@ -404,6 +404,67 @@ try{
     const claim=await retentionReady();const results=await overlap(()=>session('sc-race-a',null,claim,true),()=>session('sc-race-b',null,'update sathchalo_private.student_review_decisions set retention_hold=true'));
     success(results[0]);denied(results[1],'55000');assert.equal(Number(await sql('select count(*) from sathchalo_private.retention_jobs')),1);
   });
+  async function locationReady(){
+    await sql("update public.rides set departure_at=clock_timestamp()+interval '30 minutes' where id='"+t.ride+"'");
+    const booking=await requested(t.alice,id(960));await session('sc-setup',t.driver,change('accept',id(961),booking));
+    await session('sc-setup',t.driver,"select public.begin_trip_location('"+t.ride+"','"+id(970)+"');select public.update_trip_location('"+t.ride+"','"+id(970)+"',31.5,74.3,10,clock_timestamp())");
+  }
+  await check('location_stopped_lease_blocks_waiting_update',async()=>{
+    await locationReady();const results=await overlap(()=>session('sc-race-a',t.driver,"select public.stop_trip_location('"+t.ride+"','"+id(970)+"')",true),()=>session('sc-race-b',t.driver,"select public.update_trip_location('"+t.ride+"','"+id(970)+"',31.5,74.3,10,clock_timestamp())"));
+    success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_locations')),0);
+  });
+  await check('location_new_session_survives_waiting_old_device_stop',async()=>{
+    await locationReady();const results=await overlap(()=>session('sc-race-a',t.driver,"select public.begin_trip_location('"+t.ride+"','"+id(971)+"')",true),()=>session('sc-race-b',t.driver,"select public.stop_trip_location('"+t.ride+"','"+id(970)+"')"));
+    results.forEach(success);assert.equal(await sql('select session_id from sathchalo_private.trip_locations'),id(971));
+  });
+  await check('location_completed_trip_denies_waiting_position_write',async()=>{
+    await locationReady();await session('sc-setup',t.driver,"select public.start_ride('"+id(972)+"','"+t.ride+"')");
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.complete_ride('"+id(973)+"','"+t.ride+"')",true),()=>session('sc-race-b',t.driver,"select public.update_trip_location('"+t.ride+"','"+id(970)+"',31.5,74.3,10,clock_timestamp())"));
+    success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_locations')),0);
+  });
+  await check('map_route_final_daily_slot_serializes_competing_requests',async()=>{
+    await sql("insert into sathchalo_private.map_route_budget(month,user_id,day,requests) values(date_trunc('month',now() at time zone 'UTC')::date,'"+t.alice+"',(now() at time zone 'UTC')::date,39)");
+    const results=await overlap(()=>session('sc-race-a',t.alice,'select public.reserve_map_route()',true),()=>session('sc-race-b',t.alice,'select public.reserve_map_route()'));results.forEach(success);
+    assert.equal(Number(await sql('select requests from sathchalo_private.map_route_budget')),40);
+  });
+  await check('map_service_final_global_slot_serializes_different_accounts',async()=>{
+    await sql("insert into sathchalo_private.map_service_day values((clock_timestamp() at time zone 'UTC')::date,0,1799)");
+    const call=user=>"set local role service_role;select public.reserve_map_service('"+user+"','route')";
+    const results=await overlap(()=>session('sc-race-a',null,call(t.alice),true),()=>session('sc-race-b',null,call(t.bob)));results.forEach(success);
+    assert.equal(Number(await sql('select routes from sathchalo_private.map_service_day')),1800);
+    assert.equal(Number(await sql('select sum(routes) from sathchalo_private.map_service_user_day')),1);
+  });
+  async function sharedRouteReady(){
+    const booking=await requested(t.alice,id(990));await session('sc-setup',t.driver,change('accept',id(991),booking));await session('sc-setup',t.driver,"select public.start_ride('"+id(992)+"','"+t.ride+"')");
+    const points=[{latitude:31.5,longitude:74.3},{latitude:31.6,longitude:74.4}];await sql("insert into sathchalo_private.ride_route_plans values('"+t.ride+"','"+JSON.stringify({origin:points[0],destination:points[1],mode:'fastest'})+"')");return points;
+  }
+  await check('shared_route_initialization_serializes_two_participants',async()=>{
+    await sharedRouteReady();const reserve=(who,request)=>"set local role service_role;select public.reserve_trip_route('"+who+"','"+t.ride+"','"+request+"')";
+    const results=await overlap(()=>session('sc-race-a',null,reserve(t.driver,id(993)),true),()=>session('sc-race-b',null,reserve(t.alice,id(994))));results.forEach(success);assert.deepEqual(parsed(results[1].value),{pending:true});assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_route_jobs')),1);
+  });
+  await check('shared_route_selection_waiting_on_completion_is_denied',async()=>{
+    const points=await sharedRouteReady(),road=mode=>JSON.stringify({points,distanceKm:10,durationSeconds:600,mode,provider:'openrouteservice'});
+    await session('sc-setup',null,"set local role service_role;select public.reserve_trip_route('"+t.driver+"','"+t.ride+"','"+id(995)+"');select public.commit_trip_route('"+t.driver+"','"+t.ride+"','"+id(995)+"','"+road('fastest')+"','"+road('shortest')+"')");
+    const results=await overlap(()=>session('sc-race-a',t.driver,"select public.complete_ride('"+id(996)+"','"+t.ride+"')",true),()=>session('sc-race-b',t.driver,"select public.select_trip_route('"+t.ride+"',1,'shortest')"));success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql('select count(*) from sathchalo_private.trip_routes')),0);
+  });
+  async function fallbackReady(){
+    const admin=id(910),coord=id(911),request=id(912);
+    await sql("alter table auth.users add column if not exists email_confirmed_at timestamptz default '2026-01-01';insert into auth.users(id,email) values('"+admin+"','fallbackadmin@example.test'),('"+coord+"','fallbackcoord@example.test');insert into public.staff_assignments(user_id,role,university_id,campus_id) values('"+admin+"','system_admin',null,null),('"+coord+"','coordinator','"+t.university+"','"+t.campus+"');insert into public.verification_requests(id,user_id,university_id,campus_id) values('"+request+"','"+t.pending+"','"+t.university+"','"+t.campus+"')");
+    const appoint="set local role service_role;select public.set_campus_staff('"+admin+"',true,'"+id(913)+"','"+t.reviewer+"','university_admin','"+t.campus+"',true,'"+new Date(Date.now()+86400000).toISOString()+"','Synthetic reviewer appointment reason.')";
+    const review="set local role service_role;select public.review_student_verification('"+id(914)+"','"+request+"','"+coord+"',true,'rejected','contact_reviewer','{}',null,null)";
+    return {appoint,review,request};
+  }
+  await check('staff_fallback_waiting_on_reviewer_assignment_is_denied',async()=>{
+    const f=await fallbackReady(),results=await overlap(()=>session('sc-race-a',null,f.appoint,true),()=>session('sc-race-b',null,f.review));success(results[0]);denied(results[1],'42501');assert.equal(await sql("select status from public.verification_requests where id='"+f.request+"'"),'pending');
+  });
+  await check('staff_fallback_decision_serializes_later_reviewer_appointment',async()=>{
+    const f=await fallbackReady(),results=await overlap(()=>session('sc-race-a',null,f.review,true),()=>session('sc-race-b',null,f.appoint));results.forEach(success);assert.equal(await sql("select status from public.verification_requests where id='"+f.request+"'"),'rejected');assert.equal(Number(await sql("select count(*) from public.audit_logs where action='student_verification.fallback_used'")),1);
+  });
+  await check('staff_member_restriction_denies_waiting_seat_acceptance',async()=>{
+    const actor=id(910);await sql("insert into auth.users(id,email)values('"+actor+"','membercoord@example.test');insert into public.staff_assignments(user_id,role,university_id,campus_id)values('"+actor+"','coordinator','"+t.university+"','"+t.campus+"')");const booking=await requested(t.alice,id(100));
+    const restrict="set local role service_role;select public.control_campus_member('"+actor+"',true,'"+id(915)+"','"+t.alice+"','suspend','Synthetic account restriction reason.')";
+    const results=await overlap(()=>session('sc-race-a',null,restrict,true),()=>session('sc-race-b',t.driver,change('accept',id(916),booking)));success(results[0]);denied(results[1],'42501');assert.equal(Number(await sql("select seats_remaining from public.rides where id='"+t.ride+"'")),1);
+  });
   console.log(JSON.stringify({postgres:'17.12',passed,failed:0,filter:filter||'all',hostPorts:0,network:'none',syntheticOnly:true}));
 }catch(error){
   console.error(JSON.stringify({passed,failed:true,code:error?.code??error?.name??'unknown',message:error?.code?'Local PostgreSQL test command failed.':error?.message}));process.exitCode=1;

@@ -57,7 +57,8 @@ export async function reviewerContext(admin, bearer, issuer, now) {
   // Never derive assurance or reviewer identity from request JSON or a decoded JWT.
   const user = await admin.auth.getUser(bearer);
   const account = user.data?.user;
-  if (user.error || !validUuid(account?.id) || account.is_anonymous === true || !account.email || !account.email_confirmed_at) {
+  if (user.error || !validUuid(account?.id) || account.is_anonymous === true || !account.email || !account.email_confirmed_at
+    || account.deleted_at || (account.banned_until && Date.parse(account.banned_until) > now)) {
     throw new ReviewError(401, 'Sign in with your confirmed staff account.');
   }
   const verified = await admin.auth.getClaims(bearer);

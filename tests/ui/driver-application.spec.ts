@@ -80,6 +80,15 @@ async function fill(page: Page) {
   await page.getByRole('button', { name: 'Review application', exact: true }).click();
 }
 
+test('licence expiry calendar chooses a future date without submitting an application', async ({ page }) => {
+  const state = await provider(page); await open(page); await page.getByRole('button', { name: 'Apply to drive', exact: true }).click();
+  await page.getByRole('button', { name: 'Open calendar for Expiry date', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Calendar for Expiry date', exact: true });
+  await dialog.getByRole('button', { name: 'Choose month and year', exact: true }).click(); await dialog.getByRole('button', { name: 'Choose year', exact: true }).click();
+  await dialog.getByRole('button', { name: '2099', exact: true }).click(); await dialog.getByRole('button', { name: 'Jun', exact: true }).click(); await dialog.getByRole('button', { name: /, 30 June 2099$/ }).click();
+  await dialog.getByRole('button', { name: 'Select date', exact: true }).click(); await expect(page.getByLabel('Expiry date', { exact: true })).toHaveValue('30/06/2099'); expect(state.writes).toHaveLength(0); expect(state.uploads).toBe(0);
+});
+
 test('unapproved students can explore driver requirements and return Home without metadata writes', async ({ page }) => {
   const state = await provider(page, { student: 'pending' }); await open(page);
   await expect(page.getByText('Student approval comes first', { exact: true })).toBeVisible();
@@ -177,4 +186,8 @@ test('unavailable driver reads and denied current eligibility do not invent an a
   state.failed = false; await page.getByRole('button', { name: 'Refresh driver status', exact: true }).click();
   await expect(page.getByText('Driver approval needs attention', { exact: true })).toBeVisible();
   await expect(page.getByText('Driver approved', { exact: true })).toHaveCount(0);
+});
+
+test('revoked driver access offers university contact without a misleading reapplication action',async({page})=>{
+ await provider(page,{status:'revoked'});await open(page);await expect(page.getByText('Driver access needs review',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Contact university team',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Apply to drive',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Update driver application',exact:true})).toHaveCount(0);
 });
