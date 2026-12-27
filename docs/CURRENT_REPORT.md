@@ -9,8 +9,8 @@ complete application to main and finalizing the project, with phone testing skip
 for now. Normal reviewed merges and genuine history are retained. Fresh private
 inbox/MFA, institutional and physical acceptance is not substituted with test fixtures.
 
-Main promotion and the academic beta publication are pending the final configured
-browser review. No production rollout, billing change, evidence purge or new staff
+Application PR #3 is merged on main at `5a871b4b6133d11f7e16440696230d421d407e45`.
+[Academic beta.13 is published](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.13). No production rollout, billing change, evidence purge or new staff
 assignment is part of this closeout. See PROJECT_STATUS.md for the action record.
 
 ## Checked Android artifact
@@ -26,8 +26,8 @@ assignment is part of this closeout. See PROJECT_STATUS.md for the action record
 - Prior 27 December emulator update/session/profile/support acceptance is retained;
   no new phone or media test is performed today. See APK_BETA13_HANDOFF.md.
 
-The latest local artifact is beta.13. The previously published download is beta.6
-until the final beta.13 prerelease publication completes. Historical APKs are retained.
+[Download current beta.13 APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.13/SathChalo-0.1.0-beta.13-arm64.apk).
+Historical APKs remain available. The published tag names the actual build source.
 
 ## Implemented scope
 
@@ -80,3 +80,7 @@ GPS is implemented, not a future feature. See ACCEPTANCE.md and OPERATIONS.md.
 Fresh 28 December synthetic recovery passes with 65 identical table fingerprints,
 RLS/private/cross-campus denial, exact retry and seat restoration. Its isolated
 container was removed; no hosted data or Storage binary backup was involved.
+
+The unauthenticated public APK download was independently verified on 28 December:
+34,049,351 bytes and SHA256 match the checked local artifact. GitHub also reports
+the matching uploaded-asset digest. Previous release assets are retained.

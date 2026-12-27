@@ -17,7 +17,11 @@ beta to retain data. Metro, Expo Go and a PC are unnecessary after installation.
 - Signature, 16 KB alignment, non-debuggable standalone bundle, permissions and
   four known server-credential exclusions were checked on 28 December.
 - Current closeout changes are tests/documentation only; runtime sources still
-  match this build. Publication and merge results are recorded after completion.
+  match this build.
+
+[Download beta.13 APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.13/SathChalo-0.1.0-beta.13-arm64.apk) | [Release notes](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.13).
+Application [PR #3](https://github.com/Hassaan-Ahmad906/SathChalo/pull/3) merged at `5a871b4b6133d11f7e16440696230d421d407e45`.
+Final release-documentation changes follow through a separate normal PR.
 
 ## Delivered scope
 
@@ -83,3 +87,7 @@ store distribution remain outside this MVP. No paid AI service is required.
 Fresh 28 December synthetic recovery passes with 65 identical table fingerprints,
 RLS/private/cross-campus denial, exact retry and seat restoration. Its isolated
 container was removed; no hosted data or Storage binary backup was involved.
+
+The unauthenticated public APK download was independently verified on 28 December:
+34,049,351 bytes and SHA256 match the checked local artifact. GitHub also reports
+the matching uploaded-asset digest. Previous release assets are retained.

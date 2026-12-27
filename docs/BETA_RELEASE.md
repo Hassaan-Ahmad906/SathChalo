@@ -1,6 +1,6 @@
 # Historical SathChalo beta 0.1.0-beta.1
 
-Current release handoff: [beta.6](APK_BETA6_HANDOFF.md). The artifact and results
+Current release handoff: [beta.13](APK_BETA13_HANDOFF.md), published 28 December. The artifact and results
 below are the retained15 December beta.1 snapshot.
 
 Built and checked 15 December 2026 (Asia/Karachi). Source:

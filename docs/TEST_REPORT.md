@@ -1,5 +1,15 @@
 # Test report
 
+## Final main and release verification
+
+Application PR3 merged normally at5a871b4. Academic beta.13/code14 is public;
+its tag points to build sourcecdb850e. A fresh unauthenticated public download
+matches34,049,351 bytes and SHA25621533E97A45ED8F0C2444068E820EC58C60D7A8AD6F0DE46A3B86BB4D2338328.
+GitHub asset digest also matches. Runtime sources equal the recorded build;
+closeout changes are tests/docs only. README logo and18 main document links
+resolve locally. Older README-only restrictions below are historical, superseded
+by the owner's final app merge instruction. Phone tests are deferred, not passed.
+
 ## 28 December final PC regression and test-harness fixes
 
 Fresh full unit166/166 and backend394/394 pass; TypeScript/lint pass. Read-only

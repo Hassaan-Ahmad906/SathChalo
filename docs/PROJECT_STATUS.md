@@ -2,6 +2,14 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+FINAL-28-MAIN: reviewed application PR3 merged normally at 5a871b4b6133d11f7e16440696230d421d407e45.
+Develop fast-forwarded and pushed. Academic beta.13/code14 is published with
+sourcecdb850e and verified GitHub asset digest. Unauthenticated public download verified
+34,049,351 bytes and exact recorded SHA256. README/release handoff finalized;
+its Markdown-only normal PR promotes these publication records to main. All final PC checks are in
+TEST_REPORT.md; phone testing is explicitly deferred. No paid/production setting
+changed; owner setup-guide edit is preserved.
+
 FINAL-28-GATE: fresh unit166/backend394, final TypeScript/lint, hosted1188/39,
 17 staff and10 map/location anonymous boundaries pass. Public19 and configured167
 browser scenarios all have passing evidence across initial17+corrected2 and
