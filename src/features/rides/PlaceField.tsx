@@ -39,7 +39,7 @@ function PlacePicker({ label, value, point: initial, onChange, disabled, close }
   function select(p: PublicPlace) { sequence.current++; cancel(); Keyboard.dismiss(); setMode('selected'); setPoint({ latitude: p.latitude, longitude: p.longitude }); setCenter(p); setQuery(placeLabel(p.label)); setHint(''); }
   async function search() { const version = ++sequence.current; setMode('selected'); const result = await find(query); if (version === sequence.current && result?.[0]) select(result[0]); }
   async function pick(pin: PublicPoint) {
-    const version = ++sequence.current; cancel(); Keyboard.dismiss(); setPoint(pin); setQuery(''); setMode('resolving'); setHint('');
+    const version = ++sequence.current; cancel(); Keyboard.dismiss(); setPoint(pin); setCenter(pin); setQuery(''); setMode('resolving'); setHint('');
     const result = await find(pin);
     if (version !== sequence.current) return;
     cancel(); setQuery(result?.[0]?.label ?? ''); setMode(result?.[0] ? 'selected' : 'naming');

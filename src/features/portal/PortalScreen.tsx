@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
@@ -21,6 +21,7 @@ import { getStaffAssignments } from '@/features/staff/staffAccessRepository';
 import { useTheme } from '@/theme/ThemeProvider';
 import { elevation } from '@/theme/elevation';
 import { studentAccess, type StudentSummary } from './portalStatus';
+import { warmMapRuntime } from '@/features/rides/mapRuntime';
 import { useApprovalClock } from './useApprovalClock';
 
 type Tab = 'Home' | 'Requests' | 'Account';
@@ -51,6 +52,7 @@ function PortalContent({ tab }: { tab: Tab }) {
   const [revision, setRevision] = useState(0), [expanded, setExpanded] = useState(false);
   const [busy, setBusy] = useState(false), [notice, setNotice] = useState('');
   const accountId = account!.id;
+  useEffect(() => { if (tab !== 'Home') return; const timer = setTimeout(() => { void warmMapRuntime(); }, 750); return () => clearTimeout(timer); }, [tab]);
   useFocusEffect(useCallback(() => {
     let active = true, generation = revision;
     let timer: ReturnType<typeof setTimeout> | undefined;

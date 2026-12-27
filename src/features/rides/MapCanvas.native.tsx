@@ -7,6 +7,9 @@ import { IconButton } from '@/components/IconButton';
 import { InfoBanner } from '@/components/InfoBanner';
 import { useTheme } from '@/theme/ThemeProvider';
 import { freeMapStyle, validPublicPoint } from './mapConfig';
+import { loadMapRuntime } from './mapRuntime.native';
+import { useMapLocation } from './useMapLocation';
+import { MapLocationControl } from './MapLocationControl';
 import type { MapCanvasProps } from './MapCanvas';
 class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   override state = { failed: false };
@@ -14,7 +17,11 @@ class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }
   override render() { return this.state.failed ? <Unavailable /> : this.props.children; }
 }
 function Unavailable({ reason = 'render' }: { reason?: string }) { return <View testID={`map-unavailable-${reason}`}><InfoBanner title="Map unavailable">Keep the public landmark name and continue. Try the map again later.</InfoBanner></View>; }
-export function MapCanvas(props: MapCanvasProps) { return <MapBoundary><NativeMap {...props} /></MapBoundary>; }
+export function MapCanvas(props: MapCanvasProps) {
+  const location = useMapLocation(!props.points.length && !props.center, JSON.stringify(props.center ?? props.points));
+  const markers = [...(props.markers ?? []), ...(location.position ? [{ ...location.position, id: 'device-position', label: 'You', kind: 'self' as const }] : [])];
+  return <View><MapBoundary><NativeMap {...props} center={location.center ?? props.center} markers={markers} /></MapBoundary><MapLocationControl busy={location.busy} notice={location.notice} onPress={() => void location.locate()} /></View>;
+}
 function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute, fitKey, height = 320, pointLabels, markers = [], onPick, center, onReady }: MapCanvasProps) {
   const [sdk, setSdk] = useState<typeof import('@maplibre/maplibre-react-native') | null>(null), [failure, setFailure] = useState<string | null>(null), [ready, setReady] = useState(false);
   const camera = useRef<CameraRef>(null), { colors, dark } = useTheme();
@@ -25,9 +32,8 @@ function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute,
     let mounted = true;
     async function load() { try {
       // Lazy load so an old development APK still reaches Home and list fallback.
-      const native = await import('@maplibre/maplibre-react-native');
+      const native = await loadMapRuntime();
       if (!mounted) return;
-      native.LogManager.setLogLevel('error'); native.LogManager.onLog(() => true); // Resource URLs must never enter JS logs.
       setSdk(native);
     } catch { if (mounted) setFailure('module'); } }
     void load(); return () => { mounted = false; };
@@ -52,7 +58,7 @@ function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute,
     <Map testID="public-pickup-map" style={styles.map} mapStyle={style} androidView="texture" attribution={false} logo={false} compass
       onDidFinishLoadingMap={() => { setReady(true); onReady?.(); }} onDidFailLoadingMap={() => setFailure('style')}
       onPress={event => { const [longitude, latitude] = event.nativeEvent.lngLat; const point = { latitude, longitude }; if (onPick && validPublicPoint(point)) onPick({ latitude: Number(latitude.toFixed(6)), longitude: Number(longitude.toFixed(6)) }); }}>
-      <Camera ref={camera} initialViewState={spread && !center ? { bounds: [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)], padding: { top: 40, bottom: 64, left: 32, right: 32 } } : { center: first ? [first.longitude, first.latitude] : [69.3, 30.3], zoom: first ? 13 : 4 }} />
+      <Camera ref={camera} initialViewState={spread && !center ? { bounds: [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)], padding: { top: 40, bottom: 64, left: 32, right: 32 } } : { center: first ? [first.longitude, first.latitude] : [69.3, 30.3], zoom: first ? 13 : 5.3 }} />
       {!!alternativeRoute?.length && <GeoJSONSource id="alternative-route" data={{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: alternativeRoute.map(p => [p.longitude, p.latitude]) } }}><Layer id="alternative-route-line" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round' }} paint={{ 'line-color': dark ? '#8BA49C' : '#9EADB9', 'line-opacity': 0.55, 'line-width': 4 }} /></GeoJSONSource>}
       {!!completedRoute?.length && <GeoJSONSource id="completed-route" data={{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: completedRoute.map(p => [p.longitude, p.latitude]) } }}><Layer id="completed-route-line" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round' }} paint={{ 'line-color': '#8CA29A', 'line-width': 5, 'line-opacity': 0.7 }} /></GeoJSONSource>}
       {!!route?.length && <GeoJSONSource id="road-route" data={{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route.map(p => [p.longitude, p.latitude]) } }}>
@@ -71,7 +77,7 @@ function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute,
         <Layer id="trip-people-labels" type="symbol" layout={{ 'text-field': ['get', 'label'], 'text-size': 13, 'text-font': ['Noto Sans Regular'], 'text-anchor': 'top', 'text-offset': [0, 1.2], 'text-max-width': 10 }} paint={{ 'text-color': colors.ink, 'text-halo-color': colors.surface, 'text-halo-width': 2 }} />
       </GeoJSONSource>}
     </Map>
-    {!ready && <View pointerEvents="none" style={[styles.loading, { backgroundColor: colors.surface }]}><ActivityIndicator accessibilityLabel="Loading map" /><AppText>Loading map…</AppText></View>}
+    {!ready && <View pointerEvents="none" style={[styles.loading, { backgroundColor: colors.surface }]}><ActivityIndicator accessibilityLabel="Loading map" /></View>}
     <Pressable accessibilityRole="link" accessibilityLabel="OpenFreeMap attribution" style={[styles.logo, { backgroundColor: colors.surface }]} onPress={() => void Linking.openURL('https://openfreemap.org/').catch(() => {})}><AppText variant="caption" tone="brandDark">OpenFreeMap · © OpenMapTiles</AppText><AppText variant="caption">© OpenStreetMap</AppText></Pressable>
     <View style={styles.attribution}><IconButton label="Map data attribution" icon={Info} raised onPress={() => Alert.alert('Map credits', 'OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors.\nRendered with MapLibre.', [
       { text: 'OpenMapTiles', onPress: () => void Linking.openURL('https://openmaptiles.org/').catch(() => {}) },

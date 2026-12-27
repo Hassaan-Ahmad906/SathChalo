@@ -5,12 +5,17 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { InfoBanner } from '@/components/InfoBanner';
 import { useTheme } from '@/theme/ThemeProvider';
 import { freeMapStyle, validPublicPoint } from './mapConfig';
+import { loadMapRuntime } from './mapRuntime.web';
+import { useMapLocation } from './useMapLocation';
+import { MapLocationControl } from './MapLocationControl';
 import type { MapCanvasProps } from './MapCanvas';
 
 // Browser-only, lazy import: static rendering never evaluates WebGL/DOM code.
 export function MapCanvas(props: MapCanvasProps) {
   const { dark } = useTheme();
-  return <WebCanvas key={String(dark)} {...props} dark={dark} />;
+  const location = useMapLocation(!props.points.length && !props.center, JSON.stringify(props.center ?? props.points));
+  const markers = [...(props.markers ?? []), ...(location.position ? [{ ...location.position, id: 'device-position', label: 'You', kind: 'self' as const }] : [])];
+  return <View><WebCanvas key={String(dark)} {...props} center={location.center ?? props.center} markers={markers} dark={dark} /><MapLocationControl busy={location.busy} notice={location.notice} onPress={() => void location.locate()} /></View>;
 }
 function WebCanvas(props: MapCanvasProps & { dark: boolean }) {
   const host = useRef<HTMLDivElement>(null), map = useRef<WebMap | null>(null), latest = useRef(props);
@@ -21,10 +26,10 @@ function WebCanvas(props: MapCanvasProps & { dark: boolean }) {
   useEffect(() => {
     let disposed = false;
     const timeout = setTimeout(() => { if (!disposed) { map.current?.remove(); map.current = null; setFailed(true); } }, 20000);
-    void import('maplibre-gl').then(sdk => {
+    void loadMapRuntime().then(sdk => {
       if (disposed || !host.current) return;
       const p = latest.current, first = p.center ?? p.points[0];
-      const instance = new sdk.Map({ container: host.current, style: freeMapStyle(dark), center: first ? [first.longitude, first.latitude] : [69.3, 30.3], zoom: first ? 13 : 4, attributionControl: false });
+      const instance = new sdk.Map({ container: host.current, style: freeMapStyle(dark), center: first ? [first.longitude, first.latitude] : [69.3, 30.3], zoom: first ? 13 : 5.3, attributionControl: false });
       map.current = instance;
       instance.addControl(new sdk.AttributionControl({ compact: false }), 'bottom-left');
       instance.addControl(new sdk.NavigationControl({ showCompass: false }), 'top-right');

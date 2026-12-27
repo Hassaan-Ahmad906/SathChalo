@@ -1,5 +1,15 @@
 # Test report
 
+## 28 December map experience extension
+
+Focused map/location unit checks pass, covering fresh/accurate fixes, denied
+permission, explicit single foreground fix, delayed cancellation/backgrounding
+and disabled services. Three browser cases pass (1.6m): foreground sharing
+cleanup, manual pin fallback and locate without silently replacing a public pin.
+TypeScript passes. SDK warming makes no hidden tile/geocoder/location request;
+no provider or backend settings changed. Full final regression follows the UI
+and notification changes; earlier beta.13 evidence remains dated.
+
 ## Final main and release verification
 
 Application PR3 merged normally at5a871b4. Academic beta.13/code14 is public;

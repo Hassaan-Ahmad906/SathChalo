@@ -2,6 +2,14 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-MAPS: Home warms platform map code without background maps, tile downloads
+or geocoding. Maps offer My location, reuse already-granted foreground permission,
+center empty views on a fresh device fix and clear it on leaving/background/expiry.
+Explicit locate asks permission; preview never publishes GPS or changes pickup.
+Search selection and tapped-pin recenter remain linked. Focused map unit checks
+and3 browser scenarios pass; TypeScript passes. Messaging/support, alerts and
+reviewed directory additions follow before a new checked APK and normal merge.
+
 FINAL-28-MAIN: reviewed application PR3 merged normally at 5a871b4b6133d11f7e16440696230d421d407e45.
 Develop fast-forwarded and pushed. Academic beta.13/code14 is published with
 sourcecdb850e and verified GitHub asset digest. Unauthenticated public download verified

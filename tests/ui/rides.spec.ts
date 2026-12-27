@@ -380,3 +380,13 @@ test('pickup distance without a public map pin asks for correction before search
   await expect(page.getByText('Straight-line distance to a pinned public meeting point. Rides without pins are excluded.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Show available rides',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('Distance needs a public pickup pin');expect(state.calls.filter(c=>c.name==='search_filtered_rides'||c.name==='search_rides')).toHaveLength(0);
 });
+
+test('map locate is explicit, does not replace a public meeting pin and clears on leaving',async({page,context})=>{
+ test.setTimeout(90000);await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:31.5204,longitude:74.3587,accuracy:12});
+ await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+ await page.getByRole('button',{name:'Choose starting from on map',exact:true}).click();await expect(page.getByTestId('screen-public-pin')).toBeVisible();
+ await page.getByRole('button',{name:'My location',exact:true}).click();await expect(page.getByLabel('Finding your location',{exact:true})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Use this location',exact:true})).toBeDisabled();
+ await page.getByLabel('Search a place',{exact:true}).fill('station');await page.getByRole('button',{name:'Mapped station',exact:true}).click();
+ await page.getByRole('button',{name:'Use this location',exact:true}).click();await expect(page.getByLabel('Starting from',{exact:true})).toHaveValue('Mapped station');
+});

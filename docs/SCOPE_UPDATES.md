@@ -1,5 +1,17 @@
 # Approved scope updates
 
+## 28 December - experience, location and final regression
+
+Owner requests map warming, current-position centering, clearer cards/details
+for messaging/support, stronger visual hierarchy, reviewed additional Pakistan
+campuses, highlighted free intelligent assistance, background call/message alerts
+and app promotion alerts, then final tests and normal main merge. Use explicit
+foreground location consent and device-only preview; do not silently publish GPS
+as a pickup or send it to search. Warm SDK code without hidden map/tile downloads.
+Promotion/tip alerts must be optional and separate from transactional alerts.
+Keep no billing, current role/MFA/privacy controls and genuine acceptance limits.
+No paid AI, automatic approval, real bulk messages or store publication is added.
+
 ## 26 December - expanded staff operations and review escalation
 
 Owner explicitly authorizes campus reviewer -> campus coordinator -> global
