@@ -390,3 +390,11 @@ test('map locate is explicit, does not replace a public meeting pin and clears o
  await page.getByLabel('Search a place',{exact:true}).fill('station');await page.getByRole('button',{name:'Mapped station',exact:true}).click();
  await page.getByRole('button',{name:'Use this location',exact:true}).click();await expect(page.getByLabel('Starting from',{exact:true})).toHaveValue('Mapped station');
 });
+
+test('smart commute reads history only after consent and ordinary search stays available',async({page})=>{
+ const state=await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+ expect(state.calls.filter(c=>c.name==='list_my_trips')).toHaveLength(0);await page.getByRole('button',{name:'Smart commute assistant',exact:true}).click();
+ expect(state.calls.filter(c=>c.name==='list_my_trips')).toHaveLength(0);await page.getByRole('button',{name:'Analyze my completed trips',exact:true}).click();
+ await expect(page.getByText('No repeated commute yet. Find a ride using the search below.',{exact:true})).toBeVisible();expect(state.calls.filter(c=>c.name==='list_my_trips')).toHaveLength(1);
+ await page.getByRole('button',{name:'Keep ordinary search',exact:true}).click();await expect(page.getByLabel('Going to',{exact:true})).toBeVisible();
+});

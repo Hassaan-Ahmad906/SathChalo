@@ -2,6 +2,15 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-ASSIST: Smart commute is an explicit session-only history shortcut. No
+history RPC occurs until Analyze my completed trips is tapped. The deterministic
+helper uses at most50 authorized trips, last90 days, completed status, duplicate
+ride suppression, exact direction grouping and Pakistan half-hour departure
+windows; at least2 repeats are required. Suggestions remain editable; no GPS,
+external model, saved profiling or invented demand prediction. Existing matching
+and fuel assistance remain. Six insight units and1 opt-in browser flow pass;
+TypeScript passes. Card redesigna6e89ca is pushed; alert work follows.
+
 UX-28-CARDS: conversation uses one compact trip card; reporting/blocking/details
 move into a dismissible, scrolling bottom sheet. University support uses named
 role/contact cards with separate email/dialer details. Password fields are

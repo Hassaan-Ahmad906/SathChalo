@@ -22,6 +22,7 @@ import { useAuth } from '@/features/auth/AuthProvider';
 import { useApprovalClock } from '@/features/portal/useApprovalClock';
 import { useTheme } from '@/theme/ThemeProvider';
 import { useRideTask } from './useRideTask';
+import { RecentCommute } from './RecentCommute';
 import { CommuteInsights } from './CommuteInsightsCard';
 import { freshRouteDistance, sortCommutes, type CommuteOrder } from './commuteInsights';
 import { FuelAssumptions, FuelCalculator } from './FuelCalculator';
@@ -90,7 +91,7 @@ function FindRide({ client, accountId }: Props) {
   }); }, [client, accountId, filter, revision, run]);
   return <Screen testID="screen-find-rides" title={filter ? 'Available rides' : 'Find a ride'} onBack={() => filter ? (setFilter(null), setRides(null)) : router.dismissTo('/home')}
     footer={<Button label={task.busy ? 'Finding rides...' : filter ? 'Update results' : 'Show available rides'} disabled={task.busy} onPress={() => setFilter({ day, destination: to ? '' : destination, from, to, filters: { ...filters, ...(from ? { pickup: origin, pin: from } : {}) }, preferences: from ? { ...preferences, pickup: origin, pin: from } : more && (!!preferences.pin || [preferences.pickup, preferences.time, preferences.budget].some(v => v.trim())) ? { ...preferences } : null })} />}>
-    {!filter ? <><PlaceField label="Starting from" value={origin} point={from} disabled={task.busy} onChange={(text, point) => { setOrigin(text); setFrom(point); }} />
+    {!filter ? <><RecentCommute client={client} who={accountId} onUse={suggestion => { setOrigin(suggestion.origin); setFrom(null); setDestination(suggestion.destination); setTo(null); setPreferences(p => ({ ...p, time: suggestion.time })); setMore(true); }} /><PlaceField label="Starting from" value={origin} point={from} disabled={task.busy} onChange={(text, point) => { setOrigin(text); setFrom(point); }} />
     <PlaceField label="Going to" value={destination} point={to} disabled={task.busy} onChange={(text, point) => { setDestination(text); setTo(point); }} placeholder="Campus or public destination" />
     {from && to && <RoadRouteMap client={client} accountId={accountId} points={[from, to]} />}
     <DateChoice value={day} onChange={setDay} disabled={task.busy} />

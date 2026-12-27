@@ -1,5 +1,14 @@
 # Test report
 
+## 28 December optional intelligent commute shortcut
+
+Six insight unit checks pass: authorization-set sorting, exact fresh fuel route
+cache, repeated completed journeys, cancelled/no-show/future/stale/duplicate
+exclusion, directional separation and deterministic input preservation. One
+browser scenario passes: no history read before consent, bounded explicit read,
+new-user fallback and ordinary search. Analysis is local/session-only; no paid
+model, invented prediction or new privacy scope. TypeScript passes.
+
 ## 28 December contact and conversation cards
 
 Eight focused browser scenarios pass (2.1m): compact320px chat and contact sheet,

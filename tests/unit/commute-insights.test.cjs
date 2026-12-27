@@ -17,3 +17,9 @@ test('fuel distance uses only fresh exact account, route and driver preference c
   assert.equal(api.freshRouteDistance(cache, 'owner', points, 'fastest', now + 900000), null);
   assert.equal(api.freshRouteDistance(cache, 'owner', points, 'fastest', now - 1), null);
 });
+
+const now=Date.parse('2026-12-28T00:00:00Z'),trip=(id,day=25,change={})=>({rideId:id,role:'passenger',origin:'Public station',destination:'Campus gate',departureAt:`2026-12-${day}T03:10:00Z`,rideStatus:'completed',bookingStatus:'completed',...change});
+test('recent commute explains repeated completed journeys and Pakistan half-hour window without GPS',()=>{assert.deepEqual(api.recentCommute([trip('a'),trip('b',24)],now),{origin:'Public station',destination:'Campus gate',time:'08:00',count:2});});
+test('history assistance rejects cancellations, no-shows, duplicates, future and old trips',()=>{for(const bad of [trip('a'),trip('b',24,{bookingStatus:'no_show'}),trip('b',24,{rideStatus:'cancelled'}),trip('b',24,{departureAt:'2090-01-01T00:00:00Z'}),trip('b',24,{departureAt:'2020-01-01T00:00:00Z'})])assert.equal(api.recentCommute([trip('a'),bad],now),null);});
+test('separate directions are never merged and users with no repeat keep ordinary search',()=>{assert.equal(api.recentCommute([],now),null);assert.equal(api.recentCommute([trip('a'),trip('b',24,{origin:'Campus gate',destination:'Public station'})],now),null);});
+test('deterministic history suggestions use only bounded own history and keep inputs untouched',()=>{const trips=[trip('a'),trip('b',24),trip('c',23,{role:'driver',bookingStatus:null})],copy=structuredClone(trips);assert.equal(api.recentCommute(trips,now).count,3);assert.deepEqual(trips,copy);assert.deepEqual(api.recentCommute(trips.slice().reverse(),now),api.recentCommute(trips,now));});
