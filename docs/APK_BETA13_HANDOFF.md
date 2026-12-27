@@ -1,5 +1,16 @@
 # Medium layout and branding beta.13
 
+## 28 December final academic publication
+
+[Download the current APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.13/SathChalo-0.1.0-beta.13-arm64.apk) | [Release notes](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.13).
+Application PR #3 is merged to main; the earlier README-only branch restriction
+below is historical and superseded by the owner's explicit final merge request.
+Fresh unit166/backend394, TypeScript/lint, hosted1188/39 and19 public/167 configured
+browser scenarios pass across corrected runs; isolated recovery passes65 tables.
+Phone testing is explicitly deferred, not passed. The source, checksum and
+academic certificate below remain unchanged; no rebuild was needed for test/docs
+closeout. See FINAL_HANDOFF.md and ACCEPTANCE.md for remaining acceptance limits.
+
 Version **0.1.0-beta.13 / code 14**. ARM64, Android 7 / API 24+.
 File: `SathChalo-0.1.0-beta.13-arm64.apk`. Size: **34,049,351 bytes**.
 Source: `cdb850e5adcde6c0e0e82f45a8c85ef308f8dc90`.
@@ -42,3 +53,7 @@ university support, and Home remains available. No private review or application
 decision was performed. Fresh physical video/HD/moving-GPS/network and institutional
 acceptance remain manual; see [acceptance](ACCEPTANCE.md). This is an academic,
 test-signed local APK, not a production or app-store release.
+
+The unauthenticated public APK download was independently verified on 28 December:
+34,049,351 bytes and SHA256 match the checked local artifact. GitHub also reports
+the matching uploaded-asset digest. Previous release assets are retained.
