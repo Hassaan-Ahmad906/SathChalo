@@ -274,7 +274,7 @@ test('optional ride preferences show truthful matches and keep results focused',
   await page.getByLabel('Preferred time (24-hour)',{exact:true}).fill('11:00');await page.getByLabel('Preferred budget per seat (PKR)',{exact:true}).fill('150');
   await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByText('Match \u00b7 95/100',{exact:true})).toBeVisible();
   await expect(page.getByText('Public pickup matches your search',{exact:true})).toBeVisible();await expect(page.getByLabel('Going to',{exact:true})).toHaveCount(0);
-  await expect(page.getByText('Commute insights',{exact:true})).toBeVisible();await expect(page.getByText('Lowest shown contribution',{exact:true})).toBeVisible();
+  await expect(page.getByText('Smart insights',{exact:true})).toBeVisible();await expect(page.getByText('Lowest shown contribution',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Sort rides: Best matches',exact:true}).click();await page.getByRole('radio',{name:'Lowest contribution',exact:true}).click();
   await expect(page.getByRole('button',{name:'Sort rides: Lowest contribution',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'How matches work',exact:true}).click();await expect(page.getByText('Match points describe preference fit. They do not measure safety.',{exact:true})).toBeVisible();

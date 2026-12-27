@@ -2,6 +2,14 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-PACKAGE: beta.14/code15 metadata and native Android project are synchronized.
+Default activity channel and foreground-location explanation match the new flows.
+Fresh full unit183/183 passes; full backend/configured-browser regression continues.
+Updated recovery includes the campus supplement:65 identical tables and411 active
+HEC-parent locations, retained RLS/tenant/private denial, exact retry and seats.
+Standalone ARM64 build follows; beta.13 remains the checked public APK until this
+new artifact passes. No new dependency, paid service or background-location scope.
+
 UX-28-DIRECTORY: reviewed official supplement adds10 locations, eight selectable;
 combined286/497 records and285/411 selectable. Baseline and conditional policies
 are preserved. Acronym/city search uses public metadata and exact selection IDs.
