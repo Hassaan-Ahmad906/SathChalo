@@ -33,11 +33,14 @@ test('FCM signs a bounded messaging-only assertion and reuses only its server-si
 test('FCM payload contains only a generic refresh hint, bounded expiry and private Android presentation', async () => {
   const f = fixture(); assert.equal(await f.sender.send(token), 'sent');
   const payload = JSON.parse(f.requests[1].init.body);
-  assert.deepEqual(payload, { message: { token, notification: { title: 'SathChalo', body: 'Open SathChalo to view your updates.' }, data: { kind: 'refresh' },
-    android: { priority: 'NORMAL', ttl: '60s', collapse_key: 'sathchalo-updates', restricted_package_name: 'pk.edu.sathchalo.app', notification: { channel_id: 'updates', tag: 'sathchalo-updates', visibility: 'PRIVATE' } } } });
+  assert.deepEqual(payload, { message: { token, notification: { title: 'SathChalo', body: 'You have new activity. Open SathChalo to view it.' }, data: { kind: 'refresh' },
+    android: { priority: 'HIGH', ttl: '60s', collapse_key: 'sathchalo-updates', restricted_package_name: 'pk.edu.sathchalo.app', notification: { channel_id: 'activity-v2', tag: 'sathchalo-updates', visibility: 'PRIVATE', sound: 'default', color: '#087F6D', notification_priority: 'PRIORITY_HIGH' } } } });
   await f.sender.send(token, { urgent: true, ttl: 12 });
   assert.equal(JSON.parse(f.requests.at(-1).init.body).message.android.ttl, '12s');
-  assert.equal(JSON.parse(f.requests.at(-1).init.body).message.android.priority, 'HIGH');
+  const call = JSON.parse(f.requests.at(-1).init.body).message;
+  assert.equal(call.android.priority, 'HIGH'); assert.equal(call.android.notification.channel_id, 'calls-v2'); assert.equal(call.android.notification.notification_priority, 'PRIORITY_MAX');
+  assert.deepEqual(call.data, { kind: 'refresh' }); assert.equal(call.notification.title, 'SathChalo call'); assert.equal(call.android.collapse_key, 'sathchalo-calls');
+  assert.equal(JSON.stringify(call).includes('bookingId'), false); assert.equal(JSON.stringify(call).includes('bodyText'), false);
 });
 
 test('an explicit 401 refreshes authorization once; ambiguous failures are never resent inside a delivery', async () => {

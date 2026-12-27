@@ -1,5 +1,14 @@
 # Test report
 
+## 28 December OS alerts and optional tips
+
+Five native-adapter units and13 sender/worker cases pass. Checks cover private
+audible priority channels, default tips opt-out, exactly one weekly schedule,
+account/logout cancellation (including an in-flight enable), denied permission,
+fixed hints instead of arbitrary URLs, short urgent TTL, separate call collapse
+and generic non-identifying payloads. TypeScript passes. These are adapter/
+transport tests; fresh background OS receipt is reported separately after install.
+
 ## 28 December optional intelligent commute shortcut
 
 Six insight unit checks pass: authorization-set sorting, exact fresh fuel route

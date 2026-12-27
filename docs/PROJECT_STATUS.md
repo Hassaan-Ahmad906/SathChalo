@@ -2,6 +2,14 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-ALERTS: versioned audible private call/activity channels and high-priority
+FCM user-visible hints are implemented; short call TTL and reauthorization remain.
+Optional device-local weekly commute tips default OFF, separate from transactional
+alerts, and cancel on logout/account switch. No campaign sender, targeting, private
+payload or background media service. Five native alert units and13 sender/worker
+cases pass; TypeScript passes. Push code deployment and new-APK/emulator checks
+follow. Commute task5e36248 and UI taska6e89ca are pushed. No billing/Auth changes.
+
 UX-28-ASSIST: Smart commute is an explicit session-only history shortcut. No
 history RPC occurs until Analyze my completed trips is tapped. The deterministic
 helper uses at most50 authorized trips, last90 days, completed status, duplicate
