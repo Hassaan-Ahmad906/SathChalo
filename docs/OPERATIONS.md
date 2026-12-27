@@ -62,10 +62,10 @@ server-enforced. The inventory command changes no billing, permissions or data.
 
 ## Recovery and retention
 
-The preserved 17 December PostgreSQL 17.12 synthetic dump/restore log passes
-with **55 identical tables**, catalogue/email-admission state, retained RLS/
-tenant/private denial, exact retry and seat restoration. No new recovery drill
-was required for the 24 December documentation/browser-test-only changes.
+The fresh 28 December PostgreSQL 17.12 synthetic dump/restore drill passes
+with **65 identical tables**, current catalogue/email/maps/staff state, retained
+RLS/tenant/private denial, exact retry and seat restoration. The isolated container
+has no network, host ports or host data mounts and was removed after the drill.
 No hosted data was exported. This does not back up hosted Auth/Vault, encryption
 material or Storage binary files. See RECOVERY.md.
 

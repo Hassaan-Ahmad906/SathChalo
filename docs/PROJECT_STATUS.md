@@ -2,6 +2,17 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+FINAL-28-GATE: fresh unit166/backend394, final TypeScript/lint, hosted1188/39,
+17 staff and10 map/location anonymous boundaries pass. Public19 and configured167
+browser scenarios all have passing evidence across initial17+corrected2 and
+initial165+corrected2 runs respectively. Isolated two-actor routing and protected
+cold-route tests retain authorization assertions. Fresh isolated recovery passes
+65 identical tables, RLS/private/tenant denial, exact retry and seat restoration;
+its container was disposed. Full history scan has no findings. APK runtime source
+still equals cdb850e. FINAL_HANDOFF.md and current reports are reviewed. Main merge
+and academic beta.13 publication are next; phone tests remain explicitly deferred.
+Unrelated owner setup-guide edit remains excluded; no live settings changed.
+
 FINAL-28-GUIDES: operations/setup/demo now describe beta.13,39 migrations,1188
 contracts, actual pilot aggregates, integrated maps and expanded scoped staff
 flow. Older checkpoints are explicitly historical. Owner phone deferral and

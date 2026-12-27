@@ -12,7 +12,14 @@ Expo serves query-based /assets/ URLs. The test verifies at least one font was
 held and retains full wordmark/exit assertions. Authenticated staff operations
 are excluded from the unconfigured suite, and auth readability assertion matches
 the approved14px field style. No authorization or application timeout changed.
-Full configured167-case browser regression is in progress. Phone tests are
+Full configured run passed165/167 in32.3m; corrected follow-up passed2/2 in2.2m.
+All167 unique scenarios therefore have passing evidence across corrected runs,
+not one clean167-case run. The shared-route fixture now isolates both actors in
+separate browser contexts and budgets two full journeys. Direct-route tests wait
+for cold Metro chunks while asserting protected screens never render before
+sign-in. Driver-only route revision and passenger read-only assertions remain.
+Fresh final TypeScript/lint pass. Runtime app sources still match APK sourcecdb850e.
+Phone tests are
 explicitly deferred by the owner for this academic closeout.
 
 
@@ -1943,3 +1950,7 @@ physical OTP/controls, HD/p95/weak-network and institutional/provider-dashboard
 acceptance remain unverified. Existing live PC recovery and prior phone evidence
 are not replaced by mocks. The preserved recovery log is dated17 December and
 proves55 identical synthetic tables; documentation correction is not a new drill.
+
+Fresh 28 December synthetic recovery passes with 65 identical table fingerprints,
+RLS/private/cross-campus denial, exact retry and seat restoration. Its isolated
+container was removed; no hosted data or Storage binary backup was involved.

@@ -1,5 +1,12 @@
 # V4 acceptance evidence
 
+28 December academic closeout: owner authorizes full main promotion and skips
+phone testing for now. Phone-dependent acceptance is DEFERRED, not passed. Fresh
+unit166/backend394, TypeScript/lint, hosted1188/39 and all19 public/167 configured
+browser scenarios have passing evidence across corrected runs. Private inbox/MFA,
+physical media/GPS/network and institutional acceptance below remain explicit.
+See FINAL_HANDOFF.md and CURRENT_REPORT.md for current delivery and limitations.
+
 27 December medium-layout refinement: checked beta.13/code14 uses the approved
 Forward brand, medium heading/card/navigation sizes and preserved readable body/
 tap targets. Eleven browser cases,3 targeted unit cases, TypeScript/lint and native

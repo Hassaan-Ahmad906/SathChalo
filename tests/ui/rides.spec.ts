@@ -63,14 +63,18 @@ async function provider(page:Page,role:'driver'|'visitor'='visitor',canonical:Sh
 async function openRide(page:Page){await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Show available rides',exact:true}).click();await page.getByRole('button',{name:'View ride from Public library',exact:true}).click();await expect(page.getByText('Demo Driver',{exact:true})).toBeVisible({timeout:30000});}
 async function acknowledge(page:Page){await page.getByRole('checkbox').check();}
 
-test('started trips share one driver-controlled route across two views and passengers stay read-only',async({page,context})=>{
+test('started trips share one driver-controlled route across two views and passengers stay read-only',async({page,browser})=>{
+ test.setTimeout(120000); // Two complete actor journeys, each retaining the app's normal deadlines.
  const canonical:SharedFixture={revision:1,mode:'fastest',ready:true};const driver=await provider(page,'driver',canonical);driver.status='in_progress';driver.bookingStatus='confirmed';driver.livePoint={latitude:31.5,longitude:74.3};driver.liveAt=new Date().toISOString();
  await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();await expect(page.getByTestId('screen-live-trip-map')).toBeVisible();await expect(page.getByText(/14.0 km left/)).toBeVisible();
- const other=await context.newPage();const passenger=await provider(other,'visitor',canonical);passenger.role='passenger';passenger.status='in_progress';passenger.bookingStatus='confirmed';passenger.livePoint={latitude:31.5,longitude:74.3};passenger.liveAt=new Date().toISOString();
+ // Separate actor sessions must not share browser storage or tab visibility state.
+ const otherContext=await browser.newContext({viewport:page.viewportSize()??{width:393,height:852}});try{
+ const other=await otherContext.newPage();const passenger=await provider(other,'visitor',canonical);passenger.role='passenger';passenger.status='in_progress';passenger.bookingStatus='confirmed';passenger.livePoint={latitude:31.5,longitude:74.3};passenger.liveAt=new Date().toISOString();
  await signIn(other);await other.getByRole('button',{name:'My trips',exact:true}).click();await other.getByRole('button',{name:'Open trip from Public library',exact:true}).click();await expect(other.getByTestId('screen-live-trip-map')).toBeVisible();await expect(other.getByText(/14.0 km left/)).toBeVisible();await expect(other.getByRole('button',{name:'Route options',exact:true})).toHaveCount(0);
  await page.getByRole('button',{name:'Route options',exact:true}).click();await page.getByRole('radio',{name:'Use alternative route',exact:true}).click();await expect(page.getByText(/12.0 km left/)).toBeVisible();
  await other.getByRole('button',{name:'Refresh locations',exact:true}).click();await expect(other.getByText(/12.0 km left/)).toBeVisible();expect(canonical.revision).toBe(2);expect(passenger.calls.filter(c=>c.name==='select_trip_route')).toHaveLength(0);expect(driver.calls.filter(c=>c.name==='select_trip_route')).toHaveLength(1);await expect(other.getByRole('button',{name:/^(Fastest|Shortest|Route options)$/})).toHaveCount(0);
- await page.screenshot({path:'test-results/auth/shared-driver-route.png'});await other.screenshot({path:'test-results/auth/shared-passenger-route.png'});await other.close();
+ await page.screenshot({path:'test-results/auth/shared-driver-route.png'});await other.screenshot({path:'test-results/auth/shared-passenger-route.png'});
+ }finally{await otherContext.close();}
 });
 
 test('active trip initializes its common route once without sending private GPS to the directions request',async({page})=>{
@@ -199,7 +203,15 @@ test('narrow dark ride details retain readable spacing, hidden indicators and re
   await page.screenshot({path:'test-results/auth/ride-detail-dark.png'});
 });
 test('ride entry deep links stay behind account authentication',async({page})=>{
-  await mockProvider(page);for(const path of ['/rides','/rides/offer','/rides/trips',`/rides/${rideId}`]){await page.goto(path);await expect(page).toHaveURL('/sign-in');}
+  test.setTimeout(120000); // Direct route chunks may compile before any app code runs.
+  await mockProvider(page);
+  for(const [path,screen] of [['/rides','screen-find-rides'],['/rides/offer','screen-offer-ride'],['/rides/trips','screen-my-trips'],[`/rides/${rideId}`,'screen-ride-detail']] as const){
+    await page.goto(path);
+    await expect(page.getByTestId(screen)).toHaveCount(0);
+    await expect(page.getByTestId('screen-sign-in')).toBeVisible({timeout:45000});
+    await expect(page).toHaveURL('/sign-in');
+    await expect(page.getByTestId(screen)).toHaveCount(0);
+  }
 });
 test('driver decline and cancel-all actions reconcile into trip history',async({page})=>{
   const state=await provider(page,'driver');await signIn(page);await page.getByRole('button',{name:'My trips',exact:true}).click();await page.getByRole('button',{name:'Open trip from Public library',exact:true}).click();
