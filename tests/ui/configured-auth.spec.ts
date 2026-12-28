@@ -110,7 +110,7 @@ for (const entry of ['/sign-in', '/sign-up']) test(`${entry} university Google p
   expect(persisted).not.toContain(fakeJwt); expect(persisted).not.toContain('synthetic-google-refresh');
   await page.getByRole('tab', { name: 'Account', exact: true }).click();
   await page.getByRole('button', { name: 'Account support', exact: true }).click();
-  await expect(page.getByText('You signed in with Google. Manage that password in your Google account.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Google manages your Google password.', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Current password', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Go back', exact: true }).click();
   await page.getByRole('tab', { name: 'Requests', exact: true }).click();
@@ -174,7 +174,8 @@ test('provisioned sign-in, password change and sign-out use the auth provider wi
   await page.getByRole('button', { name: 'Account support', exact: true }).click();
   await expect(page.getByText('Account signed in', { exact: true })).toBeVisible();
   await expect(page.getByText('University support', { exact: true })).toBeVisible();
-  await expect(page.getByText('Manage your password here.', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Current password', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Change password', exact: true }).click();
   const accountTitle = page.getByText('Account signed in', { exact: true });
   const accountEmail = page.getByTestId('screen-account-support').getByText(email, { exact: true });
   await expect(accountEmail).toBeVisible();
@@ -185,12 +186,12 @@ test('provisioned sign-in, password change and sign-out use the auth provider wi
   await page.getByLabel('Current password', { exact: true }).fill(password);
   await page.getByLabel('New password', { exact: true }).fill('short');
   await page.getByLabel('Confirm new password', { exact: true }).fill('short');
-  await page.getByRole('button', { name: 'Change temporary password', exact: true }).click();
+  await page.getByRole('button', { name: 'Update password', exact: true }).click();
   await expect(page.getByText('Use at least 12 characters.', { exact: true })).toBeVisible();
   expect(requests.passwordChanges).toBe(0);
   await page.getByLabel('New password', { exact: true }).fill('new-synthetic-long-password');
   await page.getByLabel('Confirm new password', { exact: true }).fill('new-synthetic-long-password');
-  await page.getByRole('button', { name: 'Change temporary password', exact: true }).click();
+  await page.getByRole('button', { name: 'Update password', exact: true }).click();
   await expect(page.getByRole('alert')).toHaveText('Your password has been updated.');
   expect(requests.passwordChanges).toBe(1);
   expect(requests.signIns).toBe(1);
@@ -222,7 +223,7 @@ test('a browser reload forgets the in-memory session and blocks password updates
   await expect(page).toHaveURL('/home');
   await page.reload();
   await expect(page).toHaveURL('/sign-in');
-  await expect(page.getByRole('button', { name: 'Change temporary password', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Update password', exact: true })).toHaveCount(0);
   await expect(page.getByLabel('New password', { exact: true })).toHaveCount(0);
   expect(requests.passwordChanges).toBe(0);
 });

@@ -1,5 +1,9 @@
 # Technical decisions
 
+## 28 December - private orientation and opt-in assistance
+
+Warm SDK code without hidden tile requests. Local current-position preview requires foreground permission and clears on background/expiry; it never becomes a pickup or sharing consent. Preserve the public map picker only during its owned pending OS permission request. Use existing authorized trip history only after explicit analysis, with bounded session-only repeat detection. Separate private call/activity channels from OFF-by-default local weekly tips; no paid model, campaign sender, auto media join or background tracking. Add only officially reviewed campus metadata, retaining inactive-site restrictions.
+
 ## 27 December - deterministic commute assistance
 
 Extend existing AI-01/AI-04 with truthful result summaries and local sorting of
@@ -598,3 +602,20 @@ Update old operations/recovery/staff milestones using current read-only metadata
 and the preserved17 December recovery log. Retain all manual acceptance gates,
 free-tier controls, staff expiry and the unrelated local owner edit. Maintain
 develop/main through normal commits, pushes and a reviewed PR handoff.
+
+## 28 December experience decisions
+
+- Warm platform map code without hidden maps or bulk tile downloads. Preview fresh
+  single-device location locally; accept bounded approximate fixes with city zoom
+  and explicit labeling. Do not turn GPS into a pickup or sharing without consent.
+- Move secondary conversation/support content into scrolling detail sheets. Keep
+  essential errors, restriction reasons, safety guidance and48px actions readable.
+- Add explicit session-only recent-trip assistance, using repeated completed own
+  trips and explained half-hour windows. No paid model or persistent profiling.
+- Separate private call/activity OS channels. Optional weekly local tips default
+  off, cancel on logout/account change and may be deferred by Android; no campaigns.
+- Preserve HEC baseline IDs/status. Add independently sourced teaching sites to
+  exact parents, leaving field/conditional/uncertain records inactive. Aliases/cities
+  aid discovery but never change selection IDs or verification authority.
+- Use synthetic packaged web QA to avoid Metro compilation/memory artifacts;
+  keep development-only preview tests in development and all app deadlines intact.

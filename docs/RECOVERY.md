@@ -9,7 +9,7 @@ The drill installs all migrations into a new local database, creates synthetic
 users and a confirmed booking/message, exports with `pg_dump`, and restores
 into a second empty database. The fresh 28 December PostgreSQL 17.12 drill
 matches **65 table-content fingerprints**, including the current national
-catalogue, email admission, maps/routes and staff schema. RLS, cross-campus
+catalogue (including the official campus supplement and411 selectable locations), email admission, maps/routes and staff schema. RLS, cross-campus
 and private identity denial, exact acceptance retry and seat restoration pass.
 No hosted database was accessed. The dump stayed in process memory; the test-owned
 container and temporary data were removed in finally. The older 17 December

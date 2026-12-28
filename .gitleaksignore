@@ -10,3 +10,6 @@ bcecb11f8ba866fddcd16fb7bbf2ddf1db8295ad:src/theme/ThemeProvider.tsx:generic-api
 # Reviewed 14 December: recovery-limit prose "Vault/encryption keys or Storage binary files";
 # no assigned value or credential. Exact historical finding only.
 16b2fc13ee0ce332fb75c4f6ef7fb62e9fc32461:docs/TEST_REPORT.md:generic-api-key:655
+
+# Exact historical false positive: public SecureStore preference name and weekly reminder identifier.
+35e67e9e9a30bba38eedfbeff4d45c526d27e8c7:src/features/notifications/nativePush.native.ts:generic-api-key:58

@@ -10,7 +10,7 @@ export default {
   use: { ...base.use, baseURL: 'http://127.0.0.1:8092' },
   webServer: {
     ...server,
-    command: 'npm run web -- --port 8092 --max-workers 1',
+    command: process.env.SATHCHALO_UI_STATIC === '1' ? 'node scripts/serve-ui-export.mjs --configured --port=8092' : 'npm run web -- --port 8092 --max-workers 1',
     url: 'http://127.0.0.1:8092',
     env: {
       ...server?.env,

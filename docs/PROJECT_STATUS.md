@@ -1,6 +1,93 @@
 # SathChalo project status
 
+UX-28-FINAL-GATE: checked beta.14/code 15 from `41abcac2b6408ee0ca9b2d70795542f6b250fb5d`, SHA256 `04AA967E76F4A1805F90726B30CFFAF492A08C2410A1AC5161661E14D418ACB5`, 34,096,159bytes. Native acceptance on the exact replacement file passes; details in APK_BETA14_HANDOFF.md. Full190 units/backend398, configured170, public18 plus dev-only1, schema1188/history39,65-table recovery and credential scan pass. Five corrected map assertions pass with the documented Windows teardown limitation. Normal PR6 merge/publication follows; beta.13 is still the published download. Owner setup-guide edit remains untouched.
+
 Last updated: 28 December 2026 (Asia/Karachi).
+
+UX-28-GPS: actual emulator permission grants pass, but balanced one-shot positioning did not produce a GPS fix. Map previews now request High accuracy (one foreground sample, no watcher) and camera centering waits for map readiness. Fresh190 units, TypeScript and lint pass. Exact rebuild/native evidence follows.
+
+UX-28-ACCURACY: native acceptance also found the SDK automatically opening an optional Google accuracy-settings dialog. The one-shot map preview now disables that extra dialog using the installed SDK option; foreground permission remains explicit and manual search/pins remain available. Fresh full190 units, TypeScript and lint pass. Replacement build/native acceptance follow.
+
+UX-28-PERMISSION: native acceptance found that Android location consent closed the public map picker. The picker now survives only its own pending OS permission request; ordinary background dismissal and private GPS cleanup remain unchanged. Full190 units, TypeScript and lint pass. All five affected browser assertions pass; the finished runner needed its owned static server stopped during Windows teardown. Rebuilt native acceptance follows before merge/release.
+
+UX-28-PC-COMPLETE: clean packaged configured170/170 passes in8.5m; clean packaged
+public18/18 passes and separate development-only voice preview1/1 passes. The
+preview correctly redirects in production; it is not a missing real-call page.
+All19 public scenarios therefore have mode-appropriate passing evidence. Full
+unit186/backend398, TypeScript/lint, updated65-table recovery, directory285/411,
+history39/39 and push/OAuth authorization checks pass. Native ARM64 beta.14/code15
+build remains in progress; no main merge or release claim yet. Source7450b09
+contains the same runtime app as correctedecdfc11; current changes are tests/docs.
+
+UX-28-PACKAGED-QA: full186 units, TypeScript/lint and4 packaged browser smoke
+cases pass (Google PKCE/Home, private chat, protected deep links and map locate).
+Read-only local static export removes development-compiler timing from assertions
+and bounds server memory. Three server tests cover MIME/HEAD/read-only routes,
+known dynamic templates, hidden-file/traversal protection. Explicit export reuse
+checks runtime Git equality and synthetic mode. New full170 configured scenarios
+follow. Hosted history39/39, push boundaries and Google sending OAuth pass with
+zero push sends. APK build source remains correctedecdfc11; no runtime changes
+for this QA helper. Draft PR6 is open, pending final checks; no merge yet.
+
+UX-28-RENDER: corrected effect-driven state resets using account/selection-bound
+state, preserving cancellation and stale-operation guards. Approximate map fixes
+up to10km use wider zoom and an explicit approximate label; no precise-location
+claim. Fresh TypeScript/lint,183 units and10 focused map/alert units pass. Full
+backend398 passes. Exact public preference-label scanner false positive reviewed;
+full history scan has no credential findings. The interrupted browser attempt
+had four stale layout/copy expectations; assertions now open the real details
+sheet/use current copy, and the complete170-case run is restarted. New standalone
+build will use this corrected source, not the interrupted build output.
+
+UX-28-PACKAGE: beta.14/code15 metadata and native Android project are synchronized.
+Default activity channel and foreground-location explanation match the new flows.
+Fresh full unit183/183 passes; full backend/configured-browser regression continues.
+Updated recovery includes the campus supplement:65 identical tables and411 active
+HEC-parent locations, retained RLS/tenant/private denial, exact retry and seats.
+Standalone ARM64 build follows; beta.13 remains the checked public APK until this
+new artifact passes. No new dependency, paid service or background-location scope.
+
+UX-28-DIRECTORY: reviewed official supplement adds10 locations, eight selectable;
+combined286/497 records and285/411 selectable. Baseline and conditional policies
+are preserved. Acronym/city search uses public metadata and exact selection IDs.
+Four isolated database,3 search unit and1 browser discovery cases pass. New
+data-only import is applied in development, preserving profile/staff counts and
+existing rows. No Auth setting/schema/grant change. Push-worker code35e67e9 is
+deployed without setting/secret changes. New build and full regression follow.
+
+UX-28-ALERTS: versioned audible private call/activity channels and high-priority
+FCM user-visible hints are implemented; short call TTL and reauthorization remain.
+Optional device-local weekly commute tips default OFF, separate from transactional
+alerts, and cancel on logout/account switch. No campaign sender, targeting, private
+payload or background media service. Five native alert units and13 sender/worker
+cases pass; TypeScript passes. Push code deployment and new-APK/emulator checks
+follow. Commute task5e36248 and UI taska6e89ca are pushed. No billing/Auth changes.
+
+UX-28-ASSIST: Smart commute is an explicit session-only history shortcut. No
+history RPC occurs until Analyze my completed trips is tapped. The deterministic
+helper uses at most50 authorized trips, last90 days, completed status, duplicate
+ride suppression, exact direction grouping and Pakistan half-hour departure
+windows; at least2 repeats are required. Suggestions remain editable; no GPS,
+external model, saved profiling or invented demand prediction. Existing matching
+and fuel assistance remain. Six insight units and1 opt-in browser flow pass;
+TypeScript passes. Card redesigna6e89ca is pushed; alert work follows.
+
+UX-28-CARDS: conversation uses one compact trip card; reporting/blocking/details
+move into a dismissible, scrolling bottom sheet. University support uses named
+role/contact cards with separate email/dialer details. Password fields are
+progressively disclosed and cleared on hide; account text aligns at readable15px.
+Page headings20px, moderate shadows and icon surfaces improve hierarchy without
+shrinking48px targets. Eight browser cases pass, including320px dark chat/support,
+coordinator contact, password mutation validation and block/unblock. Screenshots
+inspected; TypeScript passes. Map taskcafc839 is pushed. No authorization changed.
+
+UX-28-MAPS: Home warms platform map code without background maps, tile downloads
+or geocoding. Maps offer My location, reuse already-granted foreground permission,
+center empty views on a fresh device fix and clear it on leaving/background/expiry.
+Explicit locate asks permission; preview never publishes GPS or changes pickup.
+Search selection and tapped-pin recenter remain linked. Focused map unit checks
+and3 browser scenarios pass; TypeScript passes. Messaging/support, alerts and
+reviewed directory additions follow before a new checked APK and normal merge.
 
 FINAL-28-MAIN: reviewed application PR3 merged normally at 5a871b4b6133d11f7e16440696230d421d407e45.
 Develop fast-forwarded and pushed. Academic beta.13/code14 is published with

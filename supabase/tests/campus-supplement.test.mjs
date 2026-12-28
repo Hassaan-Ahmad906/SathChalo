@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { before, after, test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { PGlite } from '@electric-sql/pglite';
+import { schemaSQL, fixtureSQL } from './booking-fixture.mjs';
+import { campusSupplementSQL } from '../../scripts/build-campus-supplement.mjs';
+import { directoryId } from '../../scripts/build-university-directory.mjs';
+const base=JSON.parse(readFileSync('data/pakistan-universities.json','utf8')),data=JSON.parse(readFileSync('data/pakistan-campus-supplement.json','utf8')),sql=readFileSync('supabase/setup/pakistan-campus-supplement.sql','utf8');
+const db=new PGlite();let profiles;
+before(async()=>{await db.exec(await schemaSQL());await db.exec(fixtureSQL());await db.exec(readFileSync('supabase/setup/pakistan-directory.sql','utf8'));profiles=(await db.query('select * from public.profiles order by id')).rows;await db.exec(sql);});after(()=>db.close());
+test('official supplement is reproducible, additive and resolves exactly to reviewed parents',async()=>{assert.equal(campusSupplementSQL(data,base),sql);assert.equal(data.campuses.length,10);for(const c of data.campuses){const id=directoryId('campus/'+c.universityKey+'/'+c.slug);const row=(await db.query('select university_id,name,is_active from public.campuses where id=$1',[id])).rows[0];assert.equal(row.university_id,directoryId('university/'+c.universityKey));assert.equal(row.name,c.name);assert.equal(row.is_active,c.selectable);}});
+test('supplement replay preserves profiles, staff and existing campus rows',async()=>{const before=(await db.query('select * from public.campuses order by id')).rows;await db.exec(sql);assert.deepEqual((await db.query('select * from public.campuses order by id')).rows,before);assert.deepEqual((await db.query('select * from public.profiles order by id')).rows,profiles);assert.equal((await db.query('select count(*)::int n from public.staff_assignments')).rows[0].n,0);});
+test('anonymous directory gains eight teaching sites while field and unresolved campuses stay hidden',async()=>{await db.exec('begin;set local role anon');try{const rows=(await db.query("select id from public.campuses where id=any($1::uuid[])",[data.campuses.map(c=>directoryId('campus/'+c.universityKey+'/'+c.slug))])).rows;assert.equal(rows.length,8);}finally{await db.exec('rollback');}});
+test('unknown parents, unofficial sources, policy activation and duplicate sites fail before SQL',()=>{for(const mutate of [x=>x.campuses[0].universityKey='unknown',x=>x.sources[0].url='https://attacker.test/',x=>x.campuses[2].selectable=true,x=>x.campuses[1].slug=x.campuses[0].slug]){const x=structuredClone(data);mutate(x);assert.throws(()=>campusSupplementSQL(x,base));}});

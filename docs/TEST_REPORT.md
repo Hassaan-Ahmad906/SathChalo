@@ -1,5 +1,128 @@
 # Test report
 
+## 28 December exact beta.14 artifact acceptance
+
+Source `41abcac2b6408ee0ca9b2d70795542f6b250fb5d`; 34,096,159bytes; SHA256 `04AA967E76F4A1805F90726B30CFFAF492A08C2410A1AC5161661E14D418ACB5`. The first candidate was superseded after native permission testing found a real picker-dismissal bug; only the corrected replacement is eligible for publication.
+
+- **190/190 unit tests**, **398/398 backend tests**, TypeScript and lint pass.
+- Clean packaged configured browser suite **170/170**; clean production public suite **18/18** plus **1/1** development-only caller preview. The production preview correctly redirects to Welcome.
+- Five affected map browser assertions pass after the Android permission correction. The Windows runner needed its verified owned server stopped at teardown; its wrapper exit was nonzero, so this is assertion evidence, not a clean process exit.
+- Read-only hosted schema **1,188/1,188**, migration history **39/39**, anonymous authorization boundaries and FCM server OAuth pass. OAuth validation sent zero pushes.
+- Fresh synthetic recovery preserves **65 table fingerprints**, RLS/tenant/private denial, exact retries and seats, including **411 selectable locations**. The disposable container is removed.
+- Full Git-history credential scan has no findings. APK signature, 16 KB alignment, standalone/non-debuggable bundle, ARM64 / API 24, permissions, four known server-credential exclusions and absence of synthetic QA configuration pass.
+
+Native observations:
+- Data-preserving update retains the approved synthetic driver and opens Home; the installed APK SHA256 matches the checked file exactly.
+- First-use foreground permission leaves the map picker open, with no additional Google accuracy-settings prompt.
+- Visually inspected native street-level centering and blue You marker at emulated Lahore GPS; it also works with Google improved accuracy OFF. These are synthetic GPS samples, not measured physical-phone accuracy.
+- My location does not select a public pickup: Use this location stays disabled. Ordinary backgrounding dismisses the picker and removes its local preview.
+- Account support loads the correct unpublished-contact state and keeps password inputs hidden until requested.
+- Optional weekly tips default OFF, schedule one Android alarm on opt-in and remove it on opt-out; the test ends OFF.
+- Actual Android activity/call/tips channels have importance4/5/3 and system sound. Lock-screen channel visibility is inherited(-1000); PRIVATE is requested by the app/server, while Android/user policy controls display.
+- Native transactional alert registration and opt-out succeed; post-test aggregate confirms zero active push devices/calls and unchanged ride/booking/evidence counts. No message or call was sent.
+- Google improved accuracy and app foreground-location grants are restored to OFF for renewed consent; optional tips/alerts are OFF and the existing account remains on Home.
+
+Physical/private acceptance remains deferred, not passed. See APK_BETA14_HANDOFF.md for installation and limits.
+
+## 28 December one-shot GPS and ready-camera correction
+
+Native permission/picker checks passed, including manual fallback with no provider. With both fine/coarse grants, balanced positioning still returned no sample. The map preview now requests one High-accuracy foreground fix, still with no automatic settings dialog or watcher, and camera centering waits for map readiness. Adapter assertions cover High accuracy; full190 units, TypeScript and lint pass. Exact replacement acceptance follows.
+
+## 28 December optional accuracy-dialog correction
+
+The replacement APK preserved its picker through foreground permission, but the SDK then opened an extra Google accuracy-settings dialog which caused ordinary background dismissal. Map-preview one-shot requests now explicitly disable that optional dialog (installed Expo SDK option mayShowUserSettingsDialog=false). Available device fixes remain supported; location-unavailable fallback remains search/manual pins. Native adapter tests assert this option; fresh full190 units, TypeScript and lint pass. A further exact rebuild and native test are required.
+
+## 28 December Android permission correction
+
+Actual native testing reproduced a public map picker closing when its location-permission dialog appeared. An owned, bounded permission-request guard now preserves that picker only until the request settles. Ordinary background dismissal, location cancellation/expiry and private-data handlers are unchanged. Four new unit cases cover ordinary transitions, owned prompts, rejection and overlapping requests; the native adapter asserts prompt ownership. Fresh full190 units, TypeScript and lint pass. All five affected browser cases report passed (3.1m): reverse-name race, linked search/routes, background GPS cleanup, public pin picker and explicit locate. The worker had exited, but Windows teardown left the owned static server open; stopping only that verified server released the report. The wrapper exited nonzero from that forced teardown, so this is passing assertion evidence rather than a clean process exit. Rebuilt native acceptance follows.
+
+## 28 December final PC regression result
+
+Clean packaged configured suite:170/170 (8.5m). Clean packaged public suite:18/18
+(52.4s), plus development-only caller preview1/1 separately. All19 public scenarios
+have passing evidence in their correct mode. The initial production public run
+was18/19 because the dev-preview test expected a screen intentionally disabled by
+__DEV__; its snapshot correctly showed Welcome. The static suite excludes only
+that preview, which retains its complete centering/mute/speaker/end assertions
+in development. No real-call test is excluded; configured calls passed.
+
+Fresh full unit186/186 and backend398/398 pass. TypeScript/lint,65 identical-table
+synthetic recovery, public directory285 universities/411 locations, migration
+history39/39, anonymous push boundaries and server Google OAuth checks pass. No
+push was sent by authorization checks. APK/static/native acceptance is recorded
+separately after the current build; no fresh physical/private acceptance claim.
+
+## 28 December packaged browser QA
+
+Fresh TypeScript/lint and full186-unit suite pass. Four packaged-browser smoke
+cases pass: university Google PKCE/Home, private chat/realtime, guarded ride
+deep links and explicit local map centering. Static QA export contains only
+synthetic provider configuration and no dotenv secrets. Three server cases
+verify read-only/MIME/HEAD behavior, known dynamic templates and hidden/traversal
+file denial. Export reuse checks exact runtime Git equality. App authorization
+and call/request deadlines are unchanged. Earlier memory-bound development
+compilation attempts are diagnostic partial runs, not full passing evidence.
+Read-only hosted history39/39, anonymous push boundaries and Google sending
+OAuth pass without sending a message. Full170 configured cases follow.
+
+## 28 December final rendering corrections
+
+Fresh final TypeScript/lint and full183-unit suite pass after selection/account-
+bound effect corrections;10 focused map/alert units pass. Approximate map fixes
+are accepted only within measured10km/freshness bounds and labelled with wider
+zoom. Backend398/398 passes. The interrupted full browser attempt exposed four
+old expectations for controls moved into Trip details and shortened Google copy;
+these are corrected without dropping connection, recovery or password checks.
+A complete170-case run is restarted; prior partial results are not called a full
+pass. The APK must be rebuilt from this corrected source.
+
+## 28 December official-campus supplement and discovery
+
+Four isolated database checks,3 search units and1 browser case pass: exact parent
+IDs, reproducible SQL, idempotent replay, profile/staff preservation, eight public
+teaching sites/two hidden records, policy/source tampering rejection, acronym/
+city discovery and exact selected university/campus. The data-only development
+import reports10 records/eight selectable and unchanged profile/staff counts.
+No existing row, Auth setting, schema or role grant changed. Public audit and
+current synthetic recovery are included in final regression.
+
+## 28 December OS alerts and optional tips
+
+Five native-adapter units and13 sender/worker cases pass. Checks cover private
+audible priority channels, default tips opt-out, exactly one weekly schedule,
+account/logout cancellation (including an in-flight enable), denied permission,
+fixed hints instead of arbitrary URLs, short urgent TTL, separate call collapse
+and generic non-identifying payloads. TypeScript passes. These are adapter/
+transport tests; fresh background OS receipt is reported separately after install.
+
+## 28 December optional intelligent commute shortcut
+
+Six insight unit checks pass: authorization-set sorting, exact fresh fuel route
+cache, repeated completed journeys, cancelled/no-show/future/stale/duplicate
+exclusion, directional separation and deterministic input preservation. One
+browser scenario passes: no history read before consent, bounded explicit read,
+new-user fallback and ordinary search. Analysis is local/session-only; no paid
+model, invented prediction or new privacy scope. TypeScript passes.
+
+## 28 December contact and conversation cards
+
+Eight focused browser scenarios pass (2.1m): compact320px chat and contact sheet,
+block/unblock with preserved history, coordinator contact fallback, hidden private
+provider errors, password disclosure/validation/change and missing official
+contacts. Actual screenshots were inspected. TypeScript passes. All meaningful
+authorization, password and dialer/mailto assertions remain after intentional
+UI-flow updates; no verification or staff policy is relaxed.
+
+## 28 December map experience extension
+
+Focused map/location unit checks pass, covering fresh/accurate fixes, denied
+permission, explicit single foreground fix, delayed cancellation/backgrounding
+and disabled services. Three browser cases pass (1.6m): foreground sharing
+cleanup, manual pin fallback and locate without silently replacing a public pin.
+TypeScript passes. SDK warming makes no hidden tile/geocoder/location request;
+no provider or backend settings changed. Full final regression follows the UI
+and notification changes; earlier beta.13 evidence remains dated.
+
 ## Final main and release verification
 
 Application PR3 merged normally at5a871b4. Academic beta.13/code14 is public;

@@ -10,7 +10,7 @@ export function CommuteInsights({ rides }: { rides: MatchedRide[] }) {
   const { colors } = useTheme(), summary = commuteSummary(rides);
   if (!summary.count) return null;
   return <MotionView style={[styles.card, { backgroundColor: colors.tint, borderColor: colors.line }]}>
-    <View style={styles.row}><Sparkles size={20} color={colors.brandDark} aria-hidden /><AppText variant="label" tone="brandDark">Commute insights</AppText></View>
+    <View style={styles.row}><Sparkles size={20} color={colors.brandDark} aria-hidden /><AppText variant="label" tone="brandDark">Smart insights</AppText></View>
     <View style={styles.row}><View style={styles.stat}><AppText variant="heading">{summary.count}</AppText><AppText variant="caption" tone="muted">{summary.count === 1 ? 'ride shown' : 'rides shown'}</AppText></View>
       <View style={[styles.stat, styles.divider, { borderColor: colors.line }]}><AppText variant="heading">{displayPKR(summary.lowest!)}</AppText><AppText variant="caption" tone="muted">Lowest shown contribution</AppText></View></View>
   </MotionView>;

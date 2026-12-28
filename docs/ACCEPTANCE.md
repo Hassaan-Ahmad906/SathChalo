@@ -1,5 +1,7 @@
 # V4 acceptance evidence
 
+28 December experience closeout: current190 unit/398 backend, configured170 and public18 plus development-only1 scenarios pass; schema1188/history39,65-table recovery and exact beta.14 packaging/native evidence are recorded in APK_BETA14_HANDOFF.md. Public catalogue285/411 matches. Owner defers physical-phone testing; fresh private inbox/MFA, media/GPS/network and institutional acceptance remain open. Five post-fix map assertions pass with a documented test-runner teardown limitation.
+
 28 December academic closeout: owner authorizes full main promotion and skips
 phone testing for now. Phone-dependent acceptance is DEFERRED, not passed. Fresh
 unit166/backend394, TypeScript/lint, hosted1188/39 and all19 public/167 configured

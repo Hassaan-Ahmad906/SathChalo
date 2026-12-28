@@ -1,3 +1,4 @@
+import { universitySearchTerms } from '@/features/verification/universitySearch';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -63,7 +64,7 @@ export function SignUpScreen() {
       <AppText tone="muted">Join your campus community.</AppText>
     </View>
     <View style={styles.actions}>
-      <SelectionField label="University" value={university} options={universities.map(u => ({ id: u.id, label: u.name }))}
+      <SelectionField label="University" value={university} options={universities.map(u => ({ id: u.id, label: u.name, searchTerms: universitySearchTerms(u.name) }))}
         disabled={loading || busy || googlePending} onChange={id => { if (id === university) return; setUniversity(id); setCampus(''); setCampuses([]); setCampusLoading(true); setDirectoryError(false); }} />
       <SelectionField label="Campus" value={campus} options={campuses.map(c => ({ id: c.id, label: c.name + ' · ' + c.city }))}
         disabled={loading || campusLoading || busy || googlePending || !university} onChange={setCampus} />

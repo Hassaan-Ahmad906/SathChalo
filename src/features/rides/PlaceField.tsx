@@ -11,13 +11,14 @@ import { Screen } from '@/components/Screen';
 import { MapCanvas } from './MapCanvas';
 import { placeLabel, type PublicPlace, type PublicPoint } from './mapConfig';
 import { usePlaceLookup } from './usePlaceLookup';
+import { dismissMapPickerOnState } from './mapPermission';
 type Props = { label: string; value: string; point: PublicPoint | null; onChange: (label: string, point: PublicPoint | null) => void; disabled?: boolean; placeholder?: string; mapLabel?: string };
 export function PlaceField({ label, value, point, onChange, disabled, placeholder, mapLabel }: Props) {
   const [open, setOpen] = useState(false), [typing, setTyping] = useState(false);
   const lookup = usePlaceLookup(), { lookup: find, cancel } = lookup;
   const close = useCallback(() => setOpen(false), []);
   useFocusEffect(useCallback(() => close, [close]));
-  useEffect(() => { const sub = AppState.addEventListener('change', state => { if (state !== 'active') close(); }); return () => sub.remove(); }, [close]);
+  useEffect(() => { const sub = AppState.addEventListener('change', state => { if (dismissMapPickerOnState(state)) close(); }); return () => sub.remove(); }, [close]);
   useEffect(() => { if (!typing || value.trim().length < 3 || disabled || open) return; const timer = setTimeout(() => { void find(value); }, 650); return () => clearTimeout(timer); }, [typing, value, disabled, open, find]);
   function select(p: PublicPlace) { cancel(); setTyping(false); Keyboard.dismiss(); onChange(placeLabel(p.label), { latitude: p.latitude, longitude: p.longitude }); }
   async function submit() { const result = await find(value); if (result?.[0]) select(result[0]); }
@@ -39,7 +40,7 @@ function PlacePicker({ label, value, point: initial, onChange, disabled, close }
   function select(p: PublicPlace) { sequence.current++; cancel(); Keyboard.dismiss(); setMode('selected'); setPoint({ latitude: p.latitude, longitude: p.longitude }); setCenter(p); setQuery(placeLabel(p.label)); setHint(''); }
   async function search() { const version = ++sequence.current; setMode('selected'); const result = await find(query); if (version === sequence.current && result?.[0]) select(result[0]); }
   async function pick(pin: PublicPoint) {
-    const version = ++sequence.current; cancel(); Keyboard.dismiss(); setPoint(pin); setQuery(''); setMode('resolving'); setHint('');
+    const version = ++sequence.current; cancel(); Keyboard.dismiss(); setPoint(pin); setCenter(pin); setQuery(''); setMode('resolving'); setHint('');
     const result = await find(pin);
     if (version !== sequence.current) return;
     cancel(); setQuery(result?.[0]?.label ?? ''); setMode(result?.[0] ? 'selected' : 'naming');

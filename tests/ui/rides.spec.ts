@@ -274,7 +274,7 @@ test('optional ride preferences show truthful matches and keep results focused',
   await page.getByLabel('Preferred time (24-hour)',{exact:true}).fill('11:00');await page.getByLabel('Preferred budget per seat (PKR)',{exact:true}).fill('150');
   await page.getByRole('button',{name:'Show available rides',exact:true}).click();await expect(page.getByText('Match \u00b7 95/100',{exact:true})).toBeVisible();
   await expect(page.getByText('Public pickup matches your search',{exact:true})).toBeVisible();await expect(page.getByLabel('Going to',{exact:true})).toHaveCount(0);
-  await expect(page.getByText('Commute insights',{exact:true})).toBeVisible();await expect(page.getByText('Lowest shown contribution',{exact:true})).toBeVisible();
+  await expect(page.getByText('Smart insights',{exact:true})).toBeVisible();await expect(page.getByText('Lowest shown contribution',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Sort rides: Best matches',exact:true}).click();await page.getByRole('radio',{name:'Lowest contribution',exact:true}).click();
   await expect(page.getByRole('button',{name:'Sort rides: Lowest contribution',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'View ride from Public library',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'How matches work',exact:true}).click();await expect(page.getByText('Match points describe preference fit. They do not measure safety.',{exact:true})).toBeVisible();
@@ -379,4 +379,22 @@ test('pickup distance without a public map pin asks for correction before search
   const state=await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();await page.getByRole('button',{name:'Edit filters',exact:true}).click();await page.getByLabel('Pickup within (km)',{exact:true}).fill('2');
   await expect(page.getByText('Straight-line distance to a pinned public meeting point. Rides without pins are excluded.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Show available rides',exact:true}).click();
   await expect(page.getByRole('alert')).toContainText('Distance needs a public pickup pin');expect(state.calls.filter(c=>c.name==='search_filtered_rides'||c.name==='search_rides')).toHaveLength(0);
+});
+
+test('map locate is explicit, does not replace a public meeting pin and clears on leaving',async({page,context})=>{
+ test.setTimeout(90000);await context.grantPermissions(['geolocation']);await context.setGeolocation({latitude:31.5204,longitude:74.3587,accuracy:12});
+ await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+ await page.getByRole('button',{name:'Choose starting from on map',exact:true}).click();await expect(page.getByTestId('screen-public-pin')).toBeVisible();
+ await page.getByRole('button',{name:'My location',exact:true}).click();await expect(page.getByLabel('Finding your location',{exact:true})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Use this location',exact:true})).toBeDisabled();
+ await page.getByLabel('Search a place',{exact:true}).fill('station');await page.getByRole('button',{name:'Mapped station',exact:true}).click();
+ await page.getByRole('button',{name:'Use this location',exact:true}).click();await expect(page.getByLabel('Starting from',{exact:true})).toHaveValue('Mapped station');
+});
+
+test('smart commute reads history only after consent and ordinary search stays available',async({page})=>{
+ const state=await provider(page);await signIn(page);await page.getByRole('button',{name:'Find a ride',exact:true}).click();
+ expect(state.calls.filter(c=>c.name==='list_my_trips')).toHaveLength(0);await page.getByRole('button',{name:'Smart commute assistant',exact:true}).click();
+ expect(state.calls.filter(c=>c.name==='list_my_trips')).toHaveLength(0);await page.getByRole('button',{name:'Analyze my completed trips',exact:true}).click();
+ await expect(page.getByText('No repeated commute yet. Find a ride using the search below.',{exact:true})).toBeVisible();expect(state.calls.filter(c=>c.name==='list_my_trips')).toHaveLength(1);
+ await page.getByRole('button',{name:'Keep ordinary search',exact:true}).click();await expect(page.getByLabel('Going to',{exact:true})).toBeVisible();
 });

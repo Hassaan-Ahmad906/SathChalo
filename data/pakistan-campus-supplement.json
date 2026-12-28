@@ -1,0 +1,117 @@
+{
+  "checkedOn": "2026-12-28",
+  "sources": [
+    {
+      "url": "https://www.pu.edu.pk/page/show/Campuses.html",
+      "title": "Punjab University official campus description"
+    },
+    {
+      "url": "https://www.pu.edu.pk/home/campus/6",
+      "title": "Punjab University Pothohar campus"
+    },
+    {
+      "url": "https://campus.khanspur.pu.edu.pk/",
+      "title": "Sir Syed Khanspur field facility"
+    },
+    {
+      "url": "https://nust.edu.pk/admissions/undergraduates/list-of-ug-programmes-and-institutions/",
+      "title": "NUST official programmes and constituent institutions"
+    },
+    {
+      "url": "https://cfd.nu.edu.pk/wp-content/uploads/2024/11/NUCES-Brand-Identity-Guideline-v1.1_compressed.pdf",
+      "title": "FAST official campus addresses"
+    }
+  ],
+  "campuses": [
+    {
+      "universityKey": "punjab-university-of-the-punjab",
+      "slug": "allama-iqbal-lahore",
+      "name": "Allama Iqbal (Old Campus)",
+      "city": "Lahore",
+      "status": "listed",
+      "selectable": true,
+      "sourceUrl": "https://www.pu.edu.pk/page/show/Campuses.html"
+    },
+    {
+      "universityKey": "punjab-university-of-the-punjab",
+      "slug": "quaid-e-azam-lahore",
+      "name": "Quaid-e-Azam (New Campus)",
+      "city": "Lahore",
+      "status": "listed",
+      "selectable": true,
+      "sourceUrl": "https://www.pu.edu.pk/page/show/Campuses.html"
+    },
+    {
+      "universityKey": "punjab-university-of-the-punjab",
+      "slug": "pothohar-gujar-khan",
+      "name": "Pothohar campus",
+      "city": "Gujar Khan",
+      "status": "review_required",
+      "selectable": false,
+      "sourceUrl": "https://www.pu.edu.pk/home/campus/6"
+    },
+    {
+      "universityKey": "punjab-university-of-the-punjab",
+      "slug": "sir-syed-khanspur",
+      "name": "Sir Syed Khanspur field facility",
+      "city": "Khanspur",
+      "status": "field_facility",
+      "selectable": false,
+      "sourceUrl": "https://campus.khanspur.pu.edu.pk/"
+    },
+    {
+      "universityKey": "islamabad-capital-territory-national-university-of-sciences-technology",
+      "slug": "ceme-rawalpindi",
+      "name": "College of Electrical & Mechanical Engineering (CEME)",
+      "city": "Rawalpindi",
+      "status": "listed",
+      "selectable": true,
+      "sourceUrl": "https://nust.edu.pk/admissions/undergraduates/list-of-ug-programmes-and-institutions/"
+    },
+    {
+      "universityKey": "islamabad-capital-territory-national-university-of-sciences-technology",
+      "slug": "mcs-rawalpindi",
+      "name": "Military College of Signals (MCS)",
+      "city": "Rawalpindi",
+      "status": "listed",
+      "selectable": true,
+      "sourceUrl": "https://nust.edu.pk/admissions/undergraduates/list-of-ug-programmes-and-institutions/"
+    },
+    {
+      "universityKey": "islamabad-capital-territory-national-university-of-sciences-technology",
+      "slug": "pnec-karachi",
+      "name": "Pakistan Navy Engineering College (PNEC)",
+      "city": "Karachi",
+      "status": "listed",
+      "selectable": true,
+      "sourceUrl": "https://nust.edu.pk/admissions/undergraduates/list-of-ug-programmes-and-institutions/"
+    },
+    {
+      "universityKey": "islamabad-capital-territory-national-university-of-sciences-technology",
+      "slug": "mce-risalpur",
+      "name": "Military College of Engineering (MCE)",
+      "city": "Risalpur",
+      "status": "listed",
+      "selectable": true,
+      "sourceUrl": "https://nust.edu.pk/admissions/undergraduates/list-of-ug-programmes-and-institutions/"
+    },
+    {
+      "universityKey": "islamabad-capital-territory-national-university-of-sciences-technology",
+      "slug": "cae-risalpur",
+      "name": "College of Aeronautical Engineering (CAE)",
+      "city": "Risalpur",
+      "status": "listed",
+      "selectable": true,
+      "sourceUrl": "https://nust.edu.pk/admissions/undergraduates/list-of-ug-programmes-and-institutions/"
+    },
+    {
+      "universityKey": "islamabad-capital-territory-national-university-of-computer-and-emerging-sciences",
+      "slug": "karachi-city-site",
+      "name": "Karachi City Campus",
+      "city": "Karachi",
+      "status": "listed",
+      "selectable": true,
+      "sourceUrl": "https://cfd.nu.edu.pk/wp-content/uploads/2024/11/NUCES-Brand-Identity-Guideline-v1.1_compressed.pdf"
+    }
+  ]
+}

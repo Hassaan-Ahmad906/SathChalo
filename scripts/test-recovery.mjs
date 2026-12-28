@@ -26,7 +26,7 @@ try{
   assert.match(container,/^[a-f0-9]{64}$/);let ready=false;
   for(let i=0;i<40;i++){try{await command(['exec',container,'pg_isready','--host=127.0.0.1','--username=postgres'],undefined,3000);ready=true;break;}catch{await delay(200);}}assert.ok(ready);
   await sql('postgres',await schemaSQL());await sql('postgres',fixtureSQL());
-  await sql('postgres',readFileSync('supabase/setup/pakistan-directory.sql','utf8'));
+  await sql('postgres',readFileSync('supabase/setup/pakistan-directory.sql','utf8') + '\n' + readFileSync('supabase/setup/pakistan-campus-supplement.sql','utf8'));
   // Synthetic confirmed email account plus an uncommitted signup reservation.
   // Provider admission stays off across recovery; existing confirmed login works.
   await sql('postgres',`alter table auth.users add column email_confirmed_at timestamptz;
@@ -45,7 +45,7 @@ try{
   await sql('postgres','create database restored template template0;');await sql('restored',dump);
   assert.deepEqual(await fingerprint('restored'),before);
   assert.equal(await sql('restored',"set role anon;select (public.get_email_sign_up_setup()->>'enabled')::boolean"),'f');
-  assert.equal(await sql('restored',"set role anon;select count(*) from public.campuses c join public.universities u on u.id=c.university_id where u.slug like 'hec-%'"),'403');
+  assert.equal(await sql('restored',"set role anon;select count(*) from public.campuses c join public.universities u on u.id=c.university_id where u.slug like 'hec-%'"),'411');
   const emailEvent={user_id:id(901),authentication_method:'password',claims:{email:'recovery@synthetic.edu.pk',role:'authenticated',app_metadata:{provider:'email'}}};
   assert.deepEqual(JSON.parse(await sql('restored',`set role supabase_auth_admin;select public.university_google_access_token('${JSON.stringify(emailEvent)}'::jsonb)`)),{claims:emailEvent.claims});
   await assert.rejects(sql('restored','set role authenticated;select * from sathchalo_private.email_signup_admissions'),{code:'42501'});

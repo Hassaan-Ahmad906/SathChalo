@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
@@ -21,6 +21,7 @@ import { getStaffAssignments } from '@/features/staff/staffAccessRepository';
 import { useTheme } from '@/theme/ThemeProvider';
 import { elevation } from '@/theme/elevation';
 import { studentAccess, type StudentSummary } from './portalStatus';
+import { warmMapRuntime } from '@/features/rides/mapRuntime';
 import { useApprovalClock } from './useApprovalClock';
 
 type Tab = 'Home' | 'Requests' | 'Account';
@@ -36,7 +37,7 @@ export function PortalScreen({ tab }: { tab: Tab }) {
 function ActionRow({ title, detail, icon: Icon, onPress, disabled = false }: { title: string; detail?: string; icon: LucideIcon; onPress?: () => void; disabled?: boolean }) {
   const { colors } = useTheme();
   return <Pressable accessibilityRole={onPress || disabled ? 'button' : undefined} accessibilityLabel={onPress || disabled ? title : undefined} accessibilityState={{ disabled }} disabled={disabled || !onPress} onPress={onPress}
-    style={({ pressed }) => [styles.row, { backgroundColor: colors.surface, borderColor: colors.line }, pressed && styles.pressed]}>
+    style={({ pressed }) => [styles.row, elevation.card, { backgroundColor: colors.surface, borderColor: colors.line }, pressed && styles.pressed]}>
     <View style={[styles.icon, { backgroundColor: colors.tint }]}><Icon size={22} color={colors.brandDark} strokeWidth={1.8} aria-hidden /></View>
     <View style={styles.copy}><AppText variant="label">{title}</AppText>{detail && <AppText tone="brandDark" style={styles.description}>{detail}</AppText>}</View>
     {onPress && <ChevronRight size={20} color={colors.muted} aria-hidden />}
@@ -51,6 +52,7 @@ function PortalContent({ tab }: { tab: Tab }) {
   const [revision, setRevision] = useState(0), [expanded, setExpanded] = useState(false);
   const [busy, setBusy] = useState(false), [notice, setNotice] = useState('');
   const accountId = account!.id;
+  useEffect(() => { if (tab !== 'Home') return; const timer = setTimeout(() => { void warmMapRuntime(); }, 750); return () => clearTimeout(timer); }, [tab]);
   useFocusEffect(useCallback(() => {
     let active = true, generation = revision;
     let timer: ReturnType<typeof setTimeout> | undefined;

@@ -1,5 +1,7 @@
 # Implementation plan
 
+28 December final experience amendment is implemented: private map centering/warming, focused cards/sheets, optional session-only Smart commute, separate Android alerts/tips and reviewed catalogue/search. Full regression and exact beta.14 emulator/artifact checks pass; normal PR6 and public publication are the remaining release actions. Physical/private/institutional acceptance stays deferred. No further feature expansion is planned for this academic closeout.
+
 27 December medium sizing/logo/README request: implemented and validated with
 TypeScript/lint,3 targeted unit and11 browser cases. Checked local beta.13/code14
 and native session/profile/support acceptance are in APK_BETA13_HANDOFF.md.
@@ -315,3 +317,14 @@ two private test sign-ins are ready. Do not relax gates or add stretch scope.
 25 December integrated maps: paired search/map fields and automatic true shortest/fastest route comparison implemented; bounded spatial discovery retains campus authorization. Client and backend regression pass. Complete live provider and updated local APK acceptance next.
 
 26 December: shared touch-friendly calendar added to ride, licence and staff dates. Existing typed values and server validation retained; browser/unit validation passes. Package and check beta.9 next.
+
+## 28 December owner-requested experience closeout
+
+Map warming/local orientation, focused chat/support cards, clearer hierarchy,
+opt-in recent-commute assistance, private background alert channels, optional
+weekly tips, reviewed campus supplement and acronym/city search are implemented.
+Clean configured170, production-public18 and dev-preview1 checks pass, alongside
+unit186/backend398 and static/authorization/recovery checks. Beta.14 standalone
+build/native inspection and normal main promotion are the remaining release steps.
+Physical media/network, owner inbox/MFA and institutional acceptance stay separate;
+no forecast, paid AI, persistent profiling, background media or billing is added.

@@ -1,5 +1,24 @@
 # Map-focused beta
 
+Current academic build and publication state: [beta.14 handoff](APK_BETA14_HANDOFF.md). Dated release references below remain historical.
+
+## 28 December device-local map orientation
+
+Home warms SDK code/workers without a hidden map, tile prefetch or location
+request. Visible maps can reuse already-granted foreground permission; My location
+explicitly asks when needed. Native previews request one High-accuracy foreground fix, suppress extra accuracy-settings prompts and wait for map readiness before centering. A fresh fix centers an empty map and adds a
+blue local marker. Approximate fixes up to10km are labelled Approximate location
+and use a wider city zoom; precise fixes use street zoom. Older than2minutes or
+unmeasured/unbounded fixes are rejected. Leaving/backgrounding/expiry clears the
+preview; location centering does not publish a pickup or start sharing.
+
+Map tiles for the visible viewport still go to the existing map provider, which
+can observe requested areas/IP. The fix is not automatically sent to geocoding,
+directions, another rider, storage or the backend. Search/pin confirmation remains
+explicit and separate from trip GPS sharing. SDK warming is not offline map
+download or a promise of zero network load.
+
+
 Approved 25 December 2026. Implementation is incremental on develop; beta.6
 remains the released APK until the new native binary passes its checks.
 

@@ -18,6 +18,8 @@ test('verification support shows the campus reviewer work contact and opens an e
   await page.setViewportSize({ width: 320, height: 740 }); await page.emulateMedia({ colorScheme: 'dark' });
   await page.addInitScript(() => { (window as unknown as { supportUrls: string[] }).supportUrls = []; window.open = (url) => { (window as unknown as { supportUrls: string[] }).supportUrls.push(String(url)); return null; }; });
   await support(page); await expect(page.getByText(contact.name, { exact: true })).toBeVisible();
+  await expect(page.getByText(contact.email, { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'View university reviewer contact', exact: true }).click();
   await expect(page.getByText(contact.email, { exact: true })).toBeVisible();
   await expect(page.getByText(contact.phone, { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Email reviewer', exact: true }).click();
@@ -38,6 +40,7 @@ test('support loading errors stay private and an explicit reload restores the ac
   await expect(page.getByText('Support contacts could not be loaded.', { exact: true })).toBeVisible();
   await expect(page.getByText('PRIVATE DATABASE DETAIL', { exact: true })).toHaveCount(0);
   state.fail = false; await page.getByRole('button', { name: 'Reload contacts', exact: true }).click();
+  await page.getByRole('button', { name: 'View university reviewer contact', exact: true }).click();
   await expect(page.getByText(contact.email, { exact: true })).toBeVisible();
 });
 

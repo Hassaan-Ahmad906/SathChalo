@@ -1,3 +1,4 @@
+import { universitySearchTerms } from '@/features/verification/universitySearch';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -96,7 +97,7 @@ function ProfileForm({ client, accountId, email }: { client: SupabaseClient; acc
       <View style={{ gap: 8 }}><Field surface leadingIcon={false} label="University email" value={email} keyboardType="email-address" editable={false} />
       <AppText tone="muted" style={{ fontSize: 14, lineHeight: 20 }}>Reviewed against authorized university records.</AppText></View>
       <Field surface label="Student / roll number" value={roll} onChangeText={(value) => { setRoll(value); setNotice(''); }} maxLength={64} autoCorrect={false} editable={editable && !busy} error={attempted ? errors.roll : undefined} />
-      <SelectionField label="University" options={universities.map((row) => ({ id: row.id, label: row.name }))} value={university} onChange={(value) => { if (value === university) return; setUniversity(value); setCampus(''); setCampuses([]); setCampusError(false); setCampusLoading(true); setNotice(''); }} disabled={!editable || busy || !universities.length} error={attempted ? errors.university : undefined} />
+      <SelectionField label="University" options={universities.map((row) => ({ id: row.id, label: row.name, searchTerms: universitySearchTerms(row.name) }))} value={university} onChange={(value) => { if (value === university) return; setUniversity(value); setCampus(''); setCampuses([]); setCampusError(false); setCampusLoading(true); setNotice(''); }} disabled={!editable || busy || !universities.length} error={attempted ? errors.university : undefined} />
       <SelectionField label="Campus" options={campuses.map((row) => ({ id: row.id, label: `${row.name} · ${row.city}` }))} value={campus} onChange={(value) => { setCampus(value); setNotice(''); }} disabled={!editable || busy || campusLoading || !campuses.length} error={attempted ? errors.campus : undefined} />
       {campusLoading && <ActivityIndicator accessibilityLabel="Loading campuses" color={colors.brand} />}
       {campusError && <AppText accessibilityRole="alert" tone="red">Campuses could not be loaded. Please try again.</AppText>}

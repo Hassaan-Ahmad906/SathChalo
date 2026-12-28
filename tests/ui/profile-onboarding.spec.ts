@@ -129,3 +129,10 @@ test('narrow dark profile and searchable selection retain readable aligned contr
   await option.click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('university search accepts FAST and campus-city aliases but selects the exact official parent',async({page})=>{
+ await mockProvider(page,{},async route=>{const name=new URL(route.request().url()).pathname.split('/').at(-1);return route.fulfill({headers:corsHeaders,json:name==='universities'?[{id:north,name:'National University of Computer & Emerging Sciences'},{id:south,name:'University of the Punjab'}]:name==='campuses'?[{id:northCampus,university_id:north,name:'Lahore campus',city:'Lahore'}]:[]});});
+ await openProfile(page);await page.getByRole('button',{name:/^University:/}).click();await page.getByLabel('Search university',{exact:true}).fill('FAST Lahore');
+ await expect(page.getByRole('radio',{name:'University of the Punjab',exact:true})).toHaveCount(0);await page.getByRole('radio',{name:'National University of Computer & Emerging Sciences',exact:true}).click();
+ await expect(page.getByRole('button',{name:'University: National University of Computer & Emerging Sciences',exact:true})).toBeVisible();await page.getByRole('button',{name:/^Campus:/}).click();await expect(page.getByRole('radio',{name:'Lahore campus · Lahore',exact:true})).toBeVisible();
+});

@@ -6,6 +6,9 @@ import MessageCircle from 'lucide-react-native/icons/message-circle';
 import Flag from 'lucide-react-native/icons/flag';
 import Send from 'lucide-react-native/icons/send';
 import ShieldBan from 'lucide-react-native/icons/shield-ban';
+import Route from 'lucide-react-native/icons/route';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
+import { DetailSheet } from '@/components/DetailSheet';
 import RefreshCw from 'lucide-react-native/icons/refresh-cw';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -32,7 +35,7 @@ const day = (value: string) => new Date(value).toLocaleDateString('en-PK', { tim
 const when = (value: string) => new Date(value).toLocaleString('en-PK', { timeZone: 'Asia/Karachi', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
 function ChatContent({ client, who, booking }: { client: SupabaseClient; who: string; booking?: string }) {
   const router = useRouter(), { colors } = useTheme(), feed = useChatFeed(client, who, booking);
-  const [confirmBlock, setConfirmBlock] = useState(false), list = useRef<FlatList<Message>>(null), bottom = useRef(true);
+  const [confirmBlock, setConfirmBlock] = useState(false), [details, setDetails] = useState(false), list = useRef<FlatList<Message>>(null), bottom = useRef(true);
   const context = feed.view?.context;
   const notice = !!feed.notice && <AppText accessibilityRole="alert" tone="red">{feed.notice}</AppText>;
   const controls = <View style={styles.tools}>
@@ -69,12 +72,18 @@ function ChatContent({ client, who, booking }: { client: SupabaseClient; who: st
       {feed.busy && <ActivityIndicator accessibilityLabel="Saving chat action" color={colors.brand} />}
     </View>
   }>
-    <View style={styles.details}>{context && <><AppText numberOfLines={1} tone="brandDark" style={styles.secondary}>{context.origin} → {context.destination}</AppText>
-      <View style={styles.tools}><View style={styles.fill}>{context.role === 'driver' && <AppText style={styles.secondary} tone="brandDark">Pull over before interacting.</AppText>}</View>{controls}
-        <IconButton icon={Flag} label="Trip feedback and report" disabled={feed.busy || !!feed.pending || context.reason === 'driving'} onPress={() => router.push({ pathname: '/feedback/[booking]', params: { booking } })} />
-        <IconButton icon={ShieldBan} label={context.blockedByYou ? 'Unblock this person' : 'Block this person'} disabled={feed.busy || !!feed.pending} onPress={() => setConfirmBlock(v => !v)} /></View>
-      {confirmBlock && <FormCard><AppText variant="label">{context.blockedByYou ? 'Unblock this person?' : 'Block this person?'}</AppText><AppText>Blocking stops new messages in both directions. Your booking stays unchanged.</AppText><Button label={context.blockedByYou ? 'Confirm unblock' : 'Confirm block'} disabled={feed.busy || !!feed.pending} onPress={() => { setConfirmBlock(false); feed.block(!context.blockedByYou); }} /><Button label="Keep conversation" kind="ghost" onPress={() => setConfirmBlock(false)} /></FormCard>}</>}
-    </View>
+    {context && <View style={styles.details}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Trip details" onPress={() => setDetails(true)} style={({ pressed }) => [styles.tripCard, { backgroundColor: colors.tint, opacity: pressed ? 0.8 : 1 }]}>
+        <View style={styles.routeIcon}><Route size={20} color={colors.brandDark} aria-hidden /></View><View style={styles.fill}><AppText numberOfLines={1} variant="caption" tone="muted">Trip details</AppText><AppText numberOfLines={1} variant="label" tone="brandDark">{context.origin} → {context.destination}</AppText></View><ChevronRight size={20} color={colors.brandDark} aria-hidden />
+      </Pressable>
+      {context.role === 'driver' && <AppText variant="caption" tone="muted">Pull over before interacting.</AppText>}
+      <DetailSheet open={details} title="Conversation details" close={() => { setDetails(false); setConfirmBlock(false); }}>
+        <AppText variant="title">{context.displayName}</AppText><FormCard><AppText variant="caption" tone="muted">Your shared trip</AppText><AppText variant="heading">{context.origin} → {context.destination}</AppText></FormCard>
+        <View style={styles.tools}>{controls}<View style={styles.fill} /><IconButton icon={Flag} label="Trip feedback and report" disabled={feed.busy || !!feed.pending || context.reason === 'driving'} onPress={() => { setDetails(false); router.push({ pathname: '/feedback/[booking]', params: { booking } }); }} />
+          <IconButton icon={ShieldBan} label={context.blockedByYou ? 'Unblock this person' : 'Block this person'} disabled={feed.busy || !!feed.pending} onPress={() => setConfirmBlock(v => !v)} /></View>
+        {confirmBlock && <FormCard><AppText variant="heading">{context.blockedByYou ? 'Unblock this person?' : 'Block this person?'}</AppText><AppText>Blocking stops new messages in both directions. Your booking stays unchanged.</AppText><Button label={context.blockedByYou ? 'Confirm unblock' : 'Confirm block'} disabled={feed.busy || !!feed.pending} onPress={() => { setConfirmBlock(false); setDetails(false); feed.block(!context.blockedByYou); }} /><Button label="Keep conversation" kind="ghost" onPress={() => { setConfirmBlock(false); setDetails(false); }} /></FormCard>}
+      </DetailSheet>
+    </View>}
     <FlatList style={styles.fill} ref={list} data={feed.view?.messages ?? []} keyExtractor={item => item.id} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.messages}
       onScroll={event => { const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent; const value = contentSize.height - contentOffset.y - layoutMeasurement.height < 60; bottom.current = value; feed.setAtBottom(value); }} scrollEventThrottle={100}
       onContentSizeChange={() => { if (bottom.current) list.current?.scrollToEnd({ animated: false }); }}
@@ -90,9 +99,10 @@ const styles = StyleSheet.create({
   timestamp: { fontSize: 12, lineHeight: 18, flexShrink: 0 }, preview: { flex: 1, minWidth: 0, fontSize: 14, lineHeight: 20 },
   secondary: { fontSize: 14, lineHeight: 20 }, messageTime: { fontSize: 12, lineHeight: 18, alignSelf: 'flex-end', opacity: 0.85 }, badgeText: { fontSize: 12, lineHeight: 18, fontFamily: 'Inter_600SemiBold' },
   stack: { gap: 8 },
-  thread: { borderRadius: 16, borderWidth: 1, padding: 12, gap: 12, flexDirection: 'row', alignItems: 'center', minHeight: 72 }, avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  thread: { borderRadius: 16, borderWidth: 1, padding: 12, gap: 12, flexDirection: 'row', alignItems: 'center', minHeight: 72 }, avatar: { width: 44, height: 44, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  tripCard: { minHeight: 64, padding: 10, gap: 10, borderRadius: 16, flexDirection: 'row', alignItems: 'center' }, routeIcon: { width: 32, height: 40, alignItems: 'center', justifyContent: 'center' },
   unread: { minWidth: 24, minHeight: 24, paddingHorizontal: 6, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }, details: { paddingHorizontal: 24, gap: 8, paddingBottom: 12 },
-  messages: { paddingHorizontal: 24, paddingBottom: 16, gap: 16, flexGrow: 1 }, bubble: { maxWidth: '88%', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18, gap: 4 },
+  messages: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 16, gap: 12, flexGrow: 1 }, bubble: { maxWidth: '88%', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18, gap: 4 },
   composer: { flexDirection: 'row', alignItems: 'flex-end', padding: 6, gap: 8, borderRadius: 20, borderWidth: 1 },
   input: { ...typography.body, fontSize: 16, flex: 1, minWidth: 0, minHeight: 48, maxHeight: 120, padding: 12, outlineWidth: 0 }, send: { borderRadius: 24 },
 });

@@ -72,10 +72,10 @@ export function createFcmSender({ serviceAccount, fetcher = fetch, now = Date.no
           const response = await fetcher(sendEndpoint, { method: 'POST',
             headers: { authorization: 'Bearer ' + bearer, 'content-type': 'application/json' },
             body: JSON.stringify({ message: { token,
-              notification: { title: 'SathChalo', body: 'Open SathChalo to view your updates.' },
+              notification: { title: urgent ? 'SathChalo call' : 'SathChalo', body: urgent ? 'Incoming call. Open SathChalo to answer.' : 'You have new activity. Open SathChalo to view it.' },
               data: { kind: 'refresh' },
-              android: { priority: urgent ? 'HIGH' : 'NORMAL', ttl: ttl + 's', collapse_key: 'sathchalo-updates', restricted_package_name: 'pk.edu.sathchalo.app',
-                notification: { channel_id: 'updates', tag: 'sathchalo-updates', visibility: 'PRIVATE' } },
+              android: { priority: 'HIGH', ttl: ttl + 's', collapse_key: urgent ? 'sathchalo-calls' : 'sathchalo-updates', restricted_package_name: 'pk.edu.sathchalo.app',
+                notification: { channel_id: urgent ? 'calls-v2' : 'activity-v2', tag: urgent ? 'sathchalo-calls' : 'sathchalo-updates', visibility: 'PRIVATE', sound: 'default', color: '#087F6D', notification_priority: urgent ? 'PRIORITY_MAX' : 'PRIORITY_HIGH' } },
             } }), signal: AbortSignal.timeout(4000), redirect: 'error' });
           if (response.status === 401 && attempt === 0) { cached = null; await response.body?.cancel(); continue; }
           const result = await jsonBody(response);
