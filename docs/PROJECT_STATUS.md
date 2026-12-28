@@ -2,6 +2,8 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-PERMISSION: native acceptance found that Android location consent closed the public map picker. The picker now survives only its own pending OS permission request; ordinary background dismissal and private GPS cleanup remain unchanged. Full190 units, TypeScript and lint pass. All five affected browser assertions pass; the finished runner needed its owned static server stopped during Windows teardown. Rebuilt native acceptance follows before merge/release.
+
 UX-28-PC-COMPLETE: clean packaged configured170/170 passes in8.5m; clean packaged
 public18/18 passes and separate development-only voice preview1/1 passes. The
 preview correctly redirects in production; it is not a missing real-call page.

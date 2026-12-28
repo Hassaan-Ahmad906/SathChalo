@@ -1,10 +1,11 @@
+import { withMapLocationPermission } from './mapPermission';
 import { AppState } from 'react-native';
 import { usableMapPosition, type MapPosition } from './mapLocation';
 export async function currentMapLocation(ask: boolean, signal: AbortSignal): Promise<MapPosition | null> {
   try {
     const sdk = await import('expo-location');
     let permission = await sdk.getForegroundPermissionsAsync();
-    if (!permission.granted && ask && permission.canAskAgain) permission = await sdk.requestForegroundPermissionsAsync();
+    if (!permission.granted && ask && permission.canAskAgain) permission = await withMapLocationPermission(() => sdk.requestForegroundPermissionsAsync());
     if (!permission.granted || signal.aborted || AppState.currentState !== 'active' || !await sdk.hasServicesEnabledAsync()) return null;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
