@@ -37,3 +37,16 @@ Visual review corrected the cloned wordmark contrast and multiline text heights.
 Font-family readback confirms Manrope/Inter; final structural checks preserve
 geometry and token bindings. Artwork was reused without a paid generator or new
 service. No application code, APK or backend configuration changed.
+
+## Post copy and app screenshots
+
+The [promotion pack](../marketing/sathchalo-launch/README.md) now contains the
+poster PNG, full/short captions, an offline image gallery and seven uncropped
+1179 × 2556 mobile screenshots. The screenshots use the current web UI with
+synthetic content; the map uses the existing actual basemap. No live account,
+booking, message, call or private verification evidence is involved.
+
+PNG decoding, dimensions, absence of EXIF, gallery links and capture completion
+pass; all screens were visually reviewed. The ready-to-use ZIP is stored locally
+at `.cache/promo/SathChalo-Promotion-Pack.zip`; the unpacked assets are versioned
+under `marketing/sathchalo-launch/`.
