@@ -1,10 +1,12 @@
 # Map-focused beta
 
+Current academic build and publication state: [beta.14 handoff](APK_BETA14_HANDOFF.md). Dated release references below remain historical.
+
 ## 28 December device-local map orientation
 
 Home warms SDK code/workers without a hidden map, tile prefetch or location
 request. Visible maps can reuse already-granted foreground permission; My location
-explicitly asks when needed. A fresh single fix centers an empty map and adds a
+explicitly asks when needed. Native previews request one High-accuracy foreground fix, suppress extra accuracy-settings prompts and wait for map readiness before centering. A fresh fix centers an empty map and adds a
 blue local marker. Approximate fixes up to10km are labelled Approximate location
 and use a wider city zoom; precise fixes use street zoom. Older than2minutes or
 unmeasured/unbounded fixes are rejected. Leaving/backgrounding/expiry clears the

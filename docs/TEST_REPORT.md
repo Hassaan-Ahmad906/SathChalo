@@ -1,5 +1,29 @@
 # Test report
 
+## 28 December exact beta.14 artifact acceptance
+
+Source `41abcac2b6408ee0ca9b2d70795542f6b250fb5d`; 34,096,159bytes; SHA256 `04AA967E76F4A1805F90726B30CFFAF492A08C2410A1AC5161661E14D418ACB5`. The first candidate was superseded after native permission testing found a real picker-dismissal bug; only the corrected replacement is eligible for publication.
+
+- **190/190 unit tests**, **398/398 backend tests**, TypeScript and lint pass.
+- Clean packaged configured browser suite **170/170**; clean production public suite **18/18** plus **1/1** development-only caller preview. The production preview correctly redirects to Welcome.
+- Five affected map browser assertions pass after the Android permission correction. The Windows runner needed its verified owned server stopped at teardown; its wrapper exit was nonzero, so this is assertion evidence, not a clean process exit.
+- Read-only hosted schema **1,188/1,188**, migration history **39/39**, anonymous authorization boundaries and FCM server OAuth pass. OAuth validation sent zero pushes.
+- Fresh synthetic recovery preserves **65 table fingerprints**, RLS/tenant/private denial, exact retries and seats, including **411 selectable locations**. The disposable container is removed.
+- Full Git-history credential scan has no findings. APK signature, 16 KB alignment, standalone/non-debuggable bundle, ARM64 / API 24, permissions, four known server-credential exclusions and absence of synthetic QA configuration pass.
+
+Native observations:
+- Data-preserving update retains the approved synthetic driver and opens Home; the installed APK SHA256 matches the checked file exactly.
+- First-use foreground permission leaves the map picker open, with no additional Google accuracy-settings prompt.
+- Visually inspected native street-level centering and blue You marker at emulated Lahore GPS; it also works with Google improved accuracy OFF. These are synthetic GPS samples, not measured physical-phone accuracy.
+- My location does not select a public pickup: Use this location stays disabled. Ordinary backgrounding dismisses the picker and removes its local preview.
+- Account support loads the correct unpublished-contact state and keeps password inputs hidden until requested.
+- Optional weekly tips default OFF, schedule one Android alarm on opt-in and remove it on opt-out; the test ends OFF.
+- Actual Android activity/call/tips channels have importance4/5/3 and system sound. Lock-screen channel visibility is inherited(-1000); PRIVATE is requested by the app/server, while Android/user policy controls display.
+- Native transactional alert registration and opt-out succeed; post-test aggregate confirms zero active push devices/calls and unchanged ride/booking/evidence counts. No message or call was sent.
+- Google improved accuracy and app foreground-location grants are restored to OFF for renewed consent; optional tips/alerts are OFF and the existing account remains on Home.
+
+Physical/private acceptance remains deferred, not passed. See APK_BETA14_HANDOFF.md for installation and limits.
+
 ## 28 December one-shot GPS and ready-camera correction
 
 Native permission/picker checks passed, including manual fallback with no provider. With both fine/coarse grants, balanced positioning still returned no sample. The map preview now requests one High-accuracy foreground fix, still with no automatic settings dialog or watcher, and camera centering waits for map readiness. Adapter assertions cover High accuracy; full190 units, TypeScript and lint pass. Exact replacement acceptance follows.

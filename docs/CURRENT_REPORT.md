@@ -1,86 +1,44 @@
 # SathChalo current report
 
-Updated 28 December 2026 (Asia/Karachi).
-
-## Academic closeout
-
-The functional academic MVP is implemented. The owner has authorized merging the
-complete application to main and finalizing the project, with phone testing skipped
-for now. Normal reviewed merges and genuine history are retained. Fresh private
-inbox/MFA, institutional and physical acceptance is not substituted with test fixtures.
-
-Application PR #3 is merged on main at `5a871b4b6133d11f7e16440696230d421d407e45`.
-[Academic beta.13 is published](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.13). No production rollout, billing change, evidence purge or new staff
-assignment is part of this closeout. See PROJECT_STATUS.md for the action record.
+Updated 28 December 2026 (Asia/Karachi). Checked locally; normal application PR #6 and public publication are pending. Beta.13 remains the current public APK until publication. No production/store readiness is claimed.
 
 ## Checked Android artifact
 
-- Version: **0.1.0-beta.13 / code 14**, ARM64 / Android 7 (API 24)+.
-- Build source: `cdb850e5adcde6c0e0e82f45a8c85ef308f8dc90`.
-- File: `SathChalo-0.1.0-beta.13-arm64.apk`, **34,049,351 bytes**.
-- SHA256: `21533E97A45ED8F0C2444068E820EC58C60D7A8AD6F0DE46A3B86BB4D2338328`.
-- Fresh signature, 16 KB alignment, standalone/non-debuggable, package/ABI/permission
-  and four known server-credential exclusions pass on 28 December.
-- The academic test certificate matches earlier builds. Install over the old beta
-  to retain data; internet is required, but Metro/Expo Go/a PC are not.
-- Prior 27 December emulator update/session/profile/support acceptance is retained;
-  no new phone or media test is performed today. See APK_BETA13_HANDOFF.md.
+- Version **0.1.0-beta.14 / code 15**, package `pk.edu.sathchalo.app`.
+- File `SathChalo-0.1.0-beta.14-arm64.apk`; **34,096,159 bytes**; ARM64, Android 7 / API 24+.
+- Actual build source `41abcac2b6408ee0ca9b2d70795542f6b250fb5d`.
+- SHA256 `04AA967E76F4A1805F90726B30CFFAF492A08C2410A1AC5161661E14D418ACB5`.
+- Academic test certificate matches beta.13; install over the previous beta to retain data. Internet is required; Metro, Expo Go and a PC are unnecessary after installation.
 
-[Download current beta.13 APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.13/SathChalo-0.1.0-beta.13-arm64.apk).
-Historical APKs remain available. The published tag names the actual build source.
+## Delivered scope
 
-## Implemented scope
+University/campus .edu.pk Google/email authentication, inbox OTP/recovery and immediate Home; private student and separate driver/vehicle verification; campus-scoped reviewer/coordinator/admin fallback and moderation; atomic seats, calendars, filters, shared routes and consented foreground progress; authorized chat, notifications, bounded voice/video, ratings/reports/appeals and public work contacts.
 
-| Area | Functionality |
-| --- | --- |
-| Accounts | `.edu.pk` Google/email signup, university/campus selection, inbox OTP/resend, provisioned staff access, recovery and immediate Home |
-| Verification | Private student identity/address evidence, manual review, rejection/resubmission and separate licence/vehicle approval |
-| National directory | Reviewed 286 university / 487 location records; 285 universities and 403 locations selectable; no implied endorsement |
-| Rides | Calendars, public meeting points, hard filters, atomic seats, cancellations, started/completed trips and history |
-| Maps | Linked search/map selection, fastest recommendation, pale alternatives, shared driver-controlled routes and consented foreground progress |
-| Communication | Authorized chat/history/unread/reconnect/block, generic push/foreground banners and consented limited voice/video |
-| Assistance | Explained deterministic preference matching, eligible-result comparisons and editable mapped fuel estimates |
-| Feedback / staff | Ratings/reports/appeals, reviewer/coordinator/admin fallback, scoped member/team controls, coverage and published university support |
-| Appearance | Medium typography/components, light/dark/device appearance, approved Forward logos and optional motion |
-| Operations | Private storage/RLS, server authorization, source/deployment agreement, bounded quotas and retained audit/history |
+Map SDK warming without hidden tile downloads; explicit My location and private current-position centering; linked search/pins and existing shared driver-controlled routing; focused chat and university-support cards with detail sheets; proportionate headings/shadows and reduced-motion-aware interactions. Android permission consent now preserves its public map picker, one-shot positioning requests foreground GPS without extra accuracy-settings prompts, and the camera waits for map readiness. Ordinary backgrounding still clears local location.
 
-Reviewer availability means current eligible assignments, not online presence.
-Coordinator fallback is campus-bound; global administrator fallback applies only
-when neither campus role covers the applicant. No self-review, automatic student
-approval or client-assigned staff role is permitted. See STAFF_OPERATIONS.md.
+Smart commute is optional, explained and session-only: it reads at most 50 authorized completed trips only after an explicit Analyze action and suggests an editable repeated route/time. Existing matching and fuel assistance remain. No external AI model or paid inference is used.
 
-## Current checks
+Incoming calls and activity use distinct audible Android channels and generic server notifications requesting PRIVATE visibility. Android controls lock-screen policy and can retain inherited channel visibility; see PUSH_SETUP.md. Optional weekly local commute tips default OFF and remain separate from account alerts. OS permission, notification settings, force-stop state and network still govern delivery; no automatic background camera/microphone join is added.
 
-- Fresh full unit suite: **166/166**; full backend suite: **394/394**.
-- TypeScript/lint pass. Public browser: all 19 scenarios have passing evidence
-  across initial 17/19 and corrected 2/2. Configured browser: all 167 scenarios have passing evidence across initial 165/167
-  and corrected 2/2 runs.
-- Read-only hosted audit: **1,188/1,188 contracts**, **39/39 migration versions**,
-  no differences, repair or replay. All 17 anonymous staff authorization probes pass.
-- Full Git history scan reports no findings. Runtime app sources still match the
-  existing APK build source; current changes are test harness/documentation only.
-- Pilot aggregates: 8 accounts, 2 student profiles, 12 rides, 7 bookings, 14 evidence
-  objects/281,091 bytes and 27,424,435 database bytes; zero active calls/push devices.
-  All measured application budgets are below 50%. This is not a provider billing audit.
+The reviewed directory contains **286 universities / 497 locations**, with **285 universities / 411 locations selectable**. The official-source supplement adds eight selectable teaching sites; conditional, uncertain and field-facility entries remain inactive. Selection never grants verification or institutional endorsement.
 
-## Deferred and excluded
+## Current evidence
 
-Phone video-fit/received-HD, moving GPS, device controls, weak-network and repeated
-latency measurements are explicitly deferred by the owner. Fresh unused-address
-inbox signup and live private-MFA staff rehearsal require owner-controlled sessions.
-Official university contacts, enrollment authority, retention/recovery policy and
-provider dashboards require stakeholder review before real deployment.
+- **190/190 unit tests**, **398/398 backend tests**, TypeScript and lint pass.
+- Clean packaged configured browser suite **170/170**; clean production public suite **18/18** plus **1/1** development-only caller preview. The production preview correctly redirects to Welcome.
+- Five affected map browser assertions pass after the Android permission correction. The Windows runner needed its verified owned server stopped at teardown; its wrapper exit was nonzero, so this is assertion evidence, not a clean process exit.
+- Read-only hosted schema **1,188/1,188**, migration history **39/39**, anonymous authorization boundaries and FCM server OAuth pass. OAuth validation sent zero pushes.
+- Fresh synthetic recovery preserves **65 table fingerprints**, RLS/tenant/private denial, exact retries and seats, including **411 selectable locations**. The disposable container is removed.
+- Full Git-history credential scan has no findings. APK signature, 16 KB alignment, standalone/non-debuggable bundle, ARM64 / API 24, permissions, four known server-credential exclusions and absence of synthetic QA configuration pass.
 
-Evidence deletion remains disabled; no real identity evidence was used in QA.
-Free/no-billing plans and pilot caps remain. Background navigation/tracking,
-recording, telephony, payments, recurring rides, behavioral personalization,
-profile-photo upload and store publication remain outside this MVP. Foreground
-GPS is implemented, not a future feature. See ACCEPTANCE.md and OPERATIONS.md.
+Native acceptance: see [the exact artifact handoff](APK_BETA14_HANDOFF.md). All tests use synthetic identities/data; retained dated phone evidence is separate.
 
-Fresh 28 December synthetic recovery passes with 65 identical table fingerprints,
-RLS/private/cross-campus denial, exact retry and seat restoration. Its isolated
-container was removed; no hosted data or Storage binary backup was involved.
+Pilot read-only aggregate: 8 accounts, 2 profiles, 12 rides, 7 bookings, 14 evidence objects / 281,091 bytes, 29,660,851 database bytes; no active calls or registered push devices after the native opt-out checks. Measured budgets remain below 50%; this is not a provider billing audit.
 
-The unauthenticated public APK download was independently verified on 28 December:
-34,049,351 bytes and SHA256 match the checked local artifact. GitHub also reports
-the matching uploaded-asset digest. Previous release assets are retained.
+## Acceptance and operating limits
+
+Physical-phone video fit/received HD, moving GPS/two-device synchronization, device controls, weak-network and repeated latency acceptance remain deferred at the owner's request. Fresh unused-address inbox signup and private staff-MFA rehearsal need owner-controlled sessions. Emulator, browser fixtures and source checks do not replace these checks. No fresh end-to-end FCM receipt or real-phone HD claim is made for this build.
+
+Before real university use, confirm authorized reviewers/contacts, enrollment authority, retention/recovery policy, current provider quotas and privacy approval. This is a test-signed academic beta. No billing, store release, evidence deletion, private credential publication or real identity review is authorized.
+
+Keep free/no-billing plans and pilot caps of 30 accounts, 50 rides, 100 bookings. Five-minute calls have no recording. Background navigation/tracking, telephony, payments, recurring rides, persisted behavioral profiling, profile-photo upload and store distribution remain outside this MVP. Session-only opt-in Smart commute is implemented. See ACCEPTANCE.md, OPERATIONS.md and RECOVERY.md.

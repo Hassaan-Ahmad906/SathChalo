@@ -1,5 +1,7 @@
 # Implementation plan
 
+28 December final experience amendment is implemented: private map centering/warming, focused cards/sheets, optional session-only Smart commute, separate Android alerts/tips and reviewed catalogue/search. Full regression and exact beta.14 emulator/artifact checks pass; normal PR6 and public publication are the remaining release actions. Physical/private/institutional acceptance stays deferred. No further feature expansion is planned for this academic closeout.
+
 27 December medium sizing/logo/README request: implemented and validated with
 TypeScript/lint,3 targeted unit and11 browser cases. Checked local beta.13/code14
 and native session/profile/support acceptance are in APK_BETA13_HANDOFF.md.

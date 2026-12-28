@@ -1,5 +1,9 @@
 # Technical decisions
 
+## 28 December - private orientation and opt-in assistance
+
+Warm SDK code without hidden tile requests. Local current-position preview requires foreground permission and clears on background/expiry; it never becomes a pickup or sharing consent. Preserve the public map picker only during its owned pending OS permission request. Use existing authorized trip history only after explicit analysis, with bounded session-only repeat detection. Separate private call/activity channels from OFF-by-default local weekly tips; no paid model, campaign sender, auto media join or background tracking. Add only officially reviewed campus metadata, retaining inactive-site restrictions.
+
 ## 27 December - deterministic commute assistance
 
 Extend existing AI-01/AI-04 with truthful result summaries and local sorting of

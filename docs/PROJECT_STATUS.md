@@ -1,5 +1,7 @@
 # SathChalo project status
 
+UX-28-FINAL-GATE: checked beta.14/code 15 from `41abcac2b6408ee0ca9b2d70795542f6b250fb5d`, SHA256 `04AA967E76F4A1805F90726B30CFFAF492A08C2410A1AC5161661E14D418ACB5`, 34,096,159bytes. Native acceptance on the exact replacement file passes; details in APK_BETA14_HANDOFF.md. Full190 units/backend398, configured170, public18 plus dev-only1, schema1188/history39,65-table recovery and credential scan pass. Five corrected map assertions pass with the documented Windows teardown limitation. Normal PR6 merge/publication follows; beta.13 is still the published download. Owner setup-guide edit remains untouched.
+
 Last updated: 28 December 2026 (Asia/Karachi).
 
 UX-28-GPS: actual emulator permission grants pass, but balanced one-shot positioning did not produce a GPS fix. Map previews now request High accuracy (one foreground sample, no watcher) and camera centering waits for map readiness. Fresh190 units, TypeScript and lint pass. Exact rebuild/native evidence follows.

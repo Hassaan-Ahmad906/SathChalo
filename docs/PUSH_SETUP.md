@@ -3,7 +3,12 @@
 ## 28 December mobile alert refinement
 
 New Android builds use separate high-importance `activity-v2` and maximum-
-importance `calls-v2` channels with system sound and private lock-screen visibility.
+importance `calls-v2` channels with system sound and a private lock-screen visibility request.
+Android reserves channel lock-screen visibility changes for the system/ranker;
+the test AVD reports inherited visibility (`-1000`). Server FCM notifications
+also request `PRIVATE` and contain only generic content. User/system lock-screen
+policy still controls display; app channel configuration cannot override it.
+See [Android channel visibility](https://developer.android.com/reference/android/app/NotificationChannel#setLockscreenVisibility(int)).
 Versioned channel IDs are required because Android retains user channel settings.
 User-visible FCM activity uses high transport priority; ringing alerts retain their
 short15-second maximum TTL and distinct collapse tag. Generic call wording contains
@@ -20,7 +25,7 @@ and [FCM Android configuration](https://firebase.google.com/docs/reference/fcm/r
 
 Optional Commute tips are OFF by default, separate from transactional push and
 controlled in Notifications. Opt-in schedules one device-local weekly reminder
-on Monday at18:00 device time; there is no marketing server, bulk send, targeting
+around Monday18:00 device time (Android can defer inexact alarms); there is no marketing server, bulk send, targeting
 or paid API. Disable/logout/account switch cancels only the app-owned reminder.
 The fixed tips tap opens Home; arbitrary payload URLs are ignored. User preferences
 are private, and reminders contain no personal history or institutional claims.
