@@ -2,6 +2,16 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-PACKAGED-QA: full186 units, TypeScript/lint and4 packaged browser smoke
+cases pass (Google PKCE/Home, private chat, protected deep links and map locate).
+Read-only local static export removes development-compiler timing from assertions
+and bounds server memory. Three server tests cover MIME/HEAD/read-only routes,
+known dynamic templates, hidden-file/traversal protection. Explicit export reuse
+checks runtime Git equality and synthetic mode. New full170 configured scenarios
+follow. Hosted history39/39, push boundaries and Google sending OAuth pass with
+zero push sends. APK build source remains correctedecdfc11; no runtime changes
+for this QA helper. Draft PR6 is open, pending final checks; no merge yet.
+
 UX-28-RENDER: corrected effect-driven state resets using account/selection-bound
 state, preserving cancellation and stale-operation guards. Approximate map fixes
 up to10km use wider zoom and an explicit approximate label; no precise-location

@@ -392,3 +392,27 @@ All 28 current migrations are recorded after metadata verification; historical
 manual-application notes are superseded. Read OPERATIONS.md before applying
 future migrations. Current baseline must not be replayed. Final local synthetic
 recovery covers 49 identical tables; provider/binary recovery remains separate.
+
+## Bounded packaged browser regression (28 December)
+
+On a memory-constrained PC, use the same application as a synthetic production-
+style web export rather than compiling routes during every assertion:
+
+```powershell
+$env:SATHCHALO_UI_STATIC='1'
+npm.cmd run test:auth -- --workers=2
+npm.cmd run test:ui
+```
+
+Run the suites sequentially. The helper exports locally with synthetic/empty
+Supabase configuration, no dotenv/provider secrets, then serves read-only on
+127.0.0.1. Configured tests use8092; public tests use8091. Dynamic private routes
+map to their exported templates and still require application authentication.
+This does not proxy API calls or bypass any access check. Hidden/traversal files
+and writes are denied. It is QA hosting, not a deployment.
+
+The one-time export has a separate startup budget; application authorization,
+call expiry and request deadlines are unchanged. For a repeated run, optionally
+set SATHCHALO_UI_STATIC_REUSE=1: reuse is refused if runtime app files differ from
+the recorded Git source or the public/configured mode changes. Unset these task-
+process flags to return to ordinary Metro development. No dependency is added.

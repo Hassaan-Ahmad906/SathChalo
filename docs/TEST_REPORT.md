@@ -1,5 +1,18 @@
 # Test report
 
+## 28 December packaged browser QA
+
+Fresh TypeScript/lint and full186-unit suite pass. Four packaged-browser smoke
+cases pass: university Google PKCE/Home, private chat/realtime, guarded ride
+deep links and explicit local map centering. Static QA export contains only
+synthetic provider configuration and no dotenv secrets. Three server cases
+verify read-only/MIME/HEAD behavior, known dynamic templates and hidden/traversal
+file denial. Export reuse checks exact runtime Git equality. App authorization
+and call/request deadlines are unchanged. Earlier memory-bound development
+compilation attempts are diagnostic partial runs, not full passing evidence.
+Read-only hosted history39/39, anonymous push boundaries and Google sending
+OAuth pass without sending a message. Full170 configured cases follow.
+
 ## 28 December final rendering corrections
 
 Fresh final TypeScript/lint and full183-unit suite pass after selection/account-

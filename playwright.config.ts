@@ -21,10 +21,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `npm run web -- --port ${port} --max-workers 1`,
+    command: process.env.SATHCHALO_UI_STATIC === '1' ? `node scripts/serve-ui-export.mjs --port=${port}` : `npm run web -- --port ${port} --max-workers 1`,
     url: baseURL,
     reuseExistingServer: false,
-    timeout: 180_000,
+    timeout: process.env.SATHCHALO_UI_STATIC === '1' ? 900_000 : 180_000,
     env: { CI: '1', EXPO_NO_TELEMETRY: '1', EXPO_NO_DOTENV: '1', EXPO_PUBLIC_SUPABASE_URL: '', EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: '' },
   },
 });
