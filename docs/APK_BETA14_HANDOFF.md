@@ -1,4 +1,8 @@
-# Experience beta.14 handoff
+# SathChalo 0.1.0 — Academic Release handoff
+
+GitHub display name updated on 29 December 2026 at the owner's request.
+The existing tag, APK version, checksum, release notes and prerelease classification
+continue to identify the verified build below; this naming update requires no rebuild.
 
 Checked 28 December 2026 (Asia/Karachi). Published as an academic prerelease after normal [PR #6](https://github.com/Hassaan-Ahmad906/SathChalo/pull/6) merge at `c10156fbbac244ac5b1fd92ebab56d059fcdd57e`. The independent public download matches the checked file's byte count and SHA256.
 

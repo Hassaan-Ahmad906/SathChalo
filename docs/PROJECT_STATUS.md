@@ -1,10 +1,12 @@
 # SathChalo project status
 
+RELEASE-NAME-29: renamed the GitHub display title to **SathChalo 0.1.0 — Academic Release** at the owner's request. API readback verifies the name and unchanged tag, APK asset/digest, notes and release classification. The installed build remains 0.1.0-beta.14/code15 from source41abcac. This is a metadata/documentation task; no application rebuild or behavior change. Recorded through the normal develop/main documentation workflow; the owner's unrelated local setup-guide edit is preserved.
+
 UX-28-PUBLISHED: application PR6 merged normally at `c10156fbbac244ac5b1fd92ebab56d059fcdd57e`. Academic beta.14/code 15 is public, build source `41abcac2b6408ee0ca9b2d70795542f6b250fb5d`,34,096,159bytes, SHA256 `04AA967E76F4A1805F90726B30CFFAF492A08C2410A1AC5161661E14D418ACB5`. Independent public download and GitHub asset digest match. README/current report/final handoff now reference beta.14. A Markdown-only normal PR records publication, followed by develop/main synchronization. All physical/private/institutional limits remain explicit; owner's unrelated local guide edit is preserved.
 
 UX-28-FINAL-GATE: checked beta.14/code 15 from `41abcac2b6408ee0ca9b2d70795542f6b250fb5d`, SHA256 `04AA967E76F4A1805F90726B30CFFAF492A08C2410A1AC5161661E14D418ACB5`, 34,096,159bytes. Native acceptance on the exact replacement file passes; details in APK_BETA14_HANDOFF.md. Full190 units/backend398, configured170, public18 plus dev-only1, schema1188/history39,65-table recovery and credential scan pass. Five corrected map assertions pass with the documented Windows teardown limitation. Normal PR6 merge/publication follows; beta.13 is still the published download. Owner setup-guide edit remains untouched.
 
-Last updated: 28 December 2026 (Asia/Karachi).
+Last updated: 29 December 2026 (Asia/Karachi).
 
 UX-28-GPS: actual emulator permission grants pass, but balanced one-shot positioning did not produce a GPS fix. Map previews now request High accuracy (one foreground sample, no watcher) and camera centering waits for map readiness. Fresh190 units, TypeScript and lint pass. Exact rebuild/native evidence follows.
 
