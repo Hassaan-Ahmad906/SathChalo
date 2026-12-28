@@ -39,7 +39,7 @@ function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute,
     void load(); return () => { mounted = false; };
   }, [style]);
   useEffect(() => { if (ready || failure) return; const timer = setTimeout(() => setFailure('timeout'), 20000); return () => clearTimeout(timer); }, [ready, failure]);
-  useEffect(() => { if (center && validPublicPoint(center)) camera.current?.easeTo({ center: [center.longitude, center.latitude], zoom: centerZoom ?? 14, duration: 300 }); }, [center, centerZoom, sdk]);
+  useEffect(() => { if (ready && center && validPublicPoint(center)) camera.current?.easeTo({ center: [center.longitude, center.latitude], zoom: centerZoom ?? 14, duration: 300 }); }, [center, centerZoom, sdk, ready]);
   useEffect(() => {
     if (!ready || center || !points.length) return;
     const boundsPoints = [...points, ...(route ?? []), ...(alternativeRoute ?? []), ...(completedRoute ?? [])];

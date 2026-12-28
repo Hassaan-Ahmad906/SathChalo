@@ -2,6 +2,8 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-GPS: actual emulator permission grants pass, but balanced one-shot positioning did not produce a GPS fix. Map previews now request High accuracy (one foreground sample, no watcher) and camera centering waits for map readiness. Fresh190 units, TypeScript and lint pass. Exact rebuild/native evidence follows.
+
 UX-28-ACCURACY: native acceptance also found the SDK automatically opening an optional Google accuracy-settings dialog. The one-shot map preview now disables that extra dialog using the installed SDK option; foreground permission remains explicit and manual search/pins remain available. Fresh full190 units, TypeScript and lint pass. Replacement build/native acceptance follow.
 
 UX-28-PERMISSION: native acceptance found that Android location consent closed the public map picker. The picker now survives only its own pending OS permission request; ordinary background dismissal and private GPS cleanup remain unchanged. Full190 units, TypeScript and lint pass. All five affected browser assertions pass; the finished runner needed its owned static server stopped during Windows teardown. Rebuilt native acceptance follows before merge/release.

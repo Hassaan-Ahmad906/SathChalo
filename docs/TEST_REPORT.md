@@ -1,5 +1,9 @@
 # Test report
 
+## 28 December one-shot GPS and ready-camera correction
+
+Native permission/picker checks passed, including manual fallback with no provider. With both fine/coarse grants, balanced positioning still returned no sample. The map preview now requests one High-accuracy foreground fix, still with no automatic settings dialog or watcher, and camera centering waits for map readiness. Adapter assertions cover High accuracy; full190 units, TypeScript and lint pass. Exact replacement acceptance follows.
+
 ## 28 December optional accuracy-dialog correction
 
 The replacement APK preserved its picker through foreground permission, but the SDK then opened an extra Google accuracy-settings dialog which caused ordinary background dismissal. Map-preview one-shot requests now explicitly disable that optional dialog (installed Expo SDK option mayShowUserSettingsDialog=false). Available device fixes remain supported; location-unavailable fallback remains search/manual pins. Native adapter tests assert this option; fresh full190 units, TypeScript and lint pass. A further exact rebuild and native test are required.
