@@ -1,6 +1,6 @@
 # SathChalo academic beta handoff
 
-Updated 28 December 2026. Checked locally; normal application PR #6 and public publication are pending. Beta.13 remains the current public APK until publication. No production/store readiness is claimed.
+Updated 28 December 2026. Published as an academic prerelease after normal [PR #6](https://github.com/Hassaan-Ahmad906/SathChalo/pull/6) merge at `c10156fbbac244ac5b1fd92ebab56d059fcdd57e`. The independent public download matches the checked file's byte count and SHA256.
 
 ## Installation
 
@@ -9,6 +9,8 @@ Updated 28 December 2026. Checked locally; normal application PR #6 and public p
 - Actual build source `41abcac2b6408ee0ca9b2d70795542f6b250fb5d`.
 - SHA256 `04AA967E76F4A1805F90726B30CFFAF492A08C2410A1AC5161661E14D418ACB5`.
 - Academic test certificate matches beta.13; install over the previous beta to retain data. Internet is required; Metro, Expo Go and a PC are unnecessary after installation.
+
+[Download APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.14/SathChalo-0.1.0-beta.14-arm64.apk) | [Release notes](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.14).
 
 ## Delivered project
 
