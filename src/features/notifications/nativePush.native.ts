@@ -55,19 +55,19 @@ export async function listenPush(token: (value: string) => void, tap: (kind: 're
   return () => { changed.remove(); response.remove(); n.setNotificationHandler(null); };
 }
 
-const tipsKey = 'sathchalo.commute.tips.v1', tipsId = 'sathchalo-weekly-commute-tip';
+const tipsPreferenceName = 'sathchalo.commute.tips.v1', tipsId = 'sathchalo-weekly-commute-tip';
 let tipsQueue = Promise.resolve(false);
 function serializeTips(work: () => Promise<boolean>) { const next = tipsQueue.then(work, work); tipsQueue = next.catch(() => false); return next; }
 export function restoreAppTips(owner: string | null): Promise<boolean> {
   return serializeTips(async () => {
     const n = await sdk(); if (!n) return false;
     let saved: { owner?: unknown; enabled?: unknown } = {};
-    try { saved = JSON.parse(await SecureStore.getItemAsync(tipsKey) ?? '{}'); } catch {}
+    try { saved = JSON.parse(await SecureStore.getItemAsync(tipsPreferenceName) ?? '{}'); } catch {}
     if (!owner || saved.owner !== owner || saved.enabled !== true || !(await n.getPermissionsAsync()).granted) {
-      await n.cancelScheduledNotificationAsync(tipsId); await SecureStore.deleteItemAsync(tipsKey); return false;
+      await n.cancelScheduledNotificationAsync(tipsId); await SecureStore.deleteItemAsync(tipsPreferenceName); return false;
     }
     const pending = await n.getAllScheduledNotificationsAsync();
-    if (!pending.some(item => item.identifier === tipsId)) { await SecureStore.deleteItemAsync(tipsKey); return false; }
+    if (!pending.some(item => item.identifier === tipsId)) { await SecureStore.deleteItemAsync(tipsPreferenceName); return false; }
     return true;
   });
 }
@@ -75,11 +75,11 @@ export function configureAppTips(owner: string | null, enabled: boolean): Promis
   return serializeTips(async () => {
     const n = await sdk(); if (!n) return false;
     await n.cancelScheduledNotificationAsync(tipsId);
-    if (!enabled || !owner) { await SecureStore.deleteItemAsync(tipsKey); return false; }
+    if (!enabled || !owner) { await SecureStore.deleteItemAsync(tipsPreferenceName); return false; }
     if (!(await nativePush.permission(true)).granted) return false;
     await n.scheduleNotificationAsync({ identifier: tipsId, content: { title: 'SathChalo: a smarter campus commute',
       body: 'Plan your next ride, explore Smart commute, and share the journey with your campus.', data: { kind: 'tips' }, color: '#087F6D' },
       trigger: { type: n.SchedulableTriggerInputTypes.WEEKLY, weekday: 2, hour: 18, minute: 0, channelId: 'commute-tips' } });
-    await SecureStore.setItemAsync(tipsKey, JSON.stringify({ owner, enabled: true })); return true;
+    await SecureStore.setItemAsync(tipsPreferenceName, JSON.stringify({ owner, enabled: true })); return true;
   });
 }

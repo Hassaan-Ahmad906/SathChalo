@@ -1,5 +1,17 @@
 # Public repository credential review
 
+## 28 December experience update
+
+Full-history redacted scanning reports no credential findings after reviewing one
+exact false positive: the literal public SecureStore preference name and weekly
+notification identifier in commit35e67e9, nativePush.native.ts line58. The exact
+historical fingerprint is recorded in .gitleaksignore; no file or rule is broadly
+excluded. The variable is renamed to describe a preference, not a service key.
+Server credentials stay outside source/APK; artifact exclusions are checked again
+for beta.14. The owner's unrelated setup-guide working edit remains uncommitted.
+
+## Preserved 4 December review
+
 Reviewed 4 December 2026 (Asia/Karachi), after the owner made the repository public. Visibility was confirmed through GitHub's public API. Branch policy remains `develop` with a draft pull request into `main`.
 
 ## Scope and results

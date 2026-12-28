@@ -2,6 +2,16 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-RENDER: corrected effect-driven state resets using account/selection-bound
+state, preserving cancellation and stale-operation guards. Approximate map fixes
+up to10km use wider zoom and an explicit approximate label; no precise-location
+claim. Fresh TypeScript/lint,183 units and10 focused map/alert units pass. Full
+backend398 passes. Exact public preference-label scanner false positive reviewed;
+full history scan has no credential findings. The interrupted browser attempt
+had four stale layout/copy expectations; assertions now open the real details
+sheet/use current copy, and the complete170-case run is restarted. New standalone
+build will use this corrected source, not the interrupted build output.
+
 UX-28-PACKAGE: beta.14/code15 metadata and native Android project are synchronized.
 Default activity channel and foreground-location explanation match the new flows.
 Fresh full unit183/183 passes; full backend/configured-browser regression continues.

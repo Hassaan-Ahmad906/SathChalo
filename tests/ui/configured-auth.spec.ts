@@ -110,7 +110,7 @@ for (const entry of ['/sign-in', '/sign-up']) test(`${entry} university Google p
   expect(persisted).not.toContain(fakeJwt); expect(persisted).not.toContain('synthetic-google-refresh');
   await page.getByRole('tab', { name: 'Account', exact: true }).click();
   await page.getByRole('button', { name: 'Account support', exact: true }).click();
-  await expect(page.getByText('You signed in with Google. Manage that password in your Google account.', { exact: true })).toBeVisible();
+  await expect(page.getByText('Google manages your Google password.', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Current password', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Go back', exact: true }).click();
   await page.getByRole('tab', { name: 'Requests', exact: true }).click();

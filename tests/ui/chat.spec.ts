@@ -46,7 +46,7 @@ async function provider(page: Page) {
 }
 async function open(page: Page) { await signIn(page); await page.getByRole('button', { name: 'Messages', exact: true }).click(); await page.getByRole('button', { name: /^Conversation with Demo Driver(?:, \d+ unread)?$/ }).click(); await expect(page.getByLabel('Message', { exact: true })).toBeVisible(); }
 test('private hints fetch incoming messages, mark visible history read and do not create an acknowledgment loop', async ({ page }) => {
-  const p = await provider(page); await open(page); await expect(page.getByLabel('Messages connected', { exact: true })).toBeVisible();
+  const p = await provider(page); await open(page); await page.getByRole('button', { name: 'Trip details', exact: true }).click(); await expect(page.getByLabel('Messages connected', { exact: true })).toBeVisible(); await page.getByRole('button', { name: 'Close details', exact: true }).click();
   p.incoming('Meet at the public library entrance.'); p.hint(); await expect(page.getByText('Meet at the public library entrance.', { exact: true })).toBeVisible();
   await expect.poll(() => p.state.read).toBe('1');
   await expect(page.getByText('Live updates', { exact: true })).toHaveCount(0);
@@ -85,7 +85,7 @@ test('uncommitted uncertain send requires an explicit retry with the identical c
   const sends = p.state.calls.filter(c => c.name === 'send_chat_message'); expect(sends).toHaveLength(2); expect(sends[0]!.args.p_client_id).toBe(sends[1]!.args.p_client_id); expect(p.state.messages).toHaveLength(1);
 });
 test('transport reconnection fetches a missed message without relying on a replayed hint', async ({ page }) => {
-  const p = await provider(page); await open(page); await expect(page.getByLabel('Messages connected', { exact: true })).toBeVisible();
+  const p = await provider(page); await open(page); await page.getByRole('button', { name: 'Trip details', exact: true }).click(); await expect(page.getByLabel('Messages connected', { exact: true })).toBeVisible(); await page.getByRole('button', { name: 'Close details', exact: true }).click();
   const joins = p.state.joins; p.disconnect(); p.incoming('Synthetic message missed while disconnected.');
   await expect.poll(() => p.state.joins).toBeGreaterThan(joins); await expect(page.getByText('Synthetic message missed while disconnected.', { exact: true })).toBeVisible();
   await expect(page.getByText('Synthetic message missed while disconnected.', { exact: true })).toHaveCount(1);

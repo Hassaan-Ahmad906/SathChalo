@@ -1,5 +1,16 @@
 # Test report
 
+## 28 December final rendering corrections
+
+Fresh final TypeScript/lint and full183-unit suite pass after selection/account-
+bound effect corrections;10 focused map/alert units pass. Approximate map fixes
+are accepted only within measured10km/freshness bounds and labelled with wider
+zoom. Backend398/398 passes. The interrupted full browser attempt exposed four
+old expectations for controls moved into Trip details and shortened Google copy;
+these are corrected without dropping connection, recovery or password checks.
+A complete170-case run is restarted; prior partial results are not called a full
+pass. The APK must be rebuilt from this corrected source.
+
 ## 28 December official-campus supplement and discovery
 
 Four isolated database checks,3 search units and1 browser case pass: exact parent

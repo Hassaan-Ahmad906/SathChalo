@@ -11,9 +11,10 @@ const PushContext = createContext<Push>({ ...initial, tipsEnabled: false, tipsBu
 export function PushProvider({ children }: { children: ReactNode }) {
   const { client, account, ready, beforeSignOut } = useAuth(), router = useRouter();
   const [state, setState] = useState(initial);
-  const [tipsEnabled, setTipsEnabled] = useState(false), [tipsBusy, setTipsBusy] = useState(false), tipsVersion = useRef(0);
+  const [tipsChoice, setTipsChoice] = useState<{ owner: string | null; enabled: boolean; busy: boolean }>({ owner: null, enabled: false, busy: false }), tipsVersion = useRef(0);
   const controller = useRef<ReturnType<typeof createPushSession> | null>(null);
   const identity = useRef<string | null>(null), tapPending = useRef<'refresh' | 'tips' | null>(null), who = account?.id ?? null;
+  const tipsEnabled = tipsChoice.owner === who && tipsChoice.enabled, tipsBusy = tipsChoice.owner === who && tipsChoice.busy;
   useEffect(() => { identity.current = ready ? who : null; }, [ready, who]);
   useEffect(() => {
     if (Platform.OS !== 'android' || !client) return;
@@ -33,14 +34,14 @@ export function PushProvider({ children }: { children: ReactNode }) {
     if (who && tapPending.current) { const kind = tapPending.current; tapPending.current = null; router.push(kind === 'tips' ? '/home' : '/notifications'); }
   }, [ready, who, router]);
   useEffect(() => {
-    if (Platform.OS !== 'android' || !ready) return; const v = ++tipsVersion.current; setTipsEnabled(false); setTipsBusy(false);
-    void restoreAppTips(who).then(enabled => { if (v === tipsVersion.current) setTipsEnabled(enabled); }).catch(() => {});
-    return () => { tipsVersion.current++; };
+    if (Platform.OS !== 'android' || !ready) return; const v = ++tipsVersion.current; let active = true;
+    void restoreAppTips(who).then(enabled => { if (active && v === tipsVersion.current) setTipsChoice({ owner: who, enabled, busy: false }); }).catch(() => {});
+    return () => { active = false; };
   }, [ready, who]);
   async function toggleTips() {
-    if (tipsBusy || !who || identity.current !== who) return; const v = ++tipsVersion.current; setTipsBusy(true);
-    try { const enabled = await configureAppTips(who, !tipsEnabled); if (v === tipsVersion.current) setTipsEnabled(enabled); }
-    finally { if (v === tipsVersion.current) setTipsBusy(false); }
+    if (tipsBusy || !who || identity.current !== who) return; const v = ++tipsVersion.current; setTipsChoice({ owner: who, enabled: tipsEnabled, busy: true });
+    try { const enabled = await configureAppTips(who, !tipsEnabled); if (v === tipsVersion.current) setTipsChoice({ owner: who, enabled, busy: false }); }
+    finally { if (v === tipsVersion.current) setTipsChoice(previous => ({ ...previous, busy: false })); }
   }
   return <PushContext.Provider value={{ ...state, tipsEnabled, tipsBusy, toggleTips: () => { void toggleTips().catch(() => {}); }, enable: () => { void controller.current?.enable(); }, disable: () => { void controller.current?.disable(); },
     openSettings: () => { void Linking.openSettings().catch(() => {}); } }}>{children}</PushContext.Provider>;

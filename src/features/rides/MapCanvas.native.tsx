@@ -19,10 +19,10 @@ class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }
 function Unavailable({ reason = 'render' }: { reason?: string }) { return <View testID={`map-unavailable-${reason}`}><InfoBanner title="Map unavailable">Keep the public landmark name and continue. Try the map again later.</InfoBanner></View>; }
 export function MapCanvas(props: MapCanvasProps) {
   const location = useMapLocation(!props.points.length && !props.center, JSON.stringify(props.center ?? props.points));
-  const markers = [...(props.markers ?? []), ...(location.position ? [{ ...location.position, id: 'device-position', label: 'You', kind: 'self' as const }] : [])];
-  return <View><MapBoundary><NativeMap {...props} center={location.center ?? props.center} markers={markers} /></MapBoundary><MapLocationControl busy={location.busy} notice={location.notice} onPress={() => void location.locate()} /></View>;
+  const markers = [...(props.markers ?? []), ...(location.position ? [{ ...location.position, id: 'device-position', label: location.position.accuracy > 1000 ? 'Approximate location' : 'You', kind: 'self' as const }] : [])];
+  return <View><MapBoundary><NativeMap {...props} center={location.center ?? props.center} centerZoom={location.center ? (location.position!.accuracy > 1000 ? 11 : 14) : props.centerZoom} markers={markers} /></MapBoundary><MapLocationControl busy={location.busy} notice={location.notice} onPress={() => void location.locate()} /></View>;
 }
-function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute, fitKey, height = 320, pointLabels, markers = [], onPick, center, onReady }: MapCanvasProps) {
+function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute, fitKey, height = 320, pointLabels, markers = [], onPick, center, centerZoom, onReady }: MapCanvasProps) {
   const [sdk, setSdk] = useState<typeof import('@maplibre/maplibre-react-native') | null>(null), [failure, setFailure] = useState<string | null>(null), [ready, setReady] = useState(false);
   const camera = useRef<CameraRef>(null), { colors, dark } = useTheme();
   const fitted = useRef('');
@@ -39,7 +39,7 @@ function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute,
     void load(); return () => { mounted = false; };
   }, [style]);
   useEffect(() => { if (ready || failure) return; const timer = setTimeout(() => setFailure('timeout'), 20000); return () => clearTimeout(timer); }, [ready, failure]);
-  useEffect(() => { if (center && validPublicPoint(center)) camera.current?.easeTo({ center: [center.longitude, center.latitude], zoom: 14, duration: 300 }); }, [center, sdk]);
+  useEffect(() => { if (center && validPublicPoint(center)) camera.current?.easeTo({ center: [center.longitude, center.latitude], zoom: centerZoom ?? 14, duration: 300 }); }, [center, centerZoom, sdk]);
   useEffect(() => {
     if (!ready || center || !points.length) return;
     const boundsPoints = [...points, ...(route ?? []), ...(alternativeRoute ?? []), ...(completedRoute ?? [])];
@@ -73,7 +73,7 @@ function NativeMap({ points, waypoints, route, alternativeRoute, completedRoute,
         {!!pointLabels && <Layer id="public-point-labels" type="symbol" layout={{ 'text-field': ['get', 'label'], 'text-size': 12, 'text-font': ['Noto Sans Regular'], 'text-allow-overlap': true }} paint={{ 'text-color': '#FFFFFF' }} />}
       </GeoJSONSource>}
       {!!markers.length && <GeoJSONSource id="trip-people" data={{ type: 'FeatureCollection', features: markers.filter(validPublicPoint).map(p => ({ type: 'Feature', properties: { kind: p.kind, label: p.label.slice(0, 40) }, geometry: { type: 'Point', coordinates: [p.longitude, p.latitude] } })) }}>
-        <Layer id="trip-people-dots" type="circle" paint={{ 'circle-radius': 10, 'circle-color': ['match', ['get', 'kind'], 'driver', '#2979FF', 'self', '#087F6D', '#E8A23B'], 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF', 'circle-opacity-transition': { duration: 500 } }} />
+        <Layer id="trip-people-dots" type="circle" paint={{ 'circle-radius': 10, 'circle-color': ['match', ['get', 'kind'], 'driver', '#2979FF', 'self', '#2979FF', '#E8A23B'], 'circle-stroke-width': 3, 'circle-stroke-color': '#FFFFFF', 'circle-opacity-transition': { duration: 500 } }} />
         <Layer id="trip-people-labels" type="symbol" layout={{ 'text-field': ['get', 'label'], 'text-size': 13, 'text-font': ['Noto Sans Regular'], 'text-anchor': 'top', 'text-offset': [0, 1.2], 'text-max-width': 10 }} paint={{ 'text-color': colors.ink, 'text-halo-color': colors.surface, 'text-halo-width': 2 }} />
       </GeoJSONSource>}
     </Map>
