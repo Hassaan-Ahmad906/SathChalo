@@ -1,5 +1,9 @@
 # Test report
 
+## 28 December optional accuracy-dialog correction
+
+The replacement APK preserved its picker through foreground permission, but the SDK then opened an extra Google accuracy-settings dialog which caused ordinary background dismissal. Map-preview one-shot requests now explicitly disable that optional dialog (installed Expo SDK option mayShowUserSettingsDialog=false). Available device fixes remain supported; location-unavailable fallback remains search/manual pins. Native adapter tests assert this option; fresh full190 units, TypeScript and lint pass. A further exact rebuild and native test are required.
+
 ## 28 December Android permission correction
 
 Actual native testing reproduced a public map picker closing when its location-permission dialog appeared. An owned, bounded permission-request guard now preserves that picker only until the request settles. Ordinary background dismissal, location cancellation/expiry and private-data handlers are unchanged. Four new unit cases cover ordinary transitions, owned prompts, rejection and overlapping requests; the native adapter asserts prompt ownership. Fresh full190 units, TypeScript and lint pass. All five affected browser cases report passed (3.1m): reverse-name race, linked search/routes, background GPS cleanup, public pin picker and explicit locate. The worker had exited, but Windows teardown left the owned static server open; stopping only that verified server released the report. The wrapper exited nonzero from that forced teardown, so this is passing assertion evidence rather than a clean process exit. Rebuilt native acceptance follows.

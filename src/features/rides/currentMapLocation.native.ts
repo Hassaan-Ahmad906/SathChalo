@@ -9,7 +9,7 @@ export async function currentMapLocation(ask: boolean, signal: AbortSignal): Pro
     if (!permission.granted || signal.aborted || AppState.currentState !== 'active' || !await sdk.hasServicesEnabledAsync()) return null;
     let timer: ReturnType<typeof setTimeout> | undefined;
     try {
-      const p = await Promise.race([sdk.getCurrentPositionAsync({ accuracy: sdk.Accuracy.Balanced }), new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 9000); })]);
+      const p = await Promise.race([sdk.getCurrentPositionAsync({ accuracy: sdk.Accuracy.Balanced, mayShowUserSettingsDialog: false }), new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), 9000); })]);
       if (!p || signal.aborted || AppState.currentState !== 'active') return null;
       const v = { latitude: p.coords.latitude, longitude: p.coords.longitude, accuracy: p.coords.accuracy ?? Infinity, sampledAt: p.timestamp };
       return usableMapPosition(v) ? v : null;
