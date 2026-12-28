@@ -2,7 +2,7 @@
 
 ## Current baseline - 28 December 2026
 
-Use the checked beta.13/code14 artifact in [APK_BETA13_HANDOFF.md](APK_BETA13_HANDOFF.md)
+Use the checked beta.14/code 15 artifact in [APK_BETA14_HANDOFF.md](APK_BETA14_HANDOFF.md)
 and the final [current report](CURRENT_REPORT.md). The configured development
 project matches **1,188 schema contracts / 39 migration versions**. All current
 map/route/staff migrations are already applied. Do not replay the historical

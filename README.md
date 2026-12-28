@@ -10,14 +10,14 @@ University carpooling for students across Pakistan, built by the PUCIT project t
 
 | Build | Availability |
 | --- | --- |
-| Current academic beta | [Download beta.13 APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.13/SathChalo-0.1.0-beta.13-arm64.apk) - version 0.1.0-beta.13 / code 14 |
-| Artifact details | [Checksum, source and installation handoff](https://github.com/Hassaan-Ahmad906/SathChalo/blob/main/docs/APK_BETA13_HANDOFF.md) |
+| Current academic beta | [Download beta.14 APK](https://github.com/Hassaan-Ahmad906/SathChalo/releases/download/v0.1.0-beta.14/SathChalo-0.1.0-beta.14-arm64.apk) - version 0.1.0-beta.14 / code 15 |
+| Artifact details | [Checksum, source and installation handoff](https://github.com/Hassaan-Ahmad906/SathChalo/blob/main/docs/APK_BETA14_HANDOFF.md) |
 
-The complete application and final documentation are on `main`; `develop` is synchronized through normal merges. The [academic release](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.13) includes integrated maps, scoped staff portals and the approved medium mobile design. Earlier releases remain available.
+The complete application and final documentation are on `main`; `develop` is synchronized through normal merges. The [academic release](https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.14) includes integrated maps, scoped staff portals and the approved medium mobile design. Earlier releases remain available.
 
 Install the ARM64 APK on Android 7 / API 24 or newer. Open it in Files and allow installation from that source if prompted. Install over the preceding beta to retain app data; the academic signing certificate matches. Internet is required. Expo Go, Metro and a PC connection are unnecessary after installation.
 
-This is a test-signed **academic beta**. Physical-device, fresh-inbox, network and institutional acceptance limits are recorded in the [checklist](https://github.com/Hassaan-Ahmad906/SathChalo/blob/main/docs/ACCEPTANCE.md).
+This is a test-signed **academic beta**. Physical-device, fresh-inbox, private-MFA, network and institutional acceptance limits are recorded in the [checklist](https://github.com/Hassaan-Ahmad906/SathChalo/blob/main/docs/ACCEPTANCE.md).
 
 ## Features
 
@@ -26,14 +26,14 @@ This is a test-signed **academic beta**. Physical-device, fresh-inbox, network a
 | Accounts | University Google sign-in, `.edu.pk` email/password signup, inbox codes and password recovery |
 | Verification | Private student evidence, university review, rejection/resubmission and separate driver/licence/vehicle approval |
 | Rides | Public pickup points, calendar dates, search/filter/map selection and atomic seat management |
-| Maps | Integrated Android/web maps, fastest recommendations, pale route alternatives and a shared driver-controlled route after trip start |
+| Maps | Warm map SDKs, private current-position centering, linked search/pins, fastest recommendations, pale alternatives and a shared driver-controlled route |
 | Live progress | Opt-in foreground location sharing with confirmed trip participants |
-| Communication | Authorized private chat, notifications, discreet foreground alerts and consented voice/video calls |
-| Assistance | Explained deterministic ride matching, result comparisons and editable mapped fuel-share estimates |
+| Communication | Focused private chat, distinct Android call/activity alerts, discreet foreground banners, optional weekly tips and consented voice/video calls |
+| Assistance | Explained matching, result comparisons, editable fuel estimates and optional session-only Smart commute from completed trips |
 | Feedback and staff | Ratings, reports, blocking, campus moderation, scoped member/team controls and review fallback |
 | Appearance | Light/dark/device themes, proportional logo variants, medium mobile components and reduced-motion animation |
 
-The reviewed [university directory](https://github.com/Hassaan-Ahmad906/SathChalo/blob/main/docs/UNIVERSITY_DIRECTORY.md) contains 286 universities and 487 campus/location records; 285 universities and 403 locations are selectable. Historical or restricted entries remain inactive. Directory inclusion does not imply institutional endorsement.
+The reviewed [university directory](https://github.com/Hassaan-Ahmad906/SathChalo/blob/main/docs/UNIVERSITY_DIRECTORY.md) contains 286 universities and 497 campus/location records; 285 universities and 411 locations are selectable. Historical or restricted entries remain inactive. Directory inclusion does not imply institutional endorsement.
 
 ## How verification and rides work
 
@@ -74,7 +74,7 @@ For Android Studio, start an AVD or connect an authorized phone, then run `npm.c
 
 ## Validation
 
-Final PC checks pass **166 unit tests, 394 backend tests, TypeScript and lint**. All **19 public-browser scenarios** have passing evidence across initial 17/19 and corrected 2/2; all **167 configured-browser scenarios** across initial 165/167 and corrected 2/2. Hosted schema/history match **1,188 contracts / 39 migrations**. Synthetic recovery preserves **65 table fingerprints** and access controls. APK signature, 16 KB alignment, permissions and known server-key exclusions pass.
+Final checks pass **190 unit tests, 398 backend tests, TypeScript and lint**. The clean configured browser run passes **170/170**; production public **18/18** and development-only caller preview **1/1** pass separately. Five affected map assertions pass after the Android permission fix; Windows runner teardown needed scoped cleanup, as documented. Hosted schema/history match **1,188 contracts / 39 migrations**; synthetic recovery preserves **65 table fingerprints** and access controls. Exact APK signature, 16 KB alignment, permissions, credential exclusions and retained-session emulator checks pass.
 
 Phone testing is **deferred at the owner's request**. Fresh private inbox/MFA, physical media, moving GPS, network/performance and institutional acceptance remain separate; see the [final handoff](https://github.com/Hassaan-Ahmad906/SathChalo/blob/main/docs/FINAL_HANDOFF.md) and [test report](https://github.com/Hassaan-Ahmad906/SathChalo/blob/main/docs/TEST_REPORT.md).
 
