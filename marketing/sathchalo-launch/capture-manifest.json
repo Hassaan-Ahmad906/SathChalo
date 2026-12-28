@@ -1,0 +1,145 @@
+{
+  "source": "0af5d442d50d019413ffeea760bacc2f36e18def",
+  "createdAt": "2026-12-28T20:55:33.679Z",
+  "syntheticOnly": true,
+  "liveSupabaseRequests": 0,
+  "realMessagesOrCallsSent": 0,
+  "shots": [
+    {
+      "file": "01-welcome-dark.png",
+      "description": "Welcome and Forward branding",
+      "width": 1179,
+      "height": 2556,
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "02-home-dark.png",
+      "description": "Approved student Home",
+      "width": 1179,
+      "height": 2556,
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "03-find-a-ride-dark.png",
+      "description": "Ride finder with Smart commute entry",
+      "width": 1179,
+      "height": 2556,
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "04-calendar-dark.png",
+      "description": "Mobile date selector",
+      "width": 1179,
+      "height": 2556,
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "05-map-dark.png",
+      "description": "Actual OpenFreeMap basemap with synthetic current position and demo public point",
+      "width": 1179,
+      "height": 2556,
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "06-ride-details-dark.png",
+      "description": "Ride details using visibly labelled demo driver and example contribution",
+      "width": 1179,
+      "height": 2556,
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "07-chat-dark.png",
+      "description": "Private chat with invented demo messages",
+      "width": 1179,
+      "height": 2556,
+      "capture": "Current React Native web UI, synthetic fixtures"
+    }
+  ],
+  "renderViewport": {
+    "width": 393,
+    "height": 852,
+    "deviceScaleFactor": 3
+  },
+  "applicationBuildSource": "41abcac2b6408ee0ca9b2d70795542f6b250fb5d",
+  "visualReview": "All seven captured screens reviewed; demo route labels and Pakistan-local example dates checked.",
+  "images": [
+    {
+      "file": "screenshots/01-welcome-dark.png",
+      "width": 1179,
+      "height": 2556,
+      "bytes": 128247,
+      "sha256": "5137e44863c40dd28482cc5ff4fab926bc76b0ccf1ce4b814b60aea7650f70bb",
+      "exifAbsent": true,
+      "description": "Welcome and Forward branding",
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "screenshots/02-home-dark.png",
+      "width": 1179,
+      "height": 2556,
+      "bytes": 138536,
+      "sha256": "5244a3fed126f8c6a30fadf9474368a8bf8c26855b5a442f0a980abcb5c33de1",
+      "exifAbsent": true,
+      "description": "Approved student Home",
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "screenshots/03-find-a-ride-dark.png",
+      "width": 1179,
+      "height": 2556,
+      "bytes": 143942,
+      "sha256": "22399a78123d92c3fec802b34c24f5b227e17d59132ad73e03fbb8c4d1ceb722",
+      "exifAbsent": true,
+      "description": "Ride finder with Smart commute entry",
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "screenshots/04-calendar-dark.png",
+      "width": 1179,
+      "height": 2556,
+      "bytes": 157602,
+      "sha256": "d7a7d215667e3c020e66fecfcff0491e944d602217219726c8769535a452ceef",
+      "exifAbsent": true,
+      "description": "Mobile date selector",
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "screenshots/05-map-dark.png",
+      "width": 1179,
+      "height": 2556,
+      "bytes": 314677,
+      "sha256": "84274f939292525a7b053ba4f55e6207ad210c9d721aaea08c05dd54e984be04",
+      "exifAbsent": true,
+      "description": "Actual OpenFreeMap basemap with synthetic current position and demo public point",
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "screenshots/06-ride-details-dark.png",
+      "width": 1179,
+      "height": 2556,
+      "bytes": 196635,
+      "sha256": "367942f364d488cdac53de7b76474419c159c8972a4e685499b9627e988e73ef",
+      "exifAbsent": true,
+      "description": "Ride details using visibly labelled demo driver and example contribution",
+      "capture": "Current React Native web UI, synthetic fixtures"
+    },
+    {
+      "file": "screenshots/07-chat-dark.png",
+      "width": 1179,
+      "height": 2556,
+      "bytes": 113305,
+      "sha256": "851b9997538e74ad778fa143d47980acd04784a6ace77ebabc6ea2114daa300c",
+      "exifAbsent": true,
+      "description": "Private chat with invented demo messages",
+      "capture": "Current React Native web UI, synthetic fixtures"
+    }
+  ],
+  "poster": {
+    "file": "poster@2x.png",
+    "width": 2160,
+    "height": 2700,
+    "bytes": 961953,
+    "sha256": "2aa6436850149a9b1e55358b71efbdbeb653592cc0f47d1c0d85856ba1246f10",
+    "exifAbsent": true
+  }
+}

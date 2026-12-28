@@ -1,0 +1,18 @@
+Same route. Better together. 💚
+
+Meet SathChalo — student carpooling, built by the PUCIT team for university communities across Pakistan.
+
+🚗 Find a ride or offer a seat
+📍 Plan your journey with maps and shared trip routes
+✅ Separate student, driver and vehicle verification
+💬 Stay connected through private chat, voice and video calls
+✨ Explore explained Smart commute suggestions
+
+Make your next campus commute a shared journey.
+
+Get the Android academic release:
+https://github.com/Hassaan-Ahmad906/SathChalo/releases/tag/v0.1.0-beta.14
+
+University verification is required for ride access. Screenshots use demo content.
+
+#SathChalo #StudentCarpooling #CampusCommute #UniversityLife #Pakistan #PUCIT
