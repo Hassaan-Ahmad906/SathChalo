@@ -7,7 +7,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 export default defineConfig({
   testDir: './tests/ui',
   outputDir: './test-results/ui',
-  testIgnore: ['**/activity-alerts.spec.ts', '**/mobile-polish.spec.ts', '**/configured-auth.spec.ts', '**/support.spec.ts', '**/profile-onboarding.spec.ts', '**/verification-flow.spec.ts', '**/staff-access.spec.ts', '**/staff-review.spec.ts', '**/portal.spec.ts', '**/driver-application.spec.ts', '**/driver-review.spec.ts', '**/rides.spec.ts', '**/chat.spec.ts', '**/notifications.spec.ts', '**/calls.spec.ts', '**/feedback.spec.ts', '**/staff-workflows.spec.ts', '**/staff-operations.spec.ts'],
+  testIgnore: [...(process.env.SATHCHALO_UI_STATIC === '1' ? ['**/call-review.spec.ts'] : []), '**/activity-alerts.spec.ts', '**/mobile-polish.spec.ts', '**/configured-auth.spec.ts', '**/support.spec.ts', '**/profile-onboarding.spec.ts', '**/verification-flow.spec.ts', '**/staff-access.spec.ts', '**/staff-review.spec.ts', '**/portal.spec.ts', '**/driver-application.spec.ts', '**/driver-review.spec.ts', '**/rides.spec.ts', '**/chat.spec.ts', '**/notifications.spec.ts', '**/calls.spec.ts', '**/feedback.spec.ts', '**/staff-workflows.spec.ts', '**/staff-operations.spec.ts'],
   fullyParallel: false,
   workers: 1,
   timeout: 30_000,

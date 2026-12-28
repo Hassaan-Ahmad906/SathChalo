@@ -1,5 +1,21 @@
 # Test report
 
+## 28 December final PC regression result
+
+Clean packaged configured suite:170/170 (8.5m). Clean packaged public suite:18/18
+(52.4s), plus development-only caller preview1/1 separately. All19 public scenarios
+have passing evidence in their correct mode. The initial production public run
+was18/19 because the dev-preview test expected a screen intentionally disabled by
+__DEV__; its snapshot correctly showed Welcome. The static suite excludes only
+that preview, which retains its complete centering/mute/speaker/end assertions
+in development. No real-call test is excluded; configured calls passed.
+
+Fresh full unit186/186 and backend398/398 pass. TypeScript/lint,65 identical-table
+synthetic recovery, public directory285 universities/411 locations, migration
+history39/39, anonymous push boundaries and server Google OAuth checks pass. No
+push was sent by authorization checks. APK/static/native acceptance is recorded
+separately after the current build; no fresh physical/private acceptance claim.
+
 ## 28 December packaged browser QA
 
 Fresh TypeScript/lint and full186-unit suite pass. Four packaged-browser smoke

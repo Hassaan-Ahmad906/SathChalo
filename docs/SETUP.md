@@ -416,3 +416,15 @@ call expiry and request deadlines are unchanged. For a repeated run, optionally
 set SATHCHALO_UI_STATIC_REUSE=1: reuse is refused if runtime app files differ from
 the recorded Git source or the public/configured mode changes. Unset these task-
 process flags to return to ordinary Metro development. No dependency is added.
+
+The packaged public suite has18 production-screen cases. The nineteenth public
+scenario is a development-only call layout; its production route intentionally
+redirects to Welcome. Test it separately after unsetting SATHCHALO_UI_STATIC:
+
+```powershell
+$env:SATHCHALO_UI_STATIC=$null
+npm.cmd run test:ui -- tests/ui/call-review.spec.ts
+```
+
+The preview keeps all caller-alignment and control assertions. Only its first
+paint receives a45-second cold-compilation allowance; no app timeout changes.

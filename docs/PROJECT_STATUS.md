@@ -2,6 +2,15 @@
 
 Last updated: 28 December 2026 (Asia/Karachi).
 
+UX-28-PC-COMPLETE: clean packaged configured170/170 passes in8.5m; clean packaged
+public18/18 passes and separate development-only voice preview1/1 passes. The
+preview correctly redirects in production; it is not a missing real-call page.
+All19 public scenarios therefore have mode-appropriate passing evidence. Full
+unit186/backend398, TypeScript/lint, updated65-table recovery, directory285/411,
+history39/39 and push/OAuth authorization checks pass. Native ARM64 beta.14/code15
+build remains in progress; no main merge or release claim yet. Source7450b09
+contains the same runtime app as correctedecdfc11; current changes are tests/docs.
+
 UX-28-PACKAGED-QA: full186 units, TypeScript/lint and4 packaged browser smoke
 cases pass (Google PKCE/Home, private chat, protected deep links and map locate).
 Read-only local static export removes development-compiler timing from assertions

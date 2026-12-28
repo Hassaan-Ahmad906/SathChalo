@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('voice-call review centers the caller and keeps separated controls usable', async ({ page }) => {
   await page.goto('/design-review/voice-call');
-  await expect(page.getByText('Design preview · no call connected', { exact: true })).toBeVisible();
+  await expect(page.getByText('Design preview · no call connected', { exact: true })).toBeVisible({ timeout: 45000 });
   const screen = await page.getByTestId('screen-voice-call').boundingBox();
   const avatar = await page.getByTestId('caller-avatar').boundingBox();
   const name = await page.getByTestId('caller-name').boundingBox();
